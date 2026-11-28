@@ -17632,6 +17632,150 @@ const route=()=>{if(location.hash==='#advent')setTimeout(()=>advOpen(),300);};ro
 window.ADV_TEST={Q,ORD};
 }catch(e){console.error(e);}})();
 
+/* ===== Online-Screening 1. Klasse (Wiederholung Volksschule) mit Ergebnisdatei und Klassenauswertung ===== */
+(function(){try{
+const AREAS={vs:'Zahlen bis zur Million (Volksschule)',le:'Leseverständnis bei Sachaufgaben',kr:'Kopfrechnen',ad:'Schriftlich addieren',su:'Schriftlich subtrahieren',mu:'Schriftlich multiplizieren',di:'Schriftlich dividieren',zs:'Zahlenstrahl',sg:'Strecke, Strahl, Gerade'};
+const AK=Object.keys(AREAS);
+const FOE={vs:[['swt','Stellenwerttabelle'],['rd','Runden'],['cmp','Vergleichen']],le:[['at','Textaufgaben'],['vs','Sachaufgaben'],['v4','Sachaufgaben: Verbindung der Rechenarten']],kr:[['mx','Einmaleins'],['mzn','Mal 10, 100, 1 000'],['dzn','Durch 10, 100, 1 000'],['mft','Mathe-Fit']],ad:[['as','Schriftlich rechnen'],['ffa','Fehler finden']],su:[['as','Schriftlich rechnen'],['ffa','Fehler finden']],mu:[['mm','Schriftlich multiplizieren'],['ffm','Fehler finden']],di:[['mv','Schriftlich dividieren'],['dgb','Division: Grundlagen']],zs:[['zs:lesen','Zahlenstrahl ablesen'],['zs:mark','Zahlenstrahl markieren']],sg:[['@sg','Strecke, Strahl, Gerade (Reiter)']]};
+/* ---------- Zufall mit Startwert ---------- */
+function rng(seed){let a=seed>>>0||1;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
+const F=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const ON=['','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'],TN=['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+const w99=n=>n<20?ON[n]:(n%10?ON[n%10]+'und':'')+TN[Math.floor(n/10)];const w999=n=>(n>=100?ON[Math.floor(n/100)]+'hundert':'')+(n%100?w99(n%100):'');
+const words=n=>{const t=Math.floor(n/1000),r=n%1000;return (t?w999(t)+'tausend':'')+(r?w999(r):'')+(r%100===1?'s':'');};
+/* ---------- Aufgaben ---------- */
+function build(seed,areas){const r=rng(seed),R=(a,b)=>a+Math.floor(r()*(b-a+1)),P=a=>a[Math.floor(r()*a.length)],SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ const sc=(q,right,wrong,fig)=>{const o=SH([right,...wrong]);return {ty:'sc',q,opts:o,ok:o.indexOf(right),sol:right,fig};};
+ const inp=(q,sol,fig,unit)=>({ty:'inp',q,sol:String(sol),fig,unit});
+ const L=[];const add=(a,it)=>{it.a=a;L.push(it);};
+ if(areas.includes('vs')){const n=R(102345,987654),pl=P([['Tausender',3],['Hunderter',2],['Zehntausender',4]]),dg=Math.floor(n/10**pl[1])%10;
+  add('vs',inp(`Welche Ziffer steht in der Zahl <b>${F(n)}</b> an der <b>${pl[0]}</b>stelle?`,dg));
+  const m=R(2,9)*100000+R(0,9)*10000+R(1,9)*1000+R(0,9)*100+R(11,99);add('vs',inp(`Schreibe als Zahl:<br><i>${words(m)}</i>`,m));
+  const b=R(30,90)*1000;let v;do{v=SH([b+R(100,900),b+R(1000,9000)-R(1,99),b+R(10,99)*10,b-R(100,999)]);}while(new Set(v).size<4);const mx=Math.max(...v);add('vs',sc('Welche Zahl ist am größten?',F(mx),v.filter(x=>x!==mx).map(F)));
+  const z=R(12,98)*1000+R(100,999);add('vs',inp(`Runde <b>${F(z)}</b> auf <b>Tausender</b>.`,Math.round(z/1000)*1000));}
+ if(areas.includes('le')){const N=P(['Familie Huber','Familie Gruber','Familie Mayr']),s=R(110,190),p=R(40,s-30),h=R(2,3);
+  add('le',sc(`${N} fährt ${s} km zur Oma. Nach ${p} km machen sie eine Pause. Die ganze Fahrt dauert ${h} Stunden.<br><b>Wie viele Kilometer müssen sie nach der Pause noch fahren?</b><br>Welche Rechnung passt?`,`${s} − ${p}`,[`${s} + ${p}`,`${s} : ${h}`,`${p} − ${h}`]));
+  const k=R(3,6),e=R(12,25);add('le',sc(`Lena kauft ${k} Hefte zu je ${e} Cent. Sie zahlt mit einem ${k*e>100?'2-€-Stück':'1-€-Stück'}.<br><b>Was ist bei dieser Aufgabe gefragt?</b>`,'Wie viel Geld Lena zurückbekommt',['Wie viele Hefte Lena kauft','Wie viel ein Heft kostet','Wie viel Geld Lena mithat']));
+  const c=R(18,28),t=R(3,5),f=R(7,12);add('le',sc(`In der Klasse 1a sind ${c} Kinder. Für einen Ausflug fahren sie ${f} km mit dem Bus. Jedes Kind zahlt ${t} €.<br><b>Wie viel Geld zahlen alle Kinder zusammen?</b><br>Welche Angabe brauchst du dafür <u>nicht</u>?`,`${f} km`,[`${c} Kinder`,`${t} €`,'Ausflug']));}
+ if(areas.includes('kr')){const a=R(6,9),b=R(6,9);add('kr',inp(`${a} · ${b} = ?`,a*b));const d=R(6,9),q=R(4,9);add('kr',inp(`${d*q} : ${d} = ?`,q));
+  const pz=P([[25,4,100],[20,5,100],[50,2,100],[250,4,1000],[125,8,1000],[200,5,1000]]);add('kr',inp(`Partnerzahlen: ${pz[0]} · ? = ${F(pz[2])}`,pz[1]));
+  const x=R(13,99);add('kr',inp(`${x} · 10 = ?`,x*10));const y=R(12,98);add('kr',inp(`${y} · 100 = ?`,y*100));
+  const u=R(12,88);add('kr',inp(`${u} + ? = 100`,100-u));}
+ if(areas.includes('ad')){const a=R(2100,6800),b=R(1150,2999);add('ad',inp(`Rechne schriftlich im Heft:<br><b>${F(a)} + ${F(b)}</b>`,a+b));const c=R(120,899),d=R(1200,4999),e=R(35,99);add('ad',inp(`Rechne schriftlich im Heft:<br><b>${F(d)} + ${c} + ${e}</b>`,c+d+e));}
+ if(areas.includes('su')){const a=R(5000,9800),b=R(1200,a-1500);add('su',inp(`Rechne schriftlich im Heft:<br><b>${F(a)} − ${F(b)}</b>`,a-b));const z=R(3,9)*1000,y=R(1111,z-1100);add('su',inp(`Rechne schriftlich im Heft:<br><b>${F(z)} − ${F(y)}</b>`,z-y));}
+ if(areas.includes('mu')){const a=R(213,489),b=R(3,9);add('mu',inp(`Rechne schriftlich im Heft:<br><b>${a} · ${b}</b>`,a*b));const c=R(34,89),d=R(12,47);add('mu',inp(`Rechne schriftlich im Heft:<br><b>${c} · ${d}</b>`,c*d));}
+ if(areas.includes('di')){const b=R(3,8),q=R(112,249);add('di',inp(`Rechne schriftlich im Heft:<br><b>${F(b*q)} : ${b}</b>`,q));const d=R(4,9),p=R(102,709);add('di',inp(`Rechne schriftlich im Heft:<br><b>${F(d*p)} : ${d}</b>`,p));}
+ if(areas.includes('zs')){const mk=(st,s,i,L)=>{let g='';for(let k=0;k<=20;k++){const x=14+k*22,big=k%5===0;g+=`<line x1="${x}" y1="${big?20:24}" x2="${x}" y2="${big?44:40}" stroke="#000" stroke-width="${big?1.8:1}"/>`;if(big)g+=`<text x="${x}" y="62" font-size="13" text-anchor="middle">${F(st+k*s)}</text>`;}const x=14+i*22;return `<svg viewBox="-8 0 480 68" style="width:100%;max-width:480px;display:block;margin:.4em 0"><line x1="2" y1="32" x2="470" y2="32" stroke="#000" stroke-width="1.8"/><path d="M462 27L470 32L462 37" fill="none" stroke="#000" stroke-width="1.8"/>${g}<path d="M${x-7} 25L${x+7} 39M${x+7} 25L${x-7} 39" stroke="#c0392b" stroke-width="2.8"/><text x="${x}" y="15" font-size="14" font-weight="700" text-anchor="middle" fill="#c0392b">${L}</text></svg>`;};
+  const s1=P([2,5,10]),i1=P([3,7,8,12,13,17]);add('zs',inp('Welche Zahl ist mit dem Kreuz A markiert?',s1*i1,mk(0,s1,i1,'A')));
+  const s2=P([10,20,50,100]),st=R(1,9)*s2*10,i2=P([2,4,6,9,11,14,16,19]);add('zs',inp('Welche Zahl ist mit dem Kreuz B markiert?',st+s2*i2,mk(st,s2,i2,'B')));
+  const m=R(2,8)*100,n2=m+R(1,4)*200;add('zs',inp(`Welche Zahl liegt auf dem Zahlenstrahl genau in der Mitte zwischen ${F(m)} und ${F(n2)}?`,(m+n2)/2));}
+ if(areas.includes('sg')){const fig=t=>{const A='<circle cx="40" cy="30" r="3.5" fill="#000"/><text x="36" y="20" font-size="14">A</text>',B='<circle cx="200" cy="30" r="3.5" fill="#000"/><text x="196" y="20" font-size="14">B</text>';const ln=t==='s'?'<line x1="40" y1="30" x2="200" y2="30" stroke="#1f3a8a" stroke-width="3"/>'+A+B:t==='r'?'<line x1="40" y1="30" x2="260" y2="30" stroke="#1f3a8a" stroke-width="3"/><path d="M252 24L262 30L252 36" fill="none" stroke="#1f3a8a" stroke-width="3"/>'+A+B:'<line x1="6" y1="30" x2="264" y2="30" stroke="#1f3a8a" stroke-width="3"/><path d="M14 24L4 30L14 36" fill="none" stroke="#1f3a8a" stroke-width="3"/><path d="M256 24L266 30L256 36" fill="none" stroke="#1f3a8a" stroke-width="3"/>'+A+B;return `<svg viewBox="0 0 270 44" style="width:270px;max-width:100%;display:block;margin:.4em 0">${ln}</svg>`;};
+  const NM={s:'eine Strecke',r:'ein Strahl',g:'eine Gerade'};for(const t of SH(['s','r','g']).slice(0,2))add('sg',sc('Was ist hier gezeichnet?',NM[t],Object.keys(NM).filter(x=>x!==t).map(x=>NM[x]),fig(t)));
+  add('sg',sc('Wie viele Begrenzungspunkte (Endpunkte) hat ein <b>Strahl</b>?','einen',['keinen','zwei','unendlich viele']));
+  add('sg',sc('Welche Linie hat eine Länge, die man <b>messen</b> kann?','die Strecke',['der Strahl','die Gerade','alle drei']));}
+ return L;}
+/* ---------- Bewertung ---------- */
+const num=s=>parseFloat(String(s).replace(/[\s .]/g,'').replace(',','.'));
+const isOk=(it,v)=>v==null||v===''?false:it.ty==='sc'?+v===it.ok:Math.abs(num(v)-num(it.sol))<1e-9;
+const amp=p=>p>=80?'🟢':p>=50?'🟡':'🔴';
+/* ---------- Schüleransicht ---------- */
+const LSK='vk_scn_state';const LS=(v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(LSK)||'null');if(v===null)localStorage.removeItem(LSK);else localStorage.setItem(LSK,JSON.stringify(v));}catch(e){return null;}};
+let S=null;
+function ov(id){let o=document.getElementById(id);if(!o){o=document.createElement('div');o.id=id;o.className='scn-ov';document.body.appendChild(o);}return o;}
+function close(id){const o=document.getElementById(id);if(o)o.remove();if(/^#screening/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);}
+window.scnStart=function(cfg){cfg=cfg||{};const old=LS();if(old&&old.areas&&!old.done&&old.areas.join()===(cfg.areas||AK).join()){S=old;}else S={areas:cfg.areas||AK,ind:!!cfg.ind,amp:cfg.amp!==false,name:'',k:-1,ans:{},done:false};draw();};
+function items(){return build(S.seed,S.areas);}
+function draw(){const o=ov('scn');let h=`<div class="scn-top"><b>📋 Screening 1. Klasse – Wiederholung Volksschule</b><span style="flex:1"></span><button data-s="x">✕</button></div><div class="scn-main">`;
+ if(S.k<0){h+=`<div class="scn-card"><h2>Hallo! 👋</h2><p>Hier kannst du zeigen, was du aus der Volksschule schon kannst. Es gibt keine Noten – deine Lehrerin sieht nur, wo du noch üben solltest.</p><ul><li>Lies jede Aufgabe genau.</li><li>Rechne im Heft, wenn du willst.</li><li>Wenn du etwas nicht weißt, tippe auf „Weiß ich nicht“.</li></ul><label class="scn-lab">Dein Vorname (oder deine Nummer):<input id="scn-name" value="${(S.name||'').replace(/"/g,'')}" maxlength="30" autocomplete="off"></label><button class="scn-big" data-s="go">Los geht's ▶</button></div>`;}
+ else if(S.k>=items().length){const L=items();if(!S.done){const n=L.filter((it,i)=>S.ans[i]!=null&&S.ans[i]!=='').length;h+=`<div class="scn-card" style="text-align:center"><h2>Fast fertig!</h2><p>Du hast <b>${n} von ${L.length}</b> Aufgaben beantwortet.</p><p>Willst du deine Antworten abgeben? Danach kannst du nichts mehr ändern.</p><button class="scn-big" data-s="back">◀ Noch einmal ansehen</button> <button class="scn-big good" data-s="fin">✅ Abgeben</button></div>`;}
+  else{const R=result(S.name,S.seed,S.areas,S.ans);h+=`<div class="scn-card"><h2 style="text-align:center">Danke, ${esc(S.name)}! 🎉</h2>${S.amp?`<table class="scn-t">${R.per.map(p=>`<tr><td>${amp(p.p)}</td><td>${AREAS[p.a]}</td><td style="text-align:right">${p.r} / ${p.n}</td></tr>`).join('')}</table>`:'<p style="text-align:center">Deine Lehrerin wertet dein Ergebnis aus.</p>'}
+  <div class="scn-send"><b>Jetzt dein Ergebnis abgeben:</b><ol><li>Tippe auf <b>„💾 Ergebnis speichern“</b>${navigator.share?' oder <b>„📤 Teilen“</b>':''}.</li><li>Gib die Datei in <b>Teams bei der Aufgabe</b> ab.</li></ol><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="scn-big good" data-s="dl">💾 Ergebnis speichern</button>${navigator.share?'<button class="scn-big" data-s="sh">📤 Teilen</button>':''}<button class="scn-big" data-s="cp">📋 Code kopieren</button></div><div class="scn-code">${esc(R.code)}</div></div><button data-s="new" style="margin-top:12px">Neu beginnen (anderes Kind)</button></div>`;}}
+ else{const L=items(),it=L[S.k],v=S.ans[S.k];h+=`<div class="scn-prog"><div style="width:${S.k/L.length*100}%"></div></div><div class="scn-meta"><span>Aufgabe ${S.k+1} von ${L.length}</span><span class="scn-tag">${AREAS[it.a]}</span></div><div class="scn-card"><div class="scn-q">${it.q}</div>${it.fig||''}
+  ${it.ty==='sc'?`<div class="scn-opts">${it.opts.map((x,j)=>`<button class="scn-op${v!=null&&+v===j?' on':''}" data-s="op" data-j="${j}">${'ABCD'[j]}) ${x}</button>`).join('')}</div>`:`<input id="scn-inp" class="scn-inp" inputmode="decimal" autocomplete="off" placeholder="Deine Antwort" value="${v!=null&&v!=='?'?esc(v):''}">`}
+  </div><div class="scn-nav"><button data-s="prev"${S.k?'':' disabled'}>◀ Zurück</button><button data-s="idk">🤷 Weiß ich nicht</button><button class="scn-big" data-s="next">${S.k===L.length-1?'Fertig ▶':'Weiter ▶'}</button></div>`;}
+ o.innerHTML=h+'</div>';const i=o.querySelector('#scn-inp');if(i)setTimeout(()=>i.focus(),50);LS(S);}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function result(name,seed,areas,ans){const L=build(seed,areas);const bits=L.map((it,i)=>ans[i]==null||ans[i]===''||ans[i]==='?'?'-':isOk(it,ans[i])?'1':'0').join('');const per=areas.map(a=>{const ix=L.map((it,i)=>it.a===a?i:-1).filter(i=>i>=0);const r=ix.filter(i=>bits[i]==='1').length;return {a,r,n:ix.length,p:ix.length?Math.round(r/ix.length*100):0};});
+ const code=`SCR1;${String(name).replace(/[;\n]/g,' ').trim()};${seed};${areas.join('.')};${bits}`;return {code,per,bits,L};}
+function saveCur(){const it=items()[S.k];if(!it)return;if(it.ty==='inp'){const i=document.getElementById('scn-inp');if(i&&i.value.trim()!=='')S.ans[S.k]=i.value.trim();}}
+function fileTxt(){const R=result(S.name,S.seed,S.areas,S.ans);const d=new Date();return R.code+'\n\nScreening 1. Klasse – Wiederholung Volksschule\nName: '+S.name+'\nDatum: '+d.toLocaleDateString('de-AT')+'\n\n'+R.per.map(p=>`${AREAS[p.a]}: ${p.r} von ${p.n}`).join('\n')+'\n\nANTWORTEN '+JSON.stringify(R.L.map((it,i)=>S.ans[i]==null?null:it.ty==='sc'&&S.ans[i]!=='?'?it.opts[+S.ans[i]]:S.ans[i]))+'\n';}
+function fname(){return 'Screening1_'+(S.name||'Kind').replace(/[^\wäöüÄÖÜß-]+/g,'_')+'.txt';}
+document.addEventListener('click',e=>{const b=e.target.closest('#scn [data-s]');if(!b)return;const a=b.dataset.s;
+ if(a==='x'){close('scn');return;}
+ if(a==='go'){const n=(document.getElementById('scn-name').value||'').trim();if(!n){toast&&toast('Bitte gib deinen Vornamen oder deine Nummer ein.');return;}S.name=n;S.seed=S.ind?hash(n.toLowerCase()):20261;S.k=0;draw();return;}
+ if(a==='op'){S.ans[S.k]=+b.dataset.j;draw();return;}
+ if(a==='idk'){S.ans[S.k]='?';S.k++;draw();return;}
+ if(a==='prev'){saveCur();S.k--;draw();return;}
+ if(a==='next'){saveCur();S.k++;draw();return;}
+ if(a==='back'){S.k=items().length-1;draw();return;}
+ if(a==='fin'){S.done=true;draw();return;}
+ if(a==='dl'){const bl=new Blob([fileTxt()],{type:'text/plain'});const u=URL.createObjectURL(bl);const l=document.createElement('a');l.href=u;l.download=fname();document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove();},1000);return;}
+ if(a==='sh'){try{const f=new File([fileTxt()],fname(),{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:fname()});else navigator.share({text:fileTxt()});}catch(x){}return;}
+ if(a==='cp'){const c=result(S.name,S.seed,S.areas,S.ans).code;try{navigator.clipboard.writeText(c).then(()=>toast&&toast('Code kopiert – füge ihn in Teams ein.'));}catch(x){}return;}
+ if(a==='new'){LS(null);S={areas:S.areas,ind:S.ind,amp:S.amp,name:'',k:-1,ans:{},done:false};draw();return;}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='scn-inp'){e.preventDefault();saveCur();S.k++;draw();}else if(e.key==='Enter'&&e.target.id==='scn-name'){document.querySelector('#scn [data-s="go"]').click();}});
+/* ---------- Lehrkraft: Link, QR, Klassenauswertung ---------- */
+const base=()=>location.href.split('#')[0].includes('github.io')?location.href.split('#')[0]:'https://haro2204.github.io/Arbeitsblattgenerator-/';
+let T={areas:AK.slice(),ind:false,amp:true,rows:[]};
+window.scnTeacher=function(){drawT();};
+function link(){return base()+'#screening-'+T.areas.join('.')+'-'+(T.ind?'n':'g')+(T.amp?'a':'o');}
+function drawT(){const o=ov('scnL');const rows=T.rows;
+ let h=`<div class="scn-top"><b>📋 Screening 1. Klasse – Lehrkraft</b><span style="flex:1"></span><button data-t="x">✕ Schließen</button></div><div class="scn-main" style="max-width:1100px">
+ <div class="scn-card"><h3>1 · Screening für die Kinder</h3><div class="scn-chk">${AK.map(a=>`<label><input type="checkbox" data-t="ar" value="${a}"${T.areas.includes(a)?' checked':''}> ${AREAS[a]}</label>`).join('')}</div>
+ <div class="scn-chk"><label><input type="checkbox" data-t="ind"${T.ind?' checked':''}> jedes Kind bekommt andere Zahlen (Abschreiben zwecklos)</label><label><input type="checkbox" data-t="amp"${T.amp?' checked':''}> Kinder sehen am Ende ihre Ampel</label></div>
+ <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:8px"><div>${window.__qrSvg?__qrSvg(link(),150):''}</div><div style="flex:1;min-width:240px"><div style="font-size:13px;word-break:break-all;background:#f3f5f9;padding:6px 8px;border-radius:6px">${link()}</div><div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap"><button data-t="cl">📋 Link kopieren</button><button data-t="try">▶ Selbst ausprobieren</button></div><div style="font-size:12px;color:#555;margin-top:6px">Ca. ${build(1,T.areas).length} Aufgaben, ${Math.round(build(1,T.areas).length*1.2)}–${Math.round(build(1,T.areas).length*1.6)} Minuten. Tipp: In Teams eine Aufgabe „Screening abgeben“ anlegen – dort sieht nur die Lehrkraft die Abgaben.</div></div></div></div>
+ <div class="scn-card"><h3>2 · Klassenauswertung</h3><div class="scn-drop" id="scn-drop">📂 Abgegebene Dateien hierher ziehen oder <label style="color:#1f3a8a;text-decoration:underline;cursor:pointer">auswählen<input type="file" id="scn-files" multiple accept=".txt,text/plain" hidden></label><div style="font-size:12px;color:#666">(mehrere Dateien auf einmal möglich – z. B. alle aus dem OneDrive-/Teams-Ordner)</div></div>
+ <details style="margin-top:6px"><summary style="cursor:pointer">… oder Codes einfügen (ein Code pro Zeile)</summary><textarea id="scn-codes" style="width:100%;height:80px" placeholder="SCR1;Lena;20261;vs.le.kr…;1101-01…"></textarea><button data-t="codes">Codes auswerten</button></details>
+ ${rows.length?tbl(rows):'<p style="color:#666">Noch keine Ergebnisse geladen.</p>'}</div></div>`;
+ o.innerHTML=h;const inp=o.querySelector('#scn-files');if(inp)inp.onchange=()=>readFiles(inp.files);const d=o.querySelector('#scn-drop');if(d){d.ondragover=e=>{e.preventDefault();d.classList.add('on');};d.ondragleave=()=>d.classList.remove('on');d.ondrop=e=>{e.preventDefault();d.classList.remove('on');readFiles(e.dataTransfer.files);};}}
+function parse(code){const m=String(code).trim().split(';');if(m[0]!=='SCR1'||m.length<5)return null;const areas=m[3].split('.').filter(a=>AREAS[a]);const L=build(+m[2],areas);if(m[4].length!==L.length)return null;return {name:m[1],seed:+m[2],areas,bits:m[4],L};}
+function addRows(list){let n=0;list.forEach(c=>{const r=parse(c);if(!r)return;const i=T.rows.findIndex(x=>x.name===r.name);if(i>=0)T.rows[i]=r;else T.rows.push(r);n++;});T.rows.sort((a,b)=>a.name.localeCompare(b.name,'de'));toast&&toast(n+' Ergebnis(se) geladen');drawT();}
+function readFiles(fl){const ps=[...fl].map(f=>f.text().then(t=>(t.match(/SCR1;[^\n\r]+/)||[])[0]).catch(()=>null));Promise.all(ps).then(l=>addRows(l.filter(Boolean)));}
+function stats(rows){const areas=AK.filter(a=>rows.some(r=>r.areas.includes(a)));return areas.map(a=>{let r=0,n=0;rows.forEach(x=>x.L.forEach((it,i)=>{if(it.a===a){n++;if(x.bits[i]==='1')r++;}}));return {a,p:n?Math.round(r/n*100):0};});}
+function per(x,a){const ix=x.L.map((it,i)=>it.a===a?i:-1).filter(i=>i>=0);if(!ix.length)return null;const r=ix.filter(i=>x.bits[i]==='1').length;return {r,n:ix.length,p:Math.round(r/ix.length*100)};}
+function tbl(rows){const st=stats(rows),areas=st.map(s=>s.a);
+ let h=`<div style="overflow-x:auto"><table class="scn-t scn-big-t"><tr><th>Name</th>${areas.map(a=>`<th title="${AREAS[a]}">${AREAS[a].replace(/ \(.*\)/,'')}</th>`).join('')}<th>gesamt</th></tr>`;
+ rows.forEach(x=>{const tot=[...x.bits].filter(c=>c==='1').length;h+=`<tr><td><b>${esc(x.name)}</b></td>${areas.map(a=>{const p=per(x,a);return `<td style="text-align:center">${p?amp(p.p)+' '+p.r+'/'+p.n:'–'}</td>`;}).join('')}<td style="text-align:center"><b>${Math.round(tot/x.bits.length*100)} %</b></td></tr>`;});
+ h+=`<tr style="background:#eef3f8"><td><b>Klasse</b></td>${st.map(s=>`<td style="text-align:center"><b>${amp(s.p)} ${s.p} %</b></td>`).join('')}<td></td></tr></table></div>`;
+ /* Förderempfehlungen */
+ h+='<h3 style="margin-top:14px">Förderempfehlungen</h3>';
+ st.forEach(s=>{const weak=rows.filter(x=>{const p=per(x,s.a);return p&&p.p<50;}).map(x=>x.name),mid=rows.filter(x=>{const p=per(x,s.a);return p&&p.p>=50&&p.p<80;}).map(x=>x.name);if(!weak.length&&!mid.length)return;
+  h+=`<div class="scn-foe"><b>${AREAS[s.a]}</b> – ${weak.length?`🔴 ${weak.map(esc).join(', ')}`:''}${weak.length&&mid.length?' &nbsp; ':''}${mid.length?`🟡 ${mid.map(esc).join(', ')}`:''}<div style="margin-top:4px">${FOE[s.a].map(([t,l])=>`<button data-t="add" data-p="${t}">➕ ${l}</button>`).join(' ')}</div></div>`;});
+ /* schwierigste Aufgaben (nur bei gleichen Zahlen sinnvoll vergleichbar) */
+ const same=rows.every(x=>x.seed===rows[0].seed&&x.areas.join()===rows[0].areas.join());
+ if(same&&rows.length>1){const L=rows[0].L;const q=L.map((it,i)=>({i,it,p:Math.round(rows.filter(x=>x.bits[i]==='1').length/rows.length*100)})).sort((a,b)=>a.p-b.p).slice(0,5);
+  h+='<h3 style="margin-top:14px">Die 5 schwierigsten Aufgaben</h3><table class="scn-t">'+q.map(x=>`<tr><td>${amp(x.p)} ${x.p} % richtig</td><td>Aufgabe ${x.i+1} (${AREAS[x.it.a].replace(/ \(.*\)/,'')})</td><td>${x.it.q.replace(/<br>/g,' ').replace(/<[^>]+>/g,'')} → <b>${x.it.sol}</b></td></tr>`).join('')+'</table>';}
+ h+=`<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button data-t="csv">💾 Tabelle für Excel speichern (CSV)</button><button data-t="clr">🗑️ Liste leeren</button></div><div style="font-size:12px;color:#666;margin-top:4px">🟢 ab 80 % · 🟡 50–79 % · 🔴 unter 50 %</div>`;return h;}
+document.addEventListener('click',e=>{const b=e.target.closest('#scnL [data-t]');if(!b)return;const a=b.dataset.t;
+ if(a==='x'){close('scnL');return;}
+ if(a==='ar'){T.areas=AK.filter(k=>document.querySelector(`#scnL [data-t="ar"][value="${k}"]`).checked);if(!T.areas.length)T.areas=['kr'];drawT();return;}
+ if(a==='ind'){T.ind=b.checked;drawT();return;}if(a==='amp'){T.amp=b.checked;drawT();return;}
+ if(a==='cl'){try{navigator.clipboard.writeText(link()).then(()=>toast&&toast('Link kopiert'));}catch(x){}return;}
+ if(a==='try'){LS(null);scnStart({areas:T.areas,ind:T.ind,amp:T.amp});return;}
+ if(a==='codes'){addRows(document.getElementById('scn-codes').value.split(/\n+/));return;}
+ if(a==='clr'){T.rows=[];drawT();return;}
+ if(a==='csv'){const st=stats(T.rows),areas=st.map(s=>s.a);const lines=[['Name',...areas.map(a=>AREAS[a]),'gesamt %'].join(';')];T.rows.forEach(x=>{lines.push([x.name,...areas.map(a=>{const p=per(x,a);return p?p.r+'/'+p.n:'';}),Math.round([...x.bits].filter(c=>c==='1').length/x.bits.length*100)].join(';'));});const bl=new Blob(['﻿'+lines.join('\n')],{type:'text/csv'});const u=URL.createObjectURL(bl);const l=document.createElement('a');l.href=u;l.download='Screening_Klassenauswertung.csv';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(u);l.remove();},1000);return;}
+ if(a==='add'){const t=b.dataset.p;close('scnL');if(t[0]==='@'){const c=document.querySelector(`#left .cat[data-c="${t.slice(1)}"]`);if(c)c.click();return;}const p=document.querySelector(`#left .pal[data-t="${t}"]`);if(p){p.click();toast&&toast('Baustein eingefügt – Einstellungen rechts anpassen.');}return;}});
+/* ---------- Stil, Knöpfe, Link-Aufruf ---------- */
+{const st=document.createElement('style');st.textContent=`.scn-ov{position:fixed;inset:0;z-index:99996;background:#f4f6fb;color:#1b2333;font:17px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;overflow:auto}
+.scn-ov button{font:inherit;font-size:15px;padding:7px 14px;border-radius:10px;border:1.5px solid #c5cbe0;background:#fff;cursor:pointer}.scn-ov button[disabled]{opacity:.35}
+.scn-top{display:flex;gap:8px;align-items:center;padding:8px 14px;background:#1f3a8a;color:#fff;position:sticky;top:0;z-index:2}.scn-top button{background:#ffffff22;color:#fff;border-color:#fff6}
+.scn-main{max-width:760px;margin:0 auto;padding:16px}.scn-card{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 2px 12px #0001;margin-bottom:14px}
+.scn-lab{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-weight:600}.scn-lab input,.scn-inp{font:inherit;font-size:22px;padding:10px 12px;border:2px solid #c5cbe0;border-radius:10px;width:100%;box-sizing:border-box}
+.scn-big{background:#1f3a8a!important;color:#fff;border-color:#1f3a8a!important;font-weight:700}.scn-big.good{background:#2e7d32!important;border-color:#2e7d32!important}
+.scn-prog{height:8px;background:#dde3f0;border-radius:4px;overflow:hidden}.scn-prog div{height:100%;background:#1f3a8a}.scn-meta{display:flex;justify-content:space-between;margin:8px 2px;font-size:14px;color:#555}.scn-tag{background:#e8edf8;border-radius:999px;padding:1px 10px}
+.scn-q{font-size:20px;margin-bottom:10px}.scn-opts{display:grid;gap:8px}.scn-op{text-align:left;font-size:18px!important;padding:12px 14px!important}.scn-op.on{background:#1f3a8a;color:#fff;border-color:#1f3a8a}
+.scn-inp{margin-top:6px}.scn-nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.scn-t{border-collapse:collapse;width:100%;margin:8px 0}.scn-t td,.scn-t th{border-bottom:1px solid #e3e6ee;padding:6px 8px;text-align:left;font-size:15px}.scn-big-t th{font-size:12px;vertical-align:bottom}
+.scn-send{background:#eef7ee;border-radius:12px;padding:10px 14px;margin-top:12px}.scn-code{margin-top:8px;font:13px/1.3 ui-monospace,monospace;background:#fff;border:1px dashed #999;border-radius:6px;padding:6px;word-break:break-all;user-select:all}
+.scn-chk{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0;font-size:15px}.scn-chk label{display:flex;gap:6px;align-items:center}
+.scn-drop{border:2.5px dashed #9fb0d8;border-radius:14px;padding:18px;text-align:center;background:#f8faff}.scn-drop.on{background:#e6eeff}.scn-foe{border-left:4px solid #f0a500;padding:6px 10px;margin:6px 0;background:#fffaf0;border-radius:6px;font-size:15px}.scn-foe button{font-size:13px;padding:4px 10px;margin-top:2px}`;document.head.appendChild(st);}
+(function(){const Pn=document.querySelector('#left .catp[data-c="bist"]');if(Pn)Pn.insertAdjacentHTML('afterbegin',`<div style="font-weight:700;margin:0 0 6px;color:#1f3a8a">📋 Online-Screening mit Auswertung</div><button type="button" style="font:inherit;padding:8px;border-radius:8px;border:1.5px solid #1f3a8a;background:#eef3ff;cursor:pointer;text-align:left;width:100%;margin-bottom:10px" onclick="scnTeacher()">📋 <b>Screening 1. Klasse</b> (Wiederholung Volksschule)<br><span style="font-size:12px">Link/QR für die Kinder · Klassenauswertung mit Ampel und Förderempfehlungen</span></button>`);})();
+const route=()=>{const m=/^#screening(?:-([a-z.]+))?(?:-([gn])([ao]))?$/.exec(location.hash);if(!m)return;const areas=m[1]?m[1].split('.').filter(a=>AREAS[a]):AK;setTimeout(()=>scnStart({areas:areas.length?areas:AK,ind:m[2]==='n',amp:m[3]!=='o'}),400);};route();window.addEventListener('hashchange',route);
+window.SCN_TEST={build,result,parse,isOk,AREAS,get S(){return S;},T};
+}catch(e){console.error(e);}})();
+
 /* ===== Mein Fehler-Tagebuch (Vorlage) ===== */
 POT.push('ftb');TLT.push('ftb');RQT.push('ftb');TLN.ftb='Mein Fehler-Tagebuch (Vorlage)';
 TLD.ftb={w:714,md:'tab',n:6,bsp:true,ti:'Mein Fehler-Tagebuch',mas:''};
