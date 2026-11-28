@@ -17536,6 +17536,102 @@ table.b2t{border-collapse:collapse}table.b2t td,table.b2t th{border:1px solid #7
 window.BR2_TEST={GEN,BLK,ad,sb,ml,dv,red,mx};
 }catch(e){console.error(e);}})();
 
+/* ===== Mathe-Adventkalender: Beamer (24 Türchen) + Kopiervorlagen ===== */
+(function(){try{
+const Q=[
+ ['🍪','Oma bäckt 4 Bleche mit je 24 Vanillekipferln. Ein Drittel davon verschenkt sie an die Nachbarn.<br><b>Wie viele Kipferl bleiben übrig?</b>','64 Kipferl','4 · 24 = 96 Kipferl. Ein Drittel: 96 : 3 = 32. Es bleiben 96 − 32 = 64.','Rechne zuerst aus, wie viele Kipferl es insgesamt sind.'],
+ ['🕯️','Am 1. Adventsonntag brennt eine Kerze 1 Stunde, am 2. Adventsonntag brennen zwei Kerzen je 1 Stunde, am 3. drei Kerzen und am 4. alle vier.<br><b>Wie viele „Kerzenstunden“ sind das insgesamt?</b>','10 Kerzenstunden','1 + 2 + 3 + 4 = 10','Zähle für jeden Sonntag, wie viele Kerzen brennen.'],
+ ['🔢','Ich bin eine Zahl zwischen 20 und 30. Ich bin durch 3 <u>und</u> durch 4 teilbar.<br><b>Wer bin ich?</b>','24','Durch 3 und 4 teilbar heißt durch 12 teilbar: 12, 24, 36 … Zwischen 20 und 30 liegt nur 24 – passend zum Heiligen Abend!','Welche Zahlen sind gleichzeitig in der 3er- und in der 4er-Reihe?'],
+ ['🎁','Ein Bogen Geschenkpapier ist 50 cm breit und 70 cm lang.<br><b>Wie viele dm² Papier sind das?</b>','35 dm²','50 cm = 5 dm, 70 cm = 7 dm → 5 dm · 7 dm = 35 dm²','Wandle zuerst in dm um.'],
+ ['☕','Am Christkindlmarkt: 3 Lebkuchen und 2 Punsch kosten 13 €. 1 Lebkuchen und 2 Punsch kosten 9 €.<br><b>Wie viel kostet ein Punsch?</b>','3,50 €','Der Unterschied sind 2 Lebkuchen = 4 €, also kostet ein Lebkuchen 2 €. Dann gilt 2 Punsch = 9 € − 2 € = 7 €, ein Punsch kostet 3,50 €.','Vergleiche die beiden Einkäufe: Was ist der Unterschied?'],
+ ['🎅','Der Nikolaus verteilt 156 Nüsse gerecht an 12 Kinder.<br><b>Wie viele Nüsse bekommt jedes Kind?</b>','13 Nüsse','156 : 12 = 13','Probiere: 12 · 10 = 120, wie viel fehlt noch?'],
+ ['❄️','Wie geht die Zahlenfolge weiter?<br><b style="font-size:1.3em">1, 2, 4, 7, 11, 16, ?</b>','22','Die Abstände werden immer um 1 größer: +1, +2, +3, +4, +5, +6 → 16 + 6 = 22','Schau dir die Abstände zwischen den Zahlen an.'],
+ ['🎄','Lena hängt eine rote, eine goldene und eine silberne Kugel nebeneinander an einen Ast.<br><b>Auf wie viele verschiedene Arten kann sie die drei Kugeln anordnen?</b>','6 Arten','Für den ersten Platz gibt es 3 Möglichkeiten, für den zweiten 2, für den dritten 1: 3 · 2 · 1 = 6','Schreib alle Möglichkeiten auf: R G S, R S G, …'],
+ ['❄️','Eine Schneeflocke hat 6 gleiche, regelmäßig angeordnete Arme.<br><b>Wie viele Symmetrieachsen hat sie?</b>','6 Symmetrieachsen','3 Achsen gehen durch gegenüberliegende Arme, 3 Achsen genau zwischen den Armen durch: 6','Zeichne eine Schneeflocke und probiere es aus.'],
+ ['📅','Heute ist der 10. Dezember.<br><b>Wie oft musst du noch schlafen, bis Heiliger Abend ist?</b>','14-mal','24 − 10 = 14','Zähle vom 10. bis zum 24. Dezember.'],
+ ['🥤','2,5 Liter Kinderpunsch werden in Becher zu je 0,2 Liter gefüllt.<br><b>Wie viele Becher werden ganz voll?</b>','12 Becher','2,5 : 0,2 = 12,5 → 12 volle Becher, 0,1 l bleiben übrig.','Wie viele 0,2-Liter-Becher passen in 1 Liter?'],
+ ['⛪','Die Christmette beginnt um 22:30 Uhr und dauert 1 Stunde und 15 Minuten.<br><b>Um wie viel Uhr ist sie zu Ende?</b>','23:45 Uhr','22:30 + 1 h = 23:30, + 15 min = 23:45','Rechne zuerst die volle Stunde dazu.'],
+ ['🌲','Ein Christbaum kostet 40 €. Am 23. Dezember ist er um 25 % billiger.<br><b>Wie viel kostet er dann?</b>','30 €','25 % von 40 € = 10 €. 40 € − 10 € = 30 €','25 % ist ein Viertel.'],
+ ['🦌','Ein Schlitten wird von 9 Rentieren gezogen. Auf dem Schlitten sitzt der Weihnachtsmann.<br><b>Wie viele Beine sind das zusammen?</b>','38 Beine','9 · 4 = 36 Rentierbeine + 2 Beine vom Weihnachtsmann = 38','Vergiss den Weihnachtsmann nicht!'],
+ ['⭐','Sterne werden zu Dreiecken gelegt: 1 Stern, dann 3 Sterne, dann 6 Sterne, dann 10 Sterne …<br><b>Wie viele Sterne braucht man für das nächste Dreieck?</b>','15 Sterne','Es kommt jedes Mal eine Reihe mehr dazu: +2, +3, +4, +5 → 10 + 5 = 15','Zeichne die Dreiecke auf.'],
+ ['🍪','Lisa hat doppelt so viele Kekse wie Tom. Zusammen haben sie 36 Kekse.<br><b>Wie viele Kekse hat Lisa?</b>','24 Kekse','Tom hat 1 Teil, Lisa 2 Teile, zusammen 3 Teile = 36 → 1 Teil = 12. Lisa hat 24.','Denke in „Teilen“: Lisa hat 2 Teile, Tom 1 Teil.'],
+ ['📝','Auf dem Wunschzettel stehen drei Geschenke: 12,50 €, 8,90 € und 23,60 €.<br><b>Wie viel kosten sie zusammen?</b>','45,00 €','12,50 + 8,90 + 23,60 = 45,00 €','Rechne zuerst die Cent zusammen.'],
+ ['📦','Ein Paket hat die Form eines Würfels mit 30 cm Kantenlänge.<br><b>Wie viele Liter passen hinein?</b>','27 Liter','30 cm = 3 dm → 3 · 3 · 3 = 27 dm³ = 27 Liter','1 dm³ = 1 Liter'],
+ ['🌟','Ein runder Weihnachtsstern aus Papier wird in 8 gleich große Teile geschnitten.<br><b>Wie groß ist der Winkel eines Teils in der Mitte?</b>','45°','360° : 8 = 45°','Ein ganzer Kreis hat 360°.'],
+ ['🎲','Anna, Ben und Clara wichteln. Jede/r zieht einen Namen, aber niemand darf sich selbst ziehen.<br><b>Wie viele Möglichkeiten gibt es?</b>','2 Möglichkeiten','Anna→Ben, Ben→Clara, Clara→Anna oder Anna→Clara, Clara→Ben, Ben→Anna.','Schreib auf, wen Anna ziehen kann, und probiere weiter.'],
+ ['🎂','Von einer Weihnachtstorte werden am ersten Tag 3/8 gegessen, am zweiten Tag 1/4.<br><b>Welcher Bruchteil der Torte ist noch übrig?</b>','3/8','1/4 = 2/8. Gegessen: 3/8 + 2/8 = 5/8. Übrig: 8/8 − 5/8 = 3/8','Mach die Brüche gleichnamig (Achtel).'],
+ ['🗓️','Der 24. Dezember 2026 ist ein Donnerstag.<br><b>Auf welchen Wochentag fällt Silvester (31. Dezember 2026)?</b>','Donnerstag','Vom 24. bis zum 31. sind es genau 7 Tage – also wieder ein Donnerstag.','Wie viele Tage hat eine Woche?'],
+ ['🧝','4 Wichtel packen in einer Stunde 20 Geschenke.<br><b>Wie viele Geschenke packen 6 Wichtel in 2 Stunden?</b>','60 Geschenke','1 Wichtel packt 5 Geschenke pro Stunde. 6 Wichtel: 30 pro Stunde, in 2 Stunden 60.','Wie viele Geschenke packt 1 Wichtel in 1 Stunde?'],
+ ['🎄','Die letzte Rechenkette: Starte mit <b>24</b>.<br><b style="font-size:1.25em">· 2 → + 12 → : 6 → − 3 → ?</b><br>Welche Zahl kommt heraus?','7','24 · 2 = 48, + 12 = 60, : 6 = 10, − 3 = 7. Frohe Weihnachten! 🎄','Rechne Schritt für Schritt.']];
+const ORD=[7,15,2,21,11,4,18,23,1,13,9,20,5,16,24,3,12,8,22,14,6,19,10,17];
+const COL=['#b3202a','#1e6b3a','#c9a227','#8a1c1c','#24543a','#a8741a'];
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('vk_adv_'+k)||'null');localStorage.setItem('vk_adv_'+k,JSON.stringify(v));}catch(e){return null;}};
+let open=LS('open')||[],free=LS('free')===true;
+function today(){const d=new Date();return d.getMonth()===11?d.getDate():(d.getMonth()===10?0:99);}
+function canOpen(n){return free||n<=today();}
+function ov(){let o=document.getElementById('adv');if(o)return o;o=document.createElement('div');o.id='adv';document.body.appendChild(o);
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='x'){o.remove();document.removeEventListener('keydown',kd);if(location.hash==='#advent')history.replaceState(null,'',location.pathname+location.search);return;}
+  if(a==='door'){const n=+b.dataset.n;if(!canOpen(n)){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');msg(`Türchen ${n} darf erst am ${n}. Dezember geöffnet werden. 🎅`);return;}if(!open.includes(n)){open.push(n);LS('open',open);}show(n);return;}
+  if(a==='free'){free=!free;LS('free',free);draw();return;}
+  if(a==='reset'){open=[];LS('open',open);draw();return;}
+  if(a==='fs'){try{document.fullscreenElement?document.exitFullscreen():o.requestFullscreen();}catch(x){}return;}
+  if(a==='tip'){o.querySelector('#adv-tip').hidden=false;return;}
+  if(a==='sol'){o.querySelector('#adv-sol').hidden=false;b.hidden=true;return;}
+  if(a==='back'){draw();return;}
+  if(a==='nav'){const n=+b.dataset.n;if(n>=1&&n<=24&&canOpen(n)){if(!open.includes(n)){open.push(n);LS('open',open);}show(n);}return;}});
+ return o;}
+function msg(t){const m=document.getElementById('adv-msg');if(m){m.textContent=t;m.style.opacity=1;clearTimeout(m._t);m._t=setTimeout(()=>m.style.opacity=0,2600);}}
+const snow='<div class="adv-snow" aria-hidden="true">'+Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i*0.7)%9}s;animation-duration:${8+(i%5)*2}s;font-size:${10+(i%4)*5}px">❄</i>`).join('')+'</div>';
+function draw(){const o=ov(),t=today();
+ o.innerHTML=snow+`<div class="adv-top"><b>🎄 Mathe-Adventkalender</b><span style="flex:1"></span><label title="Alle Türchen öffnen, unabhängig vom Datum"><input type="checkbox" data-a="free"${free?' checked':''}> alle Türchen freigeben</label><button data-a="reset" title="Alle Türchen wieder schließen">↺ zurücksetzen</button><button data-a="fs">⛶ Vollbild</button><button data-a="x">✕ Schließen</button></div>
+ <div class="adv-grid">${ORD.map((n,i)=>{const op=open.includes(n),c=COL[i%COL.length],lk=!canOpen(n);return `<button class="adv-door${op?' op':''}${lk?' lk':''}" data-a="door" data-n="${n}" style="--c:${c}"><span class="adv-n">${n}</span>${op?`<span class="adv-e">${Q[n-1][0]}</span>`:'<span class="adv-bow">🎀</span>'}</button>`;}).join('')}</div>
+ <div id="adv-msg" class="adv-msg"></div>${t===0&&!free?'<div class="adv-msg" style="opacity:1;position:static;margin:0 auto 10px">Der Kalender startet am 1. Dezember. Zum Ausprobieren: „alle Türchen freigeben“.</div>':''}`;}
+function show(n){const o=ov(),q=Q[n-1];
+ o.innerHTML=snow+`<div class="adv-top"><b>🎄 Türchen ${n}</b><span style="flex:1"></span><button data-a="back">◀ Zum Kalender</button><button data-a="fs">⛶ Vollbild</button><button data-a="x">✕ Schließen</button></div>
+ <div class="adv-card"><div class="adv-big">${q[0]}</div><div class="adv-day">${n}. Dezember</div><div class="adv-q">${q[1]}</div>
+ <div class="adv-btns"><button data-a="tip">💡 Tipp</button><button data-a="sol" class="adv-sb">🎁 Lösung zeigen</button></div>
+ <div id="adv-tip" class="adv-tip" hidden>💡 ${q[4]}</div><div id="adv-sol" class="adv-sol" hidden><div style="font-size:1.6em;font-weight:800">${q[2]}</div><div style="margin-top:.3em">${q[3]}</div></div>
+ <div class="adv-nav"><button data-a="nav" data-n="${n-1}"${n>1&&canOpen(n-1)?'':' disabled'}>◀ ${n-1||''}</button><button data-a="nav" data-n="${n+1}"${n<24&&canOpen(n+1)?'':' disabled'}>${n<24?n+1:''} ▶</button></div></div>`;}
+function kd(e){if(!document.getElementById('adv'))return;if(e.key==='Escape'&&!document.fullscreenElement){document.getElementById('adv').remove();document.removeEventListener('keydown',kd);}}
+window.advOpen=function(){ov();document.addEventListener('keydown',kd);draw();};
+{const st=document.createElement('style');st.textContent=`#adv{position:fixed;inset:0;z-index:99997;background:radial-gradient(ellipse at top,#16324f,#0b1a2b);color:#fff;font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;overflow:auto;display:flex;flex-direction:column}
+#adv button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid #fff6;background:#ffffff1f;color:#fff;cursor:pointer}#adv button[disabled]{opacity:.3;cursor:default}#adv label{font-size:14px;display:flex;gap:6px;align-items:center}
+#adv .adv-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 14px;background:#0006;position:relative;z-index:2}
+#adv .adv-grid{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.4vw,16px);padding:clamp(10px,2vw,26px);max-width:min(1200px,calc((100vh - 90px) * 1.45));width:100%;margin:0 auto;box-sizing:border-box;align-content:center}
+#adv .adv-door{aspect-ratio:1/1;border-radius:12px!important;border:3px solid #f3d27a!important;background:var(--c)!important;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px #0007;transition:transform .15s}#adv .adv-door:hover{transform:scale(1.05)}
+#adv .adv-n{position:absolute;left:8px;top:4px;font-size:clamp(18px,3.4vw,40px);font-weight:800;color:#fff;text-shadow:0 2px 4px #0008}#adv .adv-bow{font-size:clamp(18px,3vw,36px);opacity:.9}
+#adv .adv-door.op{background:#f7f1e3!important;border-color:#c9a227!important}#adv .adv-door.op .adv-n{color:#8a1c1c;text-shadow:none}#adv .adv-e{font-size:clamp(28px,5vw,60px)}
+#adv .adv-door.lk{filter:saturate(.75) brightness(.85)}#adv .shake{animation:advsh .4s}@keyframes advsh{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+#adv .adv-msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#8a1c1c;padding:8px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .3s;z-index:3;text-align:center;max-width:90%}
+#adv .adv-card{position:relative;z-index:1;max-width:900px;margin:clamp(10px,3vh,40px) auto;background:#fffdf7;color:#222;border-radius:18px;padding:clamp(16px,3vw,36px);box-shadow:0 10px 40px #0008;border:4px solid #c9a227;width:calc(100% - 32px);box-sizing:border-box;font-size:clamp(18px,2.4vw,28px)}
+#adv .adv-big{font-size:2.6em;text-align:center;line-height:1}#adv .adv-day{text-align:center;color:#8a1c1c;font-weight:800;margin:.2em 0 .5em}#adv .adv-q{text-align:center}
+#adv .adv-btns{display:flex;gap:10px;justify-content:center;margin-top:.8em}#adv .adv-card button{font-size:.7em;background:#1e6b3a;border-color:#1e6b3a}#adv .adv-card .adv-sb{background:#b3202a;border-color:#b3202a}
+#adv .adv-tip{margin-top:.6em;background:#fff4cf;border-radius:10px;padding:.4em .7em;font-size:.8em}#adv .adv-sol{margin-top:.6em;background:#e7f5e8;border:2px solid #2e7d32;border-radius:12px;padding:.5em .8em;text-align:center;font-size:.85em}
+#adv .adv-nav{display:flex;justify-content:space-between;margin-top:1em}#adv .adv-nav button{background:#16324f;border-color:#16324f}
+#adv .adv-snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}#adv .adv-snow i{position:absolute;top:-30px;color:#fff;opacity:.7;font-style:normal;animation:advf linear infinite}@keyframes advf{to{transform:translateY(110vh) rotate(180deg)}}
+@media (max-width:640px){#adv .adv-grid{grid-template-columns:repeat(4,1fr)}}@media (prefers-reduced-motion:reduce){#adv .adv-snow{display:none}}`;document.head.appendChild(st);}
+/* ---------- Kopiervorlagen ---------- */
+POT.push('adk');TLT.push('adk');RQT.push('adk');TLN.adk='Mathe-Adventkalender: Antwortblatt / Rätselkarten';TLD.adk={w:714,md:'ab',tp:false};
+const CH=1040;
+function adkBlk(it){const S=tlS(it),top=(it.y||0)%PH,sp=top>TOPM+30?`<div style="height:${PH-top+TOPM}px"></div>`:'';
+ if((it.md||'ab')==='ab')return `<div class="adk-ab"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:22px;color:#8a1c1c">🎄 Mein Mathe-Adventkalender</b><span>Name: <span style="display:inline-block;width:11em;border-bottom:1px solid #000"></span></span></div><div style="font-size:13px;color:#444;margin:4px 0 10px">Jeden Tag öffnen wir ein Türchen. Schreib deine Lösung in das passende Feld. Für jede richtige Lösung darfst du den Stern anmalen!</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${Array.from({length:24},(_,i)=>`<div style="border:2px solid ${COL[i%COL.length]};border-radius:10px;padding:5px 7px;min-height:138px;display:flex;flex-direction:column;justify-content:space-between"><div style="display:flex;justify-content:space-between"><b style="font-size:18px;color:${COL[i%COL.length]}">${i+1}</b><span style="font-size:18px">☆</span></div><div style="border-bottom:1px solid #555;min-height:1.4em;font-size:13px">${S?`<span class="sv">${Q[i][2]}</span>`:''}</div></div>`).join('')}</div></div>`;
+ const cards=Q.map((q,i)=>`<div class="adk-c"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:20px;color:#8a1c1c">${i+1}. Dezember</b><span style="font-size:26px">${q[0]}</span></div><div style="font-size:14px;line-height:1.4;margin:4px 0">${q[1]}</div>${it.tp?`<div style="font-size:12px;color:#555">💡 ${q[4]}</div>`:''}<div style="margin-top:auto;font-size:13px">Lösung: ${S?`<span class="sv">${q[2]}</span>`:'<span style="display:inline-block;width:10em;border-bottom:1px solid #000"></span>'}</div></div>`);
+ const pages=[];for(let i=0;i<24;i+=8)pages.push(`<div style="display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:252px;gap:6px">${cards.slice(i,i+8).join('')}</div>`);
+ return sp+pages.map(p=>`<div style="height:${CH}px;overflow:hidden">${p}</div>`).join(`<div style="height:${PH-CH}px"></div>`);}
+{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(it.type==='adk'){it.d=[1];return;}return _g(it);};rqBlk=function(it){return it.type==='adk'?adkBlk(it):_b(it);};rqSol=function(it){return it.type==='adk'?[]:_s(it);};}
+{const _h=hasSol;hasSol=function(){return _h.apply(this,arguments)||items.some(i=>i.type==='adk');};}
+RQP.adk=[['md','sel',[['ab','Antwortblatt mit 24 Feldern (1 Seite)'],['kt','Rätselkarten zum Ausschneiden (3 Seiten, 8 pro Seite)']],'Vorlage'],['tp','ck','Tipps auf den Rätselkarten']];
+{const st=document.createElement('style');st.textContent='.adk-c{border:2px dashed #b3202a;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden}';document.head.appendChild(st);}
+(function(){const Pn=document.querySelector('#left .catp[data-c="mfit"]');if(Pn){Pn.insertAdjacentHTML('afterbegin',`<button type="button" style="font:inherit;padding:8px;border-radius:8px;border:1.5px solid #b3202a;background:#fdecea;cursor:pointer;text-align:left;width:100%;margin-bottom:8px" onclick="advOpen()">🎄 <b>Mathe-Adventkalender</b><br><span style="font-size:12px">24 Türchen für den Beamer – jeden Tag ein Rätsel</span></button><div class="pal" draggable="true" data-t="adk" style="margin-bottom:10px"><svg viewBox="0 0 100 40">${Array.from({length:8},(_,i)=>`<rect x="${8+(i%4)*22}" y="${4+Math.floor(i/4)*17}" width="18" height="14" rx="2" fill="${COL[i%COL.length]}"/><text x="${17+(i%4)*22}" y="${14+Math.floor(i/4)*17}" font-size="8" fill="#fff" text-anchor="middle">${[7,15,2,21,11,4,18,23][i]}</text>`).join('')}</svg><span>${TLN.adk}</span></div>`);}
+ const r=document.getElementById('tmrBtn');const m=new Date().getMonth();if(r&&(m===10||m===11))r.insertAdjacentHTML('afterend','<button type="button" id="advBtn" title="Mathe-Adventkalender für den Beamer" style="margin-left:6px" onclick="advOpen()">🎄 Advent</button>');
+ const _co=catOf;catOf=function(it){return it&&it.type==='adk'?'mfit':_co.apply(this,arguments);};
+ const _ac=applyCat;applyCat=function(){_ac.apply(this,arguments);const it=items.find(i=>i.id===sel);if(it&&it.type==='adk')$('#rp').querySelectorAll('[data-cats]').forEach(g=>g.style.display=g.dataset.cats.split(' ').includes('po')?'':'none');};})();
+const route=()=>{if(location.hash==='#advent')setTimeout(()=>advOpen(),300);};route();window.addEventListener('hashchange',route);
+window.ADV_TEST={Q,ORD};
+}catch(e){console.error(e);}})();
+
 /* ===== Mein Fehler-Tagebuch (Vorlage) ===== */
 POT.push('ftb');TLT.push('ftb');RQT.push('ftb');TLN.ftb='Mein Fehler-Tagebuch (Vorlage)';
 TLD.ftb={w:714,md:'tab',n:6,bsp:true,ti:'Mein Fehler-Tagebuch',mas:''};
