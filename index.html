@@ -17202,11 +17202,11 @@ function loop(){cancelAnimationFrame(RAF);const step=()=>{if(!document.getElemen
 function scale(){if(T.sc==='60')return 60;const m=T.dur/60;return [5,10,15,20,30,60,90,120,180,240,300].find(x=>x>=m)||300;}
 function dial(){const S=scale(),R=200,c=230;let g=`<circle cx="${c}" cy="${c}" r="${R+22}" fill="#fff" stroke="#333" stroke-width="4"/>`;
  const st=S<=10?1:S<=30?1:S<=60?1:5,lb=S<=10?1:S<=20?5:S<=60?5:S<=120?10:30;
- for(let m=0;m<S;m+=st){const a=-m/S*2*Math.PI-Math.PI/2,big=m%lb===0,r1=R+(big?2:8),r2=R+18;g+=`<line x1="${c+r1*Math.cos(a)}" y1="${c+r1*Math.sin(a)}" x2="${c+r2*Math.cos(a)}" y2="${c+r2*Math.sin(a)}" stroke="#333" stroke-width="${big?3:1.4}"/>`;}
- for(let m=0;m<S;m+=lb){const a=-m/S*2*Math.PI-Math.PI/2,r=R+48;g+=`<text x="${c+r*Math.cos(a)}" y="${c+r*Math.sin(a)+10}" font-size="28" font-weight="700" text-anchor="middle" fill="#333">${m}</text>`;}
+ for(let m=0;m<S;m+=st){const a=m/S*2*Math.PI-Math.PI/2,big=m%lb===0,r1=R+(big?2:8),r2=R+18;g+=`<line x1="${c+r1*Math.cos(a)}" y1="${c+r1*Math.sin(a)}" x2="${c+r2*Math.cos(a)}" y2="${c+r2*Math.sin(a)}" stroke="#333" stroke-width="${big?3:1.4}"/>`;}
+ for(let m=0;m<S;m+=lb){const a=m/S*2*Math.PI-Math.PI/2,r=R+48;g+=`<text x="${c+r*Math.cos(a)}" y="${c+r*Math.sin(a)+10}" font-size="28" font-weight="700" text-anchor="middle" fill="#333">${m}</text>`;}
  g+=`<path id="tmr-sec" fill="#d32f2f"/><circle cx="${c}" cy="${c}" r="22" fill="#eee" stroke="#555" stroke-width="3"/>`;
  return `<svg viewBox="-44 -44 548 548" style="height:calc(100vh - 250px);max-height:calc(100dvh - 250px);width:auto;max-width:92vw;display:block;margin:0 auto">${g}</svg>`;}
-function sector(sec){const S=scale()*60,R=200,c=230,f=Math.min(1,sec/S);if(f<=0)return '';if(f>=.9999)return `M${c} ${c-R}A${R} ${R} 0 1 0 ${c} ${c+R}A${R} ${R} 0 1 0 ${c} ${c-R}Z`;const a=-f*2*Math.PI-Math.PI/2,x=c+R*Math.cos(a),y=c+R*Math.sin(a);return `M${c} ${c}L${c} ${c-R}A${R} ${R} 0 ${f>.5?1:0} 0 ${x} ${y}Z`;}
+function sector(sec){const S=scale()*60,R=200,c=230,f=Math.min(1,sec/S);if(f<=0)return '';if(f>=.9999)return `M${c} ${c-R}A${R} ${R} 0 1 0 ${c} ${c+R}A${R} ${R} 0 1 0 ${c} ${c-R}Z`;const a=f*2*Math.PI-Math.PI/2,x=c+R*Math.cos(a),y=c+R*Math.sin(a);return `M${c} ${c}L${c} ${c-R}A${R} ${R} 0 ${f>.5?1:0} 1 ${x} ${y}Z`;}
 /* ---------- Oberfläche ---------- */
 const PRE=[1,2,3,5,10,15,20,30,45,60];
 function ov(){let o=document.getElementById('tmr');if(o)return o;o=document.createElement('div');o.id='tmr';document.body.appendChild(o);
