@@ -17272,6 +17272,174 @@ const route=()=>{if(location.hash==='#timer')setTimeout(()=>tmrOpen(),300);};rou
 window.TMR_TEST={T,sector,fmt,setDur,start};
 }catch(e){console.error(e);}})();
 
+/* ===== Brüche 2. Klasse: weitere Aufgabentypen (abgeglichen mit Schulbuch Kap. 13–21) ===== */
+(function(){try{
+const T=['bfo','bgn','bdb','bzo','bgz','bfz','bsa','bmz','bvr'];POT.push(...T);TLT.push(...T);RQT.push(...T);
+Object.assign(TLN,{bfo:'Bruchteile in Figuren (Dreieck, Sechseck, Stern …)',bgn:'Gleichnamig machen (kgV)',bdb:'Dezimalbrüche (einkreisen, Tabelle, Stellenwerte)',bzo:'Zuordnen mit Lösungswort',bgz:'Gemischte Zahlen addieren und subtrahieren',bfz:'Ergänze die fehlende Zahl',bsa:'Anteil, Bruchteil, Ganzes · richtig/falsch · Fehler finden',bmz:'Mal und durch (natürliche Zahl, gemischte Zahl, Kehrwert)',bvr:'Vorrangregeln mit Brüchen'});
+Object.assign(TLD,{bfo:{w:714,md:'ab',fg:'mix',n:8,co:4},bgn:{w:714,k:'2',dm:'12',n:6,co:2},bdb:{w:714,md:'ek',n:6},bzo:{w:714,md:'an',n:5},bgz:{w:714,md:'mix',ng:'g',n:8,co:2},bfz:{w:714,md:'bt',n:8,co:2},bsa:{w:714,md:'fehlt',n:5},bmz:{w:714,md:'mn',n:8,co:2},bvr:{w:714,md:'pk',n:6,co:2}});
+/* ---------- Bruchrechnen ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)],SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+const gg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;},lcm=(a,b)=>a/gg(a,b)*b;
+const red=([n,d])=>{if(d<0){n=-n;d=-d;}const k=gg(n,d);return [n/k,d/k];};
+const ad=(a,b)=>red([a[0]*b[1]+b[0]*a[1],a[1]*b[1]]),sb=(a,b)=>red([a[0]*b[1]-b[0]*a[1],a[1]*b[1]]),ml=(a,b)=>red([a[0]*b[0],a[1]*b[1]]),dv=(a,b)=>red([a[0]*b[1],a[1]*b[0]]);
+const key=f=>red(f).join('/');
+const fx=(n,d)=>`<span class="b2f"><span class="b2z">${n}</span><span>${d}</span></span>`;
+const mx=f=>{const [n,d]=red(f);if(d===1)return String(n);const s=n<0?'−':'',a=Math.abs(n);return a>d?`${s}${Math.floor(a/d)}${fx(a%d,d)}`:s+fx(a,d);};
+const mk=(w,n,d)=>[w*d+n,d];/* gemischte Zahl → unechter Bruch */
+const lab=i=>String.fromCharCode(97+i)+')';
+const BL=w=>`<span class="b2bl" style="min-width:${w||2}em"></span>`;
+const row=(it,i,q,sol,mw)=>`<div class="tlrw b2r"><b>${lab(i)}</b><span class="b2q">${q}</span><span class="tlln" style="flex:1;min-width:${mw||4}em">${tlSv(it,sol)}</span></div>`;
+const H1=t=>`<div class="wnh" style="font-weight:700;margin-bottom:.5em">${t}</div>`;
+const grid=(c,h)=>`<div style="display:grid;grid-template-columns:repeat(${c},minmax(0,1fr));gap:.9em 1.4em;align-items:center">${h}</div>`;
+const uniq=(n,f,tries)=>{const L=[],K=new Set();for(let t=0;t<(tries||600)&&L.length<n;t++){const o=f(L.length);if(!o)continue;const k=o.k||JSON.stringify(o);if(K.has(k))continue;K.add(k);L.push(o);}return L;};
+/* Zahlwörter */
+const ON=['','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'],TN=['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+const w99=n=>n<20?ON[n]:(n%10?ON[n%10]+'und':'')+TN[Math.floor(n/10)];
+const w9999=n=>{const t=Math.floor(n/1000),h=Math.floor(n/100)%10,r=n%100;let s=(t?(t===1?'ein':ON[t])+'tausend':'')+(h?ON[h]+'hundert':'')+(r?w99(r):'');if(n===1)s='ein';return s;};
+const dec=(n,p)=>{const s=String(n).padStart(p+1,'0');return s.slice(0,-p)+','+s.slice(-p);};
+/* ================= 1 · Bruchteile in Figuren ================= */
+const poly=pts=>'M'+pts.map(p=>p.map(v=>+v.toFixed(2)).join(' ')).join('L')+'Z';
+const FIG={
+ kreis:n=>({parts:Array.from({length:n},(_,k)=>{const a=k/n*2*Math.PI-Math.PI/2,b=(k+1)/n*2*Math.PI-Math.PI/2;return `M50 50L${50+44*Math.cos(a)} ${50+44*Math.sin(a)}A44 44 0 0 1 ${50+44*Math.cos(b)} ${50+44*Math.sin(b)}Z`;}),n}),
+ quad4:()=>({parts:[[[6,6],[94,6]],[[94,6],[94,94]],[[94,94],[6,94]],[[6,94],[6,6]]].map(([a,b])=>poly([a,b,[50,50]])),n:4}),
+ quad8:()=>{const P=[[6,6],[50,6],[94,6],[94,50],[94,94],[50,94],[6,94],[6,50]];return {parts:P.map((p,i)=>poly([p,P[(i+1)%8],[50,50]])),n:8};},
+ dr4:()=>{const A=[50,8],B=[6,84],C=[94,84],m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],ab=m(A,B),bc=m(B,C),ca=m(C,A);return {parts:[[A,ab,ca],[ab,B,bc],[ca,bc,C],[ab,bc,ca]].map(poly),n:4};},
+ dr9:()=>{const A=[50,8],B=[6,84],C=[94,84],Pt=(i,j)=>[A[0]+i*(B[0]-A[0])/3+j*(C[0]-B[0])/3,A[1]+i*(B[1]-A[1])/3+j*(C[1]-B[1])/3];const L=[];for(let i=0;i<3;i++)for(let j=0;j<=i;j++){L.push(poly([Pt(i,j),Pt(i+1,j),Pt(i+1,j+1)]));if(j<i)L.push(poly([Pt(i,j),Pt(i+1,j+1),Pt(i,j+1)]));}return {parts:L,n:9};},
+ sechs:()=>{const P=Array.from({length:6},(_,k)=>[50+44*Math.cos(k*Math.PI/3-Math.PI/2),50+44*Math.sin(k*Math.PI/3-Math.PI/2)]);return {parts:P.map((p,i)=>poly([p,P[(i+1)%6],[50,50]])),n:6};},
+ fuenf:()=>{const P=Array.from({length:5},(_,k)=>[50+45*Math.cos(k*2*Math.PI/5-Math.PI/2),53+45*Math.sin(k*2*Math.PI/5-Math.PI/2)]);return {parts:P.map((p,i)=>poly([p,P[(i+1)%5],[50,53]])),n:5};},
+ stern:()=>{const P=Array.from({length:10},(_,k)=>{const r=k%2?19:46,a=k*Math.PI/5-Math.PI/2;return [50+r*Math.cos(a),53+r*Math.sin(a)];});return {parts:P.map((p,i)=>poly([p,P[(i+1)%10],[50,53]])),n:10};},
+ streifen:n=>({parts:Array.from({length:n},(_,k)=>poly([[4+k*92/n,38],[4+(k+1)*92/n,38],[4+(k+1)*92/n,62],[4+k*92/n,62]])),n}),
+ raster:(r,c)=>{const L=[],w=88/c,h=88/r;for(let i=0;i<r;i++)for(let j=0;j<c;j++)L.push(poly([[6+j*w,6+i*h],[6+(j+1)*w,6+i*h],[6+(j+1)*w,6+(i+1)*h],[6+j*w,6+(i+1)*h]]));return {parts:L,n:r*c};}};
+const FG={mix:['kreis','quad4','quad8','dr4','dr9','sechs','fuenf','stern','streifen','raster'],eck:['quad4','quad8','dr4','dr9','sechs','fuenf','stern'],kreis:['kreis'],rs:['streifen','raster']};
+function figOf(k){switch(k){case 'kreis':return FIG.kreis(P([3,4,5,6,8,10,12,16]));case 'streifen':return FIG.streifen(P([4,5,6,8,10]));case 'raster':{const [r,c]=P([[2,3],[2,4],[3,4],[2,5],[3,3],[4,4]]);return FIG.raster(r,c);}default:return FIG[k]();}}
+function bfoGen(it){const md=it.md||'ab',L=FG[it.fg]||FG.mix,n=Math.min(12,+it.n||8);const LL=SH(L);it.d=uniq(n,i=>{const f=figOf(LL[i%LL.length]);const N=f.n;let k,show=[];
+  if(md==='fa'){const ds=[];for(let d=2;d<=N;d++)if(N%d===0)ds.push(d);const d=P(ds);const z=R(1,d-1);k=z*N/d;return {f,z,d,k:'fa'+f.parts[0]+z+'/'+d,sh:SH([...Array(N).keys()]).slice(0,k)};}
+  k=R(1,N-1);return {f,kk:k,k:'ab'+f.parts[0]+k,sh:SH([...Array(N).keys()]).slice(0,k)};},300);}
+function figSvg(f,sh,col){const S=new Set(sh);return `<svg viewBox="0 0 100 100" style="width:96px;height:96px;display:block;margin:2px auto">${f.parts.map((d,i)=>`<path d="${d}" fill="${S.has(i)?col:'#fff'}" stroke="#222" stroke-width="1.6" stroke-linejoin="round"/>`).join('')}</svg>`;}
+function bfoBlk(it){const md=it.md||'ab',S=tlS(it),co=+it.co||4;const t={ab:'Welcher Bruchteil ist gefärbt?',fa:'Färbe den angegebenen Bruchteil.',fe:'Welcher Bruchteil fehlt auf ein Ganzes?'}[md];
+ return H1(t)+grid(co,(it.d||[]).map((o,i)=>{const N=o.f.n;if(md==='fa')return `<div class="b2c"><div><b>${lab(i)}</b> ${fx(o.z,o.d)}</div>${figSvg(o.f,S?o.sh:[], '#f2b632')}</div>`;
+  const z=md==='fe'?N-o.kk:o.kk,r=red([z,N]);return `<div class="b2c"><b>${lab(i)}</b>${figSvg(o.f,o.sh,'#3d8fd1')}<div style="text-align:center"><span class="tlln" style="min-width:4em;text-align:center">${tlSv(it,fx(z,N)+(r[1]!==N?' = '+fx(r[0],r[1]):''))}</span></div></div>`;}).join(''));}
+/* ================= 2 · Gleichnamig machen ================= */
+function bgnGen(it){const k=+it.k||2,D=it.dm==='20'?[2,3,4,5,6,7,8,9,10,12,15,16,18,20]:[2,3,4,5,6,8,9,10,12];it.d=uniq(+it.n||6,()=>{const ds=SH(D).slice(0,k);const l=ds.reduce(lcm,1);if(l>(k>2?120:100)||ds.includes(l)&&k===2&&Math.random()<.5)return null;return {fr:ds.map(d=>{let z;do{z=R(1,d-1);}while(gg(z,d)!==1);return [z,d];}),l,k:ds.join()};});}
+function bgnBlk(it){const k=+it.k||2;return H1('Bringe die Brüche auf den kleinsten gemeinsamen Nenner.')+grid(k>2?Math.min(+it.co||1,1):(+it.co||2),(it.d||[]).map((o,i)=>row(it,i,o.fr.map(f=>fx(f[0],f[1])).join(' und ')+' &nbsp;→',`<span style="white-space:nowrap">kgV = ${o.l}: &nbsp;`+o.fr.map(f=>fx(f[0]*o.l/f[1],o.l)).join(' ; ')+'</span>',9)).join(''));}
+/* ================= 3 · Dezimalbrüche ================= */
+function bdbGen(it){const md=it.md||'ek',n=+it.n||6;
+ if(md==='ek'){const L=[];const dk=[10,100,1000,10000],nd=[3,4,5,7,8,9,11,20,25,50,110,40];for(let i=0;i<12;i++){const d=i%2?P(dk):P(nd);let z=R(1,d<100?d*2:d-1);if(d===10000)z=R(1,9999);L.push([z,d]);}it.d=SH(L);return;}
+ if(md==='tab'){it.d=uniq(Math.min(n,8),()=>{const p=P([1,2,2,3]),z=R(1,10**p-1);if(z%10===0)return null;return {z,p,k:z+'/'+p};});return;}
+ if(md==='sw'){it.d=uniq(Math.min(n,7),()=>{const p=P([1,2,3,4]),z=R(1,p===4?9999:10**p-1)+(Math.random()<.2?10**p*R(1,3):0);if(z%10===0)return null;return {z,p,k:z+'/'+p};});return;}
+ it.d=uniq(n,()=>{const d=P([2,4,5,20,25,50,125,250,8,40]),z=R(1,d*2);if(gg(z,d)!==1||z===d)return null;let p=1;while((10**p)%d)p++;return {z,d,p,k:z+'/'+d};});}
+function bdbBlk(it){const md=it.md||'ek',S=tlS(it),D=it.d||[];
+ if(md==='ek')return H1('Kreise die Dezimalbrüche ein und streiche alle anderen Brüche durch.')+`<div style="display:flex;flex-wrap:wrap;gap:1.2em 1.6em;font-size:1.2em;padding:.3em 0">${D.map(([z,d])=>{const ok=[10,100,1000,10000].includes(d);return `<span style="display:inline-block;padding:.15em .35em;position:relative;${S&&ok?'border:2px solid #c0392b;border-radius:50%;':''}">${fx(z,d)}${S&&!ok?'<span style="position:absolute;left:-2px;right:-2px;top:50%;border-top:2px solid #c0392b;transform:rotate(-20deg)"></span>':''}</span>`;}).join('')}</div>`;
+ if(md==='tab'){const nm=['Zehntel','Hundertstel','Tausendstel'];const c=(x,giv)=>`<td style="height:2em">${giv?x:tlSv(it,x)}</td>`;return H1('Fülle die Tabelle aus.')+`<table class="b2t"><tr><th>Dezimalzahl</th><th>… in Worten</th><th>… als Dezimalbruch</th><th>… als gekürzter Bruch</th></tr>${D.map((o,i)=>{const r=red([o.z,10**o.p]);return `<tr>${c(dec(o.z,o.p),1)}${c(w9999(o.z)+' '+nm[o.p-1])}${c(fx(o.z,10**o.p))}${c(r[1]===10**o.p?'nicht kürzbar':fx(r[0],r[1]))}</tr>`;}).join('')}</table>`;}
+ if(md==='sw'){const H=['E','z','h','t','zt'];return H1('Wandle den Dezimalbruch in eine Dezimalzahl um und trage die Ziffern in die Tabelle ein.')+`<table class="b2t"><tr><th></th>${H.map(h=>`<th style="width:2.6em">${h}</th>`).join('')}<th>Dezimalzahl</th></tr>${D.map((o,i)=>{const s=dec(o.z,o.p).replace(',',''),dg=s.padEnd(5,' ').split('');const ds=dec(o.z,o.p).split(',');const cells=[ds[0],...ds[1].split('')];return `<tr><td style="font-size:1.1em"><b>${lab(i)}</b> ${fx(o.z,10**o.p)}</td>${H.map((h,j)=>`<td style="height:2.2em;text-align:center">${j<cells.length?tlSv(it,cells[j]):''}</td>`).join('')}<td>${tlSv(it,dec(o.z,o.p))}</td></tr>`;}).join('')}</table>`;}
+ return H1('Erweitere den Bruch zu einem Dezimalbruch und schreibe ihn als Dezimalzahl.')+grid(+it.co||2,D.map((o,i)=>{const N=10**o.p,z=o.z*N/o.d;return row(it,i,fx(o.z,o.d)+' =',fx(z,N)+' = '+dec(z,o.p).replace(/^(\d+),?$/,'$1'),7);}).join(''));}
+/* ================= 4 · Zuordnen mit Lösungswort ================= */
+const WORDS=['ZAHL','KLUG','TOLL','STARK','SUPER','PROFI','MATHE','BRUCH','GENIE','SPITZE','RECHNE','KLASSE'];
+const UN=['€','km','kg','l','hl','t','dag','m','cm'];
+function zoTask(md){if(md==='an'){const d=R(3,10),z=R(1,d-1);if(gg(z,d)!==1)return null;const k=R(2,9);const u=P(UN);return {q:`${z*k} ${u} von ${d*k} ${u}`,v:[z,d]};}
+ if(md==='as'){const d=P([2,3,4,5,6,8,9,10,11,12]),a=mk(R(3,12),R(1,d-1),d),b=mk(R(1,6),R(1,d-1),d);if(Math.random()<.5){const v=sb(a,b);if(v[0]<=0)return null;return {q:`${mx(a)} − ${mx(b)}`,v};}return {q:`${mx(a)} + ${mx(b)}`,v:ad(a,b)};}
+ if(md==='mu'){const d=P([3,4,5,6,7,8,9,10,12,15]),z=R(1,d-1),n=R(2,12);if(gg(z,d)!==1)return null;const f=[z,d];return Math.random()<.5?{q:`${n} · ${fx(z,d)}`,v:ml(f,[n,1])}:{q:`${fx(z,d)} · ${n}`,v:ml(f,[n,1])};}
+ if(md==='dv'){const d=P([2,3,4,5,6,8]),w=R(1,8),z=R(1,d-1),n=R(2,9);const f=mk(w,z,d);return {q:`${mx(f)} : ${n}`,v:dv(f,[n,1])};}
+ const a=[R(1,5),P([2,3,4,6])],b=[R(1,5),P([2,3,4,5])],c=[R(1,4),P([2,3,5])];const t=R(0,2);if(t===0)return {q:`${fx(...a)} + ${fx(...b)} · ${fx(...c)}`,v:ad(a,ml(b,c))};if(t===1)return {q:`(${fx(...a)} + ${fx(...b)}) · ${fx(...c)}`,v:ml(ad(a,b),c)};const v=sb(ml(a,c),b);if(v[0]<0)return null;return {q:`${fx(...a)} · ${fx(...c)} − ${fx(...b)}`,v};}
+function bzoGen(it){const md=it.md||'an',n=Math.max(4,Math.min(6,+it.n||5));const W=P(WORDS.filter(w=>w.length===n));const L=uniq(n,()=>{const o=zoTask(md);return o&&{...o,k:key(o.v)};},800);const used=new Set(L.map(o=>o.k));
+ const X=uniq(2,()=>{const o=zoTask(md);return o&&!used.has(key(o.v))&&{...o,k:key(o.v)};},300);const ABC='ABDEFGHIKLMNOPRSTUVWZ'.split('').filter(c=>!W.includes(c));
+ const right=SH([...L.map((o,i)=>({v:o.v,c:W[i]})),...X.map(o=>({v:o.v,c:P(ABC)}))]);it.d={W,L,right};}
+function bzoBlk(it){const S=tlS(it),d=it.d;if(!d||!d.L)return '';const t={an:'Ordne jeder Aussage den passenden Anteil zu (gekürzt).',as:'Ordne den Rechnungen die passenden Ergebnisse zu.',mu:'Berechne das Produkt und ordne das Ergebnis zu.',dv:'Berechne den Quotienten und ordne das Ergebnis zu.',vr:'Berechne unter Beachtung der Vorrangregeln und ordne zu.'}[it.md||'an'];
+ return H1(t+' Finde so das Lösungswort.')+`<div style="display:flex;gap:2em;align-items:flex-start;flex-wrap:wrap"><table class="b2t">${d.L.map((o,i)=>`<tr><td><b>${i+1}</b></td><td style="min-width:9em;font-size:1.05em">${o.q}</td><td style="width:2.4em;text-align:center;background:#eef5fb">${tlSv(it,o.v&&d.W[i])}</td></tr>`).join('')}</table>
+ <table class="b2t">${d.right.map(r=>`<tr><td style="width:2em;text-align:center;font-weight:700">${r.c}</td><td style="min-width:3.5em;text-align:center;font-size:1.05em">${mx(r.v)}</td></tr>`).join('')}</table></div>
+ <div style="margin-top:.6em;display:flex;gap:.35em;align-items:flex-end"><b style="margin-right:.4em">Lösungswort:</b>${d.W.split('').map((c,i)=>`<span style="display:inline-flex;flex-direction:column;align-items:center"><span style="width:1.8em;height:1.8em;border:1.5px solid #333;display:flex;align-items:center;justify-content:center;font-weight:800">${tlSv(it,c)}</span><span style="font-size:.7em">${i+1}</span></span>`).join('')}</div>`;}
+/* ================= 5 · Gemischte Zahlen addieren und subtrahieren ================= */
+function bgzGen(it){const md=it.md||'mix',ng=it.ng||'g';it.d=uniq(+it.n||8,i=>{const op=md==='mix'?(i%2?'-':'+'):md==='bo'?'-':md;let d1=P([2,3,4,5,6,7,8,9,10,11,12]),d2=d1;if(ng==='u'||(ng==='m'&&i%2))do{d2=P([2,3,4,5,6,8,9,10,12]);}while(d2===d1||lcm(d1,d2)>36);
+  const a=mk(R(op==='+'?1:3,12),R(1,d1-1),d1),b=mk(R(1,op==='+'?9:Math.floor(a[0]/a[1])-1),R(1,d2-1),d2);if(gg(a[0]%a[1],a[1])!==1&&Math.random()<.5)return null;
+  if(op==='-'){const v=sb(a,b);if(v[0]<=0)return null;const borrow=(a[0]%a[1])/a[1]<(b[0]%b[1])/b[1];if(md==='bo'&&!borrow)return null;return {a,b,op,v,k:key(a)+key(b)+op};}
+  return {a,b,op,v:ad(a,b),k:key(a)+key(b)+op};});}
+function bgzBlk(it){const t={'+':'Berechne die Summe.','-':'Berechne die Differenz.',bo:'Berechne die Differenz. Borge dir bei Bedarf ein Ganzes aus.',mix:'Berechne. Stelle das Ergebnis als gemischte Zahl dar und kürze, wenn möglich.'}[it.md||'mix'];
+ return H1(t)+grid(+it.co||2,(it.d||[]).map((o,i)=>row(it,i,`${mx(o.a)} ${o.op==='-'?'−':'+'} ${mx(o.b)} =`,mx(o.v),4)).join(''));}
+/* ================= 6 · Ergänze die fehlende Zahl ================= */
+function bfzGen(it){const md=it.md||'bt';it.d=uniq(+it.n||8,i=>{
+ if(md==='bt'){const d=R(2,9),z=R(1,d-1);if(gg(z,d)!==1)return null;const k=R(2,8),a=z*k,G=d*k,m=i%3;return {a,G,z,d,m,k:a+'/'+G+m};}
+ if(md==='eg'){const T=P([1,1,2,3,4]),d=P([2,3,4,5,6,7,8,9,10,12]);const f=mk(R(0,T-1),R(1,d-1),d);if(f[0]>=T*d)return null;return {f,T,v:sb([T,1],f),k:key(f)+T};}
+ if(md==='zl'){const d=R(2,13),z=R(1,d-1),G=d*R(2,12);return {z,d,G,v:z*G/d,k:z+'/'+d+G};}
+ const a=[R(1,8),R(2,9)],b=[R(1,9),R(2,11)];if(a[0]>=a[1]||b[0]>=b[1]||gg(...a)>1||gg(...b)>1)return null;const m=R(0,3);return {a,b,m,k:a+b+m};});}
+function bfzBlk(it){const md=it.md||'bt',S=tlS(it),D=it.d||[],B=(x,w)=>`<span class="b2bl" style="min-width:${w||2}em">${S?`<span class="sv">${x}</span>`:''}</span>`;
+ const t={bt:'Ergänze die fehlende Zahl (den Anteil, den Bruchteil oder das Ganze).',eg:'Ergänze die fehlende Zahl.',zl:'Ergänze den fehlenden Zähler.',mz:'Welche natürliche Zahl ist verloren gegangen?'}[md];
+ return H1(t)+grid(+it.co||2,D.map((o,i)=>{let q;
+  if(md==='bt'){const r=red([o.a,o.G]);q=o.m===0?`${o.a} von ${B(o.G,2.5)} sind ${fx(o.z,o.d)}`:o.m===1?`${B(o.a,2.5)} von ${o.G} sind ${fx(o.z,o.d)}`:`${o.a} von ${o.G} sind ${B(fx(r[0],r[1]),2.5)}`;}
+  else if(md==='eg')q=`${mx(o.f)} + ${B(mx(o.v),3)} = ${o.T}`;
+  else if(md==='zl')q=`${fx(B(o.z),o.d)} von ${o.G} = ${o.v}`;
+  else{const p=[o.a[0]*o.b[0],o.a[1]*o.b[1]],f=(x,m)=>m?B(x):x;q=`${fx(f(o.a[0],o.m===0),f(o.a[1],o.m===1))} · ${fx(f(o.b[0],o.m===2),f(o.b[1],o.m===3))} = ${fx(p[0],p[1])}`;}
+  return `<div class="tlrw b2r"><b>${lab(i)}</b><span class="b2q" style="white-space:normal">${q}</span></div>`;}).join(''));}
+const sf=()=>{const d=P([2,3,4,5,6,8,10]);let z=R(1,d-1);while(gg(z,d)!==1)z=R(1,d-1);return [z,d];};
+/* ================= 7 · Anteil / Bruchteil / Ganzes, richtig-falsch, Fehler ================= */
+const CTX=[['Von {G} km hat der Zug bereits {f} zurückgelegt.','b'],['{a} € sind {f} des Gesamtpreises.','g'],['{a} von {G} Kindern haben die Hausübung nicht gemacht.','f'],['{f} aller Besucherinnen und Besucher finden die Ausstellung toll. Das sind {a} Personen.','g'],['{f} der {G} Schülerinnen und Schüler fahren mit dem Bus.','b'],['Lisa hat {a} Seiten von {G} Seiten gelesen.','f'],['{a} ha sind {f} der Fläche eines Bauernhofs.','g'],['Ein Tank fasst {G} Liter. Er ist zu {f} gefüllt.','b'],['{a} von {G} Äpfeln sind faul.','f']];
+function bsaGen(it){const md=it.md||'fehlt';
+ if(md==='fehlt'){it.d=uniq(Math.min(+it.n||5,7),()=>{const c=P(CTX),d=R(2,9),z=R(1,d-1);if(gg(z,d)!==1)return null;const k=R(2,12);return {t:c[0].replace('{G}',d*k).replace('{a}',z*k).replace('{f}',fx(z,d)),m:c[1],k:c[0]};});return;}
+ if(md==='rf'){it.d=uniq(Math.min(+it.n||5,7),i=>{const d=R(3,11),z=R(1,d-1);if(gg(z,d)!==1)return null;const k=R(2,12),a=z*k,G=d*k,ok=i%2===0,w=ok?G:G+P([d,z*2,k,-z])*(Math.random()<.5?1:1);if(!ok&&w===G)return null;const u=P(['','€ ','kg ','m² ','km ']);const t=R(0,1)?`Wenn ${fx(z,d)} einer Menge ${a} sind, dann ist die Gesamtmenge ${w}.`:`${a} ${u}sind ${fx(z,d)} von ${w} ${u}`.replace(/ $/,'')+'.';return {t,ok,k:t};});return;}
+ it.d=uniq(Math.min(+it.n||4,6),()=>{const t=R(0,4);
+  if(t===0){const a=sf(),b=sf();if(a[1]===b[1])return null;return {w:`${fx(...a)} + ${fx(...b)} = ${fx(a[0]+b[0],a[1]+b[1])}`,r:mx(ad(a,b)),e:'Die Nenner dürfen nicht addiert werden – zuerst gleichnamig machen.',k:'0'+a+b};}
+  if(t===1){const w=R(1,4),z=1,d=P([2,3,4]);const f=mk(w,z,d);return {w:`${mx(f)} · ${mx(f)} = ${mx([w*w*d*d+z*z,d*d])}`,r:mx(ml(f,f)),e:'Gemischte Zahlen zuerst in unechte Brüche umwandeln – nicht Ganze und Brüche getrennt multiplizieren.',k:'1'+f};}
+  if(t===2){const a=sf(),b=sf();if(a[0]*b[1]===a[1]*b[0])return null;return {w:`${fx(...a)} : ${fx(...b)} = ${fx(...red([a[0]*b[0],a[1]*b[1]]))}`,r:mx(dv(a,b)),e:'Beim Dividieren mit dem Kehrwert multiplizieren.',k:'2'+a+b};}
+  if(t===3){const d=P([4,5,6,8,9]),a=mk(R(4,8),R(1,d-3),d),b=mk(R(1,3),0,d);const bz=R(a[0]%d+1,d-1);const B2=mk(Math.floor(b[0]/d),bz,d);const wr=[Math.floor(a[0]/d)-Math.floor(B2[0]/d),Math.abs(a[0]%d-bz)];return {w:`${mx(a)} − ${mx(B2)} = ${wr[0]}${fx(wr[1],d)}`,r:mx(sb(a,B2)),e:'Der Bruchteil oben ist kleiner – man muss sich ein Ganzes ausborgen.',k:'3'+a+B2};}
+  const a=sf(),b=sf(),c=sf();return {w:`${fx(...a)} + ${fx(...b)} · ${fx(...c)} = ${mx(ml(ad(a,b),c))}`,r:mx(ad(a,ml(b,c))),e:'Punkt- vor Strichrechnung: zuerst multiplizieren.',k:'4'+a+b+c};});}
+function bsaBlk(it){const md=it.md||'fehlt',S=tlS(it),D=it.d||[],X=o=>`<span class="b2bx">${o?'<span class="sv">✗</span>':''}</span>`;
+ if(md==='fehlt')return H1('Kreuze an, was <u>nicht</u> angegeben ist (also gesucht wird).')+`<table class="b2t"><tr><th></th><th>Anteil</th><th>Bruchteil</th><th>das Ganze</th></tr>${D.map(o=>`<tr><td>${o.t}</td>${['f','b','g'].map(m=>`<td style="text-align:center">${X(S&&o.m===m)}</td>`).join('')}</tr>`).join('')}</table><div style="font-size:.85em;color:#555;margin-top:.3em">Anteil = der Bruch (z. B. ${fx(3,4)}) · Bruchteil = die Menge, die dem Anteil entspricht · das Ganze = alles zusammen</div>`;
+ if(md==='rf')return H1('Ist die Aussage richtig oder falsch? Kreuze an.')+`<table class="b2t"><tr><th></th><th>richtig</th><th>falsch</th></tr>${D.map(o=>`<tr><td>${o.t}</td><td style="text-align:center">${X(S&&o.ok)}</td><td style="text-align:center">${X(S&&!o.ok)}</td></tr>`).join('')}</table>`;
+ return H1('Finde den Fehler. Erkläre, was falsch gemacht wurde, und rechne richtig.')+D.map((o,i)=>`<div style="margin:.4em 0 .7em"><div class="tlrw b2r"><b>${lab(i)}</b><span class="b2q" style="font-size:1.05em">${o.w}</span><span style="color:#c0392b;font-weight:700">✗</span></div><div class="tlln" style="display:block;width:100%;min-height:1.5em">${tlSv(it,o.e+' Richtig: '+o.r)}</div></div>`).join('');}
+/* ================= 8 · Mal und durch ================= */
+const TEIL={2:['Die Hälfte','Ein Halb'],3:['Der dritte Teil','Ein Drittel'],4:['Der vierte Teil','Ein Viertel'],5:['Der fünfte Teil','Ein Fünftel'],6:['Der sechste Teil','Ein Sechstel'],8:['Der achte Teil','Ein Achtel']};
+function bmzGen(it){const md=it.md||'mn';it.d=uniq(+it.n||8,()=>{const d=P([3,4,5,6,7,8,9,10,11,12,13,15]),z=R(1,d-1);if(gg(z,d)!==1)return null;const f=[z,d],n=R(2,15);
+ switch(md){case 'mn':{const ds=[2,3,4,5,6,7].filter(x=>d%x===0),nn=ds.length&&Math.random()<.7?P(ds)*R(1,4):n;return {q:Math.random()<.5?`${fx(z,d)} · ${nn}`:`${nn} · ${fx(z,d)}`,v:ml(f,[nn,1]),k:z+'/'+d+nn};}
+  case 'gn':{const g=mk(R(1,9),z,d);return {q:`${mx(g)} · ${n}`,v:ml(g,[n,1]),k:key(g)+n};}
+  case 'dn':{const nn=Math.random()<.4?P([2,3,4].filter(x=>z%x===0).concat([n])):n;return {q:`${fx(z,d)} : ${nn}`,v:dv(f,[nn,1]),k:z+'/'+d+':'+nn};}
+  case 'gd':{const g=mk(R(1,9),z,d);return {q:`${mx(g)} : ${n}`,v:dv(g,[n,1]),k:key(g)+':'+n};}
+  case 'gg':{const d2=P([2,3,4,5,6,7]),g1=mk(R(1,5),z%d||1,d),g2=mk(R(1,4),R(1,d2-1),d2);return {q:`${mx(g1)} · ${mx(g2)}`,v:ml(g1,g2),k:key(g1)+key(g2)};}
+  case 'kw':{const t=R(0,2);const x=t===0?[n,1]:t===1?f:mk(R(1,6),z,d);return {q:`${mx(x)}`,v:[x[1],x[0]],k:key(x)};}
+  case 'kt':{const k2=P(Object.keys(TEIL)).valueOf();const m=+k2;return {q:`${P(TEIL[m])} von ${fx(z,d)} ist …`,v:dv(f,[m,1]),k:m+'/'+z+'/'+d};}
+  default:{const d2=P([2,3,4,5,6,7,8,9]),z2=R(1,d2*2);if(gg(z2,d2)!==1)return null;return {q:`${fx(z,d)} : ${fx(z2,d2)}`,v:dv(f,[z2,d2]),k:z+'/'+d+'::'+z2+'/'+d2};}}});}
+function bmzBlk(it){const md=it.md||'mn';const t={mn:'Berechne das Produkt. Kürze vor dem Ausmultiplizieren.',gn:'Berechne das Produkt. Wandle die gemischte Zahl zuerst in einen unechten Bruch um.',dn:'Berechne den Quotienten.',gd:'Berechne den Quotienten und mache die Probe.',gg:'Berechne das Produkt. Stelle das Ergebnis als gemischte Zahl dar.',kw:'Bilde den Kehrwert. Gemischte Zahlen vorher in unechte Brüche umwandeln.',kt:'Rechne im Kopf.',bb:'Berechne den Quotienten. Multipliziere mit dem Kehrwert.'}[md];
+ return H1(t)+grid(+it.co||2,(it.d||[]).map((o,i)=>row(it,i,md==='kw'?o.q+' &nbsp;→':md==='kt'?o.q:o.q+' =',md==='kw'?fx(...o.v):mx(o.v),md==='kt'?3:4)).join(''));}
+/* ================= 9 · Vorrangregeln mit Brüchen ================= */
+const DEC={'0,5':[1,2],'0,25':[1,4],'0,75':[3,4],'0,2':[1,5],'0,4':[2,5],'0,1':[1,10],'1,5':[3,2],'2,5':[5,2]};
+function bvrGen(it){const md=it.md||'pk';it.d=uniq(+it.n||6,()=>{let a=sf(),b=sf(),c=sf(),q,v;const o=R(0,3);
+ if(md==='gm'){a=mk(R(1,4),a[0],a[1]);c=mk(R(1,2),c[0],c[1]);}
+ const A=md==='dz'?P(Object.keys(DEC)):null;const Ah=A||mx(a);if(A)a=DEC[A];
+ if(md==='pk'||md==='gm'||md==='dz'){if(o===0){q=`${Ah} + ${mx(b)} · ${mx(c)}`;v=ad(a,ml(b,c));}else if(o===1){q=`${Ah} − ${mx(b)} : ${mx(c)}`;v=sb(a,dv(b,c));}else if(o===2){q=`${mx(b)} · ${mx(c)} + ${Ah}`;v=ad(ml(b,c),a);}else{q=`${Ah} : ${mx(c)} − ${mx(b)}`;v=sb(dv(a,c),b);}}
+ else{const d=sf();if(o===0){q=`(${mx(a)} + ${mx(b)}) · ${mx(c)}`;v=ml(ad(a,b),c);}else if(o===1){q=`(${mx(a)} − ${mx(b)}) : ${mx(c)}`;v=dv(sb(a,b),c);}else if(o===2){q=`${mx(c)} · (${mx(a)} + ${mx(b)})`;v=ml(c,ad(a,b));}else{q=`(${mx(a)} + ${mx(b)}) : (${mx(c)} + ${mx(d)})`;v=dv(ad(a,b),ad(c,d));}}
+ if(v[0]<0||v[1]>200)return null;return {q,v,k:q};});}
+function bvrBlk(it){const t={pk:'Berechne unter Beachtung der Vorrangregeln (Punkt vor Strich).',kl:'Berechne. Klammern werden zuerst berechnet.',gm:'Berechne. Gemischte Zahlen zuerst in unechte Brüche umwandeln.',dz:'Berechne. Wandle die Dezimalzahl zuerst in einen Bruch um.'}[it.md||'pk'];
+ return H1(t)+grid(+it.co||2,(it.d||[]).map((o,i)=>row(it,i,o.q+' =',mx(o.v),4)).join(''));}
+/* ---------- Anbindung ---------- */
+const GEN={bfo:bfoGen,bgn:bgnGen,bdb:bdbGen,bzo:bzoGen,bgz:bgzGen,bfz:bfzGen,bsa:bsaGen,bmz:bmzGen,bvr:bvrGen},BLK={bfo:bfoBlk,bgn:bgnBlk,bdb:bdbBlk,bzo:bzoBlk,bgz:bgzBlk,bfz:bfzBlk,bsa:bsaBlk,bmz:bmzBlk,bvr:bvrBlk};
+{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(GEN[it.type]){const kk=window.__GQK;window.__GQK=null;if(kk==='co'&&it.d)return;GEN[it.type](it);return;}return _g(it);};rqBlk=function(it){if(BLK[it.type]){if(!it.d)GEN[it.type](it);return BLK[it.type](it);}return _b(it);};rqSol=function(it){return GEN[it.type]?[]:_s(it);};}
+{const _h=hasSol;hasSol=function(){return _h.apply(this,arguments)||items.some(i=>GEN[i.type]);};}
+const NN=a=>a.map(x=>[x,String(x)]),CO=['co','sel',NN([1,2,3,4]),'Spalten'];
+RQP.bfo=[['md','sel',[['ab','Bruchteil ablesen'],['fa','Bruchteil färben'],['fe','Was fehlt auf ein Ganzes?']],'Aufgabe'],['fg','sel',[['mix','gemischt'],['eck','Dreiecke, Vierecke, Sechseck, Stern'],['kreis','Kreise'],['rs','Streifen und Raster']],'Figuren'],['n','sel',NN([4,6,8,12]),'Anzahl'],['co','sel',NN([3,4,5,6]),'Spalten']];
+RQP.bgn=[['k','sel',[['2','2 Brüche'],['3','3 Brüche'],['4','4 Brüche']],'Anzahl der Brüche'],['dm','sel',[['12','Nenner bis 12'],['20','Nenner bis 20']],'Nenner'],['n','sel',NN([3,4,6,8]),'Anzahl der Aufgaben'],CO];
+RQP.bdb=[['md','sel',[['ek','Dezimalbrüche einkreisen'],['tab','Tabelle: Dezimalzahl, in Worten, Dezimalbruch, gekürzt'],['sw','Stellenwerttabelle (E, z, h, t, zt)'],['erw','Auf Dezimalbruch erweitern']],'Aufgabe'],['n','sel',NN([4,5,6,7,8]),'Anzahl (Tabelle/Erweitern)'],['co','sel',NN([1,2,3]),'Spalten (Erweitern)']];
+RQP.bzo=[['md','sel',[['an','Aussage ↔ Anteil (8 € von 10 €)'],['as','Gemischte Zahlen + und −'],['mu','Bruch mal natürliche Zahl'],['dv','Gemischte Zahl durch natürliche Zahl'],['vr','Vorrangregeln']],'Thema'],['n','sel',NN([4,5,6]),'Anzahl (= Buchstaben im Lösungswort)']];
+RQP.bgz=[['md','sel',[['mix','addieren und subtrahieren'],['+','nur addieren'],['-','nur subtrahieren'],['bo','subtrahieren mit Ausborgen']],'Rechenart'],['ng','sel',[['g','gleichnamig'],['u','ungleichnamig'],['m','gemischt']],'Nenner'],['n','sel',NN([4,6,8,10,12]),'Anzahl'],CO];
+RQP.bfz=[['md','sel',[['bt','„6 von ___ sind 3/5“ (Anteil, Bruchteil, Ganzes)'],['eg','Ergänze auf ein Ganzes bzw. auf 2, 3, 4'],['zl','Fehlender Zähler: ___/4 von 12 = 9'],['mz','Verlorene Zahl bei der Multiplikation']],'Aufgabe'],['n','sel',NN([4,6,8,10,12]),'Anzahl'],CO];
+RQP.bsa=[['md','sel',[['fehlt','Anteil, Bruchteil oder Ganzes gesucht?'],['rf','Aussagen richtig oder falsch'],['fe','Finde den Fehler und rechne richtig']],'Aufgabe'],['n','sel',NN([3,4,5,6]),'Anzahl']];
+RQP.bmz=[['md','sel',[['mn','Bruch · natürliche Zahl (kürzen)'],['gn','Gemischte Zahl · natürliche Zahl'],['dn','Bruch : natürliche Zahl'],['gd','Gemischte Zahl : natürliche Zahl'],['gg','Gemischte Zahl · gemischte Zahl'],['bb','Bruch : Bruch (Kehrwert)'],['kw','Kehrwert bilden'],['kt','„Der dritte Teil von 9/10 ist …“']],'Aufgabe'],['n','sel',NN([4,6,8,10,12]),'Anzahl'],CO];
+RQP.bvr=[['md','sel',[['pk','Punkt vor Strich'],['kl','mit Klammern'],['gm','mit gemischten Zahlen'],['dz','mit einer Dezimalzahl']],'Aufgabe'],['n','sel',NN([4,6,8]),'Anzahl'],CO];
+{const st=document.createElement('style');st.textContent=`.b2f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;font-size:.95em}.b2z{border-bottom:1.2px solid currentColor;padding:0 .15em;min-width:.7em}
+.b2r{display:flex;align-items:center;gap:.4em;min-height:2.4em}.b2q{white-space:nowrap}.b2c{text-align:center;break-inside:avoid}.b2c .tlln{display:inline-block}
+.b2bl{display:inline-block;border-bottom:1.2px solid #333;height:1.3em;vertical-align:middle;text-align:center}.b2f .b2bl{min-width:1.4em!important}
+table.b2t{border-collapse:collapse}table.b2t td,table.b2t th{border:1px solid #777;padding:4px 8px;vertical-align:middle}table.b2t th{background:#eef3f8}
+.b2bx{display:inline-flex;width:1em;height:1em;border:1.4px solid #333;align-items:center;justify-content:center}`;document.head.appendChild(st);}
+(function(){const Pn=document.querySelector('#left .catp[data-c="br"]');if(!Pn)return;const tile=(t,s)=>`<div class="pal" draggable="true" data-t="${t}" style="margin-bottom:8px"><svg viewBox="0 0 100 40">${s}</svg><span>${TLN[t]}</span></div>`;const F=(x,y,a,b)=>`<text x="${x}" y="${y}" font-size="9" text-anchor="middle">${a}</text><line x1="${x-5}" y1="${y+2}" x2="${x+5}" y2="${y+2}" stroke="#000"/><text x="${x}" y="${y+11}" font-size="9" text-anchor="middle">${b}</text>`;
+ Pn.insertAdjacentHTML('beforeend','<div style="font-weight:700;margin:12px 0 6px;color:#1f3a8a">📘 Brüche – 2. Klasse (weitere Aufgaben)</div>'+
+ tile('bfo','<path d="M20 6L6 34H34Z" fill="#fff" stroke="#000"/><path d="M20 6L13 20H27Z" fill="#3d8fd1" stroke="#000"/><path d="M13 20L20 34L27 20Z" fill="#3d8fd1" stroke="#000"/><path d="M60 6L74 13V27L60 34L46 27V13Z" fill="#fff" stroke="#000"/><path d="M60 20L60 6L74 13Z" fill="#f2b632" stroke="#000"/><path d="M60 20L74 13V27Z" fill="#f2b632" stroke="#000"/>')+
+ tile('bgn',F(16,14,2,3)+F(36,14,4,5)+'<text x="50" y="22" font-size="10">→ kgV 15</text>')+tile('bdb',F(18,14,7,10)+'<text x="30" y="22" font-size="10">= 0,7</text>'+F(80,14,3,8)+'<line x1="72" y1="26" x2="90" y2="8" stroke="#c0392b" stroke-width="1.5"/>')+
+ tile('bzo','<rect x="4" y="6" width="40" height="28" fill="#fff" stroke="#555"/><rect x="56" y="6" width="40" height="28" fill="#fff" stroke="#555"/><text x="64" y="18" font-size="8" font-weight="700">A</text><text x="64" y="30" font-size="8" font-weight="700">B</text><path d="M44 14L56 26" stroke="#c0392b"/>')+
+ tile('bgz','<text x="6" y="24" font-size="11">2</text>'+F(20,14,1,3)+'<text x="28" y="24" font-size="11">+ 1</text>'+F(50,14,1,2)+'<text x="58" y="24" font-size="11">= 3</text>'+F(80,14,5,6))+
+ tile('bfz','<text x="6" y="24" font-size="11">6 von __ sind</text>'+F(80,14,3,5))+tile('bsa','<rect x="6" y="6" width="88" height="28" fill="#fff" stroke="#555"/><text x="10" y="18" font-size="7">Anteil · Bruchteil · Ganzes</text><text x="10" y="30" font-size="9" fill="#c0392b">✗  richtig / falsch</text>')+
+ tile('bmz',F(14,14,3,4)+'<text x="22" y="24" font-size="11">· 8 = 6</text>'+F(70,14,2,3)+'<text x="78" y="24" font-size="11">: 2</text>')+tile('bvr',F(12,14,1,2)+'<text x="20" y="24" font-size="11">+</text>'+F(36,14,1,3)+'<text x="44" y="24" font-size="11">·</text>'+F(56,14,3,4)+'<text x="64" y="24" font-size="11">= ?</text>'));
+ const _co=catOf;catOf=function(it){return it&&GEN[it.type]?'br':_co.apply(this,arguments);};
+ const _ac=applyCat;applyCat=function(){_ac.apply(this,arguments);const it=items.find(i=>i.id===sel);if(it&&GEN[it.type])$('#rp').querySelectorAll('[data-cats]').forEach(g=>g.style.display=g.dataset.cats.split(' ').includes('po')?'':'none');};})();
+window.BR2_TEST={GEN,BLK,ad,sb,ml,dv,red,mx};
+}catch(e){console.error(e);}})();
+
 /* ===== Mein Fehler-Tagebuch (Vorlage) ===== */
 POT.push('ftb');TLT.push('ftb');RQT.push('ftb');TLN.ftb='Mein Fehler-Tagebuch (Vorlage)';
 TLD.ftb={w:714,md:'tab',n:6,bsp:true,ti:'Mein Fehler-Tagebuch',mas:''};
