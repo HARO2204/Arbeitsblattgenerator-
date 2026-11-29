@@ -18368,8 +18368,11 @@ function blockRows(k,num,subs,meta){const Lz=L[k];
   const lab=one?'':'abcdefg'[li++]+')';R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:8px 10px 10px;vertical-align:top">${s}</td></tr>`);});
  return R;}
 function runG(k,seed){try{return L[k].g(RNG(seed));}catch(e){console.error(e);return ['(Fehler beim Erzeugen)'];}}
+const ZRM={as:['as','as3'],sach:['as4','as5'],sach2:['as4','as5'],rund:['rd'],rnd2:['rd'],stw:['sw','nb'],stw2:['sw','nb'],zs1:['za','zm'],geo:['sg'],geo2:['sg'],pn:['pn','pq'],mul:['re'],div:['re','tl'],verb:['re'],muldiv:['re','tl'],br:['br'],bke:['br'],wi:['wi','wr'],lm:['mb','mq'],st1:['ss'],st2:['ss','sq'],stc2:['ss','sq']};
+function zrHTML(th,seed){if(typeof zrTH!=='object'||!zrTH[th])return '(nicht verfügbar)';const R0=Math.random,g=RNG(seed);Math.random=g.f;try{const z={id:-1,type:'zr',th,n:1,lv:2,fs:15,w:620,show:S,star:false};zrGen(z);return `<div class="sazr" style="font-size:15px">${zrBlock(z)}</div>`;}catch(e){console.error(e);return '(Fehler)';}finally{Math.random=R0;}}
 function subsFor(it,slot,k,base){VAR=null;NVS={};AVS={};const out=runG(k,base),nv=Object.assign({},NVS),av=Object.assign({},AVS);
- out.slice().forEach((_,j)=>{const o=(it.ov||{})[slot+':'+k+':'+j];if(o&&(o.s||o.v!=null)){VAR={j,v:o.v};AVS={};const x=runG(k,base+(o.s||0));VAR=null;if(x[j]!==undefined)out[j]=x[j];if(AVS[j]!=null)av[j]=AVS[j];}});
+ const jL=out.length-1,zt=ZRM[k]||[],nb=nv[jL]||1;if(zt.length&&typeof zrTH==='object'){nv[jL]=nb+zt.length;if(av[jL]==null)av[jL]=0;}
+ out.slice().forEach((_,j)=>{const o=(it.ov||{})[slot+':'+k+':'+j];if(o&&(o.s||o.v!=null)){if(j===jL&&o.v!=null&&o.v>=nb&&zt[o.v-nb]){out[j]=zrHTML(zt[o.v-nb],base*7+(o.s||0)*13+o.v);av[j]=o.v;return;}VAR={j,v:o.v};AVS={};const x=runG(k,base+(o.s||0));VAR=null;if(x[j]!==undefined)out[j]=x[j];if(AVS[j]!=null)av[j]=AVS[j];}});
  return{out,nv,av};}
 function blockHTML(k,num,r){return TBO+blockRows(k,num,L[k].g(r)).join('')+'</table>';}
 function slots(it){if(it.z1===undefined){const ks=it.ck?(CKS[it.sn]||CKS.c1):(SAS[it.sn]||SAS['1']);for(let i=1;i<=6;i++)it['z'+i]=it['l'+i]===false?'':(ks[i-1]||'');}return [1,2,3,4,5,6].map(i=>it['z'+i]||'');}
