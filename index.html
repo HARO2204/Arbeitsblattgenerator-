@@ -18699,11 +18699,14 @@ RQP.hm=[['md','sel',Object.entries(M).map(([k,v])=>[k,v.n]),'Material'],
  +hd('Winkel')+b('ws','👀','Winkel-Schätzkarten','Lösung auf der Rückseite')+b('wd','🁢','Winkel-Domino','Bild ↔ Gradzahl, gradgenau')+b('wj','🔍','Winkeljagd','im Klassenzimmer suchen und messen')
  +hd('Rechteck und Quadrat')+b('gb','📌','Geobrett-Karten','spannen oder zeichnen, Lösung hinten')+b('sm','🗂️','Sortiermatte','Rechteck – beide – Quadrat')+b('cm','🟨','cm²-Legeplättchen','Plättchen + Lege-Aufträge');
  P.insertAdjacentHTML('beforeend',html);
- P.querySelectorAll('.hm-b').forEach(bt=>bt.onclick=()=>{const md=bt.dataset.md;if(items.length&&window.__hmOk!==md){window.__hmOk=md;toast('Das Blatt wird durch die Druckvorlage ersetzt. Zum Bestätigen noch einmal klicken (Rückgängig ist möglich).');setTimeout(()=>{if(window.__hmOk===md)window.__hmOk=0;},4000);return;}
+ const mk=(bt,oc)=>bt.onclick=()=>{const md=bt.dataset.md;if(items.length&&window.__hmOk!==md){window.__hmOk=md;toast('Das Blatt wird durch die Druckvorlage ersetzt. Zum Bestätigen noch einmal klicken (Rückgängig ist möglich).');setTimeout(()=>{if(window.__hmOk===md)window.__hmOk=0;},4000);return;}
   window.__hmOk=0;rec();items.length=0;add('hm',40,16);const it=items[items.length-1];Object.assign(it,JSON.parse(JSON.stringify(TLD.hm)),{md,x:40,y:16,w:714});if(md==='ws')it.n=12;if(md==='wd')it.n=12;if(md==='ih')it.n=25;if(md==='kl')it.n=12;
   ['hn','hdt','hpg'].forEach(id=>{const e=document.getElementById(id);if(e&&e.checked){e.checked=false;e.dispatchEvent(new Event('change'));}});const f=document.getElementById('ft');if(f&&f.value!=='0'){f.value='0';f.dispatchEvent(new Event('change'));}
-  rqGen(it);sel=it.id;render();try{renderProps();}catch(e){}toast('Druckvorlage erstellt: '+M[md].n+'. Beim Drucken 100 % wählen.');});
- const _co=catOf;catOf=function(it){return it&&it.type==='hm'?'fm':_co.apply(this,arguments);};
+  it.oc=oc;rqGen(it);sel=it.id;render();try{renderProps();}catch(e){}try{cat=oc;applyCat();}catch(e){}toast('Druckvorlage erstellt: '+M[md].n+'. Beim Drucken 100 % wählen.');};
+ P.querySelectorAll('.hm-b').forEach(bt=>mk(bt,'fm'));
+ [['dq',['ks','dm','zl']],['wk',['ws','wd','wj']],['vk',['gb','sm','cm']]].forEach(([c,L2])=>{const Q=document.querySelector('#left .catp[data-c="'+c+'"]');if(!Q)return;const ic={ks:['↔️','Komma-Schieber','Stellenwerttafel mit Zahlenstreifen'],dm:['🃏','Dezimal-Memory','Dezimalzahl ↔ Bruch, Bild, Geld, Wort'],zl:['🧺','Zahlenstrahl-Wäscheleine','große Karten zum Ordnen'],ws:['👀','Winkel-Schätzkarten','Lösung auf der Rückseite'],wd:['🁢','Winkel-Domino','Bild ↔ Gradzahl, gradgenau'],wj:['🔍','Winkeljagd','im Klassenzimmer suchen und messen'],gb:['📌','Geobrett-Karten','Rechteck und Quadrat spannen'],sm:['🗂️','Sortiermatte','Rechteck – beide – Quadrat'],cm:['🟨','cm²-Legeplättchen','Plättchen + Lege-Aufträge']};
+  Q.insertAdjacentHTML('beforeend','<div class="hm-sec">'+hd('🖐️ Zum Ausdrucken, Laminieren und Angreifen')+L2.map(m=>b(m,...ic[m])).join('')+'</div>');Q.querySelectorAll('.hm-sec .hm-b').forEach(bt=>mk(bt,c));});
+ const _co=catOf;catOf=function(it){return it&&it.type==='hm'?(it.oc||'fm'):_co.apply(this,arguments);};
  const _ac=applyCat;applyCat=function(){_ac.apply(this,arguments);const it=items.find(i=>i.id===sel);if(it&&it.type==='hm')$('#rp').querySelectorAll('[data-cats]').forEach(g=>g.style.display=g.dataset.cats.split(' ').includes('po')?'':'none');};})();
 window.HM_TEST={M,task,uniqTasks,hmBlk};
 }catch(e){console.error(e);}})();
