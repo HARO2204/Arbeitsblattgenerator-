@@ -17814,12 +17814,13 @@ const bl=(w,a)=>`<span style="display:inline-block;min-width:${w}px;border-botto
 const bx=on=>S&&on?`<span style="color:${RED};font-weight:700">☒</span>`:'☐';
 const fr=(z,n,c)=>`<span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;margin:0 .12em;${c?'color:'+RED+';font-weight:700':''}"><span style="border-bottom:.08em solid currentColor;padding:0 .15em">${z}</span><span>${n}</span></span>`;
 const mx=(w,z,n,c)=>`<span style="${c?'color:'+RED+';font-weight:700':''}">${w}</span>${fr(z,n,c)}`;
-function work(h,a){if(RP==='n'||!h)return S&&a?`<div style="margin-top:6px;color:${RED};font-weight:700">${a}</div>`:'';
+let WF=1;
+function work(h,a){h=Math.round(h*WF);if(RP==='n'||!h)return S&&a?`<div style="margin-top:6px;color:${RED};font-weight:700">${a}</div>`:'';
  const bg=RP==='k'?'background-image:linear-gradient(#a9c8e8 1px,transparent 1px),linear-gradient(90deg,#a9c8e8 1px,transparent 1px);background-size:18.9px 18.9px;-webkit-print-color-adjust:exact;print-color-adjust:exact;border:1px solid #a9c8e8;':'';
  return `<div style="position:relative;height:${h}px;margin-top:8px;${bg}">${S&&a?`<div style="position:absolute;left:8px;top:6px;right:8px;color:${RED};font-weight:700;background:rgba(255,255,255,.85);padding:2px 4px;line-height:1.4">${a}</div>`:''}</div>`;}
 function lines(n,a){if(RP==='n')return S&&a?`<div style="margin-top:6px;color:${RED};font-weight:700">${a}</div>`:'';
- return `<div style="position:relative;margin-top:6px">${Array.from({length:n},()=>'<div style="height:30px;border-bottom:1px solid #000"></div>').join('')}${S&&a?`<div style="position:absolute;left:4px;top:4px;right:4px;color:${RED};font-weight:700;line-height:30px">${a}</div>`:''}</div>`;}
-const blank=h=>RP==='n'?'':`<div style="height:${h}px"></div>`;
+ return `<div style="position:relative;margin-top:6px">${Array.from({length:n},()=>`<div style="height:${WF<1?24:30}px;border-bottom:1px solid #000"></div>`).join('')}${S&&a?`<div style="position:absolute;left:4px;top:4px;right:4px;color:${RED};font-weight:700;line-height:30px">${a}</div>`:''}</div>`;}
+const blank=h=>RP==='n'?'':`<div style="height:${Math.round(h*WF)}px"></div>`;
 const cr=(x,y,c,s)=>{s=s||5;return `<path d="M${x-s} ${y-s}L${x+s} ${y+s}M${x-s} ${y+s}L${x+s} ${y-s}" stroke="${c||'#000'}" stroke-width="1.8"/>`;};
 const st=t=>`<b>${t}</b>`;
 let VAR=null,NVS={},AVS={};
@@ -18361,13 +18362,17 @@ function raster(ks,it){return `<div style="font:14px/1.35 Arial,Helvetica,sans-s
 let MZ=null;const meas=h=>{if(!MZ){MZ=document.createElement('div');MZ.className='sarbx';MZ.style.cssText='position:absolute;left:-20000px;top:0;width:714px;visibility:hidden';document.body.appendChild(MZ);}MZ.innerHTML=h;return MZ.offsetHeight;};
 const CH=1040,HD=44,FT=26;
 function pagesFor(it,grp){const sl=slots(it),ks=sl.filter(Boolean);const seed=(it.seed||1)+(grp==='B'?7919:0);it._nv=it._nv||{};it._av=it._av||{};
- const S0=S;const build=()=>{const U=[];let num=0;sl.forEach((k,slot)=>{if(!k||!L[k])return;const i=num++;const sf=subsFor(it,slot,k,seed*31+slot*1013+Object.keys(L).indexOf(k)*17);const R=blockRows(k,i+1,sf.out,{slot,nv:sf.nv,av:sf.av,it});U.push({b:i,tr:R[0]+R[1],first:1});R.slice(2).forEach(t=>U.push({b:i,tr:t}));});
+ const S0=S;const build=()=>{const U=[];let num=0;sl.forEach((k,slot)=>{if(!k||!L[k])return;const i=num++;const sf=subsFor(it,slot,k,seed*31+slot*1013+Object.keys(L).indexOf(k)*17);const R=blockRows(k,i+1,sf.out,{slot,nv:sf.nv,av:sf.av,it});U.push({b:i,tr:R[0]+R[1],first:1,slot,k,i,ri:1});R.slice(2).forEach((t,q)=>U.push({b:i,tr:t,slot,k,i,ri:q+2}));});
  if(it.ra!==false)U.push({b:-1,html:it.ck?ckEnd(it):raster(ks,it),end:1,first:1});return U;};
  S=false;const U0=build();S=S0;const U=S0?build():U0;
- const avail=CH-HD-FT,pages=[[]];let used=0;
+ const avail=CH-HD-FT-(window.__SAAV||0),pages=[[]];let used=0;
+ const rowFor=(u,wf,sm)=>{const S1=S;WF=wf;S=sm;try{const sf=subsFor(it,u.slot,u.k,seed*31+u.slot*1013+Object.keys(L).indexOf(u.k)*17);const R=blockRows(u.k,u.i+1,sf.out,{slot:u.slot,nv:sf.nv,av:sf.av,it});return u.ri===1?R[0]+R[1]:R[u.ri];}finally{WF=1;S=S1;}};
  U.forEach((u,ix)=>{const u0=U0[ix]||u;let h=(u0.html?meas(u0.html):meas(TBO+u0.tr+'</table>')-1.5)+(u.first?16:0);const pg=pages[pages.length-1];
+  if(!u.html&&u.k&&used+h>avail&&pg.length&&used+h-avail<h){for(const wf of [.6,.35]){const t0=rowFor(u,wf,false),hh=meas(TBO+t0+'</table>')-1.5+(u.first?16:0);
+    const prev=pg.filter(x=>x.k&&!x.html).map(x=>{const t=rowFor(x,wf,false);return[x,t,meas(TBO+t+'</table>')-1.5+(x.first?16:0)];});const sav=prev.reduce((a,[x,,nh])=>a+Math.max(0,x._h-nh),0);
+    if(used-sav+hh<=avail){h=hh;u.tr=S0?rowFor(u,wf,true):t0;prev.forEach(([x,t,nh])=>{if(nh<x._h){x.tr=S0?rowFor(x,wf,true):t;used-=x._h-nh;x._h=nh;}});break;}}}
   if(u.end&&used+h>avail&&pg.length){for(const sz of [90,64]){MOS=sz;const hh=meas(it.ck?ckEnd(it):raster(ks,it))+16;if(used+hh<=avail){u.html=it.ck?ckEnd(it):raster(ks,it);h=hh;break;}}MOS=120;}
-  if(used+h>avail&&pg.length){pages.push([]);used=0;u.cont=!u.first;}pages[pages.length-1].push(u);used+=h+(u.first?0:0);});
+  if(used+h>avail&&pg.length){pages.push([]);used=0;u.cont=!u.first;}u._h=h;pages[pages.length-1].push(u);used+=h+(u.first?0:0);if(window.__SADBG)window.__SADBG.push([pages.length,Math.round(h),Math.round(used)]);});
  return pages.map(P=>{const out=[];P.forEach(u=>{const L2=out[out.length-1];if(!u.html&&L2&&L2.b===u.b&&!u.first)L2.tr+=u.tr;else out.push({b:u.b,tr:u.tr,html:u.html});});return out.map(o=>o.html||TBO+o.tr+'</table>');});}
 function head(it,grp){if(it.ck)return `<div style="display:flex;align-items:flex-end;gap:16px;height:${HD-10}px;font:15px Arial,Helvetica,sans-serif;color:#000;margin-bottom:10px;padding-bottom:4px"><span>Name: <span style="display:inline-block;width:180px;border-bottom:1px solid #000"></span></span><b style="font:700 ${(it.sat||('Check-up: '+(CKN[it.sn]||''))).length>36?17:22}px Georgia,'Times New Roman',serif;flex:1;text-align:center;line-height:1.1">${it.sat||('Check-up: '+(CKN[it.sn]||''))}</b>${it.gr==='A'?'':`<span style="border:1.5px solid #000;border-radius:4px;padding:0 8px;font-weight:700">Gruppe ${grp}</span>`}${S?`<b style="color:${RED}">LÖSUNG</b>`:''}</div>`;return `<div style="display:flex;align-items:flex-end;gap:16px;height:${HD-10}px;border-bottom:1.5px solid #000;font:15px Arial,Helvetica,sans-serif;color:#000;margin-bottom:10px;padding-bottom:4px"><b style="font-size:17px">${it.kl||'Mathematik'}</b><span>${it.sat||SAN[it.sn]||''}</span>${it.gr==='A'&&!it._gb?'':`<span style="border:1.5px solid #000;border-radius:4px;padding:0 8px;font-weight:700">Gruppe ${grp}</span>`}${S?`<b style="color:${RED}">LÖSUNG</b>`:''}<span style="margin-left:auto">Name: <span style="display:inline-block;width:200px;border-bottom:1px solid #000"></span></span></div>`;}
 function saBlk(it){if(!it.d)it.d=[1];S=!!it.show;RP=it.rp||'k';if(!it.seed)it.seed=1+Math.floor(Math.random()*1e6);
