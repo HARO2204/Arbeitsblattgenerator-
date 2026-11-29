@@ -18052,15 +18052,173 @@ L.kt={ti:'Kreisteile',lz:'Ich kenne alle Kreisteile und kann sie mit Hilfe von Z
  const C=`${nm[0]} zeichnet zwei Kreise (d<sub>a</sub> = ${da} mm, d<sub>i</sub> = ${di} mm) mit demselben Mittelpunkt. ${cap(nm[1])} berechnet die Breite des Kreisrings mit ${da-di} mm. ${st('Erkläre, was '+nm[1]+' falsch gemacht hat.')}`+lines(3,`${nm[0]} hat die Durchmesser subtrahiert. Die Breite ist der Unterschied der Radien: b = ${da/2} − ${di/2} = ${(da-di)/2} mm (oder (${da} − ${di}) : 2).`);
  if(V(r,2,2)===1){const ra=r.i(30,48),b=r.i(8,ra-12);return[A,B,`Ein Kreisring hat den äußeren Radius r<sub>a</sub> = ${ra} mm und die Breite b = ${b} mm. ${st('Wie groß sind der innere Radius r'+'<sub>i</sub> und der innere Durchmesser d'+'<sub>i</sub>?')}`+work(80,`r<sub>i</sub> = ${ra} − ${b} = ${ra-b} mm; d<sub>i</sub> = 2 · ${ra-b} = ${2*(ra-b)} mm`)];}
  return[A,B,C];}};
-const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt']};
-const SAN={'1':'1. Schularbeit','2':'2. Schularbeit'};
+/* --- 3. SA --- */
+const Dz=(x,d)=>{const s=(Math.round(x*10**d)/10**d).toFixed(d).split('.');return F(s[0])+(d?','+s[1]:'');};
+const Dt=x=>{let d=0;while(d<4&&Math.abs(Math.round(x*10**d)-x*10**d)>1e-9)d++;return Dz(x,d);};
+const DU=['t','h','z','E','Z','H','T'];
+const swS=(n,dec)=>{const s=String(Math.round(n*10**dec)).padStart(dec+1,'0'),L0=s.length,o=[];for(let i=0;i<L0;i++){const d=+s[i],p=L0-1-i-dec;if(d)o.push(d+DU[p+3]);}return o.join(' ');};
+L.dz={ti:'Dezimalzahlen – Stellenwert',lz:'Ich kann Dezimalzahlen in verschiedenen Schreibweisen stellenwertrichtig darstellen.',g(r){
+ const mk=(ip,dec)=>{let v;do{v=r.i(10**(ip-1),10**ip-1)*10**dec+r.i(1,10**dec-1);const s=String(v).split('');if(r.f()<.6)s[r.i(1,s.length-2)]='0';v=+s.join('');}while(v%10===0);return v/10**dec;};
+ const a1=mk(2,1),a2=mk(3,2),a3=mk(3,2),a4=mk(1,3);
+ const A=`Übertrage in die ${st('Stellenwertschreibweise')} bzw. schreibe als ${st('Dezimalzahl')}:<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin:8px 0 0 14px;line-height:2"><span>${Dt(a1)} = ${bl(150,swS(a1,1))}</span><span>${swS(a2,2)} = ${bl(120,Dt(a2))}</span><span>${Dt(a3)} = ${bl(150,swS(a3,2))}</span><span>${swS(a4,3)} = ${bl(120,Dt(a4))}</span></div>`;
+ const n1=r.p([10,100,1000]);let z1;do{z1=r.i(1,n1-1);}while(z1%10===0&&n1>10);const b2=r.i(1,9)+(r.i(1,9)*10+r.i(1,9))/100;const d2=Math.round(b2*100);
+ const B=`Schreibe als ${st('Dezimalzahl')} bzw. als ${st('Dezimalbruch')}:<div style="display:flex;gap:50px;margin:8px 0 0 14px;align-items:center;font-size:17px"><span>${fr(z1,n1)} = ${bl(90,Dt(z1/n1))}</span><span>${Dz(b2,2)} = ${S?fr(d2,100,1):bl(70)}</span></div>`;
+ const v=V(r,3,2);let C;
+ if(v===0){const P=[];const ok=()=>{const ip=r.i(1,9),z=r.i(0,9),h=r.i(1,9);const x=ip+z/10+h/100;return[`${ip}E ${z?z+'z ':''}${h}h = ${Dz(x,2)}`,1];};
+  const bad1=()=>{const T=r.i(2,9),H=r.i(1,9),h=r.i(1,9);return[`${T}T ${H}H ${h}h = ${F(T*1000+H*100)},${h}`,0];},bad2=()=>{const Z=r.i(2,9),z=r.i(1,9);return[`${Z}Z ${z}z = ${Z*10}0,${z}`,0];};
+  const good2=()=>{const n=r.p([10,100,1000]),k=r.i(1,9)+(n>10?r.i(1,9)*10:0);return[`${fr(k%n,n)} = ${Dt((k%n)/n)}`,1];},good3=()=>{const T=r.i(2,9),Zz=r.i(1,9),z=r.i(1,9);return[`${T}T ${Zz}Z ${z}z = ${F(T*1000+Zz*10)},${z}`,1];};
+  const L6=r.sh([ok(),good2(),good3(),ok(),bad1(),bad2()]);
+  C=`Finde die ${st('zwei falsch')} geschriebenen Dezimalzahlen und kreuze sie an.<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 20px;margin:8px 0 0 10px;align-items:center">${L6.map(([t,k])=>`<span><span style="font-size:18px">${bx(!k)}</span> ${t}</span>`).join('')}</div>`;}
+ else if(v===1){const a=r.i(1,9),b=r.i(11,89),c=r.i(2,9);if(b%10===0)return this.g(r);const nm=r.p(['Lisa','Elias','Hanna','Noah']);
+  C=`${nm} sagt: „${a},${b} ist größer als ${a},${c}, weil ${b} größer als ${c} ist.“ ${st('Hat '+(/a$/.test(nm)?'sie':'er')+' recht? Begründe deine Antwort.')}`+lines(3,`Nein. ${a},${c} = ${a},${c}0 und ${a},${c}0 > ${a},${b}: Man vergleicht zuerst die Zehntel (${c} > ${Math.floor(b/10)}).`);}
+ else{const x=r.i(1,9)+r.i(90,99)/100,dx=r.i(2,9);
+  C=`Schreibe die Zahl an, die um ${st(dx+' Hundertstel größer')} ist als ${Dz(x,2)}. Erkläre, worauf du achten musst.`+`<div style="margin-top:8px">Die Zahl ist: ${bl(120,Dz(x+dx/100,2))}</div>`+lines(2,`${Dz(x,2)} + 0,0${dx} = ${Dz(x+dx/100,2)} – beim Überschreiten der Zehntel bzw. Einer wird entbündelt (Übertrag).`);}
+ return[A,B,C];}};
+L.dzr={ti:'Dezimalzahlen – Runden, Zahlenstrahl, Ordnen',lz:'Ich kann Dezimalzahlen am Zahlenstrahl darstellen und weiß, wie sie richtig gerundet und geordnet werden.',g(r){
+ const x1=r.i(1,9)+r.i(11,99)/100,x2=r.i(101,999)/1000,x3=r.i(100,499)+r.i(11,99)/100;
+ const it=[[Dz(x1,2),'z',Dz(x1,1)],[Dz(x2,3),'h',Dz(x2,2)],[Dz(x3,2),'E',Dz(x3,0)]];
+ const A=`${st('Runde auf den angegebenen Stellenwert.')}`+row3(it.map(([a,p,b])=>`${a} (${p}) ≈ ${bl(90,b)}`),36);
+ const T0=r.i(3,25);let tk;do{tk=r.sh([...Array(39).keys()].map(i=>i+1).filter(i=>i%10)).slice(0,5).sort((a,b)=>a-b);}while(tk.some((t,i)=>i&&t-tk[i-1]<4));
+ const val=t=>(T0*10+t)/100,lab=[0,10,20,30,40].map(i=>[i,Dz((T0*10+i)/100,1)]),vs=r.sh(tk.map(val));
+ const B=`(1) ${st('Markiere die Dezimalzahlen auf dem Zahlenstrahl und schreibe die entsprechende Zahl dazu.')}<div style="margin:4px 0 0 10px">${vs.map(x=>Dz(x,2)).join('&nbsp;&nbsp;&nbsp; ')}</div>${strahl({n:40,sp:14,big:[0,10,20,30,40],lab,mk:tk.map(t=>[t,Dz(val(t),2)]),h:66,y:30})}
+ <div style="margin-top:6px">(2) Ordne die Zahlen. Bilde eine ${st('fallende Ungleichungskette')}. Verwende das richtige Zeichen!</div><div style="margin-top:8px">${bl(560,tk.slice().reverse().map(t=>Dz(val(t),2)).join(' > '))}</div>`;
+ let C;
+ if(V(r,2,2)===0){const p=r.i(2,9)+r.i(1,9)/10,q=r.i(2,9)+r.i(1,9)/10,u=r.i(12,29)+r.i(1,99)/100,w=r.i(5,u-2)+r.i(1,99)/100,R0=x=>Math.round(x);
+  C=`${st('Runde die Zahlen zuerst auf Ganze.')} Dann rechne einen ${st('Überschlag')} mit den gerundeten Zahlen!<div style="display:flex;gap:60px;margin:8px 0 0 14px"><span>${Dz(p,1)} + ${Dz(q,1)} = ?</span><span>${Dz(u,2)} – ${Dz(w,2)} = ?</span></div>`+work(90,`${R0(p)} + ${R0(q)} = ${R0(p)+R0(q)} &nbsp;|&nbsp; ${R0(u)} − ${R0(w)} = ${R0(u)-R0(w)}`);}
+ else{const N=r.i(11,89)/10;if(Math.round(N*10)%10===0)return this.g(r);C=`Eine Dezimalzahl mit ${st('zwei')} Nachkommastellen wurde auf Zehntel gerundet. Das Ergebnis ist ${Dz(N,1)}. ${st('Gib die kleinste und die größte mögliche Zahl an.')}<div style="margin-top:8px">kleinste Zahl: ${bl(110,Dz(N-.05,2))} &nbsp;&nbsp; größte Zahl: ${bl(110,Dz(N+.04,2))}</div>`;}
+ return[A,B,C];}};
+L.dza={ti:'Dezimalzahlen addieren und subtrahieren',lz:'Ich kann Dezimalzahlen addieren und subtrahieren und Sachaufgaben dazu richtig lösen.',g(r){
+ const a=r.i(1101,9899)/100,b=r.i(101,999)/10,c=r.i(101,9899)/100,d=r.i(3001,9899)/10,e=r.i(1001,2999)/10;
+ const A=`${st('Schreibe stellenwertrichtig untereinander und berechne!')}<div style="display:flex;gap:60px;margin:8px 0 0 14px;flex-wrap:wrap"><span>${Dt(a)} + ${Dt(b)} + ${Dt(c)} =</span><span>${Dt(d)} − ${Dt(e)} =</span></div>`+work(140,`${Dt(a)} + ${Dt(b)} + ${Dt(c)} = ${Dz(a+b+c,2)} &nbsp;|&nbsp; ${Dt(d)} − ${Dt(e)} = ${Dz(d-e,1)}`);
+ const K=r.p([['Magdalena möchte ein Paar Eislaufschuhe um {p} € kaufen. Sie hat bereits {s} € gespart und von den Großeltern {g} € für den Kauf geschenkt bekommen.','Wie viel Geld hat sie nach dem Kauf noch zur Verfügung?'],['Jonas möchte einen Rucksack um {p} € kaufen. In seiner Spardose sind {s} €, von seiner Tante bekommt er {g} € dazu.','Wie viel Geld bleibt ihm nach dem Kauf?'],['Lena kauft ein Buch um {p} €. Sie hat {s} € Taschengeld und bekommt von ihrer Oma noch {g} €.','Wie viel Geld hat sie danach noch?']]);
+ let p,s,g;do{p=r.i(1990,8990)/100;s=r.i(2000,7000)/100;g=r.i(10,40);}while(s+g<p+2);
+ const B=`${K[0].replace('{p}',Dz(p,2)).replace('{s}',Dz(s,2)).replace('{g}',g)}<div style="margin-top:4px">${st(K[1])}</div>`+work(110,`${Dz(s,2)} + ${g} − ${Dz(p,2)} = ${Dz(s+g-p,2)} €`);
+ let C;
+ if(V(r,2,2)===0){const x=r.i(1001,2999)/100,y=r.i(11,99)/100,z=r.i(11,29),nm=r.p([['Paul','ihm'],['Emma','ihr'],['Felix','ihm']]);
+  const wr=x+y+z/100;const pd=t=>t.padStart(6,' ').split('').join(' ');
+  C=`${nm[0]} muss folgende Summe berechnen: ${Dz(x,2)} + ${Dz(y,2)} + ${z}. ${nm[0].endsWith('a')?'Sie':'Er'} rechnet so:${colc([pd(Dz(x,2)),pd(Dz(y,2)),pd('   '+z),pd(Dz(wr,2))],[3])}${st('Erkläre '+nm[1]+', was falsch ist, und rechne richtig.')}`+lines(2,`${z} ist eine ganze Zahl (${z},00) – sie gehört unter die Einer, nicht unter die Hundertstel. Richtig: ${Dz(x+y+z,2)}`);}
+ else{const a2=r.i(3,12),b2=r.i(101,299)/100,nm=r.p(['Tom','Mira','Ben','Sophie']);
+  C=`${nm} rechnet: ${a2} − ${Dz(b2,2)} = ${Dz(a2-Math.floor(b2)+ (b2-Math.floor(b2)),2)}. ${st('Was hat '+(/a$|ie$/.test(nm)?'sie':'er')+' falsch gemacht? Rechne richtig.')}`+lines(2,`Die Nachkommastellen wurden einfach übernommen statt subtrahiert (${a2} = ${a2},00). Richtig: ${a2} − ${Dz(b2,2)} = ${Dz(a2-b2,2)}`);}
+ return[A,B,C];}};
+function angSvg(deg,lab,base){const W=250,H=170;
+ const b=base*Math.PI/180,e=(base+deg)*Math.PI/180;const cx=deg>120?125:70,cy=deg>180?85:125,L1=105;
+ const p1=[cx+L1*Math.cos(b),cy-L1*Math.sin(b)],p2=[cx+L1*Math.cos(e),cy-L1*Math.sin(e)],ra=22,la=(b+e)/2;
+ const arc=`M${cx+ra*Math.cos(b)} ${cy-ra*Math.sin(b)}A${ra} ${ra} 0 ${deg>180?1:0} 0 ${cx+ra*Math.cos(e)} ${cy-ra*Math.sin(e)}`;
+ return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;overflow:visible"><line x1="${cx}" y1="${cy}" x2="${p1[0]}" y2="${p1[1]}" stroke="#000" stroke-width="1.6"/><line x1="${cx}" y1="${cy}" x2="${p2[0]}" y2="${p2[1]}" stroke="#000" stroke-width="1.6"/><path d="${arc}" fill="none" stroke="#000" stroke-width="1.2"/><text x="${cx+38*Math.cos(la)}" y="${cy-38*Math.sin(la)+5}" font-size="16" font-family="Arial" text-anchor="middle" font-style="italic">${lab}</text></svg>`;}
+const wArt=d=>d<90?'spitzer':d===90?'rechter':d<180?'stumpfer':d===180?'gestreckter':'erhabener';
+L.wi={ti:'Winkel',lz:'Ich kann Winkel messen, die Größe angeben sowie die Winkelart bestimmen und verschiedene Arten von Winkeln konstruieren.',g(r){
+ const d1=r.i(22,84),d2=r.i(96,168),ang=r.sh([[d1,'α'],[d2,'β']]);
+ const A=`${st('Miss folgende Winkel, beschrifte sie und gib die Winkelart an!')}<div style="display:flex;gap:40px;flex-wrap:wrap;margin:6px 0 0 10px">${ang.map(([d,l])=>`<div>${angSvg(d,l,d>90?r.i(-10,10):r.i(-15,40))}<div style="line-height:2.2">${l} = ${bl(80,d+'°')}<br>${bl(110,wArt(d))} Winkel</div></div>`).join('')}</div>`;
+ const e1=r.i(3,17)*5,e2=r.i(19,34)*5;
+ const B=`${st('Zeichne folgende Winkel und beschrifte sie vollständig:')}<div style="margin:6px 0 0 14px">(1) α = ${e1}° &nbsp;&nbsp;&nbsp; (2) β = ${e2}°</div>`+blank(150)+(S?'':'');
+ let C;const v=V(r,3,2);
+ if(v===0){const h=r.i(1,5);C=`Wie groß ist der ${st('kleinere Winkel')}, den die Zeiger einer Uhr um ${st(h+' Uhr')} bilden? ${st('Berechne!')} Welche Winkelart ist das?`+work(90,`Zwischen zwei Ziffern liegen 360° : 12 = 30°; ${h} · 30° = ${h*30}° – ${wArt(h*30)} Winkel`);}
+ else if(v===1){const a=r.i(25,155);C=`Zwei Winkel ergeben zusammen einen ${st('gestreckten Winkel')}. Ein Winkel ist α = ${a}°. ${st('Wie groß ist der andere Winkel β?')} Welche Winkelarten haben α und β?`+work(80,`β = 180° − ${a}° = ${180-a}° – α ist ein ${wArt(a)}, β ein ${wArt(180-a)} Winkel`);}
+ else{const P=[['Ein stumpfer Winkel ist größer als ein rechter Winkel.',1],['Ein spitzer Winkel kann 95° groß sein.',0],['Ein gestreckter Winkel ist doppelt so groß wie ein rechter Winkel.',1],['Ein erhabener Winkel ist größer als 180°.',1],['Zwei spitze Winkel ergeben zusammen immer einen stumpfen Winkel.',0],['Ein Vollwinkel hat 360°.',1],['Ein rechter Winkel hat 100°.',0]];
+  C=`${st('Kreuze an, ob die Aussagen richtig oder falsch sind:')}`+rfTab(pickTF(r,P,5).map(([t,k])=>[t,k?0:1]));}
+ return[A,B,C];}};
+L.dzm={ti:'Dezimalzahlen multiplizieren',lz:'Ich kann Dezimalzahlen multiplizieren und Sachaufgaben dazu richtig lösen.',g(r){
+ const k1=r.i(1001,9999)/1000,k2=r.i(11,99)/100,k3=r.i(101,999)/100,f=r.sh([10,100,1000]);
+ const it=[[k1,f[0]],[k2,f[1]],[k3,f[2]]];
+ const a=r.i(101,999)/100,b=r.i(11,99)/10;
+ const L1=`Löse die Aufgaben durch richtiges ${st('Verschieben des Kommas')}.<div style="margin:8px 0 0 10px;line-height:2.4">${it.map(([x,m])=>`${Dt(x)} · ${F(m)} = ${bl(90,Dt(x*m))}`).join('<br>')}</div>`;
+ const R1=`${st('Berechne!')}<div style="margin:8px 0 0 14px;font:20px 'Courier New',monospace;letter-spacing:.15em">${Dz(a,2)} · ${Dz(b,1)}</div>`+work(120,`${Dz(a,2)} · ${Dz(b,1)} = ${Dz(a*b,3)}`);
+ const K=r.p([['Für eine Flasche Bio-Apfelsaft bezahlst du beim Bio-Bauern {p} €. Pro Flasche musst du auch {f} c Pfand bezahlen.','Wie viel bezahlst du für {n} Flaschen inklusive Pfand?'],['Ein Joghurt kostet {p} €. Für das Glas zahlst du {f} c Pfand.','Wie viel kosten {n} Joghurts inklusive Pfand?']]);
+ const p=r.i(89,249)/100,pf=r.p([9,20,25,30]),n=r.i(3,8);
+ const Bv=`${K[0].replace('{p}',Dz(p,2)).replace('{f}',pf)}<div style="margin-top:4px">${st(K[1].replace('{n}',n))}</div>`+work(100,`(${Dz(p,2)} + ${Dz(pf/100,2)}) · ${n} = ${Dz(p+pf/100,2)} · ${n} = ${Dz((p+pf/100)*n,2)} €`);
+ let C;
+ if(V(r,2,2)===0){const x=r.i(101,999)/100,y=r.i(2,9)/10,pr=Math.round(x*100)*Math.round(y*10),ds=String(pr).padStart(4,'0');
+  C=`${st('Setze das Komma richtig')} und ${st('erkläre')}, warum du es so gesetzt hast:<div style="margin:8px 0 0 20px;font-size:18px">${Dz(x,2)} · ${Dz(y,1)} = <span style="letter-spacing:.5em;font-family:'Courier New',monospace">${ds}</span>${S?' → '+red(Dz(pr/1000,3)):''}</div>`+lines(2,`Die Faktoren haben zusammen 2 + 1 = 3 Nachkommastellen, also hat auch das Ergebnis 3 Nachkommastellen. Überschlag: ${Math.round(x)} · ${Dz(y,1)} ≈ ${Dz(Math.round(x)*y,1)}`);}
+ else{const x=r.i(21,99)/10,y=r.i(2,8)/10;C=`${st('Ohne zu rechnen:')} Ist das Ergebnis von ${Dz(x,1)} · ${Dz(y,1)} ${st('größer oder kleiner')} als ${Dz(x,1)}? Begründe deine Antwort.`+lines(3,`Kleiner: Man multipliziert mit einer Zahl kleiner als 1 (${Dz(y,1)} < 1), also nimmt man nur einen Teil von ${Dz(x,1)}. (${Dz(x*y,2)})`);}
+ return[{two:[L1,R1],one:1},Bv,C];}};
+L.bke={ti:'Brüche kürzen und erweitern',lz:'Ich kann Brüche kürzen und erweitern.',g(r){
+ const mkF=()=>{let z,n;do{n=r.i(3,12);z=r.i(1,n-1);}while(gcd(z,n)>1);return[z,n];};
+ const gap=(a,b,ask)=>`${fr(ask===0?(S?red(a):'&nbsp;&nbsp;&nbsp;'):a,ask===1?(S?red(b):'&nbsp;&nbsp;&nbsp;'):b)}`;
+ const ku=[0,1].map(i=>{const [z,n]=mkF(),k=r.i(2,9);return `${fr(z*k,n*k)} = ${gap(z,n,i)}`;}),er=[0,1].map(i=>{const [z,n]=mkF(),k=r.i(2,6);return `${fr(z,n)} = ${gap(z*k,n*k,1-i)}`;});
+ const A=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 20px"><div>Ergänze den fehlenden Nenner bzw. Zähler. ${st('Kürze!')}<div style="display:flex;gap:26px;margin:8px 0 0 6px;font-size:18px">${ku.map(x=>`<span style="white-space:nowrap">${x}</span>`).join('')}</div></div><div>Ergänze den fehlenden Nenner bzw. Zähler. ${st('Erweitere!')}<div style="display:flex;gap:26px;margin:8px 0 0 6px;font-size:18px">${er.map(x=>`<span style="white-space:nowrap">${x}</span>`).join('')}</div></div></div>`;
+ const v1=mkF(),k1=r.i(4,12),v2=mkF(),k2=r.i(3,9);
+ const B=`${st('Vereinfache die Brüche so weit wie möglich.')}<div style="display:flex;gap:60px;margin:8px 0 0 14px;font-size:18px"><span>${fr(v1[0]*k1,v1[1]*k1)} = ${S?fr(v1[0],v1[1],1):bl(50)}</span><span>${fr(v2[0]*k2,v2[1]*k2)} = ${S?fr(v2[0],v2[1],1):bl(50)}</span></div>`+work(60,'');
+ let C;
+ if(V(r,2,2)===0){const P=[0,1,2,3].map(()=>{const [z,n]=mkF(),k=r.i(2,9);return[z*k,n*k,z,n];});const w=r.i(0,3),E=P[w],tp=r.i(0,1);
+  if(tp===0){P[w]=[E[0],E[1],E[3],E[2]];}else{P[w]=[E[0],E[1],E[2]+1,E[3]];}
+  C=`Hier wurden vier Brüche gekürzt. Bei einer Aufgabe ist ein Fehler passiert. ${st('Streiche den falsch gekürzten Bruch durch und erkläre, was falsch gemacht wurde.')}<div style="display:flex;gap:46px;margin:10px 0 0 14px;font-size:18px">${P.map((p,i)=>`<span style="${S&&i===w?'outline:2px solid '+RED+';outline-offset:3px':''}">${fr(p[0],p[1])} = ${fr(p[2],p[3])}</span>`).join('')}</div>`+lines(2,tp===0?`${fr(E[0],E[1])} = ${fr(E[2],E[3])}: Zähler und Nenner wurden vertauscht.`:`${fr(E[0],E[1])} = ${fr(E[2],E[3])}: Zähler und Nenner müssen durch dieselbe Zahl dividiert werden.`);}
+ else{const [z,n]=r.p([[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,2],[3,20],[7,25],[9,50],[7,20],[3,25]]);const k=100/n;
+  C=`${st('Erweitere')} ${fr(z,n)} so, dass der Nenner ${st('100')} ist. Schreibe den Bruch dann als ${st('Dezimalzahl')} an. Erkläre, wie du vorgehst.<div style="margin:8px 0 0 14px;font-size:18px">${fr(z,n)} = ${S?fr(z*k,100,1):bl(50)} = ${bl(80,Dz(z/n,2))}</div>`+lines(2,`Zähler und Nenner mit ${k} multiplizieren: ${z*k}/100 = ${Dz(z/n,2)}`);}
+ return[A,B,C];}};
+/* --- 4. SA --- */
+L.lm={ti:'Längenmaße, Maßstab',lz:'Ich kann Längenmaße umwandeln. Ich kann Maßstäbe anwenden.',g(r){
+ const C1=[()=>{const x=r.i(11,99)/10;return[`${Dz(x,1)} m`,'cm',Dt(x*100)];},()=>{const x=r.i(101,999)/100;return[`${Dz(x,2)} km`,'m',F(Math.round(x*1000))];},()=>{const x=r.i(11,99);return[`${x} mm`,'cm',Dt(x/10)];},()=>{const x=r.i(101,999)/10;return[`${Dz(x,1)} dm`,'m',Dt(x/10)];},()=>{const x=r.i(21,99)*10;return[`${x} cm`,'m',Dt(x/100)];},()=>{const x=r.i(1201,8999);return[`${F(x)} m`,'km',Dt(x/1000)];}];
+ const A=`${st('Wandle in die angegebene Einheit um:')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin:8px 0 0 14px">${r.sh(C1).slice(0,4).map(f=>{const [a,u,b]=f();return `<span>${a} = ${bl(90,b)} ${u}</span>`;}).join('')}</div>`;
+ const m1=r.p([50,100,200,500]),pl=r.i(21,89)/10,m2=r.p([100,1000,500]),wr=m2===100?r.i(3,9):r.i(10,40);
+ const B=`${st('Maßstab')}<div style="margin:6px 0 0 10px;line-height:1.9">(1) Berechne die ${st('Länge in Wirklichkeit')}: Maßstab 1 : ${F(m1)}, Plan: ${Dz(pl,1)} cm<br>(2) Berechne die ${st('Länge am Plan')}: Maßstab 1 : ${F(m2)}, Wirklichkeit: ${wr} m</div>`+work(100,`(1) ${Dz(pl,1)} cm · ${F(m1)} = ${Dt(pl*m1)} cm = ${Dt(pl*m1/100)} m &nbsp;|&nbsp; (2) ${wr} m = ${F(wr*100)} cm; ${F(wr*100)} : ${F(m2)} = ${Dt(wr*100/m2)} cm`);
+ let C;
+ if(V(r,2,2)===0){const a=r.p([100,200,500]),x=r.i(2,9);const P=[[`Der Maßstab 1 : ${F(1000)} eignet sich gut für eine Weltkarte.`,0],[`Eine Länge von ${x} m in Wirklichkeit beträgt im Maßstab 1 : 100 auf einem Plan ${x} cm.`,1],[`Bei einem Maßstab 1 : 500 wird eine Länge stärker verkleinert als bei einem Maßstab 1 : ${F(1000)}.`,0],[`Im Maßstab 1 : ${a} ist 1 cm am Plan in Wirklichkeit ${a} cm lang.`,1],['Bei einem Maßstab 2 : 1 wird vergrößert.',1],[`Im Maßstab 1 : 50 ist ein 2 m langer Tisch am Plan 2 cm lang.`,0]];
+  C=`${st('Wahr oder falsch? Kreuze richtig an.')}`+rfTab(pickTF(r,P,4).map(([t,k])=>[t,k?0:1]),['wahr','falsch']);}
+ else{const pc=r.i(2,8),mass=r.p([25000,50000,100000,200000]),km=pc*mass/100000;
+  C=`Auf einer Landkarte sind zwei Orte ${pc} cm voneinander entfernt. In Wirklichkeit sind sie ${Dt(km)} km voneinander entfernt. ${st('Welchen Maßstab hat die Karte?')} Schreibe deine Rechnung auf.`+work(80,`${Dt(km)} km = ${F(km*100000)} cm; ${F(km*100000)} : ${pc} = ${F(mass)} → Maßstab 1 : ${F(mass)}`);}
+ return[A,B,C];}};
+L.rqk={ti:'Rechteck und Quadrat – Konstruktion',lz:'Ich kenne die Eigenschaften von Rechteck und Quadrat und kann sie genau konstruieren.',g(r){
+ const a=r.i(50,85)/10,b=r.i(25,Math.round(a*10)-10)/10;
+ const A=`${st('Zeichne das Rechteck')} und beschrifte es: a = ${Dz(a,1)} cm, b = ${Dz(b,1)} cm<div style="margin-top:4px;font-size:13px">Tipp: Zeichne auf einem karierten Blatt!</div>`+(`<div style="${S?'':'visibility:hidden;'}color:${RED};font-weight:700">Eckpunkte A, B, C, D gegen den Uhrzeigersinn, Seiten a, b, c, d beschriften; rechte Winkel mit dem Geodreieck.</div>`);
+ const q=r.i(35,70)/10,u=r.p(['dm','mm','cm']),qs=u==='dm'?Dz(q/10,2)+' dm':u==='mm'?Dz(q*10,0)+' mm':Dz(q,1)+' cm',dg=Math.round(q*Math.SQRT2*10);
+ const B=`(1) ${st('Zeichne das Quadrat')} und beschrifte es: a = ${qs}<br>(2) Zeichne die ${st('Diagonalen')} ein und miss ihre Länge! d = ${bl(80,'≈ '+dg+' mm')}<div style="margin-top:4px;font-size:13px">Tipp: Zeichne auf einem karierten Blatt!</div>`;
+ let C;
+ if(V(r,2,2)===0){const P=[['Die Diagonalen sind gleich lang.',2],['Alle Seiten sind gleich lang.',1],['Die Diagonalen halbieren einander.',2],['Die Diagonalen stehen nicht normal aufeinander.',0],['Gegenüberliegende Seiten sind parallel.',2],['Die Diagonalen stehen normal aufeinander.',1],['Alle Winkel sind rechte Winkel.',2],['Benachbarte Seiten sind verschieden lang.',0]];
+  C=`Gelten die Aussagen für ein ${st('Rechteck')}, ein ${st('Quadrat')} oder für ${st('beide Figuren')}? Kreuze an.`+rfTab(r.sh(P).slice(0,5),['Rechteck','Quadrat','beide Figuren']);}
+ else{const nm=r.p(['Lukas','Mia','Elias','Laura']);C=`${nm} sagt: „Jedes Quadrat ist auch ein Rechteck, aber nicht jedes Rechteck ist ein Quadrat.“ ${st('Stimmt das? Begründe mit den Eigenschaften der Figuren.')}`+lines(3,'Ja. Ein Quadrat hat alle Eigenschaften eines Rechtecks (4 rechte Winkel, gegenüberliegende Seiten gleich lang und parallel). Beim Rechteck müssen aber nicht alle vier Seiten gleich lang sein.');}
+ return[A,B,C];}};
+L.ru={ti:'Rechteck und Quadrat – Umfang',lz:'Ich kann Umfänge von Rechtecken und Quadraten berechnen.',g(r){
+ const a=r.i(31,89)/10;let b;do{b=r.i(15,Math.round(a*10)-5)/10;}while(Math.round(b*10)%10===0);
+ const A=`${st('Berechne den Umfang des Rechtecks:')}<div style="margin:6px 0 0 14px;line-height:1.8">a = ${Dz(a,1)} cm<br>b = ${Dz(b,1)} cm</div>`+work(80,`u = 2 · ${Dz(a,1)} + 2 · ${Dz(b,1)} = ${Dz(2*a+2*b,1)} cm`);
+ const s=r.i(28,55)/10,t=r.p([80,90,100,120]);
+ const B=`Ein quadratisches Zimmer hat eine Seitenlänge von ${Dz(s,1)} m. ${st('Berechne, wie viele Meter Fußbodenleiste verlegt werden müssen,')} wenn für die Tür ${t} cm abgezogen werden.`+work(100,`u = 4 · ${Dz(s,1)} = ${Dz(4*s,1)} m; ${Dz(4*s,1)} − ${Dz(t/100,1)} = ${Dz(4*s-t/100,1)} m`);
+ let C;
+ if(V(r,2,2)===0){const L0=r.i(6,14),W0=r.i(3,L0-1),U0=2*(L0+W0),nm=r.p(['Andre','Sara','Tobias','Nina']);
+  C=`${nm} möchte mit einem ${U0} m langen Seil ein rechteckiges Spielfeld begrenzen. Das Spielfeld soll ${L0} m lang sein. ${st('Wie breit ist dann das Spielfeld?')} Schreibe die dazugehörige Rechnung auf.`+work(90,`(${U0} − 2 · ${L0}) : 2 = ${U0-2*L0} : 2 = ${W0} m`);}
+ else{let a2,b2;do{a2=r.i(4,15);b2=r.i(2,a2-1);}while((a2+b2)%2);C=`Ein Rechteck mit a = ${a2} cm und b = ${b2} cm hat denselben Umfang wie ein Quadrat. ${st('Wie lang ist eine Seite des Quadrats?')} Schreibe die Rechnung auf.`+work(90,`u = 2 · ${a2} + 2 · ${b2} = ${2*(a2+b2)} cm; ${2*(a2+b2)} : 4 = ${(a2+b2)/2} cm`);}
+ return[A,B,C];}};
+L.rf={ti:'Rechteck und Quadrat – Fläche',lz:'Ich kann Flächeninhalte von Rechtecken und Quadraten berechnen.',g(r){
+ const a=r.i(4,15),u=r.p(['m','cm','dm']);
+ const A=`${st('Berechne den Flächeninhalt')} des Quadrats mit einer Seitenlänge a = ${a} ${u}.`+work(70,`A = ${a} · ${a} = ${a*a} ${u}²`);
+ const l=r.i(4,8),b=r.i(3,l-1),pr=r.p([25,30,40,45,50]),nm=r.p(['Lenas','Pauls','Annas','Davids']);
+ const B=`${nm} Zimmer bekommt einen neuen Fußboden. Der Raum ist ${l} m lang und ${b} m breit.<div style="margin:4px 0 0 10px">(1) ${st('Wie viel m² Boden werden benötigt?')}<br>(2) Ein Quadratmeter Fußboden kostet ${pr} €. ${st('Wie viel kostet der Boden?')}</div>`+work(100,`(1) A = ${l} · ${b} = ${l*b} m² &nbsp;|&nbsp; (2) ${l*b} · ${pr} = ${F(l*b*pr)} €`);
+ let C;
+ if(V(r,2,2)===0){const w=r.i(7,12),L0=r.i(w+2,22),A0=w*L0;C=`Ein Einfamilienhaus mit rechteckigem Grundriss hat eine verbaute Fläche von ${A0} m². Das Haus ist ${w} m breit. ${st('Wie lang ist es?')} Schreibe die dazugehörige Rechnung auf!`+work(80,`${A0} : ${w} = ${L0} m`);}
+ else{const s=r.i(2,6);C=`Die Seitenlänge eines Quadrats wird ${st('verdoppelt')}. Was passiert mit dem ${st('Flächeninhalt')}? Begründe mit einem Beispiel (z. B. a = ${s} cm).`+lines(3,`Er wird 4-mal so groß: ${s} · ${s} = ${s*s} cm², ${2*s} · ${2*s} = ${4*s*s} cm² (= 4 · ${s*s}).`);}
+ return[A,B,C];}};
+const tally=n=>{let o='';for(let i=0;i<Math.floor(n/5);i++)o+='<span style="text-decoration:line-through;letter-spacing:1px">||||</span> ';return o+'|'.repeat(n%5);};
+L.st1={ti:'Statistik 1',lz:'Ich kann Strichlisten erstellen und absolute Häufigkeiten angeben. Ich kann Diagramme interpretieren.',g(r){
+ const T=r.p([['Lieblingsfarbe',['rot','gelb','blau','grün'],'Farbe'],['Lieblingssportart',['Fußball','Schwimmen','Tennis','Reiten'],'Sportart'],['Lieblingsobstsorte',['Apfel','Banane','Erdbeere','Kiwi'],'Obst']]);const k=r.i(3,4),cats=T[1].slice(0,k);
+ let cnt;do{cnt=cats.map(()=>r.i(1,6));}while(new Set(cnt).size<k-1);const L0=r.sh(cats.flatMap((c,i)=>Array(cnt[i]).fill(c)));
+ const A=`Einige Schüler*innen der 1. Klassen wurden nach ihrer ${T[0]} gefragt. Dabei gaben sie folgende Antworten:<div style="margin:6px 0 0 10px;font-style:italic">${L0.join(', ')}</div><div style="margin-top:6px">${st('Trage die Werte in die Tabelle ein.')}</div><table style="border-collapse:collapse;margin:6px 0 0 6px;font-size:14.5px"><tr><td style="border:1.2px solid #000;padding:5px 8px;font-weight:700">${T[2]}</td>${cats.map(c=>`<td style="border:1.2px solid #000;padding:5px 8px;width:100px;font-weight:700;text-align:center">${c}</td>`).join('')}</tr><tr><td style="border:1.2px solid #000;padding:5px 8px">Strichliste</td>${cnt.map(n=>`<td style="border:1.2px solid #000;height:30px;text-align:center;color:${RED};font-weight:700">${S?tally(n):''}</td>`).join('')}</tr><tr><td style="border:1.2px solid #000;padding:5px 8px">Absolute Häufigkeit</td>${cnt.map(n=>`<td style="border:1.2px solid #000;height:30px;text-align:center;color:${RED};font-weight:700">${S?n:''}</td>`).join('')}</tr></table>`;
+ const an=r.sh(['Hund','Katze','Hase','Fisch','Vogel','Meerschweinchen']).slice(0,5);let c2;do{c2=an.map(()=>r.i(1,9));}while(new Set(c2).size<5);
+ const mx=Math.max(...c2),mn=Math.min(...c2),qi=r.i(0,4),q2=r.p(an.filter((_,i)=>i!==qi&&c2[i]!==mx&&c2[i]!==mn)),tot=c2.reduce((s,x)=>s+x,0);
+ const W=380,H=200,bw=50,x0=40,yb=170,sc=15;let sv=`<line x1="${x0}" y1="${yb}" x2="${W-5}" y2="${yb}" stroke="#000"/><line x1="${x0}" y1="${yb}" x2="${x0}" y2="${yb-sc*10}" stroke="#000"/>`;
+ for(let i=1;i<=10;i++)sv+=`<line x1="${x0}" y1="${yb-i*sc}" x2="${W-5}" y2="${yb-i*sc}" stroke="#ccc" stroke-width=".7"/><text x="${x0-6}" y="${yb-i*sc+4}" font-size="10" text-anchor="end" font-family="Arial">${i}</text>`;
+ an.forEach((a,i)=>{const x=x0+12+i*(bw+15);sv+=`<rect x="${x}" y="${yb-c2[i]*sc}" width="${bw}" height="${c2[i]*sc}" fill="#7fb3e0" stroke="#1d5f86"/><text x="${x+bw/2}" y="${yb+14}" font-size="${a.length>8?8.5:11}" text-anchor="middle" font-family="Arial">${a}</text>`;});
+ const B=`<div style="display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap"><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="-webkit-print-color-adjust:exact;print-color-adjust:exact">${sv}</svg><div style="flex:1;min-width:200px">${st('Lies die Daten aus der Umfrage ab und beantworte:')}</div></div><div style="line-height:2.3;margin-left:6px">1) Welches Haustier wird am seltensten gehalten? ${bl(150,an[c2.indexOf(mn)])}<br>2) Welches Haustier wird am häufigsten gehalten? ${bl(150,an[c2.indexOf(mx)])}<br>3) Welches Haustier halten genau ${c2[an.indexOf(q2)]} Kinder? ${bl(150,q2)}<br>4) Wie viele ${an[qi]==='Fisch'?'Fische':an[qi]==='Hase'?'Hasen':an[qi]==='Vogel'?'Vögel':an[qi]==='Hund'?'Hunde':an[qi]==='Katze'?'Katzen':'Meerschweinchen'} werden gehalten? ${bl(80,c2[qi])}<br>5) Wie viele Haustiere wurden insgesamt angegeben? ${bl(80,tot)}</div>`;
+ return[A,B];}};
+L.st2={ti:'Statistik 2',lz:'Ich kann verschiedene Kennzahlen einer Datenreihe bestimmen.',g(r){
+ let v;for(let t=0;t<500;t++){v=Array.from({length:5},()=>r.i(8,22));v[4]=v[r.i(0,3)];const s=v.reduce((a,b)=>a+b,0),c={};v.forEach(x=>c[x]=(c[x]||0)+1);const mx2=Math.max(...Object.values(c));if(s%5===0&&mx2===2&&Object.values(c).filter(x=>x===2).length===1)break;}
+ v=r.sh(v);const so=v.slice().sort((a,b)=>b-a),sum=v.reduce((a,b)=>a+b,0),cn={};v.forEach(x=>cn[x]=(cn[x]||0)+1);const mo=+Object.keys(cn).find(k=>cn[k]===2);
+ const ctx=r.p([['Im Sportverein trainieren die Kinder Schlagball. Dabei wurden von fünf Kindern folgende Weiten erreicht:','m'],['Fünf Kinder springen beim Weitsprung (in dm):','dm'],['Beim Zielwerfen erreichten fünf Kinder folgende Punkte:','Punkte']]);
+ const A=`${ctx[0]}<div style="margin:6px 0 0 14px;letter-spacing:.05em">${v.map(x=>x+' '+ctx[1]).join('&nbsp;&nbsp;&nbsp; ')}</div><div style="margin-top:6px">(1) ${st('Erstelle eine Rangliste:')} ${bl(320,so.join(' ≥ '))}</div><div style="margin-top:4px">(2) ${st('Gib folgende Werte an:')}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 30px;margin:6px 0 0 14px"><span>Maximum: ${bl(80,so[0])}</span><span>Minimum: ${bl(80,so[4])}</span><span>Spannweite: ${bl(80,so[0]-so[4])}</span><span>Modalwert: ${bl(80,mo)}</span><span>Mittelwert: ${bl(80,sum/5)}</span><span>Median: ${bl(80,so[2])}</span></div>`+work(70,`Mittelwert: ${sum} : 5 = ${sum/5}`);
+ let B;
+ if(V(r,2,1)===0){const n=r.i(3,4),m=r.i(10,14);let k;do{k=Array.from({length:n-1},()=>r.i(m-3,m+3));}while(m*n-k.reduce((a,b)=>a+b,0)<8||m*n-k.reduce((a,b)=>a+b,0)>16);const miss=m*n-k.reduce((a,b)=>a+b,0),nm=r.p(['Daniela','Fabian','Selina','Moritz']);
+  B=`Bei einer Umfrage fragte ${nm} ${n} Freund*innen nach ihrem Alter. Sie gaben folgende Antworten:<div style="margin:6px 0 0 14px">${k.map(x=>x+' Jahre').join('&nbsp;&nbsp;&nbsp; ')}&nbsp;&nbsp;&nbsp; ? Jahre</div>Leider ist der letzte Wert nicht mehr lesbar. ${nm} weiß aber noch, dass alle ${st('im Durchschnitt '+m+' Jahre')} alt sind. ${st('Wie alt ist die letzte Person?')}`+work(80,`${n} · ${m} = ${n*m}; ${n*m} − (${k.join(' + ')}) = ${n*m} − ${k.reduce((a,b)=>a+b,0)} = ${miss} Jahre`);}
+ else{const P=[['Der Mittelwert ist immer einer der Werte der Datenreihe.',0],['Die Spannweite ist der Unterschied zwischen Maximum und Minimum.',1],['Der Median steht in der geordneten Liste genau in der Mitte.',1],['Der Modalwert ist der Wert, der am häufigsten vorkommt.',1],['Der Mittelwert kann größer als das Maximum sein.',0],['Eine Datenreihe kann mehrere Modalwerte haben.',1],['Der Median ist immer gleich groß wie der Mittelwert.',0]];
+  B=`${st('Kreuze an, ob die Aussagen richtig oder falsch sind:')}`+rfTab(pickTF(r,P,5).map(([t,k])=>[t,k?0:1]));}
+ return[A,B];}};
+
+const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt'],'3':['dz','dzr','dza','wi','dzm','bke'],'4':['lm','rqk','ru','rf','st1','st2']};
+const SAN={'1':'1. Schularbeit','2':'2. Schularbeit','3':'3. Schularbeit','4':'4. Schularbeit'};
 /* ================= Aufbau ================= */
 const TBO='<table style="width:100%;border-collapse:collapse;border:1.5px solid #000;font:15px/1.45 Arial,Helvetica,sans-serif;color:#000;table-layout:fixed"><colgroup><col style="width:42px"><col><col style="width:70px"></colgroup>';
 function blockRows(k,num,subs,meta){const Lz=L[k];
  const R=[`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;font-size:16px;vertical-align:top">${num}.</td><td style="border:1.5px solid #000;padding:8px 8px;font-weight:700;font-size:16px">${Lz.ti}</td><td style="border:1.5px solid #000"></td></tr>`];
  const bts=j=>{if(!meta)return '';const key=meta.slot+':'+k+':'+j,n=meta.nv[j]||1,a=meta.av[j]||0;meta.it._nv[key]=n;meta.it._av[key]=a;const ch=meta.it.ov&&meta.it.ov[key];
   return `<div class="sabt">${`<button type="button" data-sab="r" data-sk="${key}" title="Neue Zahlen nur für diese Aufgabe">🎲</button>`}${n>1?`<button type="button" data-sab="v" data-sk="${key}" title="Andere Aufgabe tauschen (${a+1} von ${n})">⇄<small>${a+1}/${n}</small></button>`:''}${ch?`<button type="button" data-sab="x" data-sk="${key}" title="Diese Aufgabe zurücksetzen">↺</button>`:''}</div>`;};
- let li=0;subs.forEach((s,j)=>{if(s&&s.two){const lab='abcdefg'[li]+')';li+=2;R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:0"><div style="display:grid;grid-template-columns:1fr 1fr"><div style="padding:8px 8px 10px;border-right:1.5px solid #000;min-width:0">${s.two[0]}</div><div style="padding:8px 8px 10px;min-width:0">${s.two[1]}</div></div></td></tr>`);return;}
+ let li=0;subs.forEach((s,j)=>{if(s&&s.two){const lab='abcdefg'[li]+')';li+=s.one?1:2;R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:0"><div style="display:grid;grid-template-columns:1fr 1fr"><div style="padding:8px 8px 10px;border-right:1.5px solid #000;min-width:0">${s.two[0]}</div><div style="padding:8px 8px 10px;min-width:0">${s.two[1]}</div></div></td></tr>`);return;}
   const lab='abcdefg'[li++]+')';R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:8px 10px 10px;vertical-align:top">${s}</td></tr>`);});
  return R;}
 function runG(k,seed){try{return L[k].g(RNG(seed));}catch(e){console.error(e);return ['(Fehler beim Erzeugen)'];}}
@@ -18096,10 +18254,10 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
  rqBlk=function(it){return it.type==='sarb'?saBlk(it):_b(it);};rqSol=function(it){return it.type==='sarb'?[]:_s(it);};}
 {const _h=hasSol;hasSol=function(){const keep=items;items=keep.filter(i=>i.type!=='sarb');try{return _h.apply(this,arguments);}finally{items=keep;}};}
 const LZC=k=>(it)=>{const ks=SAS[it.sn]||SAS['1'];return true;};
-RQP.sarb=[['sn','sel',[['1','1. Schularbeit (1. Klasse): + und −, Runden, Stellenwert, Strecke/Strahl/Gerade, Parallele/Normale'],['2','2. Schularbeit (1. Klasse): · und :, Rechenregeln, Brüche, Kreis, Kreisteile']],'Schularbeit'],
+RQP.sarb=[['sn','sel',[['1','1. Schularbeit (1. Klasse): + und −, Runden, Stellenwert, Strecke/Strahl/Gerade, Parallele/Normale'],['2','2. Schularbeit (1. Klasse): · und :, Rechenregeln, Brüche, Kreis, Kreisteile'],['3','3. Schularbeit (1. Klasse): Dezimalzahlen, Winkel, Brüche kürzen/erweitern'],['4','4. Schularbeit (1. Klasse): Längenmaße/Maßstab, Rechteck/Quadrat, Statistik']],'Schularbeit'],
  ['gr','sel',[['A','eine Gruppe (ohne Gruppenangabe)'],['B','nur Gruppe B'],['AB','Gruppe A und Gruppe B']],'Gruppen'],
  ['rp','sel',[['k','Karofeld zum Rechnen'],['l','leerer Platz zum Rechnen'],['n','kein Platz (Rechnen auf Beiblatt / im Heft)']],'Platz zum Rechnen'],
- ...[1,2,3,4,5,6].map(i=>['z'+i,'sel',[['','– kein Lernziel –'],...Object.keys(L).map(k=>[k,(SAS['1'].includes(k)?'1. SA':'2. SA')+' · '+L[k].ti])],'Lernziel '+i]),['ra','ck','Beurteilungsraster und Note am Ende'],['vg','ck','„Viel Glück!“',it=>it.ra!==false]];
+ ...[1,2,3,4,5,6].map(i=>['z'+i,'sel',[['','– kein Lernziel –'],...Object.keys(L).map(k=>[k,(Object.keys(SAS).find(n=>SAS[n].includes(k))+'. SA')+' · '+L[k].ti])],'Lernziel '+i]),['ra','ck','Beurteilungsraster und Note am Ende'],['vg','ck','„Viel Glück!“',it=>it.ra!==false]];
 {const _r=renderPo;renderPo=function(){_r.apply(this,arguments);const it=items.find(i=>i.id===sel&&i.type==='sarb');const g=$('#g-po');if(!it||!g)return;
  slots(it);g.querySelectorAll('select[data-rq^="z"]').forEach(e=>{e.value=it[e.dataset.rq]||'';});
  const T=(k,lab,ph)=>`<label style="display:block">${lab}<input type="text" data-rq="${k}" value="${String(it[k]||'').replace(/"/g,'&quot;')}" placeholder="${ph}" style="width:100%;box-sizing:border-box"></label>`;
