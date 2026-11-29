@@ -17780,7 +17780,7 @@ window.SCN_TEST={build,result,parse,isOk,AREAS,get S(){return S;},T};
 (function(){try{
 POT.push('sarb');TLT.push('sarb');RQT.push('sarb');
 TLN.sarb='Schularbeit';
-TLD.sarb={w:714,sn:'1',gr:'A',rp:'k',kl:'Mathematik 1',ft:'',dt:'',l1:true,l2:true,l3:true,l4:true,l5:true,l6:true,ra:true,vg:true};
+TLD.sarb={w:714,sn:'1',gr:'A',rp:'k',kl:'Mathematik 1',ft:'',dt:'',sat:'',ra:true,vg:true};
 const MM=96/25.4,RED='#c0392b';
 function RNG(seed){let a=seed>>>0;const f=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
  const o={f,i:(x,y)=>x+Math.floor(f()*(y-x+1)),p:A=>A[Math.floor(f()*A.length)],sh:A=>{A=A.slice();for(let k=A.length-1;k>0;k--){const j=Math.floor(f()*(k+1));[A[k],A[j]]=[A[j],A[k]];}return A;}};return o;}
@@ -17800,6 +17800,11 @@ function lines(n,a){if(RP==='n')return S&&a?`<div style="margin-top:6px;color:${
 const blank=h=>RP==='n'?'':`<div style="height:${h}px"></div>`;
 const cr=(x,y,c,s)=>{s=s||5;return `<path d="M${x-s} ${y-s}L${x+s} ${y+s}M${x-s} ${y+s}L${x+s} ${y-s}" stroke="${c||'#000'}" stroke-width="1.8"/>`;};
 const st=t=>`<b>${t}</b>`;
+let VAR=null,NVS={},AVS={};
+function V(r,n,j){NVS[j]=n;const v=(VAR&&VAR.j===j&&VAR.v!=null)?VAR.v%n:Math.floor(r.f()*n);AVS[j]=v;return v;}
+const B2=d=>`<span style="display:inline-block;width:26px;height:30px;border:1.6px solid #000;vertical-align:middle;margin:0 2px;text-align:center;line-height:30px">${S?red(d):''}</span>`;
+const dig=(s,h)=>s.split('').map((d,i)=>h.includes(i)?B2(d):`<span style="display:inline-block;width:20px;text-align:center">${d}</span>`).join('');
+const colc=(rows,ln)=>`<table style="font:20px 'Courier New',monospace;border-collapse:collapse;margin:8px 0 0 30px;text-align:right;border:1.5px solid #999">${rows.map((x,i)=>`<tr><td style="padding:${i?0:4}px 14px ${i===rows.length-1?6:0}px 14px;white-space:pre;${ln&&ln.includes(i)?'border-top:2px solid #000':''}">${x}</td></tr>`).join('')}</table>`;
 const row3=(A,gap)=>`<div style="display:flex;flex-wrap:wrap;gap:12px ${gap||40}px;margin:8px 0 0 14px">${A.map(x=>`<span>${x}</span>`).join('')}</div>`;
 function rfTab(L,cols){cols=cols||['richtig','falsch'];return `<table style="border-collapse:collapse;margin:8px 0 0 6px;font-size:14.5px"><tr><td></td>${cols.map(c=>`<td style="padding:2px 10px;font-weight:700;text-align:center">${c}</td>`).join('')}</tr>${L.map(([t,k])=>`<tr><td style="padding:4px 8px 4px 0;border-top:1px solid #bbb">${t}</td>${cols.map((c,j)=>`<td style="text-align:center;border-top:1px solid #bbb;font-size:18px">${bx(k===j)}</td>`).join('')}</tr>`).join('')}</table>`;}
 function ckList(L){return `<div style="margin:8px 0 0 10px;line-height:1.9">${L.map(([t,ok])=>`<div><span style="font-size:18px">${bx(ok)}</span>&nbsp; ${t}</div>`).join('')}</div>`;}
@@ -17837,14 +17842,17 @@ L.as={ti:'Addition und Subtraktion von natürlichen Zahlen',lz:'Ich kann Additio
  const p=r.i(1002,9899),q=r.i(20000,69999),M=r.sh([p,q]);
  const B=`${st('Subtrahiere')} die ${st('kleinere')} von der ${st('größeren Zahl!')}<div style="display:flex;gap:60px;margin:8px 0 0 24px">${M.map(x=>`<span>${F(x)}</span>`).join('')}</div>`+work(130,`${F(q)} − ${F(p)} = ${F(q-p)}`);
  let C;
- if(r.f()<.6){let x,y,w,cols;for(let k=0;k<500;k++){x=r.i(4000,9899);y=r.i(1000,x-1500);const xs=String(x).split('').reverse(),ys=String(y).padStart(4,'0').split('').reverse();w=+xs.map((d,i)=>Math.abs(d-ys[i])).reverse().join('');cols=xs.map((d,i)=>+d<+ys[i]?i:-1).filter(i=>i>=0&&i<3);if(cols.length&&w!==x-y)break;}
+ const vC=V(r,3,2);if(vC===0){let x,y,w,cols;for(let k=0;k<500;k++){x=r.i(4000,9899);y=r.i(1000,x-1500);const xs=String(x).split('').reverse(),ys=String(y).padStart(4,'0').split('').reverse();w=+xs.map((d,i)=>Math.abs(d-ys[i])).reverse().join('');cols=xs.map((d,i)=>+d<+ys[i]?i:-1).filter(i=>i>=0&&i<3);if(cols.length&&w!==x-y)break;}
   const nm=r.p(['Ben','Mia','Tom','Lena','Jonas','Sara','David','Emma']),ys=String(y).padStart(4,' ');
   const sp=s=>s.split('').join(' ');
   C=`${nm} hat die Rechnung ${F(x)} − ${F(y)} gelöst. Dabei ist ${/a$/.test(nm)?'ihr':'ihm'} ein Fehler passiert. ${st('Finde den Fehler, erkläre ihn und rechne richtig.')}<table style="font:20px 'Courier New',monospace;border-collapse:collapse;margin:8px 0 0 30px;text-align:right;border:1.5px solid #999;border-radius:6px"><tr><td style="padding:4px 4px 0 14px"></td><td style="padding:4px 14px 0 4px;white-space:pre">${sp(String(x))}</td></tr><tr><td style="padding:0 4px 0 14px">−</td><td style="padding:0 14px 0 4px;white-space:pre">${sp(ys)}</td></tr><tr><td></td><td style="padding:2px 14px 6px 4px;border-top:2px solid #000;white-space:pre">${sp(String(w))}</td></tr></table>`
    +lines(3,`Fehler: Bei den ${cols.map(i=>['Einern','Zehnern','Hundertern'][i]).join(' und ')} wurde die kleinere von der größeren Ziffer abgezogen – richtig wäre: entbündeln (Übertrag). Richtig: ${F(x)} − ${F(y)} = ${F(x-y)}`);}
  else{const a1=r.i(3,15),b1=r.i(2,12),c1=r.i(1,9),d1=r.i(8,20),e1=r.i(2,7);
   const P=[[`${a1} + ${b1} = ${b1} + ${a1}`,1],[`${d1} − ${e1} = ${e1} − ${d1}`,0],[`${d1+10} − ${a1} − ${c1} = ${d1+10} − (${a1} + ${c1})`,1],[`${a1} + ${b1} ≠ ${b1} + ${a1}`,0],[`(${d1} − ${e1}) + ${c1} = ${d1} − (${e1} + ${c1})`,0],[`(${a1} + ${b1}) + ${c1} = ${a1} + (${b1} + ${c1})`,1]];
-  C=`${st('Kreuze alle richtigen Aussagen an.')}`+ckList(pickTF(r,P,5));}
+  if(vC===1)C=`${st('Kreuze alle richtigen Aussagen an.')}`+ckList(pickTF(r,P,5));
+  else{let a,b,ha,hb,hs;for(let t=0;t<600;t++){a=r.i(1200,6999);b=r.i(1200,8999-a+1000);if(a+b>9999)continue;ha=r.i(1,3);hb=r.i(0,3);hs=r.i(0,3);const as=String(a),bs=String(b),ss=String(a+b);if(ss.length!==4)continue;let cnt=0;
+    for(let u=0;u<10;u++)for(let v1=0;v1<10;v1++)for(let w=0;w<10;w++){const A1=as.split(''),B1=bs.split(''),S1=ss.split('');A1[ha]=u;B1[hb]=v1;S1[hs]=w;if(B1[0]==0||S1[0]==0)continue;if(+A1.join('')+ +B1.join('')===+S1.join(''))cnt++;}if(cnt===1)break;}
+   C=`${st('Trage in die Kästchen die fehlenden Ziffern ein, damit die Rechnung stimmt!')}<div style="margin:10px 0 4px 30px;font-size:20px;line-height:2.1"><div>&nbsp;&nbsp;&nbsp;${dig(String(a),[ha])}</div><div>+ ${dig(String(b),[hb])}</div><div style="border-top:2px solid #000;display:inline-block;padding-top:2px">&nbsp;&nbsp;&nbsp;${dig(String(a+b),[hs])}</div></div>`;}}
  return[A,B,C];}};
 const CTX=[(B,x,y,z)=>[`Die erste Klasse plant einen Schulausflug. Für den Ausflug stehen insgesamt ${F(B)} € zur Verfügung. Für die Busfahrt müssen ${x} €, für die Eintrittskarten ${y} € und für eine Führung ${z} € bezahlt werden.`,'Wie viel Geld bleibt der Klasse für weitere Aktivitäten übrig?','Es bleiben'],
  (B,x,y,z)=>[`${'Stefan'} darf sein Zimmer neu einrichten. Er hat dafür ${F(B)} € zur Verfügung. Im Möbelgeschäft sucht er sich ein Bett um ${x} €, einen Schreibtisch um ${y} € und einen Schrank um ${z} € aus.`,'Wie viel Geld bleibt ihm übrig?','Es bleiben'],
@@ -17852,20 +17860,22 @@ const CTX=[(B,x,y,z)=>[`Die erste Klasse plant einen Schulausflug. Für den Ausf
  (B,x,y,z)=>[`Familie Huber hat für den Urlaub ${F(B)} € gespart. Das Hotel kostet ${x} €, die Fahrt ${y} € und die Ausflüge ${z} €.`,'Wie viel Geld bleibt der Familie übrig?','Es bleiben']];
 L.sach={ti:'Sachaufgaben zur Addition und Subtraktion',lz:'Ich kann Additionen und Subtraktionen mit Fachsprache beschreiben und Sachaufgaben dazu richtig lösen.',g(r){
  let B,x,y,z;do{B=r.i(12,26)*100;x=r.i(150,690);y=r.i(150,590);z=r.i(120,490);}while(x+y+z>B-80);
- const [t,q,s]=r.p(CTX)(B,x,y,z);
+ const [t,q,s]=CTX[V(r,CTX.length,0)](B,x,y,z);
  const A=`${t}<div style="margin-top:6px">${st(q)}</div>`+work(160,`${F(B)} − (${x} + ${y} + ${z}) = ${F(B)} − ${F(x+y+z)} = ${F(B-x-y-z)}<br>${s} ${F(B-x-y-z)} €.`);
- const v=r.i(0,2);let Bq,Ba;
+ const v=V(r,3,1);let Bq,Ba;
  if(v===0){const a=r.i(11,49),b=r.i(11,39),c=r.i(20,60);Bq=`Addiere die Summe der Zahlen ${a} und ${b} zur Zahl ${c}.`;Ba=`${c} + (${a} + ${b}) = ${c} + ${a+b} = ${c+a+b}`;}
  else if(v===1){const a=r.i(11,39),b=r.i(11,29),p=r.i(90,150),q=r.i(11,p-a-b-10);Bq=`Subtrahiere die Summe von ${a} und ${b} von der Differenz der Zahlen ${p} und ${q}.`;Ba=`(${p} − ${q}) − (${a} + ${b}) = ${p-q} − ${a+b} = ${p-q-a-b}`;}
  else{const p=r.i(80,140),q=r.i(11,49),a=r.i(11,39),b=r.i(11,39);Bq=`Vermindere die Differenz der Zahlen ${p} und ${q} um die Summe von ${a} und ${b}.`;Ba=`(${p} − ${q}) − (${a} + ${b}) = ${p-q} − ${a+b} = ${p-q-a-b}`;if(p-q-a-b<0)return this.g(r);}
  const Bh=`${Bq}`+work(90,Ba);
- const K=r.p([['Ein Tierheim hat zu Beginn des Monats {s} kg Tierfutter auf Lager. Es erhält eine Lieferung von {d1} kg. Im Laufe des Monats werden {u} kg verbraucht. Danach kommen weitere {d2} kg dazu.','den Futtervorrat'],['Eine Bücherei hat {s} Bücher. Sie kauft {d1} neue Bücher dazu. {u} alte Bücher werden aussortiert. Danach werden noch {d2} Bücher geschenkt.','den Bücherbestand'],['In einem Getränkelager stehen {s} Flaschen. Es werden {d1} Flaschen geliefert, dann {u} Flaschen verkauft. Am Abend kommt noch eine Lieferung mit {d2} Flaschen.','den Flaschenvorrat']]);
+ const vC=V(r,2,2);const K=r.p([['Ein Tierheim hat zu Beginn des Monats {s} kg Tierfutter auf Lager. Es erhält eine Lieferung von {d1} kg. Im Laufe des Monats werden {u} kg verbraucht. Danach kommen weitere {d2} kg dazu.','den Futtervorrat'],['Eine Bücherei hat {s} Bücher. Sie kauft {d1} neue Bücher dazu. {u} alte Bücher werden aussortiert. Danach werden noch {d2} Bücher geschenkt.','den Bücherbestand'],['In einem Getränkelager stehen {s} Flaschen. Es werden {d1} Flaschen geliefert, dann {u} Flaschen verkauft. Am Abend kommt noch eine Lieferung mit {d2} Flaschen.','den Flaschenvorrat']]);
  const s0=r.i(250,480),d1=r.i(310,590),u=r.i(101,240),d2=r.i(105,290),ok=s0+d1-u+d2;
  const txt=K[0].replace('{s}',s0).replace('{d1}',d1).replace('{u}',u).replace('{d2}',d2);
  const nm=r.sh(['Tim','Paul','Lea','Anna','Max','Lisa']);
  const P=r.sh([[`${s0} + ${d1} − ${u} + ${d2} = ${F(ok)}`,1],[`${s0} + ${d1} − ${u} − ${d2} = ${F(s0+d1-u-d2)}`,0],[`${s0} + ${d1} + ${u} + ${d2} = ${F(s0+d1+u+d2)}`,0],[`${s0} − ${u} + ${d1} + ${d2} = ${F(ok)}`,1],[`${s0} + ${d1} + ${d2} − ${u} = ${F(ok+10*r.i(1,5))}`,0]]).slice(0,3);
  if(!P.some(p=>p[1]))P[0]=[`${s0} + ${d1} − ${u} + ${d2} = ${F(ok)}`,1];
  const C=`${txt}<div style="margin-top:6px">Drei Kinder berechnen ${K[1]}. ${st('Wer hat richtig gerechnet? Kreuze die richtige(n) Aussage(n) an.')}</div>`+ckList(P.map(([t,k],i)=>[`${nm[i]}: ${t}`,k]));
+ if(vC===1){const g1=r.i(12,30)*100,g2=r.i(210,690),g3=r.i(120,480);
+  return[A,Bh,`${st('Löse die Rechnung und schreibe eine kurze Rechengeschichte dazu.')}<div style="margin:8px 0 0 24px;font-size:17px">${F(g1)} − ${g2} − ${g3} = ${bl(90,F(g1-g2-g3))}</div>`+lines(4,`z. B.: Lisa hat ${F(g1)} € gespart. Sie kauft ein Fahrrad um ${g2} € und einen Helm um ${g3} €. Wie viel Geld bleibt ihr? – ${F(g1-g2-g3)} €`)];}
  return[A,Bh,C];}};
 L.rund={ti:'Natürliche Zahlen – Ordnen, Runden und Zahlenmengen',lz:'Ich kann natürliche Zahlen vergleichen, ordnen und runden.',g(r){
  let n1=r.i(100000,899999),s=String(n1).split('');let i=r.i(2,4);while(s[i]===s[i+1])s[i+1]=String((+s[i+1]+3)%10);const n2=+s.slice(0,i).concat([s[i+1],s[i]],s.slice(i+2)).join('');
@@ -17878,11 +17888,13 @@ L.rund={ti:'Natürliche Zahlen – Ordnen, Runden und Zahlenmengen',lz:'Ich kann
  const R4=[[r.i(10,98)*10+r.i(1,9),1],[r.i(10000,499999),2],[r.i(10000,99999),3],[r.p([r.i(95000,99999),r.i(10000,94999)]),4]];
  const Cc=`${st('Runde auf den angegebenen Stellenwert!')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin:8px 0 0 14px">${R4.map(([n,j])=>`<span>${F(n)} (${PL[j-1][1]}) ≈ ${bl(110,F(rnd(n,j)))}</span>`).join('')}</div>`;
  let D;
- if(r.f()<.55){const z=r.f()<.6,pp=z?100:10,N=z?r.i(2,9)*1000+r.p([0,100,500]):r.i(12,98)*10;
+ const vD=V(r,3,3);if(vD===0){const z=r.f()<.6,pp=z?100:10,N=z?r.i(2,9)*1000+r.p([0,100,500]):r.i(12,98)*10;
   D=`Eine Zahl wurde auf ${z?'Hunderter':'Zehner'} gerundet und ergibt ${F(N)}. Zwischen welchen Zahlen kann die ursprüngliche Zahl liegen? ${st('Gib die kleinste und die größte mögliche Zahl an.')}<div style="margin-top:8px">Kleinste und größte Zahl: ${bl(300,`${F(N-pp/2)} und ${F(N+pp/2-1)}`)}</div>`;}
- else{const [a,b]=r.sh([['Leo','er'],['Fiona','sie'],['Jakob','er'],['Nina','sie']]).slice(0,2),kg=r.i(41,58),pz=r.i(4010,4980),pr=rnd(pz,2),vs=r.f()<.5;
+ else if(vD===1){const [a,b]=r.sh([['Leo','er'],['Fiona','sie'],['Jakob','er'],['Nina','sie']]).slice(0,2),kg=r.i(41,58),pz=r.i(4010,4980),pr=rnd(pz,2),vs=r.f()<.5;
   const sA=`${a[0]} sagt: „Ich wiege ${kg} Kilogramm, also ungefähr ${rnd(kg,1)} Kilogramm.“`,sB=`${b[0]} erklärt: „Die Postleitzahl meiner Adresse lautet ${pz}, also ungefähr ${pr}.“`;
   D=`${vs?sA+'<br>'+sB:sB+'<br>'+sA}<div style="margin-top:4px">${st('Welche der beiden Aussagen ist sinnvoll? Begründe deine Antwort!')}</div>`+lines(3,`${a[0]}s Aussage ist sinnvoll: Beim Gewicht genügt ein ungefährer Wert. ${b[0]}s Aussage nicht: Eine Postleitzahl ist eine Kennzahl (wie ein Name) – gerundet ergibt sie einen anderen Ort.`);}
+ else{const N=r.i(2,9)*1000,P=[[N-500,1],[N+499,1],[N-501,0],[N+500,0],[N+r.i(1,400),1],[N-r.i(600,900),0],[N+r.i(520,900),0],[N-r.i(1,480),1]];
+  D=`${st('Kreuze alle Zahlen an, die auf Tausender gerundet '+F(N)+' ergeben.')}`+`<div style="display:flex;flex-wrap:wrap;gap:6px 34px;margin:8px 0 0 10px">${pickTF(r,P,6).map(([n,ok])=>`<span><span style="font-size:18px">${bx(ok)}</span> ${F(n)}</span>`).join('')}</div>`;}
  return[A,B,Cc,D];}};
 L.stw={ti:'Natürliche Zahlen – Stellenwert, Zahlenstrahl',lz:'Ich kann natürliche Zahlen in verschiedenen Schreibweisen angeben, vom Zahlenstrahl ablesen und auf dem Zahlenstrahl darstellen.',g(r){
  const mk=(lo,hi,z)=>{let s;do{s=String(r.i(lo,hi)).split('');for(let k=0;k<z;k++)s[r.i(1,s.length-1)]='0';}while(s.filter(d=>d!=='0').length<3);return +s.join('');};
@@ -17895,6 +17907,10 @@ L.stw={ti:'Natürliche Zahlen – Stellenwert, Zahlenstrahl',lz:'Ich kann natür
  let d2;do{d2=r.p([2,5,10,20,50]);}while(d2===d1);const free=r.sh([1,2,3,4,6,7,8,9,11,12,13,14,16,17,18,19]).slice(0,3).sort((a,b)=>a-b);
  const C=`(1) ${st('Schreibe die entsprechenden Zahlen unter die Kreuze!')}${strahl({n:20,big:[0,5,10,15,20],lab:[[0,0],[5,F(5*d1)]],cr:cr1,wb:1,ans:cr1.map(i=>[i,F(i*d1)]),h:72})}
   <div style="margin-top:6px">(2) ${st('Markiere folgende Zahlen mit einem Kreuz:')} ${free.map(i=>F(i*d2)).join('; ')}</div>${strahl({n:20,big:[0,5,10,15,20],lab:[[0,0],[5,F(5*d2)]],mk:free.map(i=>[i,F(i*d2)]),h:66})}`;
+ const vD=V(r,3,3);
+ if(vD===1){const a=r.i(10,90)*10,b=a+2*r.i(5,40)*10;return[A,B,C,`Welche Zahl liegt auf dem Zahlenstrahl ${st('genau in der Mitte')} zwischen ${F(a)} und ${F(b)}? Erkläre, wie du vorgehst.`+`<div style="margin-top:8px">Die Zahl in der Mitte: ${bl(140,F((a+b)/2))}</div>`+lines(2,`Abstand ${F(b-a)}, die Hälfte ist ${F((b-a)/2)}; ${F(a)} + ${F((b-a)/2)} = ${F((a+b)/2)}`)];}
+ if(vD===2){let ds;do{ds=r.sh([0,1,2,3,4,5,6,7,8,9]).slice(0,5);}while(!ds.includes(0)&&r.f()<.7);const mxN=ds.slice().sort((a,b)=>b-a).join(''),as=ds.slice().sort((a,b)=>a-b),fi=as.findIndex(x=>x>0),mnN=[as[fi],...as.filter((_,i)=>i!==fi)].join('');
+  return[A,B,C,`Bilde mit den Ziffernkarten die ${st('größte')} und die ${st('kleinste')} fünfstellige Zahl. Jede Karte darf nur einmal verwendet werden.<div style="display:flex;gap:10px;margin:8px 0 0 20px">${ds.map(d=>`<span style="display:inline-block;width:34px;height:42px;border:2px solid #1d5f86;border-radius:6px;text-align:center;line-height:42px;font-size:22px;font-weight:700">${d}</span>`).join('')}</div><div style="margin-top:10px;line-height:2.3">größte Zahl: ${bl(150,F(+mxN))} &nbsp;&nbsp; kleinste Zahl: ${bl(150,F(+mnN))}</div>`];}
  const dd=r.p([2,5,10,20,25,50,100]),k=r.i(3,12),s0=dd*r.i(5,30),re=r.f()<.65,res=re?s0+k*dd:s0-k*dd;
  const D=`Auf einem Zahlenstrahl ist der Abstand zwischen zwei Strichen ${dd}. „Ich liege ${k} Striche ${re?'rechts':'links'} von ${F(s0)}. Welche Zahl bin ich?“<div style="margin-top:8px">Ich bin die Zahl: ${bl(180,F(res))}</div>`+(res<0?'':'');
  if(res<0)return this.g(r);
@@ -17910,6 +17926,8 @@ L.geo={ti:'Geometrische Grundbegriffe',lz:'Ich kann Strecken, Strahlen und Gerad
   const d2=[Hh[0]-J[0],Hh[1]-J[1]],c2=clip(J[0],J[1],d2[0],d2[1],W,H);if(c2)sv+=ln([J[0],J[1],c2[2],c2[3]],RED,2)+tx(c2[2]-d2[0]*.08+10,c2[3]-d2[1]*.08+10,sn,RED,16,1);}
  const pts=[[G,N[0]],[Hh,N[1]],[I,N[2]],[J,N[3]]].map(([p,l])=>cr(p[0],p[1],'#000',5)+tx(p[0]+(p[0]>W/2?14:-14),p[1]-12,l,'',16)).join('');
  const B=`${st('Zeichne:')}<div style="margin:4px 0 0 10px">a) eine ${st('Gerade '+gn)} durch die Punkte ${N[0]} und ${N[1]}<br>b) einen ${st('Strahl '+sn)}, der im Punkt ${N[3]} beginnt und durch ${N[1]} geht</div><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;margin:6px 0 0 20px;border:1.2px solid #999">${pts}${sv}</svg>`;
+ if(V(r,2,2)===1){const P=[['Eine Strecke hat zwei Endpunkte.',1],['Ein Strahl hat einen Anfangspunkt und keinen Endpunkt.',1],['Eine Gerade kann man genau abmessen.',0],['Durch zwei Punkte gibt es genau eine Gerade.',1],['Durch einen Punkt gibt es genau eine Gerade.',0],['Eine Strecke ist ein Teil einer Geraden.',1],['Ein Strahl hat zwei Endpunkte.',0],['Eine Gerade ist länger als jede Strecke.',1],['Eine Strecke hat keinen Endpunkt.',0]];
+  return[A,B,`${st('Kreuze an, ob die Aussagen richtig oder falsch sind:')}`+rfTab(pickTF(r,P,5).map(([t,k])=>[t,k?0:1]))];}
  const sp=r.sh([0,1,2]),X=r.p([['A','B'],['C','D'],['E','F']]),Pp=r.p(['P','S','Q']),sn2=r.p(['s','h','t']),g2=r.p(['g','k','m']);
  let f='';const reg=(i)=>i*190+10;
  sp.forEach((o,i)=>{const x0=reg(i),y0=r.i(35,75),y1=y0+r.i(-25,25);
@@ -17933,7 +17951,9 @@ L.pn={ti:'Parallele, Normale und Normalabstand',lz:'Ich kann mit geometrischen G
  const L1=`Zeichne eine ${st('parallele Gerade')} zu ${k} im ${st('Abstand von '+ab+' mm!')}<br>${st('Beschrifte')} sie mit ${st(v+'!')}<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;margin-top:4px">${s1}</svg>`;
  const R1=`<b>b)</b> Zeichne ${st('durch')} den ${st('Punkt '+Lp)} eine ${st('Normale')} zur ${st('Geraden '+g)}.<br>Zeichne den ${st('Normalabstand')} des Punktes ${st(Dp)} zur Geraden ${st(g)}.<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;margin-top:4px">${s2}</svg>Bestimme den ${st('Normalabstand!')} <span style="text-decoration:overline">${Dp}${g}</span> = ${bl(80,dist+' mm')}`;
  const P=[['Durch einen Punkt P, der nicht auf g liegt, gibt es genau eine Parallele zu g.',1],['Zwei Geraden, die normal aufeinander stehen, bilden einen rechten Winkel.',1],['Liegt der Punkt P auf der Geraden g, hat er von g den Normalabstand 1 cm.',0],['Gilt a ⊥ b und b ∥ c, dann gilt a ⊥ c.',1],['Durch einen Punkt P gibt es genau zwei Normalen auf eine Gerade g.',0],['Parallele Geraden schneiden einander nie.',1],['Der Normalabstand ist die kürzeste Verbindung von einem Punkt zu einer Geraden.',1],['Gilt a ∥ b und b ∥ c, dann gilt a ⊥ c.',0],['Zwei Normalen auf dieselbe Gerade sind zueinander parallel.',1],['Parallele Geraden haben überall verschiedene Abstände.',0]];
- const C=`${st('Kreuze die richtigen Aussagen an!')}`+ckList(pickTF(r,P,5));
+ let C=`${st('Kreuze die richtigen Aussagen an!')}`+ckList(pickTF(r,P,5));
+ if(V(r,2,1)===1){const [a1,b1,c1]=r.p([['a','b','c'],['g','h','k'],['p','q','r']]),t=r.f()<.5;
+  C=`Für drei Geraden gilt: ${a1} ∥ ${b1} und ${c1} ${t?'⊥':'∥'} ${a1}. ${st(`Wie liegen ${b1} und ${c1} zueinander?`)} Zeichne eine Skizze und begründe.`+blank(110)+lines(2,t?`${c1} ⊥ ${b1}: ${c1} steht normal auf ${a1}, und ${b1} ist parallel zu ${a1} – also steht ${c1} auch normal auf ${b1}.`:`${c1} ∥ ${b1}: Beide sind parallel zu ${a1}, also auch zueinander parallel.`);}
  return[{two:[L1,R1]},C];}};
 /* --- 2. SA --- */
 L.mul={ti:'Multiplikation von natürlichen Zahlen',lz:'Ich kann natürliche Zahlen schriftlich multiplizieren und Sachaufgaben dazu lösen.',g(r){
@@ -17948,9 +17968,10 @@ L.mul={ti:'Multiplikation von natürlichen Zahlen',lz:'Ich kann natürliche Zahl
  for(let t=0;t<800;t++){p=r.i(102,987);q=r.i(3,9);res=p*q;const ps=String(p),rs=String(res);hA=r.i(0,2);hC=r.sh([...Array(rs.length).keys()]).slice(0,2).sort();let cnt=0;
   for(let u=0;u<10;u++)for(let v1=0;v1<10;v1++)for(let v2=0;v2<10;v2++){const pp=ps.split('');pp[hA]=String(u);if(pp[0]==='0')continue;const rr=rs.split('');rr[hC[0]]=String(v1);rr[hC[1]]=String(v2);if(rr[0]==='0')continue;if(+pp.join('')*q===+rr.join(''))cnt++;}
   if(cnt===1)break;}
- const B2=d=>`<span style="display:inline-block;width:26px;height:30px;border:1.6px solid #000;vertical-align:middle;margin:0 2px;text-align:center;line-height:30px">${S?red(d):''}</span>`;
- const dig=(s,h)=>s.split('').map((d,i)=>h.includes(i)?B2(d):`<span style="display:inline-block;width:20px;text-align:center">${d}</span>`).join('');
- const D=`${st('Trage in die Kästchen die richtigen Ziffern ein, damit die Rechnung stimmt!')}<div style="margin:10px 0 4px 30px;font-size:20px">${dig(String(p),[hA])} · ${q} = ${dig(String(res),hC)}</div>`;
+  let D=`${st('Trage in die Kästchen die richtigen Ziffern ein, damit die Rechnung stimmt!')}<div style="margin:10px 0 4px 30px;font-size:20px">${dig(String(p),[hA])} · ${q} = ${dig(String(res),hC)}</div>`;
+ if(V(r,2,3)===1){let a2,b2;do{a2=r.i(123,489);b2=r.i(23,79);}while(b2%10===0||Math.floor(b2/10)===b2%10);const t1=a2*Math.floor(b2/10),t2=a2*(b2%10),nm=r.p([['Lea','ihr'],['Jonas','ihm'],['Mia','ihr'],['Paul','ihm']]),wr=t1+t2;
+  const L2=Math.max(String(t1).length,String(t2).length,String(wr).length)+1,pd=x=>String(x).padStart(L2,' ').split('').join(' ');
+  D=`${nm[0]} hat ${a2} · ${b2} schriftlich gerechnet. Dabei ist ${nm[1]} ein Fehler passiert. ${st('Finde den Fehler, erkläre ihn und rechne richtig.')}${colc([`${a2} · ${b2}`,pd(t1),pd(t2),pd(wr)],[3])}`+lines(3,`Die zweite Zeile (${a2} · ${b2%10} = ${F(t2)}) muss um eine Stelle nach rechts gerückt werden. Richtig: ${a2} · ${b2} = ${F(a2*b2)}`);}
  return[A,B,C,D];}};
 L.div={ti:'Division von natürlichen Zahlen',lz:'Ich kann natürliche Zahlen schriftlich dividieren und Sachaufgaben dazu lösen.',g(r){
  const a=r.i(2,9)*100,b=r.i(101,999),c=r.i(101,999),d=r.i(2,9),e=r.i(11,99),q=r.i(2,9),s=r.i(2,9);
@@ -17960,11 +17981,13 @@ L.div={ti:'Division von natürlichen Zahlen',lz:'Ich kann natürliche Zahlen sch
  const B=`${st('Berechne.')}<div style="margin:8px 0 0 24px;font:20px 'Courier New',monospace;letter-spacing:.2em">${dv*qu} : ${dv} =</div>`+work(150,`${F(dv*qu)} : ${dv} = ${qu}`);
  const t1=r.i(1,4),t2=r.i(1,4),k=t1+t2,sh=r.i(12,150)*100,T=sh*k;
  const wT=n=>n===1?'eine Tochter':NW[n]+' Töchter',wS=n=>n===1?'einen Sohn':NW[n]+' Söhne';
- const C=r.f()<.6?`Eine Erbschaft von ${F(T)} € wird gleichmäßig auf ${wT(t1)} und ${wS(t2)} aufgeteilt.<div style="margin-top:4px">${st('Welchen Betrag bekommt jedes Kind?')}</div>`+work(100,`${t1} + ${t2} = ${k} Kinder; ${F(T)} : ${k} = ${F(sh)} – Jedes Kind bekommt ${F(sh)} €.`)
+ const C=V(r,2,2)===0?`Eine Erbschaft von ${F(T)} € wird gleichmäßig auf ${wT(t1)} und ${wS(t2)} aufgeteilt.<div style="margin-top:4px">${st('Welchen Betrag bekommt jedes Kind?')}</div>`+work(100,`${t1} + ${t2} = ${k} Kinder; ${F(T)} : ${k} = ${F(sh)} – Jedes Kind bekommt ${F(sh)} €.`)
   :`Ein Lottogewinn von ${F(T)} € wird gerecht auf ${NW[k]} Freundinnen aufgeteilt.<div style="margin-top:4px">${st('Wie viel Geld bekommt jede?')}</div>`+work(100,`${F(T)} : ${k} = ${F(sh)} – Jede bekommt ${F(sh)} €.`);
  const dd=r.i(3,9),qq=r.i(4,9),A2=dd*qq;
  const P=r.sh([[`Wie viele ${dd}er-Packungen kann man mit ${A2} Eiern füllen?`,1],[`Teile ${A2} € gerecht auf ${dd} Kinder auf.`,1],[`Verkleinere die Zahl ${A2} um ${dd}.`,0],[`Wie viel ist das ${dd}-Fache von ${A2}?`,0]]);
- const D=`${st(`Kreuze die beiden Arbeitsaufträge an, die am besten zur Rechnung ${A2} : ${dd} passen.`)}`+ckList(P);
+ let D=`${st(`Kreuze die beiden Arbeitsaufträge an, die am besten zur Rechnung ${A2} : ${dd} passen.`)}`+ckList(P);
+ if(V(r,2,3)===1){let d3,q3;do{d3=r.i(12,39);q3=r.i(102,398);}while(d3*q3>9999||d3%10===0);const N=d3*q3,O=r.sh([[q3,1],[q3*10,0],[Math.floor(q3/10),0]]);
+  D=`${st('Rechne nicht genau!')} Mache einen Überschlag und kreuze an, welches Ergebnis stimmen kann: &nbsp; ${F(N)} : ${d3}`+`<div style="display:flex;gap:40px;margin:8px 0 0 20px">${O.map(([x,ok])=>`<span><span style="font-size:18px">${bx(ok)}</span> ${F(x)}</span>`).join('')}</div>`+lines(1,`Ü: ${F(rnd(N,2))} : ${rnd(d3,1)} ≈ ${F(Math.round(rnd(N,2)/rnd(d3,1)))} → ${F(q3)}`);}
  return[A,B,C,D];}};
 function evalOps(a,o1,b,o2,c){const ap=(x,o,y)=>o==='+'?x+y:o==='−'?x-y:o==='·'?x*y:(y&&x%y===0?x/y:NaN);const hi=o=>o==='·'||o===':';
  if(hi(o2)&&!hi(o1)){const t=ap(b,o2,c);return ap(a,o1,t);}const t=ap(a,o1,b);return ap(t,o2,c);}
@@ -17972,13 +17995,14 @@ L.verb={ti:'Verbindung der 4 Grundrechnungsarten',lz:'Ich kenne die Rechengesetz
  const a=r.i(12,40),b=r.i(2,9),c=r.i(3,9),d=r.i(5,a+b*c-5);
  const g=r.i(2,9),m=r.i(2,9),f=g*m,e=r.i(m+10,80),h=r.i(10,50);
  const A=`${st('Berechne.')}<div style="display:flex;gap:60px;margin:8px 0 0 14px;flex-wrap:wrap"><span>${a} + ${b} · ${c} – ${d} =</span><span>(${e} – ${f} : ${g}) + ${h} =</span></div>`+work(110,`${a} + ${b*c} − ${d} = ${a+b*c-d} &nbsp;&nbsp;|&nbsp;&nbsp; (${e} − ${m}) + ${h} = ${e-m} + ${h} = ${e-m+h}`);
- let Bq,Ba;if(r.f()<.6){let x,y,p,q,dd;do{dd=r.i(2,9);x=r.i(6,30);y=r.i(2,9);q=r.i(2,15);p=q+dd;}while((x*y)%dd);Bq=`Bilde das ${st('Produkt')} der Zahlen ${x} und ${y} und ${st('dividiere')} es durch die ${st('Differenz')} von ${p} und ${q}.`;Ba=`(${x} · ${y}) : (${p} − ${q}) = ${x*y} : ${dd} = ${x*y/dd}`;}
+ let Bq,Ba;if(V(r,2,1)===0){let x,y,p,q,dd;do{dd=r.i(2,9);x=r.i(6,30);y=r.i(2,9);q=r.i(2,15);p=q+dd;}while((x*y)%dd);Bq=`Bilde das ${st('Produkt')} der Zahlen ${x} und ${y} und ${st('dividiere')} es durch die ${st('Differenz')} von ${p} und ${q}.`;Ba=`(${x} · ${y}) : (${p} − ${q}) = ${x*y} : ${dd} = ${x*y/dd}`;}
  else{const v=r.i(2,9),u=v*r.i(3,12),x=r.i(3,12),y=r.i(2,9);Bq=`Addiere den ${st('Quotienten')} von ${u} und ${v} zum ${st('Produkt')} der Zahlen ${x} und ${y}.`;Ba=`${x} · ${y} + ${u} : ${v} = ${x*y} + ${u/v} = ${x*y+u/v}`;}
  const B=Bq+work(90,Ba);
  const O=['+','−','·',':'];let n,ops,res;
  for(let t=0;t<2000;t++){n=[r.i(2,12),r.i(2,9),r.i(2,9)];const o=[r.p(O),r.p(O)];const v=evalOps(n[0],o[0],n[1],o[1],n[2]);if(!Number.isInteger(v)||v<0)continue;let cnt=0;O.forEach(x=>O.forEach(y=>{if(evalOps(n[0],x,n[1],y,n[2])===v)cnt++;}));if(cnt===1&&!(o[0]==='+'&&o[1]==='+')){ops=o;res=v;break;}}
  const ci=o=>`<span style="display:inline-block;width:28px;height:28px;border:1.6px solid #000;border-radius:50%;vertical-align:middle;margin:0 8px;text-align:center;line-height:28px">${S?red(o):''}</span>`;
- const C=`${st('Setze zwischen die angeschriebenen Zahlen die richtigen Rechenzeichen')} (+, −, ·, :).<div style="margin:10px 0 0 30px;font-size:20px">${n[0]}${ci(ops[0])}${n[1]}${ci(ops[1])}${n[2]} = ${res}</div>`;
+ let C=`${st('Setze zwischen die angeschriebenen Zahlen die richtigen Rechenzeichen')} (+, −, ·, :).<div style="margin:10px 0 0 30px;font-size:20px">${n[0]}${ci(ops[0])}${n[1]}${ci(ops[1])}${n[2]} = ${res}</div>`;
+ if(V(r,2,2)===1){let a,b,c,d,k,val;for(let t=0;t<500;t++){a=r.i(2,9);b=r.i(2,9);c=r.i(2,9);d=r.i(1,9);const O2=[[`(${a} + ${b}) · ${c} − ${d}`,(a+b)*c-d],[`${a} + ${b} · (${c} − ${d})`,a+b*(c-d)],[`(${a} + ${b}) · (${c} − ${d})`,(a+b)*(c-d)]],nb=a+b*c-d;k=r.i(0,2);val=O2[k][1];if(c<=d)continue;if(O2.filter(o=>o[1]===val).length===1&&val!==nb&&val>0){C=`${st('Setze Klammern so, dass die Rechnung stimmt!')}<div style="margin:10px 0 0 30px;font-size:20px">${a} + ${b} · ${c} − ${d} = ${val}</div>`+(S?`<div style="color:${RED};font-weight:700;margin-top:6px">${O2[k][0]} = ${val}</div>`:'');break;}}}
  return[A,B,C];}};
 function shapes(r,t,n,k){const W=130,H=100;let s='';
  if(t==='rect'){let rr,cc;do{rr=r.i(1,3);cc=r.i(2,5);}while(rr*cc!==n);const cw=110/cc,ch=Math.min(80/rr,36),on=new Set(r.sh([...Array(n).keys()]).slice(0,k));
@@ -17999,9 +18023,11 @@ L.br={ti:'Brüche',lz:'Ich kenne Brüche, kann sie umwandeln und auf verschieden
  let s='',e='';const cw=150/cc,ch=90/rr;for(let i=0;i<rr;i++)for(let j=0;j<cc;j++)s+=`<rect x="${5+j*cw}" y="${5+i*ch}" width="${cw}" height="${ch}" fill="${on.has(i*cc+j)?'#c39bd3':'#fff'}" stroke="#000" stroke-width="1.2"/>`;
  e=`<rect x="5" y="5" width="150" height="90" fill="#fff" stroke="#000" stroke-width="1.2"/>`;const gg=gcd(k,n);
  const D=`${st('Welcher Bruchteil ist eingefärbt?')} Gib den Bruch an und zeichne in das leere Rechteck noch eine andere Darstellung für den gleichen Bruchteil ein.<div style="display:flex;gap:30px;align-items:center;margin:8px 0 0 14px"><svg width="160" height="100" style="-webkit-print-color-adjust:exact;print-color-adjust:exact">${s}</svg><span style="font-size:20px">=</span>${S?fr(k,n,1)+(gg>1?red(' = ')+fr(k/gg,n/gg,1):''):bl(50)}<svg width="160" height="100">${e}</svg></div>${S?`<div style="color:${RED};font-weight:700;margin-top:4px">z. B. ${gg>1?`in ${n/gg} gleiche Teile teilen und ${k/gg} färben`:`in ${2*n} gleiche Teile teilen und ${2*k} färben`}</div>`:''}`;
+ if(V(r,2,3)===1){const a=r.i(2,5),b=r.i(a+1,10),nm=r.p(['Max','Lena','Tobias','Anna']);
+  return[A,B,C,`${nm} sagt: „${fr(1,b)} ist größer als ${fr(1,a)}, weil ${b} größer als ${a} ist.“ ${st('Hat '+(/a$/.test(nm)?'sie':'er')+' recht? Begründe deine Antwort.')} Du kannst auch eine Zeichnung machen.`+blank(60)+lines(3,`Nein. ${fr(1,a,1)} ist größer: Teilt man das Ganze in ${a} Teile, sind die Teile größer als bei ${b} Teilen.`)];}
  return[A,B,C,D];}};
 L.kr={ti:'Kreis',lz:'Ich kenne die wichtigsten Eigenschaften von Kreisen und deren Lagebeziehungen zu Geraden und kann diese anwenden.',g(r){
- const d=r.i(25,40)*2,ur=r.f()<.6;
+ const d=r.i(25,40)*2,ur=V(r,2,0)===0;
  const A=`Konstruiere auf einem beiliegenden Zettel einen Kreis mit ${ur?`einem ${st('Durchmesser d = '+d+' mm')}`:`dem ${st('Radius r = '+d/2+' mm')}`} und ${st('beschrifte ihn.')}`+(S?`<div style="color:${RED};font-weight:700;margin-top:4px">${ur?`r = ${d/2} mm`:`d = ${d} mm`}; Mittelpunkt M, Radius r und Durchmesser d einzeichnen und beschriften.</div>`:'');
  const W=380,H=220,cx=190,cy=110,R=68,nm=r.sh(['f','g','h','k','m','p','s','t']).slice(0,5).sort();
  let ty;do{ty=Array.from({length:5},()=>r.i(0,2));}while(![0,1,2].every(x=>ty.includes(x)));
@@ -18024,30 +18050,38 @@ L.kt={ti:'Kreisteile',lz:'Ich kenne alle Kreisteile und kann sie mit Hilfe von Z
  const B=`Arbeite auf einem beiliegenden Zettel: ${st('Zeichne einen Kreisring und berechne seine Breite b!')}<div style="margin:8px 0 0 20px;line-height:2.2">r<sub>a</sub> = ${ra} mm<br>r<sub>i</sub> = ${ri} mm &nbsp;&nbsp;&nbsp; b = ${bl(120,`${ra} − ${ri} = ${ra-ri} mm`)}</div>`;
  const da=r.i(25,42)*2,di=r.i(10,da/2-5)*2,nm=r.p([['Ella','sie'],['Ben','er'],['Mira','sie'],['Luis','er']]);
  const C=`${nm[0]} zeichnet zwei Kreise (d<sub>a</sub> = ${da} mm, d<sub>i</sub> = ${di} mm) mit demselben Mittelpunkt. ${cap(nm[1])} berechnet die Breite des Kreisrings mit ${da-di} mm. ${st('Erkläre, was '+nm[1]+' falsch gemacht hat.')}`+lines(3,`${nm[0]} hat die Durchmesser subtrahiert. Die Breite ist der Unterschied der Radien: b = ${da/2} − ${di/2} = ${(da-di)/2} mm (oder (${da} − ${di}) : 2).`);
+ if(V(r,2,2)===1){const ra=r.i(30,48),b=r.i(8,ra-12);return[A,B,`Ein Kreisring hat den äußeren Radius r<sub>a</sub> = ${ra} mm und die Breite b = ${b} mm. ${st('Wie groß sind der innere Radius r'+'<sub>i</sub> und der innere Durchmesser d'+'<sub>i</sub>?')}`+work(80,`r<sub>i</sub> = ${ra} − ${b} = ${ra-b} mm; d<sub>i</sub> = 2 · ${ra-b} = ${2*(ra-b)} mm`)];}
  return[A,B,C];}};
 const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt']};
 const SAN={'1':'1. Schularbeit','2':'2. Schularbeit'};
 /* ================= Aufbau ================= */
 const TBO='<table style="width:100%;border-collapse:collapse;border:1.5px solid #000;font:15px/1.45 Arial,Helvetica,sans-serif;color:#000;table-layout:fixed"><colgroup><col style="width:42px"><col><col style="width:70px"></colgroup>';
-function blockRows(k,num,r){const Lz=L[k];let subs;try{subs=Lz.g(r);}catch(e){console.error(e);subs=['(Fehler beim Erzeugen)'];}
+function blockRows(k,num,subs,meta){const Lz=L[k];
  const R=[`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;font-size:16px;vertical-align:top">${num}.</td><td style="border:1.5px solid #000;padding:8px 8px;font-weight:700;font-size:16px">${Lz.ti}</td><td style="border:1.5px solid #000"></td></tr>`];
- let li=0;subs.forEach(s=>{if(s&&s.two){const lab='abcdefg'[li]+')';li+=2;R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}</td><td colspan="2" style="border:1.5px solid #000;padding:0"><div style="display:grid;grid-template-columns:1fr 1fr"><div style="padding:8px 8px 10px;border-right:1.5px solid #000;min-width:0">${s.two[0]}</div><div style="padding:8px 8px 10px;min-width:0">${s.two[1]}</div></div></td></tr>`);return;}
-  const lab='abcdefg'[li++]+')';R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}</td><td colspan="2" style="border:1.5px solid #000;padding:8px 10px 10px;vertical-align:top">${s}</td></tr>`);});
+ const bts=j=>{if(!meta)return '';const key=meta.slot+':'+k+':'+j,n=meta.nv[j]||1,a=meta.av[j]||0;meta.it._nv[key]=n;meta.it._av[key]=a;const ch=meta.it.ov&&meta.it.ov[key];
+  return `<div class="sabt">${`<button type="button" data-sab="r" data-sk="${key}" title="Neue Zahlen nur für diese Aufgabe">🎲</button>`}${n>1?`<button type="button" data-sab="v" data-sk="${key}" title="Andere Aufgabe tauschen (${a+1} von ${n})">⇄<small>${a+1}/${n}</small></button>`:''}${ch?`<button type="button" data-sab="x" data-sk="${key}" title="Diese Aufgabe zurücksetzen">↺</button>`:''}</div>`;};
+ let li=0;subs.forEach((s,j)=>{if(s&&s.two){const lab='abcdefg'[li]+')';li+=2;R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:0"><div style="display:grid;grid-template-columns:1fr 1fr"><div style="padding:8px 8px 10px;border-right:1.5px solid #000;min-width:0">${s.two[0]}</div><div style="padding:8px 8px 10px;min-width:0">${s.two[1]}</div></div></td></tr>`);return;}
+  const lab='abcdefg'[li++]+')';R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:8px 10px 10px;vertical-align:top">${s}</td></tr>`);});
  return R;}
-function blockHTML(k,num,r){return TBO+blockRows(k,num,r).join('')+'</table>';}
+function runG(k,seed){try{return L[k].g(RNG(seed));}catch(e){console.error(e);return ['(Fehler beim Erzeugen)'];}}
+function subsFor(it,slot,k,base){VAR=null;NVS={};AVS={};const out=runG(k,base),nv=Object.assign({},NVS),av=Object.assign({},AVS);
+ out.slice().forEach((_,j)=>{const o=(it.ov||{})[slot+':'+k+':'+j];if(o&&(o.s||o.v!=null)){VAR={j,v:o.v};AVS={};const x=runG(k,base+(o.s||0));VAR=null;if(x[j]!==undefined)out[j]=x[j];if(AVS[j]!=null)av[j]=AVS[j];}});
+ return{out,nv,av};}
+function blockHTML(k,num,r){return TBO+blockRows(k,num,L[k].g(r)).join('')+'</table>';}
+function slots(it){if(it.z1===undefined){const ks=SAS[it.sn]||SAS['1'];for(let i=1;i<=6;i++)it['z'+i]=it['l'+i]===false?'':(ks[i-1]||'');}return [1,2,3,4,5,6].map(i=>it['z'+i]||'');}
 function raster(ks,it){return `<div style="font:14px/1.35 Arial,Helvetica,sans-serif;color:#000"><table style="width:100%;border-collapse:collapse;border:1.5px solid #000"><tr><td colspan="7" style="border:1.5px solid #000;padding:4px 6px;font-weight:700;background:#e8e8e8;-webkit-print-color-adjust:exact;print-color-adjust:exact">BEURTEILUNGSRASTER</td></tr><tr><td colspan="2" style="border:1.5px solid #000;padding:4px 6px;font-weight:700">Lernziele</td>${['4.0','3.0','2.0','1.0','0.0'].map(x=>`<td style="border:1.5px solid #000;width:44px;text-align:center;font-weight:700">${x}</td>`).join('')}</tr>${ks.map((k,i)=>`<tr><td style="border:1.5px solid #000;width:30px;padding:4px 6px;font-weight:700">${i+1}.</td><td style="border:1.5px solid #000;padding:4px 6px">${L[k].lz}</td>${'<td style="border:1.5px solid #000"></td>'.repeat(5)}</tr>`).join('')}</table>
  <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:22px">${it.vg?'<div style="font:700 26px \'Comic Sans MS\',\'Segoe Print\',cursive;color:#1d5f86">🍀 Viel Glück!</div>':'<div></div>'}<div style="font-size:22px;font-weight:700">Note: <span style="display:inline-block;width:220px;border-bottom:1.5px solid #000">&nbsp;</span></div></div></div>`;}
 {const st=document.createElement('style');st.textContent='.sarbx svg{width:auto!important;height:auto!important;max-width:100%}';document.head.appendChild(st);}
 let MZ=null;const meas=h=>{if(!MZ){MZ=document.createElement('div');MZ.className='sarbx';MZ.style.cssText='position:absolute;left:-20000px;top:0;width:714px;visibility:hidden';document.body.appendChild(MZ);}MZ.innerHTML=h;return MZ.offsetHeight;};
 const CH=1040,HD=44,FT=26;
-function pagesFor(it,grp){const ks=(SAS[it.sn]||SAS['1']).filter((k,i)=>it['l'+(i+1)]!==false);const seed=(it.seed||1)+(grp==='B'?7919:0);
- const U=[];ks.forEach((k,i)=>{const r=RNG(seed*31+i*1013+(SAS[it.sn]||[]).indexOf(k)*17);const R=blockRows(k,i+1,r);U.push({b:i,tr:R[0]+R[1],first:1});R.slice(2).forEach(t=>U.push({b:i,tr:t}));});
+function pagesFor(it,grp){const sl=slots(it),ks=sl.filter(Boolean);const seed=(it.seed||1)+(grp==='B'?7919:0);it._nv=it._nv||{};it._av=it._av||{};
+ const U=[];let num=0;sl.forEach((k,slot)=>{if(!k||!L[k])return;const i=num++;const sf=subsFor(it,slot,k,seed*31+slot*1013+Object.keys(L).indexOf(k)*17);const R=blockRows(k,i+1,sf.out,{slot,nv:sf.nv,av:sf.av,it});U.push({b:i,tr:R[0]+R[1],first:1});R.slice(2).forEach(t=>U.push({b:i,tr:t}));});
  if(it.ra!==false)U.push({b:-1,html:raster(ks,it),first:1});
  const avail=CH-HD-FT,pages=[[]];let used=0;
  U.forEach(u=>{const h=(u.html?meas(u.html):meas(TBO+u.tr+'</table>')-1.5)+(u.first?16:0);const pg=pages[pages.length-1];
   if(used+h>avail&&pg.length){pages.push([]);used=0;u.cont=!u.first;}pages[pages.length-1].push(u);used+=h+(u.first?0:0);});
  return pages.map(P=>{const out=[];P.forEach(u=>{const L2=out[out.length-1];if(!u.html&&L2&&L2.b===u.b&&!u.first)L2.tr+=u.tr;else out.push({b:u.b,tr:u.tr,html:u.html});});return out.map(o=>o.html||TBO+o.tr+'</table>');});}
-function head(it,grp){return `<div style="display:flex;align-items:flex-end;gap:16px;height:${HD-10}px;border-bottom:1.5px solid #000;font:15px Arial,Helvetica,sans-serif;color:#000;margin-bottom:10px;padding-bottom:4px"><b style="font-size:17px">${it.kl||'Mathematik'}</b><span>${SAN[it.sn]||''}</span>${it.gr==='A'&&!it._gb?'':`<span style="border:1.5px solid #000;border-radius:4px;padding:0 8px;font-weight:700">Gruppe ${grp}</span>`}${S?`<b style="color:${RED}">LÖSUNG</b>`:''}<span style="margin-left:auto">Name: <span style="display:inline-block;width:200px;border-bottom:1px solid #000"></span></span></div>`;}
+function head(it,grp){return `<div style="display:flex;align-items:flex-end;gap:16px;height:${HD-10}px;border-bottom:1.5px solid #000;font:15px Arial,Helvetica,sans-serif;color:#000;margin-bottom:10px;padding-bottom:4px"><b style="font-size:17px">${it.kl||'Mathematik'}</b><span>${it.sat||SAN[it.sn]||''}</span>${it.gr==='A'&&!it._gb?'':`<span style="border:1.5px solid #000;border-radius:4px;padding:0 8px;font-weight:700">Gruppe ${grp}</span>`}${S?`<b style="color:${RED}">LÖSUNG</b>`:''}<span style="margin-left:auto">Name: <span style="display:inline-block;width:200px;border-bottom:1px solid #000"></span></span></div>`;}
 function saBlk(it){if(!it.d)it.d=[1];S=!!it.show;RP=it.rp||'k';if(!it.seed)it.seed=1+Math.floor(Math.random()*1e6);
  const grs=it.gr==='AB'?['A','B']:[it.gr==='B'?'B':'A'];it._gb=it.gr!=='A';
  const all=[];grs.forEach(g=>{const P=pagesFor(it,g);P.forEach(p=>all.push([g,p]));});
@@ -18056,7 +18090,7 @@ function saBlk(it){if(!it.d)it.d=[1];S=!!it.show;RP=it.rp||'k';if(!it.seed)it.se
  S=false;return sp+html;}
 let MIX=false;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rq-act="mix"]'))MIX=true;},true);
-{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(it.type==='sarb'){it.d=[1];if(!it.seed||MIX)it.seed=1+Math.floor(Math.random()*1e6);MIX=false;
+{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(it.type==='sarb'){it.d=[1];if(!it.seed||MIX)it.seed=1+Math.floor(Math.random()*1e6);MIX=false;if(it._sn!==it.sn){if(it._sn!==undefined||it.z1===undefined){const ks=SAS[it.sn]||SAS['1'];for(let i=1;i<=6;i++)it['z'+i]=ks[i-1]||'';it.ov={};}it._sn=it.sn;}
   if(!it._init){it._init=1;try{['hn','hdt','hpg'].forEach(id=>{const e=document.getElementById(id);if(e&&e.checked){e.checked=false;e.dispatchEvent(new Event('change'));}});const f=document.getElementById('ft');if(f&&f.value!=='0'){f.value='0';f.dispatchEvent(new Event('change'));}}catch(e){}}return;}return _g(it);};
  rqBlk=function(it){return it.type==='sarb'?saBlk(it):_b(it);};rqSol=function(it){return it.type==='sarb'?[]:_s(it);};}
 {const _h=hasSol;hasSol=function(){const keep=items;items=keep.filter(i=>i.type!=='sarb');try{return _h.apply(this,arguments);}finally{items=keep;}};}
@@ -18064,14 +18098,19 @@ const LZC=k=>(it)=>{const ks=SAS[it.sn]||SAS['1'];return true;};
 RQP.sarb=[['sn','sel',[['1','1. Schularbeit (1. Klasse): + und −, Runden, Stellenwert, Strecke/Strahl/Gerade, Parallele/Normale'],['2','2. Schularbeit (1. Klasse): · und :, Rechenregeln, Brüche, Kreis, Kreisteile']],'Schularbeit'],
  ['gr','sel',[['A','eine Gruppe (ohne Gruppenangabe)'],['B','nur Gruppe B'],['AB','Gruppe A und Gruppe B']],'Gruppen'],
  ['rp','sel',[['k','Karofeld zum Rechnen'],['l','leerer Platz zum Rechnen'],['n','kein Platz (Rechnen auf Beiblatt / im Heft)']],'Platz zum Rechnen'],
- ...[1,2,3,4,5,6].map(i=>['l'+i,'ck','Lernziel '+i]),['ra','ck','Beurteilungsraster und Note am Ende'],['vg','ck','„Viel Glück!“',it=>it.ra!==false]];
+ ...[1,2,3,4,5,6].map(i=>['z'+i,'sel',[['','– kein Lernziel –'],...Object.keys(L).map(k=>[k,(SAS['1'].includes(k)?'1. SA':'2. SA')+' · '+L[k].ti])],'Lernziel '+i]),['ra','ck','Beurteilungsraster und Note am Ende'],['vg','ck','„Viel Glück!“',it=>it.ra!==false]];
 {const _r=renderPo;renderPo=function(){_r.apply(this,arguments);const it=items.find(i=>i.id===sel&&i.type==='sarb');const g=$('#g-po');if(!it||!g)return;
- const ks=SAS[it.sn]||SAS['1'];g.querySelectorAll('input[data-rq^="l"]').forEach(e=>{const m=/^l(\d)$/.exec(e.dataset.rq);if(m){const k=ks[+m[1]-1];e.parentNode.lastChild.textContent=' '+m[1]+'. '+(k?L[k].ti:'');e.checked=it[e.dataset.rq]!==false;}});
+ slots(it);g.querySelectorAll('select[data-rq^="z"]').forEach(e=>{e.value=it[e.dataset.rq]||'';});
  const T=(k,lab,ph)=>`<label style="display:block">${lab}<input type="text" data-rq="${k}" value="${String(it[k]||'').replace(/"/g,'&quot;')}" placeholder="${ph}" style="width:100%;box-sizing:border-box"></label>`;
- g.insertAdjacentHTML('beforeend',`<div style="margin-top:8px;border-top:1px solid var(--line,#ddd);padding-top:6px">${T('kl','Kopfzeile links','Mathematik 1')}${T('ft','Fußzeile links (z. B. Schule)','z. B. MS Musterstadt')}${T('dt','Fußzeile rechts (Datum)','z. B. 19.11.2026')}</div>
- <button type="button" id="sa-nr" style="margin-top:8px">🧮 Notenrechner (4.0-Skala)</button>
- <div style="font-size:12px;color:var(--mut);margin-top:6px">„Neu mischen“ erzeugt neue Zahlen. Gruppe B hat andere Zahlen als Gruppe A. Die letzte Unternummer jedes Lernziels ist die 4.0-Aufgabe. „Lösung zeigen“ schreibt alle Ergebnisse in Rot dazu (eigener Ausdruck).</div>`);
- g.querySelector('#sa-nr').onclick=()=>saNoten(ks.filter((k,i)=>it['l'+(i+1)]!==false).length);};}
+ g.insertAdjacentHTML('beforeend',`<div style="margin-top:8px;border-top:1px solid var(--line,#ddd);padding-top:6px">${T('sat','Titel',SAN[it.sn]||'')}${T('kl','Kopfzeile links','Mathematik 1')}${T('ft','Fußzeile links (z. B. Schule)','z. B. MS Musterstadt')}${T('dt','Fußzeile rechts (Datum)','z. B. 19.11.2026')}</div>
+ <button type="button" id="sa-nr" style="margin-top:8px">🧮 Notenrechner (4.0-Skala)</button>${it.ov&&Object.keys(it.ov).length?' <button type="button" id="sa-rs" style="margin-top:8px">↺ Einzeländerungen zurücksetzen</button>':''}
+ <div style="font-size:12px;color:var(--mut);margin-top:6px"><b>Einzelne Aufgaben:</b> Schularbeit anklicken – neben jeder Teilaufgabe erscheinen 🎲 (neue Zahlen nur für diese Aufgabe) und ⇄ (andere Aufgabe tauschen, z. B. eine andere 4.0-Aufgabe). Lernziele lassen sich oben frei zusammenstellen, auch gemischt aus beiden Schularbeiten (z. B. für eine Wiederholung).<br>„Neu mischen“ erzeugt neue Zahlen für alles. Gruppe B hat andere Zahlen als Gruppe A. Die letzte Unternummer jedes Lernziels ist die 4.0-Aufgabe. „Lösung zeigen“ schreibt alle Ergebnisse in Rot dazu (eigener Ausdruck).</div>`);
+ g.querySelector('#sa-nr').onclick=()=>saNoten(slots(it).filter(Boolean).length);const rs=g.querySelector('#sa-rs');if(rs)rs.onclick=()=>{rec();it.ov={};render();renderProps();};};}
+{const st=document.createElement('style');st.textContent='.sabt{display:none;flex-direction:column;gap:3px;margin-top:6px;align-items:flex-start}.item.sel .sabt{display:flex}.sabt button{font:13px system-ui,sans-serif;line-height:1.1;padding:2px 3px;border:1px solid #2f6fed;background:#fff;color:#2f6fed;border-radius:6px;cursor:pointer;box-shadow:0 1px 3px #0002}.sabt button small{font-size:9px;display:block}@media print{.sabt{display:none!important}}';document.head.appendChild(st);}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('.sabt'))e.stopPropagation();},true);
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sab]');if(!b)return;e.stopPropagation();e.preventDefault();const el=b.closest('.item');if(!el)return;const it=items.find(i=>String(i.id)===el.dataset.id);if(!it)return;
+ rec();it.ov=it.ov||{};const key=b.dataset.sk,m=b.dataset.sab;if(m==='x'){delete it.ov[key];}else{const o=it.ov[key]=it.ov[key]||{};if(m==='r')o.s=1+Math.floor(Math.random()*1e6);else{const n=(it._nv||{})[key]||1;o.v=(((o.v!=null?o.v:(it._av||{})[key])||0)+1)%n;}}
+ render();try{select(it.id);}catch(_){}},true);
 /* ================= Notenrechner ================= */
 function note(c){const N=c.reduce((s,x)=>s+x,0);if(!N)return '';const [c4,c3,c2,c1,c0]=c;
  if(c4>=N/2&&c4+c3===N)return 1;if(c4+c3>=N*.66&&c1<=N*.2&&c0<=N*.124)return 2;if(c4+c3>=N/3&&c1+c0<=N/3)return 3;if(c4+c3+c2>=N/2&&c0<=N/3)return 4;return 5;}
@@ -18107,7 +18146,7 @@ window.saNoten=function(nl){nl=nl||6;let m=document.getElementById('sanm');if(!m
  Pn.querySelector('#sa-nr2').onclick=()=>saNoten(6);
  const _co=catOf;catOf=function(it){return it&&it.type==='sarb'?'sarb':_co.apply(this,arguments);};
  const _ac=applyCat;applyCat=function(){_ac.apply(this,arguments);const it=items.find(i=>i.id===sel);if(it&&it.type==='sarb')$('#rp').querySelectorAll('[data-cats]').forEach(g=>g.style.display=g.dataset.cats.split(' ').includes('po')?'':'none');};})();
-window.SA_TEST={L,SAS,RNG,blockHTML,pagesFor,note,set:(s,rp)=>{S=s;RP=rp||'k';}};
+window.SA_TEST={L,SAS,RNG,blockHTML,pagesFor,subsFor,slots,note,set:(s,rp)=>{S=s;RP=rp||'k';}};
 }catch(e){console.error(e);}})();
 
 /* ===== Mein Fehler-Tagebuch (Vorlage) ===== */
