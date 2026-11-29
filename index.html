@@ -12549,7 +12549,7 @@ ${ck('sn','Ziehen rastet auf 0,5 cm ein')}
 /* ===== Klassenfilter + Themengruppen in der linken Leiste ===== */
 (function(){
  const L=document.getElementById('left');if(!L)return;
- const G=[['🧰 Werkzeuge',['tx','dk','kf','lb']],['🔢 Zahlen und Rechnen',['zs','zn','gz','st','sw','rd','cp','as','md','kr','tl','po']],['½ Brüche, Anteile, Gleichungen',['br','pc','vh','te','ge','gl','fk']],['📐 Geometrie',['sg','wk','sy','ah','pn','dr','vk','ci','ko','pl','kd','mb']],['📏 Größen und Daten',['mu','ss','wa']],['🎮 Spielen und Üben',['fm','lk','gsp','sm','ra']]];
+ const G=[['🧰 Werkzeuge',['tx','dk','kf','lb']],['🔢 Zahlen und Rechnen',['zs','zn','gz','st','sw','dq','rd','cp','as','md','kr','tl','po']],['½ Brüche, Anteile, Gleichungen',['br','pc','vh','te','ge','gl','fk']],['📐 Geometrie',['sg','wk','sy','ah','pn','dr','vk','ci','ko','pl','kd','mb']],['📏 Größen und Daten',['mu','ss','wa']],['🎮 Spielen und Üben',['fm','lk','gsp','sm','ra']]];
  const DEF={tx:'1234',dk:'1234',kf:'1234',lb:'1234',zs:'12',zn:'34',gz:'23',st:'1',sw:'1',rd:'12',cp:'12',as:'12',md:'1',kr:'1234',tl:'2',po:'3',br:'12',pc:'2',vh:'23',te:'1234',ge:'1234',gl:'34',fk:'4',sg:'1',wk:'12',sy:'2',ah:'34',pn:'1',dr:'2',vk:'123',ci:'14',ko:'134',pl:'4',kd:'2',mb:'1',mu:'1',ss:'1234',wa:'1234',fm:'1234',lk:'1234',gsp:'1234',sm:'1234',ra:'1234'};
  const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
  let kl=+ls.get('vk_klasse_v1',0)||0,USER=ls.get('vk_klzuord_v1',{})||{},COL=ls.get('vk_klgrp_v1',{})||{};
