@@ -19386,6 +19386,81 @@ const SAS3={
  '3s4':['dp3','dp3b','sh3','sk3','py3p','zi3'],'3a4':['dp3A','dp3bA','sk3A','sh3A','zz3','py3pA']};
 const K3=new Set([...Object.values(SAS3).flat(),'rqt3','dl3','tz3','pt3a','pt3b']);
 const TT3={'3s1':3,'3a1':3,'3s2':2,'3a2':2};
+/* ---------- 3. Klasse: zusätzliche Sachverhalte zum Tauschen (⇄) ---------- */
+const ALT3={};const alt3=(k,j,...fs)=>{(ALT3[k]=ALT3[k]||{})[j]=fs;};
+const neg=x=>x<0?'− '+F(-x):F(x),negD=x=>x<0?'− '+D(-x):D(x);
+/* Prozente */
+alt3('p3b',0,
+ r=>{const g1=r.p([480,560,750]),p1=r.p([45,35,60]),w2=r.p([63,84,126]),p2=r.p([21,12,14]),pr=r.p([250,320,180]),n3=r.p([37.5,48,27]);return `${st('Berechne den fehlenden Wert und schreibe die Rechnung an!')}<div style="margin-top:4px">(1) Bei einem Konzert sind ${g1} Plätze. ${p1} % sind Sitzplätze. Wie viele Sitzplätze sind das?</div>`+work(50,`W = ${g1} · ${p1} : 100 = ${G(g1*p1/100)}`)+`<div style="margin-top:6px">(2) ${w2} Kinder einer Schule spielen ein Instrument. Das sind ${p2} % aller Kinder. Wie viele Kinder besuchen die Schule?</div>`+work(50,`G = ${w2} · 100 : ${p2} = ${G(w2*100/p2)}`)+`<div style="margin-top:6px">(3) Eine Jacke kostet ${pr} €. Im Sale ist sie um ${D(n3)} € billiger. Um wie viel Prozent wurde sie verbilligt?</div>`+work(50,`p = ${D(n3)} · 100 : ${pr} = ${G(n3*100/pr)} %`);},
+ r=>{const g1=r.p([24,25,28]),p1=r.p([25,75,50]),w2=r.p([18,27,36]),p2=r.p([45,30,60]),pr=r.p([1200,800,1500]),n3=r.p([180,96,225]);return `${st('Berechne den fehlenden Wert und schreibe die Rechnung an!')}<div style="margin-top:4px">(1) In einer Klasse sind ${g1} Kinder, ${p1} % davon haben ein Haustier. Wie viele Kinder sind das?</div>`+work(50,`W = ${g1} · ${p1} : 100 = ${G(g1*p1/100)}`)+`<div style="margin-top:6px">(2) Ein Wanderweg ist zu ${p2} % geschafft, das sind ${w2} km. Wie lang ist der ganze Weg?</div>`+work(50,`G = ${w2} · 100 : ${p2} = ${G(w2*100/p2)} km`)+`<div style="margin-top:6px">(3) Eine Familie verdient ${F(pr)} € im Monat. Sie gibt ${n3} € für Lebensmittel aus. Wie viel Prozent sind das?</div>`+work(50,`p = ${n3} · 100 : ${F(pr)} = ${G(n3*100/pr)} %`);});
+alt3('p3b',1,
+ r=>{const L0=r.p([89,129,59]),q=r.p([25,30,40]);return `Ein Paar Sportschuhe um ${L0} € wird um ${q} % reduziert. ${st('Wie viel kosten die Schuhe jetzt?')}`+work(70,`${L0} · ${G(1-q/100)} = ${D(L0*(1-q/100))} €`);},
+ r=>{const L0=r.p([450,620,380]),q=r.p([10,15,5]);return `Eine Reise kostet ${L0} €. Bei Frühbuchung gibt es ${q} % Rabatt. ${st('Wie viel kostet die Reise mit Frühbucherrabatt?')}`+work(70,`${L0} · ${G(1-q/100)} = ${D(L0*(1-q/100))} €`);},
+ r=>{const L0=r.p([1290,990,1490]),q=r.p([12,8,6]);return `Ein E-Bike kostet ${F(L0)} €. Der Preis wird um ${q} % erhöht. ${st('Wie viel kostet das E-Bike jetzt?')}`+work(70,`${F(L0)} · ${G(1+q/100)} = ${D(L0*(1+q/100))} €`);});
+/* Ganze Zahlen */
+alt3('gz3b',2,
+ r=>{const t0=-r.i(3,9),u=r.i(10,16),d=r.i(4,9);return `Am Morgen hat es ${neg(t0)} °C. Bis zum Nachmittag steigt die Temperatur um ${u} °C, am Abend fällt sie wieder um ${d} °C. ${st('Wie warm ist es am Abend?')}`+work(60,`${neg(t0)} + ${u} − ${d} = ${neg(t0+u-d)} °C`);},
+ r=>{const t=-r.i(12,30),u=r.i(5,10),d=r.i(8,15);return `Ein Taucher befindet sich ${-t} m unter der Wasseroberfläche (${neg(t)} m). Er steigt ${u} m auf und taucht dann ${d} m tiefer. ${st('In welcher Tiefe ist er jetzt?')}`+work(60,`${neg(t)} + ${u} − ${d} = ${neg(t+u-d)} m`);},
+ r=>{const k=r.i(20,60),a=r.i(50,90),e=r.i(15,40);return `${pk(r)[0]} hat ${k} € auf dem Konto. ${Sie(pk(r))} kauft ein Spiel um ${a} € und bekommt danach ${e} € Taschengeld. ${st('Wie hoch ist der Kontostand jetzt?')}`+work(60,`${k} − ${a} + ${e} = ${neg(k-a+e)} €`);});
+alt3('gz3bA',2,
+ r=>{const neu=-r.i(20,80),b=[-r.i(100,300),r.i(200,500),-r.i(50,150)];const a0=neu-b.reduce((s,x)=>s+x,0);return `Herr Gruber hat jetzt einen Kontostand von ${neg(neu)} €. Gebucht wurden: ${b.map(x=>(x<0?'− ':'+ ')+F(Math.abs(x))+' €').join('; ')}. ${st('Wie hoch war der Kontostand vorher?')}`+work(70,`${neg(neu)} − (${b.map(neg).join(' + ')}) = ${neg(a0)} €`);},
+ r=>{const end=-r.i(2,8),ch=[r.i(3,8),-r.i(5,12),r.i(2,6)];const st0=end-ch.reduce((s,x)=>s+x,0);return `Die Temperatur ändert sich im Lauf eines Tages um ${ch.map(x=>(x<0?'− ':'+ ')+Math.abs(x)+' °C').join(', dann um ')}. Am Abend hat es ${neg(end)} °C. ${st('Welche Temperatur hatte es am Morgen?')}`+work(70,`${neg(end)} − (${ch.map(neg).join(' + ')}) = ${neg(st0)} °C`);});
+alt3('gz3aA',0,
+ r=>{const s0=-r.i(1,3),u=r.i(3,6),d=r.i(2,5),tm=-r.p([3,5,8]),dt=r.p([9,12,7]);return `(1) Ein Lift startet im ${-s0}. Untergeschoss (${neg(s0)}), fährt ${u} Stockwerke hinauf und dann ${d} hinunter. ${st('In welchem Stockwerk ist er jetzt?')} ${bl(60,neg(s0+u-d))}<br>(2) In der Nacht hatte es ${neg(tm)} °C. Bis Mittag stieg die Temperatur um ${dt} °C. ${st('Wie warm ist es zu Mittag?')} ${bl(70,neg(tm+dt)+' °C')}`;});
+/* Rationale Zahlen */
+alt3('rq3b',2,
+ r=>{const k=r.p([45.8,120.3,78.5]),a=r.p([129.9,89.95,215.4]);return `${pk(r)[0]} hat ${D(k)} € auf dem Konto und kauft Kopfhörer um ${D(a)} €. ${st('Wie hoch ist der Kontostand danach?')}`+work(60,`${D(k)} − ${D(a)} = ${negD(k-a)} €`);},
+ r=>{const t=r.p([-4.5,-7.2,-2.8]),u=r.p([6.3,9.5,11.2]);return `Am Morgen zeigt das Thermometer ${negD(t).replace(/,(\d)0$/,',$1')} °C. Bis Mittag steigt die Temperatur um ${D(u,1)} °C. ${st('Wie warm ist es zu Mittag?')}`+work(60,`${D(t,1)} + ${D(u,1)} = ${D(t+u,1)} °C`.replace(/-/g,'− '));},
+ r=>{const h=r.p([-3.5,-12.8,-6.4]),u=r.p([8.2,15.6,4.9]);return `Ein U-Boot befindet sich bei ${D(h,1)} m. Es steigt um ${D(u,1)} m. ${st('In welcher Höhe bzw. Tiefe ist es jetzt?')}`.replace(/-/g,'− ')+work(60,`${D(h,1)} + ${D(u,1)} = ${D(h+u,1)} m`.replace(/-/g,'− '));});
+/* Terme */
+alt3('tm3',2,
+ r=>{const pe=r.p([11,12,9.5]),pk2=r.p([7,6.5,8]),ne=r.i(2,4),nk=r.i(2,5);return `(1) ${st('Übersetze in einen mathematischen Term:')} Eine Kinokarte kostet für Erwachsene ${D(pe)} €, für Kinder ${D(pk2)} €. ${bl(140,`${G(pe)}e + ${G(pk2)}k`)}<br>(2) ${st(`Berechne den Preis für ${ne} Erwachsene und ${nk} Kinder.`)}`+work(40,`${G(pe)} · ${ne} + ${G(pk2)} · ${nk} = ${D(pe*ne+pk2*nk)} €`);},
+ r=>{const h=r.p([2.5,3,1.8]),s=r.p([1.2,0.9,1.5]),nh=r.i(3,6),ns=r.i(2,8);return `(1) ${st('Übersetze in einen mathematischen Term:')} Ein Heft kostet ${D(h)} €, ein Stift ${D(s)} €. ${bl(140,`${G(h)}h + ${G(s)}s`)}<br>(2) ${st(`Berechne den Preis für ${nh} Hefte und ${ns} Stifte.`)}`+work(40,`${G(h)} · ${nh} + ${G(s)} · ${ns} = ${D(h*nh+s*ns)} €`);});
+/* Verhältnisse und Proportionen */
+alt3('vh3',1,
+ r=>{const v=r.p([[2,3],[3,4],[1,4]]),T=(v[0]+v[1])*r.i(20,90);return `Zwei Vereine teilen sich eine Spende von ${F(T)} € im Verhältnis ${v[0]} : ${v[1]}. ${st('Wie viel Euro bekommt jeder Verein?')}`+work(70,`1 Teil = ${F(T/(v[0]+v[1]))} €; ${F(T*v[0]/(v[0]+v[1]))} € und ${F(T*v[1]/(v[0]+v[1]))} €`);},
+ r=>{const v=r.p([[1,4],[2,3],[1,5]]),T=(v[0]+v[1])*r.p([0.2,0.25,0.3]);return `Für eine Saftschorle werden Saft und Wasser im Verhältnis ${v[0]} : ${v[1]} gemischt. Man möchte ${G(T)} l Schorle. ${st('Wie viel Liter Saft und wie viel Wasser braucht man?')}`+work(70,`1 Teil = ${G(T/(v[0]+v[1]))} l; Saft ${G(T*v[0]/(v[0]+v[1]))} l, Wasser ${G(T*v[1]/(v[0]+v[1]))} l`);});
+alt3('vh3A',1,
+ r=>{const P=r.sh(NM).slice(0,3),v=r.p([[3,2,1],[4,3,2]]),t=r.i(50,300);return `${P[0][0]}, ${P[1][0]} und ${P[2][0]} gewinnen beim Lotto und teilen nach ihren Einsätzen im Verhältnis ${v.join(' : ')}. ${P[2][0]} bekommt ${F(t*v[2])} €.<br>(1) ${st('Wie viel bekommen die anderen?')}<br>(2) ${st('Wie hoch war der Gewinn?')}`+work(90,`1 Teil = ${F(t)} €; ${P[0][0]}: ${F(t*v[0])} €, ${P[1][0]}: ${F(t*v[1])} €; gesamt ${F(t*(v[0]+v[1]+v[2]))} €`);});
+alt3('pp3',2,
+ r=>{const w=r.p([[3,6],[12,24],[1.5,3]]);return `Ein Fluss ist auf einer Karte über eine Länge von ${G(w[1])} cm abgebildet. In Wirklichkeit ist dieser Abschnitt ${G(w[0])} km lang. ${st('Welcher Maßstab wurde verwendet?')}`+work(60,`${G(w[0])} km = ${F(w[0]*100000)} cm; ${F(w[0]*100000)} : ${G(w[1])} = ${F(w[0]*100000/w[1])} → M 1 : ${F(w[0]*100000/w[1])}`);},
+ r=>{const w=r.p([[8,4],[15,5],[6,3]]);return `Ein ${w[0]} m langes Klassenzimmer ist auf einem Plan ${w[1]} cm lang. ${st('Welcher Maßstab wurde verwendet?')}`+work(60,`${w[0]} m = ${w[0]*100} cm; ${w[0]*100} : ${w[1]} = ${w[0]*100/w[1]} → M 1 : ${w[0]*100/w[1]}`);});
+/* Textgleichungen */
+alt3('tg3',0,
+ r=>{const P=r.sh(NM).slice(0,2),b=r.i(15,40),d=r.i(3,12);return `${st('Löse mithilfe einer Gleichung!')} ${P[0][0]} und ${P[1][0]} haben zusammen ${2*b+d} Sticker. ${P[0][0]} hat ${d} Sticker mehr als ${P[1][0]}. ${st(`Wie viele Sticker hat jedes Kind?`)}`+work(70,`x + (x + ${d}) = ${2*b+d} → x = ${b}; ${P[1][0]}: ${b}, ${P[0][0]}: ${b+d}`);},
+ r=>{const b=r.i(20,40),d=r.i(5,15);return `${st('Löse mithilfe einer Gleichung!')} Eine Familie fährt an zwei Tagen zusammen ${2*b+d} km mit dem Rad. Am zweiten Tag fährt sie ${d} km weniger als am ersten. ${st('Wie viele km fährt sie an jedem Tag?')}`+work(70,`x + (x − ${d}) = ${2*b+d} → x = ${b+d}; 1. Tag ${b+d} km, 2. Tag ${b} km`);});
+alt3('tg3A',0,
+ r=>{const s=r.i(8,14),k=r.p([3,4,5]);return `${st('Löse mithilfe einer Gleichung!')}<br>(1) Ein Vater ist ${k===3?'dreimal':k===4?'viermal':'fünfmal'} so alt wie seine Tochter. Zusammen sind sie ${s*(k+1)} Jahre alt. ${st('Wie alt sind beide?')}`+work(60,`x + ${k}x = ${s*(k+1)} → x = ${s}; Vater ${k*s} Jahre`);},
+ r=>{const x=r.i(8,20),d=r.i(2,6);return `${st('Löse mithilfe einer Gleichung!')}<br>(1) Ein Rechteck ist ${d} cm länger als breit. Sein Umfang beträgt ${4*x+2*d} cm. ${st('Wie lang und wie breit ist es?')}`+work(60,`2x + 2(x + ${d}) = ${4*x+2*d} → x = ${x}; Breite ${x} cm, Länge ${x+d} cm`);});
+/* Proportionalität */
+alt3('dp3',1,
+ r=>{const l=r.p([40,35,45]),p=r.p([68.4,59.85,76.5]),m=r.p([25,30,50]);return `${l} Liter Benzin kosten ${D(p)} €. ${st(`Wie viel kosten ${m} Liter?`)} (Tabelle oder Proportion)`+work(60,`${D(p)} : ${l} · ${m} = ${D(p/l*m)} €`);},
+ r=>{const l=r.p([3,4,2.5]),p=r.p([26.7,35.6,21]),m=r.p([5,7,6]);return `${G(l)} m Stoff kosten ${D(p)} €. ${st(`Wie viel kosten ${m} m?`)} (Tabelle oder Proportion)`+work(60,`${D(p)} : ${G(l)} · ${m} = ${D(p/l*m)} €`);});
+alt3('dp3A',1,
+ r=>{const g0=r.p([250,200]),pr=r.p([3.9,4.6]),kg=r.p([1.2,0.75,2]);return `${g0} g Käse kosten ${D(pr)} €. ${st(`Wie viel kosten ${G(kg)} kg?`)} (Tabelle oder Proportion)`+work(60,`${D(pr)} : ${g0} · ${G(kg*1000)} = ${D(pr/g0*kg*1000)} €`);},
+ r=>{const g0=r.p([500,250]),pr=r.p([7.8,5.2]),kg=r.p([1.5,3,2.25]);return `${g0} g Kaffee kosten ${D(pr)} €. ${st(`Wie viel kosten ${G(kg)} kg?`)} (Tabelle oder Proportion)`+work(60,`${D(pr)} : ${g0} · ${G(kg*1000)} = ${D(pr/g0*kg*1000)} €`);});
+alt3('dp3A',2,
+ r=>{const n=r.p([3,4,5]),t=r.p([12,15,20]),d=r.p([3,5,4]);const rest=(t-d)*n/(n-1);return `${n} Maler streichen eine Schule in ${t} Tagen. Nach ${d} Tagen fällt ein Maler aus. ${st('Um wie viele Tage verzögert sich die Arbeit?')}`+work(80,`Rest: ${n} · ${t-d} = ${n*(t-d)} Maler-Tage; mit ${n-1} Malern: ${G(rest)} Tage → Verzögerung ${G(rest-(t-d))} Tage`);},
+ r=>{const n=r.p([4,6]),t=r.p([9,12]),d=r.p([3,6]);const rest=(t-d)*n/(n+2);return `${n} Pumpen leeren ein Becken in ${t} Stunden. Nach ${d} Stunden werden 2 weitere Pumpen eingeschaltet. ${st('Wie viel früher ist das Becken leer?')}`+work(80,`Rest: ${n} · ${t-d} = ${n*(t-d)} Pumpen-Stunden; mit ${n+2} Pumpen: ${G(rest)} h → ${G(t-d-rest)} h früher`);});
+alt3('dp3b',1,
+ r=>{const a=r.p([3,4,2]),t=r.p([12,9,15]),b=r.p([6,3,5]);return `${a} Pumpen füllen ein Becken in ${t} Stunden. ${st(`Wie lange brauchen ${b} Pumpen?`)} (Tabelle oder Proportion)`+work(60,`${a} · ${t} : ${b} = ${G(a*t/b)} h`);},
+ r=>{const a=r.p([8,10,12]),t=r.p([30,24,20]),b=r.p([6,12,15]);return `Der Futtervorrat reicht für ${a} Pferde ${t} Tage. ${st(`Wie lange reicht er für ${b} Pferde?`)} (Tabelle oder Proportion)`+work(60,`${a} · ${t} : ${b} = ${G(a*t/b)} Tage`);});
+alt3('dp3b',2,
+ r=>{const n=r.p([12,15,20]),c=r.p([15,12,9]),w=r.p([2,3,5]);return `Für ein Abschiedsgeschenk zahlt jede:r von ${n} Kindern ${c} €. ${w} Kinder können nicht mitzahlen. ${st('Wie viel muss jetzt jedes Kind zahlen, wenn das Geschenk gleich viel kostet?')}`+work(60,`${n} · ${c} : ${n-w} = ${D(n*c/(n-w))} €`);},
+ r=>{const n=r.p([40,45,50]),c=r.p([18,20,16]),w=r.p([4,5,10]);return `Ein Bus für einen Ausflug kostet pro Person ${c} €, wenn ${n} Personen mitfahren. Es kommen ${w} Personen mehr. ${st('Wie viel zahlt jetzt jede Person?')}`+work(60,`${n} · ${c} : ${n+w} = ${D(n*c/(n+w))} €`);});
+/* Pyramide, Zinsen, Strahlensatz, Flächen */
+alt3('py3p',1,
+ r=>{const a=r.p([12,15,10]),h=r.p([18,20,14]),m=r.p([['Holz',0.7],['Marmor',2.7],['Messing',8.5]]);const V=a*a*h/3;return `Eine quadratische Pyramide aus ${m[0]} hat a = ${a} cm und h = ${h} cm (ρ = ${G(m[1])} g/cm³). ${st('Berechne das Volumen und die Masse.')}`+work(70,`V = ${F(V)} cm³; m ≈ ${D(V*m[1])} g`);});
+alt3('zi3',1,
+ r=>{const K=r.p([4000,6500,12000]),pe=r.p([2,2.75,1.8]);return `Ein Verein legt ${F(K)} € für ein Jahr an und bekommt ${G(pe)} % effektive Zinsen.<br>(1) ${st('Wie hoch sind die Zinsen?')}<br>(2) ${st('Wie hoch ist das Guthaben nach einem Jahr?')}`+work(70,`Z = ${D(K*pe/100)} €; K₁ = ${D(K*(1+pe/100))} €`);});
+alt3('st3',1,
+ r=>{const st0=r.p([2,1.5]),sh=r.p([1.2,1]),bs=r.p([30,24]);return `Ein ${G(st0)} m langer Stab wirft einen ${G(sh)} m langen Schatten. Ein Kirchturm wirft gleichzeitig einen ${G(sh+bs)} m langen Schatten. ${st('Wie hoch ist der Kirchturm?')} (Strahlensatz)`+work(80,`h : ${G(st0)} = ${G(sh+bs)} : ${G(sh)} → h = ${D(st0*(sh+bs)/sh)} m`);},
+ r=>{const a=r.p([1.6,1.7]),d1=r.p([2,2.5]),d2=r.p([18,22]);return `${pk(r)[0]} (Augenhöhe ${G(a)} m) peilt über einen ${G(a+0.4)} m hohen Pfahl, der ${G(d1)} m entfernt ist, genau die Spitze eines Fahnenmastes an. Der Mast ist ${d2} m entfernt. ${st('Wie hoch ist der Fahnenmast?')}`+work(80,`(h − ${G(a)}) : 0,4 = ${d2} : ${G(d1)} → h = ${D(a+0.4*d2/d1)} m`);});
+alt3('vf3A',1,
+ r=>{const w=r.p([4.5,5,3.8]),h=r.p([2.6,2.5]),fw=r.p([1.2,1.5]),fh=r.p([1.4,1.2]);return `Eine Zimmerwand (${G(w)} m breit, ${G(h)} m hoch) mit einem Fenster (${G(fw)} m × ${G(fh)} m) wird gestrichen. ${st('Wie viele m² müssen gestrichen werden?')}`+work(80,`${G(w)} · ${G(h)} − ${G(fw)} · ${G(fh)} = ${D(w*h-fw*fh)} m²`);});
+Object.keys(ALT3).forEach(k=>{if(!L[k])return;const g0=L[k].g;L[k].g=function(r){const o=g0.call(this,r);Object.keys(ALT3[k]).forEach(js=>{const j=+js,fs=ALT3[k][j];if(o[j]==null)return;const v=V(r,fs.length+1,j);if(v>0)o[j]=fs[v-1](r);});return o;};});
+/* 4.0-Tausch für die 3. Klasse */
+const ZRM3=({p3a:['pr'],p3aA:['pr'],p3b:['pr'],p3bA:['pr'],gz3a:['gz'],gz3aA:['gz'],gz3b:['gz'],gz3bA:['gz'],rq3a:['gz','zn'],rq3aA:['gz','zn'],rq3b:['gz'],rq3bA:['gz'],rqt3:['gz'],dl3:['vq'],tz3:['vq'],vf3:['vq'],vf3A:['vq'],po3:['po'],po3A:['po'],zp3:['po'],zp3A:['po'],tb3:['te'],ta3:['te'],ta3A:['te'],tm3:['te'],tm3A:['te'],bi3:['te'],ah3:['ah'],st3:['ah'],vh3:['dp','mb'],vh3A:['dp','mb'],pp3:['dp','mb','mq'],pp3A:['dp','mb','mq'],gl3:['ge'],gl3A:['ge'],tg3:['ge'],tg3A:['ge'],pr3:['ko','kq'],pr3A:['ko','kq'],dp3:['dp'],dp3A:['dp'],dp3b:['dp'],dp3bA:['dp'],sh3:['ss','s4','sq'],sh3A:['ss','s4','sq'],sk3:['ss','sq'],sk3A:['ss','sq'],py3p:['ko','kq'],py3pA:['ko','kq'],zi3:['pr'],zz3:['pr'],pt3a:['py','pk'],pt3b:['py','pk']});
 
 const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt'],'3':['dz','dzr','dza','wi','dzm','bke'],'4':['lm','rqk','ru','rf','st1','st2']};
 Object.assign(SAS,SAS4,SAS3);
@@ -19404,7 +19479,7 @@ function blockRows(k,num,subs,meta){const Lz=L[k];
   const lab=one?'':'abcdefg'[li++]+')';R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:8px 10px 10px;vertical-align:top">${s}</td></tr>`);});
  return R;}
 function runG(k,seed){try{return L[k].g(RNG(seed));}catch(e){console.error(e);return ['(Fehler beim Erzeugen)'];}}
-const ZRM={dz:['dq'],dzr:['dq'],dza:['dq'],dzm:['dq'],rqk:['vq'],ru:['vq'],rf:['vq'],ruf:['vq'],rz:['zn','zq'],rza:['zn','zq'],tas:['te'],tasa:['te'],tmu:['te'],tmua:['te'],bin:['te'],py1:['py','pk'],py2:['py','pk'],py3:['py','pk'],pya1:['py','pk'],pya2:['py','pk'],pya3:['py','pk'],hks:['py','pk'],ku:['ci','cq'],kf:['ci','cq'],kri:['ci','cq'],kria:['ci','cq'],ks:['ci','cq'],ksa:['ci','cq'],kua:['ci','cq'],tg:['ge'],gl:['ge'],gla:['ge'],tga:['ge'],fo:['ge'],s41:['ss','sq'],s42:['s4','ss'],sta:['ss','s4','sq'],pr:['ko','kq'],pra:['ko','kq'],qd:['ko','py'],zy:['ko','kq'],zya:['ko','kq'],kg:['ko','kq'],kga:['ko','kq'],ke:['ko','kq'],kea:['ko','kq'],pyr1:['ko','kq'],pyr2:['ko','kq'],pya4:['ko','kq'],pz:['pr'],pza:['pr'],zi:['pr'],zza:['pr'],fu1:['fk'],fu2:['fk'],fua1:['fk'],fua2:['fk'],lgs:['lg'],as:['as','as3'],sach:['as4','as5'],sach2:['as4','as5'],rund:['rd'],rnd2:['rd'],stw:['sw','nb'],stw2:['sw','nb'],zs1:['za','zm'],geo:['sg'],geo2:['sg'],pn:['pn','pq'],mul:['re'],div:['re','tl'],verb:['re'],muldiv:['re','tl'],br:['br'],bke:['br'],wi:['wi','wr'],lm:['mb','mq'],st1:['ss'],st2:['ss','sq'],stc2:['ss','sq']};
+const ZRM={...ZRM3,dz:['dq'],dzr:['dq'],dza:['dq'],dzm:['dq'],rqk:['vq'],ru:['vq'],rf:['vq'],ruf:['vq'],rz:['zn','zq'],rza:['zn','zq'],tas:['te'],tasa:['te'],tmu:['te'],tmua:['te'],bin:['te'],py1:['py','pk'],py2:['py','pk'],py3:['py','pk'],pya1:['py','pk'],pya2:['py','pk'],pya3:['py','pk'],hks:['py','pk'],ku:['ci','cq'],kf:['ci','cq'],kri:['ci','cq'],kria:['ci','cq'],ks:['ci','cq'],ksa:['ci','cq'],kua:['ci','cq'],tg:['ge'],gl:['ge'],gla:['ge'],tga:['ge'],fo:['ge'],s41:['ss','sq'],s42:['s4','ss'],sta:['ss','s4','sq'],pr:['ko','kq'],pra:['ko','kq'],qd:['ko','py'],zy:['ko','kq'],zya:['ko','kq'],kg:['ko','kq'],kga:['ko','kq'],ke:['ko','kq'],kea:['ko','kq'],pyr1:['ko','kq'],pyr2:['ko','kq'],pya4:['ko','kq'],pz:['pr'],pza:['pr'],zi:['pr'],zza:['pr'],fu1:['fk'],fu2:['fk'],fua1:['fk'],fua2:['fk'],lgs:['lg'],as:['as','as3'],sach:['as4','as5'],sach2:['as4','as5'],rund:['rd'],rnd2:['rd'],stw:['sw','nb'],stw2:['sw','nb'],zs1:['za','zm'],geo:['sg'],geo2:['sg'],pn:['pn','pq'],mul:['re'],div:['re','tl'],verb:['re'],muldiv:['re','tl'],br:['br'],bke:['br'],wi:['wi','wr'],lm:['mb','mq'],st1:['ss'],st2:['ss','sq'],stc2:['ss','sq']};
 function zrHTML(th,seed){if(typeof zrTH!=='object'||!zrTH[th])return '(nicht verfügbar)';const R0=Math.random,g=RNG(seed);Math.random=g.f;try{const z={id:-1,type:'zr',th,n:1,lv:2,fs:15,w:620,show:S,star:false};zrGen(z);return `<div class="sazr" style="font-size:15px">${zrBlock(z)}</div>`;}catch(e){console.error(e);return '(Fehler)';}finally{Math.random=R0;}}
 function subsFor(it,slot,k,base){VAR=null;NVS={};AVS={};const out=runG(k,base),nv=Object.assign({},NVS),av=Object.assign({},AVS);
  const jL=out.length-1,zt=ZRM[k]||[],nb=nv[jL]||1;if(zt.length&&typeof zrTH==='object'){nv[jL]=nb+zt.length;if(av[jL]==null)av[jL]=0;}
@@ -19961,6 +20036,33 @@ function lqAfter(){if(lqBusy)return;items.filter(i=>i.type==='lqr').forEach(it=>
  {l:3,f:()=>{const k=R(2,4);return{t:`Wie viele Lösungen hat I: x + y = ${k}, II: 2x + 2y = ${2*k}? Begründe.`,q:'Antwort',a:'Unendlich viele – II ist das Doppelte von I (dieselbe Gerade).'};}}
  ];
  zrNm.lg='Gleichungssysteme: Denkaufgaben';Z40TH.gl='lg';Z40TH.lg='lg';
+
+ /* ---------- Proportionalität ---------- */
+ zrTH.dp=[
+ {l:1,f:()=>{const n=R(3,6),p=P([2,2.5,3,4]);return{t:`${n} Kugeln Eis kosten ${E2(n*p)} €. ${N()} sagt: „Dann kosten ${2*n} Kugeln ${E2(n*p*2)} €.“ Stimmt das? Begründe.`,q:'Antwort',a:`Ja, direkt proportional: doppelte Menge – doppelter Preis.`};}},
+ {l:1,f:()=>{const a=R(2,4),t=P([12,18,24]);return{t:`${a} Kinder brauchen für ein Puzzle ${t} Minuten. ${N()} meint: „${a*2} Kinder brauchen dann ${t*2} Minuten.“ Was sagst du dazu?`,q:'Antwort',a:`Falsch – indirekt proportional: doppelt so viele Kinder brauchen (ungefähr) die halbe Zeit, also ${t/2} min.`};}},
+ {l:1,f:()=>{return{t:'Ist der Zusammenhang „Alter eines Kindes → Körpergröße“ direkt proportional? Begründe.',q:'Antwort',a:'Nein. Mit doppeltem Alter ist man nicht doppelt so groß.'};}},
+ {l:2,f:()=>{const a=P([4,6,8]),t=P([6,8,12]);return{t:`Ein Vorrat reicht für ${a} Personen ${t} Tage. Für wie viele Personen reicht er ${t*2} Tage? Für wie viele ${t/2} Tage?`,q:'Antwort',a:`${a/2} Personen; ${a*2} Personen`};}},
+ {l:2,f:()=>{const v=P([60,80,100]),t=P([2,3,1.5]);return{t:`Mit ${v} km/h braucht ein Auto für eine Strecke ${E(t)} h. Wie lange braucht ein Radfahrer mit 20 km/h?`,q:'Antwort',a:`${v} · ${E(t)} = ${E(v*t)} km; ${E(v*t)} : 20 = ${E(v*t/20)} h`};}},
+ {l:2,f:()=>{const p=P([1.2,0.9,1.5]);return{t:`Ergänze, wenn möglich, die Tabelle (Brötchen → Preis): 2 → ${E2(2*p)} €, 5 → ?, 8 → ?. Erkläre, wie du rechnest.`,q:'Antwort',a:`1 Brötchen ${E2(p)} €; 5 → ${E2(5*p)} €, 8 → ${E2(8*p)} €`};}},
+ {l:2,f:()=>{const x=P([3,4,6]),y=P([20,15,10]);return{t:`In einer Tabelle gilt: x · y ist immer ${x*y}. Ist das direkt oder indirekt proportional? Gib drei Wertepaare an.`,q:'Antwort',a:`indirekt; z. B. (1 | ${x*y}), (${x} | ${y}), (${x*2} | ${y/2})`};}},
+ {l:3,f:()=>{const n=P([5,6]),t=P([12,10]);return{t:`${n} Arbeiter brauchen ${t} Tage. Nach ${t/2} Tagen kommt ein weiterer Arbeiter dazu. Wie lange dauert die Arbeit insgesamt?`,q:'Antwort',a:`Rest ${n} · ${t/2} = ${n*t/2} Arbeitstage; mit ${n+1}: ${E(n*t/2/(n+1))} Tage → insgesamt ${E(t/2+n*t/2/(n+1))} Tage`};}},
+ {l:3,f:()=>{return{t:'Ein Taxi kostet 4 € Grundgebühr und 2 € pro km. Ist der Preis direkt proportional zur Strecke? Begründe mit Zahlen.',q:'Antwort',a:'Nein: 1 km → 6 €, 2 km → 8 € (nicht doppelt) – wegen der Grundgebühr.'};}},
+ {l:3,f:()=>{const a=P([3,4]),b=P([2,5]);return{t:`${a} Hühner legen in ${a} Tagen ${a} Eier. Wie viele Eier legen ${a*b} Hühner in ${a*b} Tagen?`,q:'Antwort',a:`1 Huhn legt in ${a} Tagen 1 Ei → ${a*b} Hühner in ${a*b} Tagen: ${a*b*b} Eier`};}}
+ ];
+ zrNm.dp='Proportionalität: Denkaufgaben';Z40TH.vh='dp';Z40TH.dp='dp';
+ /* ---------- Ähnlichkeit und Strahlensätze ---------- */
+ zrTH.ah=[
+ {l:1,f:()=>{const k=P([2,3]);return{t:`Ein Rechteck wird mit dem Faktor k = ${k} vergrößert. Wie verändern sich Umfang und Flächeninhalt?`,q:'Antwort',a:`Umfang ${k}-mal so groß, Flächeninhalt ${k*k}-mal so groß`};}},
+ {l:1,f:()=>{return{t:'Sind zwei Quadrate immer ähnlich? Sind zwei Rechtecke immer ähnlich? Begründe.',q:'Antwort',a:'Quadrate ja (alle Seiten im gleichen Verhältnis); Rechtecke nicht immer, z. B. 2 × 1 und 3 × 1.'};}},
+ {l:1,f:()=>{const a=R(3,6),b=R(2,4),k=P([2,3,0.5]);return{t:`Ein Rechteck hat ${a} cm × ${b} cm. Gib die Seiten eines ähnlichen Rechtecks mit k = ${E(k)} an.`,q:'Antwort',a:`${E(a*k)} cm × ${E(b*k)} cm`};}},
+ {l:2,f:()=>{const h=P([1.6,1.8]),s=P([2,2.4]),S2=P([15,18,24]);return{t:`${N()} (${E(h)} m groß) wirft einen ${E(s)} m langen Schatten. Ein Baum wirft zur gleichen Zeit einen ${S2} m langen Schatten. Wie hoch ist der Baum?`,q:'Antwort',a:`h = ${E(h)} · ${S2} : ${E(s)} = ${E(h*S2/s)} m`};}},
+ {l:2,f:()=>{const M=P([100,50,200]);return{t:`Ein Modellauto im Maßstab 1 : ${M} ist ${E(4.5*100/M*10)} cm lang. Wie lang ist das echte Auto?`,q:'Antwort',a:`${E(4.5*100/M*10)} · ${M} = ${E(4.5*100*10)} cm = 4,5 m`};}},
+ {l:2,f:()=>{const L0=P([12,15,18]);return{t:`Teile eine Strecke von ${L0} cm im Verhältnis 1 : 2 und im Verhältnis 2 : 1. Was fällt dir auf?`,q:'Antwort',a:`${L0/3} cm und ${2*L0/3} cm – die Teile sind vertauscht.`};}},
+ {l:3,f:()=>{const k=P([2,3]);return{t:`Ein Würfel wird mit dem Faktor ${k} vergrößert. Wie verändert sich sein Volumen? Begründe.`,q:'Antwort',a:`${k**3}-mal so groß (${k} · ${k} · ${k})`};}},
+ {l:3,f:()=>{return{t:'Erkläre, warum zwei Dreiecke ähnlich sind, wenn sie in zwei Winkeln übereinstimmen.',q:'Antwort',a:'Dann ist auch der dritte Winkel gleich (Winkelsumme 180°) – die Form ist gleich, nur die Größe verschieden.'};}}
+ ];
+ zrNm.ah='Ähnlichkeit: Denkaufgaben';Z40TH.ah='ah';
 }catch(e){console.error(e);}})();
 
 /* ===== Ganzes Blatt nummerieren ===== */
