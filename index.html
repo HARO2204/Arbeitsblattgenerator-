@@ -18910,6 +18910,107 @@ const SAS4={
  '4s3':['s41','s42','pr','zy','zi','pz'],'4a3':['sta','pra','qd','zya','pza','zza'],
  '4s4':['kg','fu1','fu2','pyr1','pyr2','ke'],'4a4':['kea','kga','pya4','fua1','fua2','lgs']};
 const K4=new Set([...Object.values(SAS4).flat(),'bin','hks']);
+/* ---------- Zusätzliche Sachverhalte zum Tauschen (⇄) ---------- */
+const ALT={};function alt(k,j,...fs){(ALT[k]=ALT[k]||{})[j]=fs;}
+const pk=r=>r.p(NM),Sie=p=>p[1]==='er'?'Er':'Sie',sie=p=>p[1];
+/* Pythagoras: Hypotenuse + Kathete → Kathete */
+alt('py1',2,
+ r=>{const L0=r.p([30,40,50,60]),d=Math.round(L0*r.p([.5,.6,.7]));return `${pk(r)[0]} lässt einen Drachen steigen. Die Schnur ist ${L0} m lang und straff gespannt. Der Drachen steht genau über einem Punkt, der ${d} m entfernt ist. ${st('In welcher Höhe fliegt der Drachen?')}`+work(80,`h = √(${L0}² − ${d}²) ≈ ${D(Math.sqrt(L0*L0-d*d))} m`);},
+ r=>{const [L0,d]=r.p([[4.5,4.3],[5,4.8],[6,5.7],[3.8,3.6]]);return `Eine Rampe für Rollstühle ist ${G(L0)} m lang. Sie überbrückt waagrecht eine Strecke von ${G(d)} m. ${st('Welchen Höhenunterschied überwindet die Rampe?')}`+work(80,`h = √(${G(L0)}² − ${G(d)}²) ≈ ${D(Math.sqrt(L0*L0-d*d))} m`);},
+ r=>{const L0=r.p([10,12,15,13]),d=r.p([4,5,6,7]);return `Ein Fahnenmast wird mit einem ${L0} m langen Seil abgespannt. Das Seil ist ${d} m vom Fuß des Mastes im Boden verankert. ${st('In welcher Höhe ist das Seil am Mast befestigt?')}`+work(80,`h = √(${L0}² − ${d}²) ≈ ${D(Math.sqrt(L0*L0-d*d))} m`);});
+alt('py2',0,
+ r=>{const s=r.p([40,45,50,36]);return `Ein Schachbrett ist quadratisch mit ${s} cm Seitenlänge. ${st('Wie lang ist die Diagonale des Schachbretts?')}`+work(70,`d = ${s} · √2 ≈ ${D(s*Math.SQRT2)} cm`);},
+ r=>{const s=r.p([60,80,75,90]);return `Ein quadratischer Spielplatz hat eine Seitenlänge von ${s} m. ${pk(r)[0]} geht quer über den Platz von einer Ecke zur gegenüberliegenden Ecke statt außen herum. ${st('Wie viele Meter spart man dabei?')}`+work(80,`d = ${s} · √2 ≈ ${D(s*Math.SQRT2)} m; außen: ${2*s} m; Ersparnis ≈ ${D(2*s-s*Math.SQRT2)} m`);},
+ r=>{const s=r.p([1.2,1.4,0.9,1.6]);return `Ein quadratisches Tischtuch mit ${G(s)} m Seitenlänge wird entlang der Diagonale gefaltet. ${st('Wie lang ist die Faltkante?')}`+work(70,`d = ${G(s)} · √2 ≈ ${D(s*Math.SQRT2)} m`);});
+alt('py2',1,
+ r=>{const c=r.p([2.4,3,2.8]),h=r.p([1.4,1.6,1.8]);return side(`Ein Zelt hat vorne die Form eines gleichschenkeligen Dreiecks. Es ist unten ${G(c)} m breit und ${G(h)} m hoch. Die beiden schrägen Seiten werden mit einem Reißverschluss-Band eingefasst. ${st('Wie lang ist das Band insgesamt?')}`+work(90,`s = √(${G(c/2)}² + ${G(h)}²) ≈ ${D(Math.hypot(c/2,h))} m; 2s ≈ ${D(2*Math.hypot(c/2,h))} m`),gieb(c,h,['c','h','s']),230);},
+ r=>{const c=r.p([8,9,10,12]),h=r.p([3,3.5,4]);return side(`Ein Satteldach hat einen gleichschenkeligen Giebel mit der Breite c = ${c} m und der Höhe h = ${G(h)} m. ${st('Wie lang muss ein Dachsparren (schräge Seite) mindestens sein?')}`+work(80,`s = √(${c/2}² + ${G(h)}²) ≈ ${D(Math.hypot(c/2,h))} m`),gieb(c,h,['c','h','s']),230);},
+ r=>{const c=r.p([30,40,36]),h=r.p([45,50,60]);return side(`Ein Wimpel hat die Form eines gleichschenkeligen Dreiecks (Breite oben c = ${c} cm, Länge h = ${h} cm). Rundherum wird eine Borte genäht. ${st('Wie lang ist die Borte?')}`+work(80,`s = √(${c/2}² + ${h}²) ≈ ${D(Math.hypot(c/2,h))} cm; u = ${c} + 2s ≈ ${D(c+2*Math.hypot(c/2,h))} cm`),gieb(c,h,['c','h','s']),230);});
+alt('py2',2,
+ r=>{const d=r.p([28,35,42]);return `Ein quadratisches Grundstück hat eine Diagonale von ${d} m. ${st('Wie groß ist das Grundstück?')}`+work(70,`A = d² : 2 = ${d*d/2} m²`);},
+ r=>{const d=r.p([30,24,36]);return `Eine quadratische Fliese hat eine Diagonale von ${d} cm. ${st('Wie groß ist die Fläche einer Fliese?')}`+work(70,`A = d² : 2 = ${d*d/2} cm²`);});
+alt('py3',0,
+ r=>{const l=r.p([120,110,90]),b=r.p([68,62,51]);return `Ein Fernseher hat einen ${l} cm breiten und ${b} cm hohen Bildschirm. ${st('Wie lang ist die Bildschirmdiagonale?')}`+work(70,`d = √(${l}² + ${b}²) ≈ ${D(Math.hypot(l,b))} cm`);},
+ r=>{const l=r.p([2.1,2,1.9]),b=r.p([0.9,0.85,0.8]);return `Eine Tür ist ${G(l)} m hoch und ${G(b)} m breit. Zur Verstärkung wird eine Leiste diagonal angebracht. ${st('Wie lang ist die Leiste?')}`+work(70,`d = √(${G(l)}² + ${G(b)}²) ≈ ${D(Math.hypot(l,b))} m`);},
+ r=>{const l=r.p([120,150,90]),b=r.p([50,80,60]);return `Ein rechteckiger Park ist ${l} m lang und ${b} m breit. ${st('Wie viel Weg spart man, wenn man diagonal durch den Park geht, statt außen entlang?')}`+work(80,`d ≈ ${D(Math.hypot(l,b))} m; außen ${l+b} m; Ersparnis ≈ ${D(l+b-Math.hypot(l,b))} m`);});
+alt('pya3',1,
+ r=>{const a=r.p([8,10,12]),c=a-r.p([4,6]),h=r.p([2.4,3,3.2]),M=100;const s=Math.hypot((a-c)/2,h);return side(`Der Querschnitt eines Kanals hat die Form eines gleichschenkeligen Trapezes: oben a = ${a} m breit, am Boden c = ${c} m, Tiefe h = ${G(h)} m. Die Böschungen und der Boden werden betoniert.<br>(1) ${st('Wie breit ist die betonierte Fläche im Querschnitt (c + 2s)?')}<br>(2) ${st('Zeichne den Querschnitt im Maßstab 1 : 100.')}`+work(150,`s ≈ ${D(s)} m; c + 2s ≈ ${D(c+2*s)} m; Zeichnung: a = ${a} cm, c = ${c} cm, h = ${G(h)} cm`),trapFig(),215);},
+ r=>{const a=r.p([14,16,18]),c=a-r.p([6,8]),h=r.p([4,4.5,5]);const s=Math.hypot((a-c)/2,h);return side(`Ein Bahndamm hat einen gleichschenkeligen trapezförmigen Querschnitt: Sohle a = ${a} m, Krone c = ${c} m, Höhe h = ${G(h)} m. ${st('Berechne den Umfang und den Flächeninhalt des Querschnitts.')}`+work(130,`s ≈ ${D(s)} m; u ≈ ${D(a+c+2*s)} m; A = ${D((a+c)*h/2)} m²`),trapFig(),215);});
+/* Kreis */
+alt('ku',0,
+ r=>{const d=r.p([30,35,40]);return `Das Zifferblatt einer Bahnhofsuhr hat einen Durchmesser von ${d} cm. ${st('Wie lang ist der Rand des Zifferblatts?')}`+work(70,`u = ${d} · π ≈ ${D(d*PI)} cm`);},
+ r=>{const d=r.p([3.05,3.66,4.3]);return `Ein Trampolin hat einen Durchmesser von ${G(d)} m. Der Rand wird mit einem Schutzpolster umwickelt. ${st('Wie lang ist das Polster?')}`+work(70,`u = ${G(d)} · π ≈ ${D(d*PI)} m`);},
+ r=>{const d=r.p([24,26,28]);return `Um eine runde Torte mit ${d} cm Durchmesser wird ein Schokoladenband gelegt. ${st('Wie lang muss das Band mindestens sein?')}`+work(70,`u = ${d} · π ≈ ${D(d*PI)} cm`);});
+alt('ku',1,
+ r=>{const u=r.p([1.9,2.2,2.5]);return `Eine Säule im Schlosspark hat einen Umfang von ${G(u)} m. ${st('Berechne ihren Durchmesser.')}`+work(70,`d = u : π ≈ ${D(u/PI)} m`);},
+ r=>{const u=r.p([12.5,15.7,18.8]);return `Ein runder Pool hat einen Umfang von ${G(u)} m. ${st('Wie groß ist sein Radius?')}`+work(70,`r = u : (2π) ≈ ${D(u/2/PI)} m`);},
+ r=>{const u=r.p([180,190,210]);return `Ein Weinfass hat einen Umfang von ${u} cm. ${st('Wie groß ist sein Durchmesser?')}`+work(70,`d = u : π ≈ ${D(u/PI)} cm`);});
+alt('kf',1,
+ r=>{const a=r.p([2,2.5,3]);return `Eine Dose Lack reicht für ${G(a)} m². ${pk(r)[0]} möchte eine runde Tischplatte lackieren. ${st('Wie groß darf der Radius der Tischplatte höchstens sein?')}`+work(70,`r = √(${G(a)} : π) ≈ ${D(Math.sqrt(a/PI))} m`);},
+ r=>{const a=r.p([700,900,1100]);return `Ein Pizzateig reicht für eine Fläche von ${a} cm². ${st('Welchen Durchmesser kann eine runde Pizza höchstens haben?')}`+work(70,`r = √(${a} : π) ≈ ${D(Math.sqrt(a/PI))} cm; d ≈ ${D(2*Math.sqrt(a/PI))} cm`);},
+ r=>{const a=r.p([20,28,35]);return `Eine Abdeckplane ist ${a} m² groß. ${st('Wie groß darf der Radius eines runden Pools höchstens sein, damit die Plane ihn ganz abdeckt?')}`+work(70,`r = √(${a} : π) ≈ ${D(Math.sqrt(a/PI))} m`);});
+alt('kri',1,
+ r=>{const R=r.p([6,6.5]),r0=r.p([0.75,0.8]);return `Eine CD hat einen Durchmesser von ${G(2*R)} cm, das Loch in der Mitte einen Durchmesser von ${G(2*r0)} cm. ${st('Wie groß ist die Fläche der CD?')}`+work(70,`A = (${G(R)}² − ${G(r0)}²) · π ≈ ${D((R*R-r0*r0)*PI)} cm²`);},
+ r=>{const d=r.p([8,10,12]),w=r.p([1.5,2,2.5]);return `Um ein rundes Blumenbeet (d = ${d} m) wird ein ${G(w)} m breiter Kiesweg angelegt. ${st('Wie groß ist die Fläche des Kieswegs?')}`+work(80,`A = (${G(d/2+w)}² − ${G(d/2)}²) · π ≈ ${D(((d/2+w)**2-(d/2)**2)*PI)} m²`);},
+ r=>{const d=r.p([26,28,24]),w=r.p([3,4]);return `Eine runde Torte (d = ${d} cm) wird nur am Rand ${w} cm breit mit Schokolade überzogen. ${st('Wie groß ist die Fläche des Schokorandes (oben)?')}`+work(70,`A = (${G(d/2)}² − ${G(d/2-w)}²) · π ≈ ${D(((d/2)**2-(d/2-w)**2)*PI)} cm²`);});
+alt('ks',0,
+ r=>{const l=r.p([80,90,100]),a=r.p([40,50,60]);return `Das Pendel einer Standuhr ist ${l} cm lang und schwingt um einen Winkel von ${a}°. ${st('Welchen Weg legt das untere Ende bei einem Ausschlag zurück?')}`+work(70,`b = 2 · ${l} · π · ${a} : 360 ≈ ${D(2*l*PI*a/360)} cm`);},
+ r=>{const l=r.p([6,8,10]),a=r.p([90,120,150]);return `Ein Rasensprenger spritzt ${l} m weit und dreht sich um ${a}°. ${st('Wie groß ist die bewässerte Fläche?')}`+work(70,`A = ${l}² · π · ${a} : 360 ≈ ${D(l*l*PI*a/360)} m²`);},
+ r=>{const R=r.p([13,14,15]),n=r.p([8,10,12]);return `Eine runde Torte mit r = ${R} cm wird in ${n} gleich große Stücke geschnitten. ${st('Wie lang ist der Rand eines Stücks (Bogen) und wie groß ist die Fläche eines Stücks?')}`+work(80,`α = ${360/n}°; b ≈ ${D(2*R*PI/n)} cm; A ≈ ${D(R*R*PI/n)} cm²`);});
+/* Gleichungen */
+alt('tg',1,
+ r=>{const P=r.sh(NM).slice(0,3),s=r.i(15,30),d1=r.i(3,8),d2=r.i(2,5),T=3*s+d1-d2;return `Bei einem Spiel erreichen ${P[0][0]}, ${P[1][0]} und ${P[2][0]} zusammen ${T} Punkte. ${P[0][0]} hat ${d1} Punkte mehr als ${P[1][0]}, ${P[2][0]} hat ${d2} Punkte weniger als ${P[1][0]}. ${st('Stelle eine Gleichung auf und berechne die Punkte jedes Kindes.')}`+work(110,`x + (x + ${d1}) + (x − ${d2}) = ${T} → x = ${s}; ${P[1][0]}: ${s}, ${P[0][0]}: ${s+d1}, ${P[2][0]}: ${s-d2}`);},
+ r=>{const s=r.i(20,40),d1=r.i(5,12),d2=r.i(3,8),T=3*s+d1-d2;return `Eine Familie fährt an drei Tagen insgesamt ${T} km mit dem Rad. Am zweiten Tag fährt sie x km, am ersten Tag ${d1} km mehr, am dritten Tag ${d2} km weniger als am zweiten. ${st('Stelle eine Gleichung auf. Wie viele km fährt sie an jedem Tag?')}`+work(110,`(x + ${d1}) + x + (x − ${d2}) = ${T} → x = ${s}; 1. Tag ${s+d1} km, 2. Tag ${s} km, 3. Tag ${s-d2} km`);},
+ r=>{const P=r.sh(NM).slice(0,3),s=r.i(20,45),d1=r.i(4,10),T=s+2*s+s+d1;return `${P[0][0]}, ${P[1][0]} und ${P[2][0]} sammeln Fußballkarten, zusammen ${T} Stück. ${P[1][0]} hat doppelt so viele wie ${P[0][0]}, ${P[2][0]} hat ${d1} mehr als ${P[0][0]}. ${st('Stelle eine Gleichung auf. Wie viele Karten hat jedes Kind?')}`+work(110,`x + 2x + (x + ${d1}) = ${T} → x = ${s}; ${P[0][0]}: ${s}, ${P[1][0]}: ${2*s}, ${P[2][0]}: ${s+d1}`);});
+alt('tga',1,
+ r=>{const x=r.i(200,500),d1=r.i(20,60),d2=r.i(10,40),T=x+(x+d1)+(2*x-d2);return `Drei Vereine teilen sich eine Förderung von ${F(T)} €. Verein B bekommt um ${d1} € mehr als Verein A, Verein C bekommt um ${d2} € weniger als das Doppelte von Verein A. ${st('Wie viel bekommt jeder Verein?')}`+work(110,`x + (x + ${d1}) + (2x − ${d2}) = ${F(T)} → x = ${x}; A: ${x} €, B: ${x+d1} €, C: ${2*x-d2} €`);},
+ r=>{const x=r.i(8,20),T=x+3*x+(3*x-4);return `In einem Fotoalbum sind ${T} Fotos auf drei Seiten verteilt. Auf Seite 2 sind dreimal so viele wie auf Seite 1, auf Seite 3 um 4 weniger als auf Seite 2. ${st('Wie viele Fotos sind auf jeder Seite?')}`+work(100,`x + 3x + (3x − 4) = ${T} → x = ${x}; ${x}, ${3*x}, ${3*x-4}`);});
+/* Körper */
+alt('pra',0,
+ r=>{const a=r.p([80,100,60]),b=r.p([40,35,30]),h=r.p([50,45,40]);return `Ein Aquarium ohne Deckel ist ${a} cm lang, ${b} cm breit und ${h} cm hoch. ${st('Wie viel cm² Glas braucht man?')}`+work(80,`O = a · b + 2 · (a + b) · h = ${a*b} + ${2*(a+b)*h} = ${F(a*b+2*(a+b)*h)} cm²`);},
+ r=>{const a=r.p([80,100,120]),b=r.p([20,25]),h=r.p([18,20]);return `Ein Blumenkasten (ohne Deckel) ist ${a} cm lang, ${b} cm breit und ${h} cm hoch. Er wird innen mit Folie ausgekleidet. ${st('Wie viel Folie braucht man?')}`+work(80,`O = ${a*b} + ${2*(a+b)*h} = ${F(a*b+2*(a+b)*h)} cm²`);});
+alt('zy',1,
+ r=>{const d=r.p([1.2,1.4]),h=r.p([3,3.5]);return `Eine Litfaßsäule (d = ${G(d)} m) wird bis zu einer Höhe von ${G(h)} m mit Plakaten beklebt. ${st('Wie groß ist die Plakatfläche?')}`+work(70,`M = d · π · h ≈ ${D(d*PI*h)} m²`);},
+ r=>{const d=r.p([40,50,60]),h=r.p([30,35]);return `Eine Trommel (d = ${d} cm, h = ${h} cm) wird außen rundherum mit Stoff bespannt. ${st('Wie viel cm² Stoff braucht man?')}`+work(70,`M = d · π · h ≈ ${D(d*PI*h)} cm²`);},
+ r=>{const d=r.p([15,20,25]),l=r.p([3,4,5]);return `Ein Rohr (d = ${d} cm) ist ${l} m lang und wird außen gestrichen. ${st('Wie groß ist die Fläche in m²?')}`+work(70,`M = ${G(d/100)} · π · ${l} ≈ ${D(d/100*PI*l)} m²`);});
+alt('zya',1,
+ r=>{const d=r.p([2,3,4]),l=r.p([1,1.5,2]),rho=7.8;const V=(d/2)**2*PI*l*100;return `${st(`Wie schwer ist eine ${G(l)} m lange Eisenstange mit ${d} cm Durchmesser? (ρ = 7,8 g/cm³)`)}`+work(80,`V = ${G(d/2)}² · π · ${l*100} ≈ ${D(V)} cm³; m ≈ ${D(V*rho/1000)} kg`);},
+ r=>{const d=r.p([6,7,8]),h=r.p([15,20,25]);const V=(d/2)**2*PI*h;return `${st(`Wie schwer ist eine zylinderförmige Kerze (d = ${d} cm, h = ${h} cm) aus Wachs (ρ = 0,9 g/cm³)?`)}`+work(80,`V ≈ ${D(V)} cm³; m ≈ ${D(V*0.9)} g`);},
+ r=>{const d=r.p([0.4,0.5,0.6]),h=r.p([3,3.5,4]);const V=(d/2)**2*PI*h;return `${st(`Wie schwer ist eine Betonsäule mit d = ${G(d)} m und h = ${G(h)} m? (ρ = 2 400 kg/m³)`)}`+work(80,`V ≈ ${D(V,3)} m³; m ≈ ${D(V*2400)} kg`);});
+alt('kg',2,
+ r=>{const u=r.p([68,70,69]);return `Ein Fußball hat einen Umfang von ${u} cm. ${st('Berechne seine Oberfläche und sein Volumen.')}`+work(90,`r ≈ ${D(u/2/PI)} cm; O ≈ ${D(u*u/PI)} cm²; V ≈ ${D(4/3*PI*(u/2/PI)**3)} cm³`);},
+ r=>{const d=r.p([30,32,40]);return `Ein Globus hat einen Durchmesser von ${d} cm. ${st('Wie groß ist seine Oberfläche, wie groß sein Volumen?')}`+work(90,`O = 4 · ${d/2}² · π ≈ ${D(4*(d/2)**2*PI)} cm²; V ≈ ${D(4/3*PI*(d/2)**3)} cm³`);},
+ r=>{const d=r.p([6,8,10]),n=r.p([10,12,20]);return `Christbaumkugeln (d = ${d} cm) werden außen mit Glitzerfarbe bemalt. ${st(`Wie viel cm² werden für ${n} Kugeln bemalt?`)}`+work(80,`O = 4 · ${d/2}² · π ≈ ${D(4*(d/2)**2*PI)} cm²; ${n} Kugeln ≈ ${D(n*4*(d/2)**2*PI)} cm²`);});
+alt('ke',1,
+ r=>{const d=r.p([5,6]),h=r.p([12,13,14]);const s=Math.hypot(d/2,h);return `Die Waffel einer Eistüte (Kegel) hat oben einen Durchmesser von ${d} cm und ist ${h} cm hoch. ${st('Wie viel cm² Waffel braucht man für eine Tüte?')}`+work(80,`s ≈ ${D(s)} cm; M = rπs ≈ ${D(d/2*PI*s)} cm²`);},
+ r=>{const d=r.p([16,18,20]),h=r.p([5,6,7]);const s=Math.hypot(d/2,h);return `Das Dach eines Zirkuszeltes hat die Form eines Kegels (d = ${d} m, h = ${h} m). ${st('Wie viel m² Zeltplane braucht man für das Dach?')}`+work(80,`s ≈ ${D(s)} m; M = rπs ≈ ${D(d/2*PI*s)} m²`);},
+ r=>{const d=r.p([14,16]),h=r.p([18,20,22]);const s=Math.hypot(d/2,h);return `${pk(r)[0]} bastelt einen kegelförmigen Partyhut (d = ${d} cm, h = ${h} cm). ${st('Wie viel cm² Karton braucht man (ohne Verschnitt)?')}`+work(80,`s ≈ ${D(s)} cm; M = rπs ≈ ${D(d/2*PI*s)} cm²`);});
+alt('kea',1,
+ r=>{const d=r.p([30,34,36]),h=r.p([35,40]);const s=Math.hypot(d/2,h);return `Ein Hexenhut (Kegel, ohne Krempe) hat unten einen Durchmesser von ${d} cm und ist ${h} cm hoch. ${st('Wie viel cm² Stoff braucht man?')}`+work(80,`s ≈ ${D(s)} cm; M ≈ ${D(d/2*PI*s)} cm²`);},
+ r=>{const d=r.p([4,5]),h=r.p([1.5,2]);const s=Math.hypot(d/2,h);return `Ein kegelförmiges Turmdach (d = ${G(d)} m, h = ${G(h)} m) wird mit Holzschindeln gedeckt. ${st('Wie groß ist die Dachfläche?')}`+work(80,`s ≈ ${D(s)} m; M ≈ ${D(d/2*PI*s)} m²`);});
+alt('pyr1',1,
+ r=>{const a=r.p([35,34]),ha=r.p([28,27.9]);return `Die Glaspyramide vor dem Louvre in Paris ist eine quadratische Pyramide mit a ≈ ${a} m und h<sub>a</sub> ≈ ${G(ha)} m. ${st('Wie viel m² Glas haben die Seitenflächen ungefähr?')}`+work(70,`M = 2 · a · h<sub>a</sub> ≈ ${D(2*a*ha)} m²`);},
+ r=>{const a=r.p([4,5,6]),ha=r.p([4.5,5.5,6]);return `Ein Kirchturmdach hat die Form einer quadratischen Pyramide (a = ${a} m, h<sub>a</sub> = ${G(ha)} m). Es wird mit Kupfer gedeckt. ${st('Wie viel m² Kupferblech braucht man?')}`+work(70,`M = 2 · ${a} · ${G(ha)} = ${D(2*a*ha)} m²`);});
+/* Funktionen und Gleichungssysteme */
+alt('fu2',0,
+ r=>{const g=r.p([3,4,5]),k=r.p([2,2.5]);return `Eine Taxifahrt kostet ${g} € Grundgebühr und ${G(k)} € pro km.<br>(1) ${st('Gib die Funktionsgleichung an:')} ${bl(150,`y = ${G(k)}x + ${g}`)}<br>(2) ${st('Ergänze die Wertetabelle.')}<br>(3) ${st('Zeichne ein geeignetes Diagramm.')}`+tb([['km','Preis'],['0 km',`${g} €`],...[1,2,5].map(m=>[`${m} km`,ans(G(k*m+g)+' €')])],{h:1,mw:60})+work(120);},
+ r=>{const g=r.p([20,30,25]),k=r.p([40,45,50]);return `Ein Installateur verrechnet ${g} € Anfahrt und ${k} € pro Arbeitsstunde.<br>(1) ${st('Gib die Funktionsgleichung an:')} ${bl(150,`y = ${k}x + ${g}`)}<br>(2) ${st('Ergänze die Wertetabelle.')}<br>(3) ${st('Zeichne ein geeignetes Diagramm.')}`+tb([['Stunden','Preis'],['0 h',`${g} €`],...[1,2,4].map(m=>[`${m} h`,ans(k*m+g+' €')])],{h:1,mw:60})+work(120);},
+ r=>{const g=r.p([5,6,8]),k=r.p([3,4]);return `Ein Fahrradverleih verlangt ${g} € für den Helm und ${k} € pro Stunde.<br>(1) ${st('Gib die Funktionsgleichung an:')} ${bl(150,`y = ${k}x + ${g}`)}<br>(2) ${st('Ergänze die Wertetabelle.')}<br>(3) ${st('Zeichne ein geeignetes Diagramm.')}`+tb([['Stunden','Preis'],['0 h',`${g} €`],...[1,2,5].map(m=>[`${m} h`,ans(k*m+g+' €')])],{h:1,mw:60})+work(120);});
+alt('lgs',0,
+ r=>{const P=r.p([30,36,44]);return `Ein Bootsverleih hat x Zweierboote und y Viererboote. Insgesamt haben ${P} Personen Platz. ${st('Stelle eine Gleichung auf, die den Sachverhalt ausdrückt.')}<div style="margin-top:8px">${bl(200,`2x + 4y = ${P}`)}</div>`;},
+ r=>{const R=r.p([40,52,64]);return `Auf einem Parkplatz stehen x Autos und y Motorräder. Zusammen haben sie ${R} Räder. ${st('Stelle eine Gleichung auf, die den Sachverhalt ausdrückt.')}<div style="margin-top:8px">${bl(200,`4x + 2y = ${R}`)}</div>`;});
+alt('lgs',2,
+ r=>{const f=r.i(4,10),d=r.i(3,8);return `In einem Fahrradgeschäft stehen Fahrräder und Dreiräder, zusammen ${f+d} Stück mit ${2*f+3*d} Rädern. ${st('Wie viele Fahrräder und Dreiräder sind es? (Gleichungssystem)')}`+work(110,`I: f + d = ${f+d}; II: 2f + 3d = ${2*f+3*d} → d = ${d}, f = ${f}`);},
+ r=>{const k=r.i(10,30),e=r.i(5,20),pk2=r.p([4,5,6]),pe=r.p([8,9,10,12]);return `Für ein Konzert wurden ${k+e} Karten verkauft: Kinderkarten zu ${pk2} € und Erwachsenenkarten zu ${pe} €. Die Einnahmen betragen ${k*pk2+e*pe} €. ${st('Wie viele Karten jeder Art wurden verkauft? (Gleichungssystem)')}`+work(110,`I: k + e = ${k+e}; II: ${pk2}k + ${pe}e = ${k*pk2+e*pe} → e = ${e}, k = ${k}`);},
+ r=>{const t4=r.i(3,8),t6=r.i(2,6);return `In einem Lokal gibt es ${t4+t6} Tische: Vierertische und Sechsertische. Insgesamt haben ${4*t4+6*t6} Personen Platz. ${st('Wie viele Tische jeder Art gibt es? (Gleichungssystem)')}`+work(110,`I: v + s = ${t4+t6}; II: 4v + 6s = ${4*t4+6*t6} → s = ${t6}, v = ${t4}`);});
+/* Prozente und Zinsen */
+alt('pza',1,
+ r=>{const pe=r.p([3,4,5]),neu=r.p([618,832,945]);const alt0=neu/(1+pe/100);return `Die Monatsmiete einer Wohnung beträgt nach einer Erhöhung um ${pe} % jetzt ${F(neu)} €.<br>(1) ${st('Wie hoch war die Miete vorher?')}<br>(2) ${st('Um wie viel Euro ist sie gestiegen?')}`+work(80,`(1) ${F(neu)} : ${G(1+pe/100)} ≈ ${D(alt0)} € (2) ≈ ${D(neu-alt0)} €`);},
+ r=>{const pe=r.p([8,10,6]),neu=r.p([52.8,61.6,74.2]);const alt0=neu/(1+pe/100);return `Eine Jahreskarte für das Schwimmbad kostet nach einer Preiserhöhung um ${pe} % jetzt ${D(neu)} €.<br>(1) ${st('Was kostete sie vorher?')}<br>(2) ${st('Um wie viel Euro wurde sie teurer?')}`+work(80,`(1) ≈ ${D(alt0)} € (2) ≈ ${D(neu-alt0)} €`);});
+alt('zi',1,
+ r=>{const K=r.p([5000,12000,8000]),pe=r.p([2,2.25,1.75]),nm=r.p(['Familie Huber','Herr Gruber','Frau Mayr']);return `${nm} legt ${F(K)} € für ein Jahr fest an und bekommt ${G(pe)} % effektive Zinsen.<br>(1) ${st('Wie viel Euro Zinsen gibt es?')}<br>(2) ${st('Wie hoch ist das Guthaben nach einem Jahr?')}`+work(80,`Z = ${D(K*pe/100)} €; K₁ = ${D(K*(1+pe/100))} €`);});
+/* Einbau */
+Object.keys(ALT).forEach(k=>{if(!L[k])return;const g0=L[k].g;L[k].g=function(r){const o=g0.call(this,r);Object.keys(ALT[k]).forEach(js=>{const j=+js,fs=ALT[k][j];if(o[j]==null)return;const v=V(r,fs.length+1,j);if(v>0)o[j]=fs[v-1](r);});return o;};});
 
 const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt'],'3':['dz','dzr','dza','wi','dzm','bke'],'4':['lm','rqk','ru','rf','st1','st2']};
 Object.assign(SAS,SAS4);
