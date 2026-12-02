@@ -18371,7 +18371,7 @@ const PG=(P,o)=>{o=o||{};return `<polygon points="${P.map(p=>p[0].toFixed(1)+','
 function RA(P,Q,R,rr){rr=rr||13;const n=v=>{const l=Math.hypot(v[0],v[1]);return[v[0]/l,v[1]/l];},u=n([Q[0]-P[0],Q[1]-P[1]]),v=n([R[0]-P[0],R[1]-P[1]]),cr2=u[0]*v[1]-u[1]*v[0],b=n([u[0]+v[0],u[1]+v[1]]);
  return `<path d="M${(P[0]+u[0]*rr).toFixed(1)} ${(P[1]+u[1]*rr).toFixed(1)}A${rr} ${rr} 0 0 ${cr2>0?1:0} ${(P[0]+v[0]*rr).toFixed(1)} ${(P[1]+v[1]*rr).toFixed(1)}" fill="none" stroke="#000" stroke-width="1.2"/><circle cx="${(P[0]+b[0]*rr*.45).toFixed(1)}" cy="${(P[1]+b[1]*rr*.45).toFixed(1)}" r="1.8"/>`;}
 /* Beschriftung einer Strecke, vom Punkt C weg */
-function SL(P,Q,t,C,o){o=Object.assign({},o||{});const m=[(P[0]+Q[0])/2,(P[1]+Q[1])/2];let d=[m[0]-C[0],m[1]-C[1]];const l=Math.hypot(d[0],d[1])||1;d=[d[0]/l,d[1]/l];const k=o.k||(Math.abs(d[0])>.35?7:12);if(!o.a)o.a=d[0]>.35?'start':d[0]<-.35?'end':'middle';return T2(m[0]+d[0]*k,m[1]+d[1]*(Math.abs(d[0])>.35?k*.6:k+2),t,o);}
+function SL(P,Q,t,C,o){o=Object.assign({},o||{});const m=[(P[0]+Q[0])/2,(P[1]+Q[1])/2];let d=[m[0]-C[0],m[1]-C[1]];const l=Math.hypot(d[0],d[1])||1;d=[d[0]/l,d[1]/l];const k=o.k||(Math.abs(d[0])>.35?11:12);if(!o.a)o.a=d[0]>.35?'start':d[0]<-.35?'end':'middle';return T2(m[0]+d[0]*k,m[1]+d[1]*(Math.abs(d[0])>.35?k*.6:k+2),t,o);}
 const ctr=P=>[P.reduce((s,p)=>s+p[0],0)/P.length,P.reduce((s,p)=>s+p[1],0)/P.length];
 /* Dreieck */
 function triSvg(P,o){o=o||{};const W=o.W||260,H=o.H||180,C=ctr(P);let s=PG(P,{f:o.f});
@@ -18445,12 +18445,13 @@ const cf=(c,v,first)=>{if(c===0)return '';const s=c<0?'−':'+',a=Math.abs(c),t=
 const poly=(T)=>{let s='';T.forEach(([c,v])=>{if(c)s+=cf(c,v,!s);});return s||'0';};
 const co=(n,v)=>(n===1?'':n)+v;
 function umfFig(r){const p=r.i(2,5),q=r.i(1,4),v=r.p(['x','a']),w=v==='x'?'y':'b';
- const P=[[10,152],[230,152],[230,72],[150,72],[150,22],[10,22]],C=ctr(P);
+ const P=[[40,152],[250,152],[250,82],[170,82],[170,24],[40,24]];
  const L1=[`${p+1}${v} + 2`,co(q,w),`${v} + 2`,co(q,w),co(p,v),co(2*q,w)];let s=PG(P,{f:'#eef5e6'});
- P.forEach((a,i)=>{s+=SL(a,P[(i+1)%6],L1[i],C,{i:1});});
- const U=poly([[2*p+2,v],[4*q,w],[4,'']]);return [sv(260,172,s),U,`u = ${L1.join(' + ')} = ${U}`];}
+ const pos=[[145,170,'middle'],[258,117,'start'],[210,70,'middle'],[164,53,'end'],[105,12,'middle'],[32,88,'end']];
+ pos.forEach(([x,y,a],i)=>{s+=T2(x,y,L1[i],{i:1,a,fs:15});});
+ const U=poly([[2*p+2,v],[4*q,w],[4,'']]);return [sv(300,182,s),U,`u = ${L1.join(' + ')} = ${U}`];}
 L.tas={ti:'Terme addieren und subtrahieren',lz:'Ich kann Terme addieren und subtrahieren.',g(r){
- const [fig,U,uw]=umfFig(r);const A=side(`${st('Schreibe einen Term zur Berechnung des Umfangs an und vereinfache so weit wie möglich.')}`+work(110,uw),fig,270);
+ const [fig,U,uw]=umfFig(r);const A=side(`${st('Schreibe einen Term zur Berechnung des Umfangs an und vereinfache so weit wie möglich.')}`+work(110,uw),fig,300);
  const v=r.p(['a','x']),a1=r.i(5,9),a2=r.i(1,4),b1=r.i(2,6),b2=r.i(7,13),c1=r.i(3,8),c2=r.i(1,5);
  const w=v==='a'?'b':'y',d1=r.i(3,7),d2=r.i(4,8),e1=r.i(2,5),e2=r.i(2,6);
  const t1=`${a1}${v}² + ${b1}${v} + ${c1} − ${a2}${v}² − ${b2}${v} − ${c2}`,r1=poly([[a1-a2,v+'²'],[b1-b2,v],[c1-c2,'']]);
@@ -18460,7 +18461,7 @@ L.tas={ti:'Terme addieren und subtrahieren',lz:'Ich kann Terme addieren und subt
  const C=`${st('Hier sind Fehler passiert. Stelle die Rechnungen richtig!')}<div style="margin:8px 0 0 14px;line-height:2.4">(1) ${p}${z}² + ${q}${z}² = ${p*q}${z}² &nbsp;&nbsp; richtig: ${bl(200,(p+q)+z+'²')}<br>(2) ${m}${z}³ − ${n}${z}² = ${m-n}${z} &nbsp;&nbsp; richtig: ${bl(200,`${m}${z}³ − ${n}${z}² (nicht zusammenfassbar)`)}</div>`;
  return[A,B,C];}};
 L.tasa={ti:'Terme addieren und subtrahieren',lz:'Ich kann Terme addieren und subtrahieren.',g(r){
- const [fig,U,uw]=umfFig(r);const A=side(`${st('Stelle einen Term zur Berechnung des Umfangs des abgebildeten Grundstücks auf und vereinfache so weit wie möglich!')}`+work(110,uw),fig,270);
+ const [fig,U,uw]=umfFig(r);const A=side(`${st('Stelle einen Term zur Berechnung des Umfangs des abgebildeten Grundstücks auf und vereinfache so weit wie möglich!')}`+work(110,uw),fig,300);
  const a=r.i(2,5),b=r.i(2,6),c=r.i(2,7),d=r.i(4,8),e=r.i(2,6);
  // a x² − (x − b x² + c y) − d (y − e x)
  const res=poly([[a+b,'x²'],[-1+d*e,'x'],[-c-d,'y']]);
@@ -18917,7 +18918,7 @@ function blockRows(k,num,subs,meta){const Lz=L[k];
   const lab=one?'':'abcdefg'[li++]+')';R.push(`<tr><td style="border:1.5px solid #000;padding:8px 6px;font-weight:700;vertical-align:top">${lab}${bts(j)}</td><td colspan="2" style="border:1.5px solid #000;padding:8px 10px 10px;vertical-align:top">${s}</td></tr>`);});
  return R;}
 function runG(k,seed){try{return L[k].g(RNG(seed));}catch(e){console.error(e);return ['(Fehler beim Erzeugen)'];}}
-const ZRM={as:['as','as3'],sach:['as4','as5'],sach2:['as4','as5'],rund:['rd'],rnd2:['rd'],stw:['sw','nb'],stw2:['sw','nb'],zs1:['za','zm'],geo:['sg'],geo2:['sg'],pn:['pn','pq'],mul:['re'],div:['re','tl'],verb:['re'],muldiv:['re','tl'],br:['br'],bke:['br'],wi:['wi','wr'],lm:['mb','mq'],st1:['ss'],st2:['ss','sq'],stc2:['ss','sq']};
+const ZRM={dz:['dq'],dzr:['dq'],dza:['dq'],dzm:['dq'],rqk:['vq'],ru:['vq'],rf:['vq'],ruf:['vq'],rz:['zn','zq'],rza:['zn','zq'],tas:['te'],tasa:['te'],tmu:['te'],tmua:['te'],bin:['te'],py1:['py','pk'],py2:['py','pk'],py3:['py','pk'],pya1:['py','pk'],pya2:['py','pk'],pya3:['py','pk'],hks:['py','pk'],ku:['ci','cq'],kf:['ci','cq'],kri:['ci','cq'],kria:['ci','cq'],ks:['ci','cq'],ksa:['ci','cq'],kua:['ci','cq'],tg:['ge'],gl:['ge'],gla:['ge'],tga:['ge'],fo:['ge'],s41:['ss','sq'],s42:['s4','ss'],sta:['ss','s4','sq'],pr:['ko','kq'],pra:['ko','kq'],qd:['ko','py'],zy:['ko','kq'],zya:['ko','kq'],kg:['ko','kq'],kga:['ko','kq'],ke:['ko','kq'],kea:['ko','kq'],pyr1:['ko','kq'],pyr2:['ko','kq'],pya4:['ko','kq'],pz:['pr'],pza:['pr'],zi:['pr'],zza:['pr'],fu1:['fk'],fu2:['fk'],fua1:['fk'],fua2:['fk'],lgs:['lg'],as:['as','as3'],sach:['as4','as5'],sach2:['as4','as5'],rund:['rd'],rnd2:['rd'],stw:['sw','nb'],stw2:['sw','nb'],zs1:['za','zm'],geo:['sg'],geo2:['sg'],pn:['pn','pq'],mul:['re'],div:['re','tl'],verb:['re'],muldiv:['re','tl'],br:['br'],bke:['br'],wi:['wi','wr'],lm:['mb','mq'],st1:['ss'],st2:['ss','sq'],stc2:['ss','sq']};
 function zrHTML(th,seed){if(typeof zrTH!=='object'||!zrTH[th])return '(nicht verfügbar)';const R0=Math.random,g=RNG(seed);Math.random=g.f;try{const z={id:-1,type:'zr',th,n:1,lv:2,fs:15,w:620,show:S,star:false};zrGen(z);return `<div class="sazr" style="font-size:15px">${zrBlock(z)}</div>`;}catch(e){console.error(e);return '(Fehler)';}finally{Math.random=R0;}}
 function subsFor(it,slot,k,base){VAR=null;NVS={};AVS={};const out=runG(k,base),nv=Object.assign({},NVS),av=Object.assign({},AVS);
  const jL=out.length-1,zt=ZRM[k]||[],nb=nv[jL]||1;if(zt.length&&typeof zrTH==='object'){nv[jL]=nb+zt.length;if(av[jL]==null)av[jL]=0;}
@@ -18948,7 +18949,7 @@ function pagesFor(it,grp){const sl=slots(it),ks=sl.map((k,i)=>k==='__f'?'__f'+i:
  const rowFor=(u,wf,sm)=>{const S1=S;WF=wf;S=sm;try{const sf=subsFor(it,u.slot,u.k,seed*31+u.slot*1013+Object.keys(L).indexOf(u.k)*17);const R=blockRows(u.k,u.i+1,sf.out,{slot:u.slot,nv:sf.nv,av:sf.av,it});return u.ri===1?R[0]+R[1]:R[u.ri];}finally{WF=1;S=S1;}};
  U.forEach((u,ix)=>{const u0=U0[ix]||u;let h=(u0.html?meas(u0.html):meas(TBO+u0.tr+'</table>')-1.5)+(u.first?16:0);const pg=pages[pages.length-1];
   if(u.newp&&pg.length){pages.push([]);used=0;}
-  if(!u.html&&u.k&&used+h>avail&&pg.length&&used+h-avail<h){for(const wf of [.6,.35]){const t0=rowFor(u,wf,false),hh=meas(TBO+t0+'</table>')-1.5+(u.first?16:0);
+  if(!u.html&&u.k&&it.kls!=='4'&&used+h>avail&&pg.length&&used+h-avail<h){for(const wf of [.6,.35]){const t0=rowFor(u,wf,false),hh=meas(TBO+t0+'</table>')-1.5+(u.first?16:0);
     const prev=pg.filter(x=>x.k&&!x.html).map(x=>{const t=rowFor(x,wf,false);return[x,t,meas(TBO+t+'</table>')-1.5+(x.first?16:0)];});const sav=prev.reduce((a,[x,,nh])=>a+Math.max(0,x._h-nh),0);
     if(used-sav+hh<=avail){h=hh;u.tr=S0?rowFor(u,wf,true):t0;prev.forEach(([x,t,nh])=>{if(nh<x._h){x.tr=S0?rowFor(x,wf,true):t;used-=x._h-nh;x._h=nh;}});break;}}}
   if(u.end&&used+h>avail&&pg.length){for(const sz of [90,64]){MOS=sz;const hh=meas(it.ck?ckEnd(it):raster(ks,it))+16;if(used+hh<=avail){u.html=it.ck?ckEnd(it):raster(ks,it);h=hh;break;}}MOS=120;}
@@ -19371,6 +19372,108 @@ function lqAfter(){if(lqBusy)return;items.filter(i=>i.type==='lqr').forEach(it=>
  {l:3,f:()=>{const x=R(3,12),a=R(2,5),b=R(1,20);return{t:`Erfinde eine Textaufgabe (eine kleine Geschichte), die zur Gleichung ${a}x + ${b} = ${a*x+b} passt, und löse sie.`,q:'Geschichte und Lösung',a:`z. B. „${a} gleiche Bücher und ein Heft um ${b} € kosten ${a*x+b} €.“ x = ${x}`};}}
  ].filter(Boolean);
  Z40TH.ge='ge';
+}catch(e){console.error(e);}})();
+
+/* ===== 4.0 Dezimalzahlen, Rechteck/Quadrat, Brüche (Zusatz), Terme, Funktionen, Gleichungssysteme ===== */
+(function(){try{const R=kri,P=tpick,E=v=>{const s=(Math.round(v*1000)/1000).toString().replace('.',',');return s.replace(/\B(?=(\d{3})+(?!\d))(?=[^,]*$)/,' ');},N=()=>P(['Lena','Tim','Mia','Jonas','Sophie','David','Emma','Paul','Lara','Noah']);
+ const E2=v=>(Math.round(v*100)/100).toFixed(2).replace('.',',');
+ /* ---------- Dezimalzahlen ---------- */
+ zrTH.dq=[
+ {l:1,f:()=>{const a=R(1,9),b=R(1,9),c=R(1,9);return{t:`Ich bin eine Dezimalzahl mit ${a} Einern, ${b} Zehnteln und ${c} Tausendsteln. Welche Zahl bin ich?`,q:'Ich bin',a:`${a},${b}0${c}`};}},
+ {l:1,f:()=>{const x=R(11,99)/10;return{t:`Ich liege auf dem Zahlenstrahl genau in der Mitte zwischen ${E(x)} und ${E(x+0.2)}. Welche Zahl bin ich?`,q:'Ich bin',a:E(x+0.1)};}},
+ {l:1,f:()=>{const a=R(2,8),b=R(1,8);return{t:`Schreibe drei verschiedene Dezimalzahlen auf, die zwischen ${a},${b} und ${a},${b+1} liegen.`,q:'Zahlen',a:`z. B. ${a},${b}2; ${a},${b}5; ${a},${b}8`};}},
+ {l:1,f:()=>{const n=N(),a=R(1,9),b=R(1,7),c=R(1,9);return{t:`${n} sagt: „${a},${b}${c} ist größer als ${a},${b+1}, weil es mehr Nachkommastellen hat.“ Stimmt das? Begründe.`,q:'Antwort',a:`Nein. ${a},${b}${c} < ${a},${b+1}0 – man vergleicht Stelle für Stelle (Zehntel: ${b} < ${b+1}), nicht die Anzahl der Stellen.`};}},
+ {l:1,f:()=>{const a=R(2,9),b=R(1,9);const x=a+b/10+0.05;return{t:`Ich bin die kleinste Zahl mit zwei Nachkommastellen, die gerundet auf Zehntel ${E(a+b/10+0.1)} ergibt. Wer bin ich?`,q:'Ich bin',a:E(x)};}},
+ {l:2,f:()=>{const p=P([1.29,2.49,0.89,3.59,1.79]),n=R(3,5),g=20;return{t:`${N()} kauft ${n} Packungen Saft zu je ${E2(p)} € und bezahlt mit einem ${g}-€-Schein. Wie viel Wechselgeld gibt es zurück?`,q:'Antwort',a:`${n} · ${E2(p)} = ${E2(n*p)} €; ${g} − ${E2(n*p)} = ${E2(g-n*p)} €`};}},
+ {l:2,f:()=>{const x=R(12,95)/10,k=P([10,100,1000]);return{t:`Ich denke mir eine Zahl. Multipliziere ich sie mit ${k}, erhalte ich ${E(x*k)}. Welche Zahl habe ich mir gedacht?`,q:'Ich bin',a:E(x)};}},
+ {l:2,f:()=>{const a=R(21,89)/10,b=R(11,49)/100;return{t:`Welche Zahl muss man zu ${E(b)} addieren, um ${E(a)} zu erhalten?`,q:'Antwort',a:`${E(a)} − ${E(b)} = ${E(a-b)}`};}},
+ {l:2,f:()=>{const L=P([4.2,3.6,5.4,2.8]),k=P([4,6,3]);return{t:`Ein ${E(L)} m langes Brett wird in ${k} gleich lange Stücke gesägt. Wie lang ist ein Stück? Gib das Ergebnis in m und in cm an.`,q:'Antwort',a:`${E(L)} : ${k} = ${E(L/k)} m = ${E(L/k*100)} cm`};}},
+ {l:2,f:()=>{const x=R(2,9)+R(1,9)/10;return{t:`Ordne der Größe nach (beginne mit der kleinsten): ${[x,x+0.05,x-0.1,x+0.5,x+0.15].map(E).sort(()=>Math.random()-.5).join('; ')}`,q:'Reihenfolge',a:[x-0.1,x,x+0.05,x+0.15,x+0.5].map(E).join(' < ')};}},
+ {l:2,f:()=>{const a=R(3,9),b=R(2,8);return{t:`Bei der Aufgabe ${a},${b} · 10 schreibt ${N()} das Ergebnis ${a},${b}0. Erkläre den Fehler und rechne richtig.`,q:'Antwort',a:`Beim Multiplizieren mit 10 wird das Komma um eine Stelle nach rechts verschoben (nicht eine Null angehängt): ${a}${b}`};}},
+ {l:3,f:()=>{const d=P([0.5,0.25,0.2,0.75]),fr={0.5:'1/2',0.25:'1/4',0.2:'1/5',0.75:'3/4'}[d];return{t:`Schreibe ${E(d)} auf drei verschiedene Arten (Bruch, Prozent, Worte).`,q:'Antwort',a:`${fr} = ${d*100} % = „${{0.5:'ein halb',0.25:'ein Viertel',0.2:'ein Fünftel',0.75:'drei Viertel'}[d]}“`};}},
+ {l:3,f:()=>{const a=R(2,6),b=R(2,9);return{t:`Finde zwei Dezimalzahlen, deren Summe ${a},${b} und deren Differenz 0,${b} ist.`,q:'Zahlen',a:`${E((a+b/10+b/10)/2)} und ${E((a+b/10-b/10)/2)}`};}},
+ {l:3,f:()=>{const p=P([0.8,1.2,1.5,2.5]),m=P([3,5,7]);return{t:`1 kg Äpfel kostet ${E2(p)} €. ${N()} bezahlt für eine Tüte Äpfel ${E2(p*m/2)} €. Wie viel kg Äpfel sind in der Tüte?`,q:'Antwort',a:`${E2(p*m/2)} : ${E2(p)} = ${E(m/2)} kg`};}},
+ {l:3,f:()=>{const x=R(2,9);return{t:`Welche Ziffer musst du in ${x},□7 einsetzen, damit die Zahl gerundet auf Zehntel ${x},5 ergibt? Begründe.`,q:'Antwort',a:`Nur 4: ${x},47 ≈ ${x},5. (Mit 5 wäre es ${x},57 ≈ ${x},6.)`};}},
+ {l:3,f:()=>{const a=R(3,8);return{t:`Ist das Produkt von zwei Dezimalzahlen immer größer als jeder der beiden Faktoren? Begründe mit einem Beispiel.`,q:'Antwort',a:`Nein. z. B. ${a} · 0,5 = ${E(a*0.5)} – das Ergebnis ist kleiner als ${a}, weil 0,5 kleiner als 1 ist.`};}}
+ ];
+ zrNm.dq='Dezimalzahlen: Denkaufgaben';Z40TH.dq='dq';
+ /* ---------- Rechteck und Quadrat ---------- */
+ zrTH.vq=[
+ {l:1,f:()=>{const a=R(3,9),b=R(2,a-1);return{t:`Ein Rechteck ist ${a} cm lang und ${b} cm breit. Ein Quadrat hat denselben Umfang. Wie lang ist eine Seite des Quadrats?`,q:'Antwort',a:`u = ${2*(a+b)} cm; Seite = ${2*(a+b)} : 4 = ${E((a+b)/2)} cm`};}},
+ {l:1,f:()=>{const a=R(3,9);return{t:`Ein Quadrat hat den Umfang ${4*a} cm. Wie groß ist sein Flächeninhalt?`,q:'Antwort',a:`a = ${a} cm; A = ${a*a} cm²`};}},
+ {l:1,f:()=>{const A=P([12,18,24,16,20]);const L=[];for(let a=1;a<=A;a++)if(A%a===0&&a<=A/a)L.push(`${A/a} cm × ${a} cm`);return{t:`Finde alle Rechtecke mit ganzzahligen Seitenlängen (in cm), die einen Flächeninhalt von ${A} cm² haben.`,q:'Rechtecke',a:L.join('; ')};}},
+ {l:1,f:()=>{const n=N();return{t:`${n} sagt: „Jedes Quadrat ist auch ein Rechteck.“ Hat ${n} recht? Begründe.`,q:'Antwort',a:'Ja. Ein Quadrat hat vier rechte Winkel und gegenüberliegende Seiten sind gleich lang – also alle Eigenschaften eines Rechtecks.'};}},
+ {l:1,f:()=>{const a=R(4,12);return{t:`Die Seitenlänge eines Quadrats wird verdoppelt. Wie verändern sich Umfang und Flächeninhalt? Rechne mit a = ${a} cm.`,q:'Antwort',a:`u: ${4*a} → ${8*a} cm (doppelt), A: ${a*a} → ${4*a*a} cm² (viermal so groß)`};}},
+ {l:2,f:()=>{const l=R(6,15),b=R(3,l-2),u=2*(l+b);return{t:`Ein rechteckiger Garten ist ${l} m lang. Für den Zaun rundherum braucht man ${u} m. Wie breit ist der Garten und wie groß ist seine Fläche?`,q:'Antwort',a:`b = (${u} − ${2*l}) : 2 = ${b} m; A = ${l*b} m²`};}},
+ {l:2,f:()=>{const a=R(3,6),b=R(4,8);return{t:`Ein Zimmer ist ${a} m breit und ${b} m lang. Eine Fliese ist ein Quadrat mit 50 cm Seitenlänge. Wie viele Fliesen braucht man für den Boden?`,q:'Antwort',a:`${a*2} · ${b*2} = ${a*b*4} Fliesen`};}},
+ {l:2,f:()=>{const u=P([20,24,16,28]);return{t:`Zeichne zwei verschiedene Rechtecke mit dem Umfang ${u} cm. Welches hat den größeren Flächeninhalt?`,q:'Antwort',a:`z. B. ${u/2-1} × 1 (A = ${u/2-1} cm²) und ${u/4} × ${u/4} (A = ${u*u/16} cm²) – das Quadrat hat die größte Fläche.`};}},
+ {l:2,f:()=>{const a=R(5,9),b=R(2,4),c=R(2,4);return{t:`Ein Quadrat mit a = ${a} cm wird aus einem Karton ausgeschnitten. Aus dem Quadrat schneidet man ein Rechteck mit ${b} cm × ${c} cm heraus. Wie groß ist die Restfläche?`,q:'Antwort',a:`${a*a} − ${b*c} = ${a*a-b*c} cm²`};}},
+ {l:2,f:()=>{const A=P([2,3,5,8]);return{t:`Wandle um: ${A} dm² = ___ cm² = ___ mm². Erkläre, warum man bei Flächenmaßen mit 100 umrechnet.`,q:'Antwort',a:`${A*100} cm² = ${A*10000} mm²; 1 dm² ist ein Quadrat mit 10 cm × 10 cm = 100 cm².`};}},
+ {l:3,f:()=>{const a=R(3,7);return{t:`Aus 4 gleich großen Quadraten mit der Seitenlänge ${a} cm wird ein Rechteck gelegt (alle in einer Reihe). Berechne Umfang und Flächeninhalt des Rechtecks. Wie verändert sich der Umfang, wenn man die Quadrate als großes Quadrat (2 × 2) legt?`,q:'Antwort',a:`Reihe: u = ${10*a} cm, A = ${4*a*a} cm²; 2 × 2: u = ${8*a} cm, A gleich`};}},
+ {l:3,f:()=>{const b=R(3,8),k=P([2,3]);return{t:`Ein Rechteck ist ${k===2?'doppelt':'dreimal'} so lang wie breit. Sein Umfang beträgt ${2*(b+k*b)} cm. Wie lang und wie breit ist es?`,q:'Antwort',a:`2 · (b + ${k}b) = ${2*(b+k*b)} → b = ${b} cm, l = ${k*b} cm`};}},
+ {l:3,f:()=>{const a=R(4,9);return{t:`Ein Rechteck hat den Flächeninhalt ${a*a} cm² und ist kein Quadrat. Kann es denselben Umfang haben wie das Quadrat mit a = ${a} cm? Begründe.`,q:'Antwort',a:`Nein. Bei gleichem Flächeninhalt hat das Quadrat den kleinsten Umfang (${4*a} cm), jedes andere Rechteck einen größeren.`};}},
+ {l:3,f:()=>{const s=R(2,5);return{t:`Ein Würfel-Netz besteht aus 6 Quadraten mit ${s} cm Seitenlänge. Wie groß ist die Fläche des Netzes? Wie viele Quadrate mit 1 cm Seitenlänge passen hinein?`,q:'Antwort',a:`6 · ${s*s} = ${6*s*s} cm² → ${6*s*s} Quadrate`};}}
+ ];
+ zrNm.vq='Rechteck und Quadrat: Denkaufgaben';Z40TH.vk='vq';Z40TH.vq='vq';
+ /* ---------- Brüche (Zusatz) ---------- */
+ const BRX=[
+ {l:1,f:()=>{const n=P([4,6,8,12]),z=R(1,n-1);return{t:`Eine Pizza wird in ${n} gleich große Stücke geschnitten. ${N()} isst ${z} Stücke. Welcher Bruchteil der Pizza bleibt übrig?`,q:'Antwort',a:`${n-z}/${n}`};}},
+ {l:1,f:()=>{const n=P([4,6,8,10]);return{t:`Ich bin ein Bruch mit dem Nenner ${n}. Wenn man mich verdoppelt, erhält man ein Ganzes. Wer bin ich?`,q:'Ich bin',a:`${n/2}/${n}`};}},
+ {l:1,f:()=>{const G=12*R(1,3),n=P([3,4,6]);return{t:`In einer Klasse sind ${G} Kinder. 1/${n} davon fährt mit dem Bus. Wie viele Kinder sind das?`,q:'Antwort',a:`${G} : ${n} = ${G/n} Kinder`};}},
+ {l:2,f:()=>{const a=R(1,3),b=a+R(1,3),k=R(2,4);return{t:`${N()} sagt: „${a}/${b} und ${a*k}/${b*k} sind verschiedene Brüche, also sind sie auch verschieden groß.“ Stimmt das? Begründe.`,q:'Antwort',a:`Nein. ${a*k}/${b*k} ist ${a}/${b} mit ${k} erweitert – beide sind gleich groß.`};}},
+ {l:2,f:()=>{const n=P([5,7,9]);return{t:`Gib drei verschiedene Brüche an, die zwischen 1/2 und 1 liegen und den Nenner ${n*2} haben.`,q:'Brüche',a:`z. B. ${n+1}/${2*n}, ${n+2}/${2*n}, ${n+3}/${2*n}`};}},
+ {l:2,f:()=>{const g=P([24,36,48,60]);return{t:`Von einer Schnur mit ${g} cm Länge schneidet man 1/3 ab, vom Rest noch einmal 1/4. Wie lang ist das übrige Stück?`,q:'Antwort',a:`${g} − ${g/3} = ${g*2/3}; ${g*2/3} − ${g/6} = ${g/2} cm`};}},
+ {l:2,f:()=>{const z=R(2,5),n=z+R(2,5),k=R(2,5);return{t:`Ein Bruch wurde mit ${k} gekürzt. Jetzt heißt er ${z}/${n}. Wie hieß er vorher?`,q:'Antwort',a:`${z*k}/${n*k}`};}},
+ {l:3,f:()=>{return{t:'Welcher Bruch ist größer: 3/4 oder 4/5? Begründe ohne den Taschenrechner (z. B. mit einer Skizze oder durch Erweitern).',q:'Antwort',a:'4/5, denn 3/4 = 15/20 und 4/5 = 16/20 (oder: bei 4/5 fehlt nur 1/5 auf ein Ganzes, bei 3/4 fehlt 1/4)'};}},
+ {l:3,f:()=>{const n=P([6,8,10,12]);return{t:`Wie viele Brüche mit dem Nenner ${n} gibt es, die kleiner als 1 sind und sich nicht kürzen lassen? Schreibe sie auf.`,q:'Antwort',a:(()=>{const g=(a,b)=>b?g(b,a%b):a;const L=[];for(let z=1;z<n;z++)if(g(z,n)===1)L.push(z+'/'+n);return L.length+': '+L.join(', ');})()};}},
+ {l:3,f:()=>{const a=R(2,5);return{t:`Mia hat ${a}/${a+3} einer Tafel Schokolade gegessen, Ben ${a+1}/${a+4}. Wer hat mehr gegessen? Begründe.`,q:'Antwort',a:`Ben: ${a+1}/${a+4} > ${a}/${a+3}, denn ${(a+1)*(a+3)} > ${a*(a+4)} (Kreuzprodukt / gleichnamig machen)`};}}
+ ];
+ zrTH.br=(zrTH.br||[]).concat(BRX);
+ /* ---------- Terme ---------- */
+ zrTH.te=[
+ {l:1,f:()=>{const a=R(2,6),b=R(2,9);return{t:`Setze für x die Zahl ${b} ein und berechne den Wert des Terms ${a}x + ${b}.`,q:'Ergebnis',a:`${a} · ${b} + ${b} = ${a*b+b}`};}},
+ {l:1,f:()=>{const a=R(2,5),b=R(2,5);return{t:`Ein Rechteck hat die Seiten ${a}x und ${b}y. Gib einen Term für den Umfang und einen für den Flächeninhalt an.`,q:'Terme',a:`u = ${2*a}x + ${2*b}y; A = ${a*b}xy`};}},
+ {l:1,f:()=>{const n=N(),a=R(2,6);return{t:`${n} sagt: „${a}x + ${a}y ist gleich ${2*a}xy.“ Stimmt das? Begründe.`,q:'Antwort',a:`Nein. x und y sind verschiedene Variablen – ${a}x + ${a}y lässt sich nicht zusammenfassen (aber herausheben: ${a}(x + y)).`};}},
+ {l:1,f:()=>{const a=R(2,4),b=R(1,6),c=a-b;return{t:`Schreibe zwei verschiedene Terme, die nach dem Vereinfachen ${a}x + ${b} ergeben.`,q:'Terme',a:`z. B. ${a+1}x − x + ${b} und ${a}(x + 1)${c>0?' − '+c:c<0?' + '+(-c):''}`};}},
+ {l:2,f:()=>{const a=R(2,5),b=R(1,4);return{t:`Ein Rechteck ist ${a} cm länger als breit. Die Breite ist x. Gib einen Term für den Umfang an und vereinfache. Berechne den Umfang für x = ${b+3} cm.`,q:'Term und Ergebnis',a:`u = 2x + 2(x + ${a}) = 4x + ${2*a}; u = ${4*(b+3)+2*a} cm`};}},
+ {l:2,f:()=>{const a=R(2,5),b=R(2,7);return{t:`Finde den Fehler: ${a}(x + ${b}) = ${a}x + ${b}. Stelle richtig und erkläre.`,q:'Antwort',a:`${a}x + ${a*b} – jedes Glied in der Klammer wird mit ${a} multipliziert.`};}},
+ {l:2,f:()=>{const a=R(2,6),b=R(2,6);return{t:`Welcher Term gehört nicht dazu? Begründe. (A) ${a}(x + ${b}) (B) ${a}x + ${a*b} (C) ${a}x + ${b} (D) x · ${a} + ${b} · ${a}`,q:'Antwort',a:`(C) – die anderen sind alle ${a}x + ${a*b}.`};}},
+ {l:2,f:()=>{const a=R(3,9);return{t:`Vereinfache (x + ${a})² mit der binomischen Formel und überprüfe dein Ergebnis mit x = 1.`,q:'Antwort',a:`x² + ${2*a}x + ${a*a}; Probe: ${(1+a)**2} = 1 + ${2*a} + ${a*a}`};}},
+ {l:2,f:()=>{const a=R(2,5),b=R(2,5);return{t:`Hebe heraus: ${a*b}x² + ${a*b*2}x. Überprüfe durch Ausmultiplizieren.`,q:'Antwort',a:`${a*b}x(x + 2)`};}},
+ {l:3,f:()=>{const n=R(3,9);return{t:`Begründe mit Termen: Die Summe von drei aufeinanderfolgenden natürlichen Zahlen ist immer durch 3 teilbar. Prüfe mit n = ${n}.`,q:'Begründung',a:`n + (n+1) + (n+2) = 3n + 3 = 3(n + 1); ${n}+${n+1}+${n+2} = ${3*n+3} = 3 · ${n+1}`};}},
+ {l:3,f:()=>{const a=R(3,9);return{t:`Ist (x + ${a})² dasselbe wie x² + ${a*a}? Begründe mit einer Zahl und mit der binomischen Formel.`,q:'Antwort',a:`Nein: (x + ${a})² = x² + ${2*a}x + ${a*a}. z. B. x = 1: ${(1+a)**2} ≠ ${1+a*a}`};}},
+ {l:3,f:()=>{const a=R(2,5);return{t:`Ein Quadrat hat die Seitenlänge x. Ein Rechteck ist um ${a} cm länger und um ${a} cm schmäler als das Quadrat. Vergleiche die Flächeninhalte mit Termen.`,q:'Antwort',a:`Rechteck: (x + ${a})(x − ${a}) = x² − ${a*a} → um ${a*a} cm² kleiner als das Quadrat (x²)`};}},
+ {l:3,f:()=>{const a=R(2,6),b=R(2,6);return{t:`Erfinde eine Sachaufgabe, die zum Term ${a}x + ${b}y passt.`,q:'Aufgabe',a:`z. B. „${a} Hefte zu x € und ${b} Stifte zu y €“`};}}
+ ];
+ zrNm.te='Terme: Denkaufgaben';Z40TH.te='te';
+ /* ---------- Funktionen ---------- */
+ zrTH.fk=[
+ {l:1,f:()=>{const p=R(2,6);return{t:`1 kg Äpfel kostet ${p} €. Stelle die Funktionsgleichung für den Preis y bei x kg auf. Wie viel kosten ${R(3,8)} kg?`,q:'Antwort',a:`y = ${p}x`};}},
+ {l:1,f:()=>{const k=R(2,5),d=R(1,6);return{t:`Liegt der Punkt P(2 | ${2*k+d}) auf dem Grafen der Funktion y = ${k}x + ${d}? Begründe mit einer Rechnung.`,q:'Antwort',a:`Ja: ${k} · 2 + ${d} = ${2*k+d}`};}},
+ {l:1,f:()=>{const k=R(2,5);return{t:`Bei einer Funktion gilt: Wird x um 1 größer, wird y um ${k} größer. Für x = 0 ist y = 0. Gib die Funktionsgleichung an.`,q:'Funktionsgleichung',a:`y = ${k}x`};}},
+ {l:2,f:()=>{const g=R(5,15),p=R(2,4);return{t:`Ein Handytarif kostet ${g} € Grundgebühr pro Monat und ${p} € pro GB. Stelle die Funktionsgleichung auf. Bei wie vielen GB zahlt man ${g+p*5} €?`,q:'Antwort',a:`y = ${p}x + ${g}; 5 GB`};}},
+ {l:2,f:()=>{const k=R(2,4),d=R(1,5);return{t:`Die Punkte A(1 | ${k+d}) und B(3 | ${3*k+d}) liegen auf einer Geraden. Bestimme k und d.`,q:'Antwort',a:`k = (${3*k+d} − ${k+d}) : 2 = ${k}; d = ${d}`};}},
+ {l:2,f:()=>{const a=R(2,4);return{t:`Ist der Zusammenhang „Seitenlänge eines Quadrats → Umfang“ eine lineare Funktion? Und „Seitenlänge → Flächeninhalt“? Begründe.`,q:'Antwort',a:`u = 4a ist linear (homogen); A = a² ist nicht linear (z. B. a = ${a} → ${a*a}, a = ${2*a} → ${4*a*a}, nicht doppelt).`};}},
+ {l:2,f:()=>{const v=P([4,5,15,20]);return{t:`${N()} fährt mit konstanter Geschwindigkeit ${v} km/h. Stelle die Weg-Zeit-Funktion auf und berechne, wie weit man in 2,5 h kommt.`,q:'Antwort',a:`s = ${v}t; s = ${E(v*2.5)} km`};}},
+ {l:2,f:()=>{const k=R(2,5),d=R(1,6);return{t:`Vergleiche y = ${k}x + ${d} und y = ${k}x − ${d}. Was haben die Graphen gemeinsam, was ist verschieden?`,q:'Antwort',a:`Gleiche Steigung (parallel), verschiedene Schnittpunkte mit der y-Achse (${d} und −${d}).`};}},
+ {l:3,f:()=>{const a=R(10,20),b=R(2,4),c=R(3,6);return{t:`Tarif A: ${a} € Grundgebühr und ${b} € pro Stunde. Tarif B: keine Grundgebühr und ${b+c} € pro Stunde. Ab wie vielen Stunden ist Tarif A günstiger?`,q:'Antwort',a:`${a} + ${b}x = ${b+c}x → x = ${E(a/c)} h; ab mehr als ${E(a/c)} h ist A günstiger`};}},
+ {l:3,f:()=>{const k=R(2,4);return{t:`Ein Graf geht durch den Ursprung und durch P(3 | ${3*k}). Gib die Funktionsgleichung an. Wie verändert sich der Graf, wenn man k halbiert?`,q:'Antwort',a:`y = ${k}x; mit halbem k wird er flacher (y = ${E(k/2)}x).`};}},
+ {l:3,f:()=>{const d=R(20,40),k=R(2,4);return{t:`Eine Kerze ist ${d} cm hoch und brennt pro Stunde ${k} cm ab. Stelle die Funktionsgleichung auf. Nach wie vielen Stunden ist sie abgebrannt?`,q:'Antwort',a:`y = ${d} − ${k}x; ${E(d/k)} h`};}}
+ ];
+ zrNm.fk='Funktionen: Denkaufgaben';Z40TH.fk='fk';
+ /* ---------- Gleichungssysteme ---------- */
+ zrTH.lg=[
+ {l:1,f:()=>{const x=R(3,12),y=R(2,9);return{t:`Die Summe zweier Zahlen ist ${x+y}, ihre Differenz ${Math.abs(x-y)}. Wie heißen die Zahlen?`,q:'Antwort',a:`${Math.max(x,y)} und ${Math.min(x,y)}`};}},
+ {l:1,f:()=>{const x=R(1,6),y=R(1,6);return{t:`Ist (${x} | ${y}) eine Lösung des Gleichungssystems I: x + y = ${x+y}, II: 2x − y = ${2*x-y}? Begründe.`,q:'Antwort',a:`Ja: ${x} + ${y} = ${x+y} und 2 · ${x} − ${y} = ${2*x-y}`};}},
+ {l:2,f:()=>{const h=R(5,15),k=R(3,10);return{t:`Auf einem Bauernhof gibt es Hühner und Kühe, zusammen ${h+k} Köpfe und ${2*h+4*k} Beine. Wie viele Hühner und Kühe sind es?`,q:'Antwort',a:`${h} Hühner, ${k} Kühe`};}},
+ {l:2,f:()=>{const a=R(2,5),b=R(3,8),x=R(2,6),y=R(2,6);return{t:`${x} Hefte und ${y} Stifte kosten ${x*a+y*b} €. ${y} Hefte und ${x} Stifte kosten ${y*a+x*b} €. Wie viel kostet ein Heft, wie viel ein Stift?`,q:'Antwort',a:`Heft ${a} €, Stift ${b} €`};}},
+ {l:2,f:()=>{const e=R(3,10),z=R(4,12);return{t:`Ein Hotel hat ${e+z} Zimmer (Einbett- und Zweibettzimmer) mit insgesamt ${e+2*z} Betten. Wie viele Zimmer jeder Art gibt es?`,q:'Antwort',a:`${e} Einbett-, ${z} Zweibettzimmer`};}},
+ {l:2,f:()=>{const a=R(2,4),c=R(5,12);return{t:`Begründe: Das Gleichungssystem I: y = ${a}x + 1, II: y = ${a}x + ${c} hat keine Lösung.`,q:'Antwort',a:'Gleiche Steigung, verschiedene d → parallele Geraden ohne Schnittpunkt, L = { }'};}},
+ {l:3,f:()=>{const x=R(2,6),v=R(8,14),m=4*(v-x)+x;return{t:`Eine Mutter ist heute ${m} Jahre alt, ihr Kind ${v}. Vor wie vielen Jahren war die Mutter viermal so alt wie das Kind? Stelle eine Gleichung auf.`,q:'Antwort',a:`${m} − x = 4 · (${v} − x) → x = ${x}: vor ${x} Jahren`};}},
+ {l:3,f:()=>{const x=R(2,8),y=R(2,8);return{t:`Erfinde eine Sachaufgabe zum Gleichungssystem I: x + y = ${x+y}, II: x − y = ${x-y} und löse sie.`,q:'Aufgabe und Lösung',a:`z. B. „Zwei Zahlen …“; x = ${x}, y = ${y}`};}},
+ {l:3,f:()=>{const k=R(2,4);return{t:`Wie viele Lösungen hat I: x + y = ${k}, II: 2x + 2y = ${2*k}? Begründe.`,q:'Antwort',a:'Unendlich viele – II ist das Doppelte von I (dieselbe Gerade).'};}}
+ ];
+ zrNm.lg='Gleichungssysteme: Denkaufgaben';Z40TH.gl='lg';Z40TH.lg='lg';
 }catch(e){console.error(e);}})();
 
 /* ===== Ganzes Blatt nummerieren ===== */
