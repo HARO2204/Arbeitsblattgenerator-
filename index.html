@@ -18444,12 +18444,21 @@ L.rza={ti:'Reelle Zahlen',lz:'Ich kenne die Zahlenmengen und kann Rechenregeln f
 const cf=(c,v,first)=>{if(c===0)return '';const s=c<0?'−':'+',a=Math.abs(c),t=(a===1&&v?'':a)+v;return first?(c<0?'−':'')+t:` ${s} ${t}`;};
 const poly=(T)=>{let s='';T.forEach(([c,v])=>{if(c)s+=cf(c,v,!s);});return s||'0';};
 const co=(n,v)=>(n===1?'':n)+v;
-function umfFig(r){const p=r.i(2,5),q=r.i(1,4),v=r.p(['x','a']),w=v==='x'?'y':'b';
- const P=[[40,152],[250,152],[250,82],[170,82],[170,24],[40,24]];
- const L1=[`${p+1}${v} + 2`,co(q,w),`${v} + 2`,co(q,w),co(p,v),co(2*q,w)];let s=PG(P,{f:'#eef5e6'});
- const pos=[[145,170,'middle'],[258,117,'start'],[210,70,'middle'],[164,53,'end'],[105,12,'middle'],[32,88,'end']];
- pos.forEach(([x,y,a],i)=>{s+=T2(x,y,L1[i],{i:1,a,fs:15});});
- const U=poly([[2*p+2,v],[4*q,w],[4,'']]);return [sv(300,182,s),U,`u = ${L1.join(' + ')} = ${U}`];}
+function umfFig(r){const v=r.p(['x','a']),w=v==='x'?'y':'b',p=r.i(2,4),q=r.i(1,4),k=r.i(1,5),m=r.i(2,5);
+ const SH=[
+ ()=>({P:[[40,152],[250,152],[250,82],[170,82],[170,24],[40,24]],L:[[[p+1,v],[2,'']],[[q,w]],[[1,v],[2,'']],[[q,w]],[[p,v]],[[2*q,w]]],pos:[[145,170,'middle'],[258,117,'start'],[210,70,'middle'],[164,53,'end'],[105,12,'middle'],[32,88,'end']]}),
+ ()=>({P:[[60,140],[250,140],[250,40],[60,40]],L:[[[p,v],[k,'']],[[q,w]]],pos:[[155,158,'middle'],[258,90,'start']],rect:1}),
+ ()=>({P:[[40,150],[260,150],[150,30]],L:[[[p,v],[k,'']],[[q,w],[m,'']],[[1,v],[q,w]]],pos:[[150,168,'middle'],[212,84,'start'],[88,84,'end']]}),
+ ()=>({P:[[40,152],[260,152],[260,24],[195,24],[195,84],[105,84],[105,24],[40,24]],L:[[[2*p+1,v],[2,'']],[[2*q,w]],[[p,v]],[[q,w]],[[1,v],[2,'']],[[q,w]],[[p,v]],[[2*q,w]]],pos:[[150,170,'middle'],[268,88,'start'],[228,12,'middle'],[189,48,'end'],[150,72,'middle'],[111,48,'start'],[72,12,'middle'],[32,88,'end']]}),
+ ()=>({P:[[50,152],[250,152],[250,84],[150,22],[50,84]],L:[[[p,v]],[[q,w]],[[1,v],[k,'']],[[1,v],[k,'']],[[q,w]]],pos:[[150,170,'middle'],[258,118,'start'],[208,46,'start'],[92,46,'end'],[42,118,'end']]}),
+ ()=>({P:[[40,150],[260,150],[215,40],[95,40]],L:[[[p,v],[k,'']],[[q,w],[1,'']],[[m,v]],[[2*q,w]]],pos:[[150,168,'middle'],[246,92,'start'],[155,28,'middle'],[60,92,'end']]})];
+ const o=SH[V(r,SH.length,0)]();let s=PG(o.P,{f:'#eef5e6'});const txt=T=>poly(T);
+ o.pos.forEach(([x,y,a],i)=>{s+=T2(x,y,txt(o.L[i]),{i:1,a,fs:15});});
+ if(o.rect)s+=RA(o.P[1],o.P[2],o.P[0],12);
+ const tot={};const add=(T,f)=>T.forEach(([c,vv])=>tot[vv]=(tot[vv]||0)+c*f);o.L.forEach(T=>add(T,o.rect?2:1));
+ const U=poly([[tot[v]||0,v],[tot[w]||0,w],[tot['']||0,'']]);
+ const sum=o.rect?`u = 2 · (${txt(o.L[0])}) + 2 · ${o.L[1].length>1?'('+txt(o.L[1])+')':txt(o.L[1])}`:'u = '+o.L.map(txt).join(' + ');
+ return [sv(300,182,s),U,`${sum} = ${U}`];}
 L.tas={ti:'Terme addieren und subtrahieren',lz:'Ich kann Terme addieren und subtrahieren.',g(r){
  const [fig,U,uw]=umfFig(r);const A=side(`${st('Schreibe einen Term zur Berechnung des Umfangs an und vereinfache so weit wie möglich.')}`+work(110,uw),fig,300);
  const v=r.p(['a','x']),a1=r.i(5,9),a2=r.i(1,4),b1=r.i(2,6),b2=r.i(7,13),c1=r.i(3,8),c2=r.i(1,5);
