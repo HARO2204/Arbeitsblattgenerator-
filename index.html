@@ -19012,10 +19012,386 @@ alt('zi',1,
 /* Einbau */
 Object.keys(ALT).forEach(k=>{if(!L[k])return;const g0=L[k].g;L[k].g=function(r){const o=g0.call(this,r);Object.keys(ALT[k]).forEach(js=>{const j=+js,fs=ALT[k][j];if(o[j]==null)return;const v=V(r,fs.length+1,j);if(v>0)o[j]=fs[v-1](r);});return o;};});
 
+/* ================= 3. Klasse (Standard + AHS) ================= */
+const sgn=n=>n<0?'− '+(-n):'+ '+n,PZ=n=>`( ${sgn(n)} )`,DZ=(x,n)=>D(x,n==null?1:n).replace(/^-/,'−'),SZ=x=>x<0?'− '+G(-x):'+ '+G(x),PQ=x=>`( ${SZ(x)} )`;
+/* Zahlengerade mit Kreuzen */
+function zgS(o){const a=o.a,b=o.b,st0=o.st||1,W=o.W||640,x0=20,x1=W-24,y=30,X=v=>x0+(v-a)/(b-a)*(x1-x0);let s=L2(x0-10,y,x1+14,y,{w:1.6})+`<path d="M${x1+20} ${y}l-10 -4v8z"/>`;
+ const n=Math.round((b-a)/st0);for(let i=0;i<=n;i++){const v=a+i*st0,big=o.big?Math.abs(v/o.big-Math.round(v/o.big))<1e-9:true;s+=L2(X(v),y-(big?7:4),X(v),y+(big?7:4),{w:big?1.4:.9});if(o.lab&&o.lab(v))s+=T2(X(v),y+20,DZ(v,o.dp||0),{fs:12});}
+ (o.mk||[]).forEach(([v,t])=>{s+=cr(X(v),y,o.sol?RED:'#000',6)+(t?T2(X(v),y-17,t,{fs:13,c:o.sol?RED:null}):'');});return sv(W,o.H||50,s);}
+/* ---------- 1. SA: Prozent ---------- */
+const PZG=[
+ r=>{const p=r.p([95,80,90]),W=r.i(300,700);return[`Frau Huber hat ${W} Semmeln verkauft, das waren ${p} %.`,'G'];},
+ r=>{const G0=r.p([700,500,800]),W=r.i(200,400);return[`Von den ${G0} Schüler:innen an einer Schule sind ${W} Mädchen.`,'p'];},
+ r=>{const W=r.p([850,600,450]),p=r.p([25,20,30]);return[`Familie Maier muss für eine Urlaubsreise ${W} € anzahlen. Das sind ${p} % des Gesamtpreises.`,'G'];},
+ r=>{const G0=r.p([24,25,20]),p=r.p([10,20,40]);return[`Von ${G0} Kindern einer Klasse sind ${p} % größer als 160 cm.`,'W'];},
+ r=>{const G0=r.p([1200,1500]),p=r.p([15,12]);return[`In einem Ort mit ${F(G0)} Einwohner:innen sind ${p} % über 70 Jahre alt.`,'W'];},
+ r=>{const W=r.p([36,45]),G0=r.p([120,150]);return[`${W} von ${G0} Losen sind Gewinne.`,'p'];}];
+function pieQ(r){const S0=r.p([[50,25,12.5,12.5],[50,25,25],[25,25,25,25],[50,12.5,12.5,25]]);const nm=r.sh(['Radfahren','Ballspielen','Schwimmen','Skateboarden','Tanzen']).slice(0,S0.length);
+ const c=70,R=62;let a=-90,s='';const col=['#7fb3e0','#f4b183','#a9d18e','#ffd966'];S0.forEach((p,i)=>{const a1=a+p*3.6,P0=[c+R*Math.cos(a*PI/180),c+R*Math.sin(a*PI/180)],P1=[c+R*Math.cos(a1*PI/180),c+R*Math.sin(a1*PI/180)],m=(a+a1)/2;s+=`<path d="M${c} ${c}L${P0[0].toFixed(1)} ${P0[1].toFixed(1)}A${R} ${R} 0 ${p>50?1:0} 1 ${P1[0].toFixed(1)} ${P1[1].toFixed(1)}Z" fill="${col[i]}" stroke="#000" stroke-width="1.2"/>`+(S?T2(c+R*.6*Math.cos(m*PI/180),c+R*.6*Math.sin(m*PI/180),G(p)+' %',{fs:11,c:RED}):'');a=a1;});
+ return side(`In den 3. Klassen gab es eine Umfrage zu den Lieblingssportarten der Kinder. Im Kreisdiagramm wurden die Prozentangaben vergessen. ${st('Finde sie durch Überlegen heraus und trage sie ein.')}<div style="font-size:13px;line-height:1.7;margin-top:6px">${nm.map((n,i)=>`<div><span style="display:inline-block;width:11px;height:11px;background:${col[i]};margin-right:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span>${n}</div>`).join('')}</div>`,sv(150,150,s,'-webkit-print-color-adjust:exact;print-color-adjust:exact'),160);}
+function stripQ(r,kreis){const N=r.p([360,400,300,500]);let a,b;do{a=r.i(6,9)*5-r.p([0,2,3]);b=r.i(6,9)*5-r.p([0,2,3]);}while(a+b>90);const c=100-a-b;
+ return `Von ${N} Kindern fahren ${a} % mit dem Bus, ${b} % gehen zu Fuß und der Rest fährt mit dem Fahrrad zur Schule. ${st(kreis?'Stelle in einem Kreisdiagramm (r = 3 cm) dar!':'Stelle in einem Streifendiagramm (l = 10 cm) dar!')}`+work(110,kreis?`Bus ${G(a*3.6)}°, zu Fuß ${G(b*3.6)}°, Fahrrad ${c} % → ${G(c*3.6)}°`:`Bus ${G(a/10)} cm, zu Fuß ${G(b/10)} cm, Fahrrad ${c} % → ${G(c/10)} cm`);}
+L.p3a={ti:'Grundbegriffe der Prozentrechnung',lz:'Ich kenne die Grundbegriffe der Prozentrechnung und kann Prozente richtig darstellen.',g(r){
+ const Q=r.sh(PZG).slice(0,4).map(f=>f(r));
+ const A=`${st('Kreuze jeweils an, welcher Wert der Prozentrechnung nicht gegeben ist!')}`+`<table style="border-collapse:collapse;margin:6px 0 0 6px;font-size:14.5px"><tr><td></td>${['G','W','p'].map(c=>`<td style="padding:2px 12px;font-weight:700">${c}</td>`).join('')}</tr>${Q.map(([t,k])=>`<tr><td style="padding:4px 8px 4px 0;border-top:1px solid #bbb">${t}</td>${['G','W','p'].map(c=>`<td style="text-align:center;border-top:1px solid #bbb;font-size:18px">${bx(c===k)}</td>`).join('')}</tr>`).join('')}</table>`;
+ return[A,stripQ(r,false),pieQ(r)];}};
+L.p3aA={ti:'Grundbegriffe der Prozentrechnung',lz:'Ich kenne die Grundbegriffe der Prozentrechnung und kann Prozente richtig darstellen.',g(r){
+ const N=r.p([20,25,24]),m=Math.round(N*r.p([.6,.4,.48])/(N===24?1:1)),p=Math.round(m/N*100);
+ const P=r.sh([[`Der Grundwert ist ${m}.`,0],[`${100-p} % der Klasse sind Buben.`,1],[`In dieser Klasse gibt es ${N-m} Buben.`,1],[`Der Prozentwert ist ${N}.`,0]]).slice(0,3);
+ const d=r.p([1.45,1.2,2.5]),e=r.p([0.8,0.4,0.6]),f=r.p([7,3,9]);
+ const P2=r.sh([[`${D(d,2).replace(/0$/,'')} = ${G(d*100)} %`,1],[`${G(e)} = ${G(e*10)} %`,0],[`${fr(f,10)} = ${f*10} %`,1],[`0,05 = 50 %`,0]]).slice(0,3);
+ const A=`${st('Entscheide, ob folgende Aussagen richtig oder falsch sind.')}<div style="margin-top:4px">(1) In einer Klasse mit ${N} Kindern gibt es ${m} Mädchen, das sind ${p} %.</div>`+rf(P)+'<div style="margin-top:4px">(2)</div>'+rf(P2);
+ return[A,stripQ(r,true),pieQ(r)];}};
+L.p3b={ti:'Sachsituationen mit Prozenten',lz:'Ich kann Grundwert, Prozentwert und Prozentsatz unterscheiden und berechnen.',g(r){
+ const g1=r.p([225,250,320,180]),p1=r.p([68,44,35,85]),w2=r.p([91,78,104]),p2=r.p([26,13,8]),pr=r.p([405,360,280]),n3=r.p([12.15,10.8,8.4]);const nm=r.p(NM);
+ const A=`${st('Berechne den fehlenden Wert und schreibe die Rechnung an!')}<div style="margin-top:4px">(1) ${g1} Schüler:innen sehen eine Theateraufführung. ${p1} % davon sind begeistert. Wie viele Schüler:innen sind das?</div>`+work(50,`W = ${g1} · ${p1} : 100 = ${G(g1*p1/100)}`)+`<div style="margin-top:6px">(2) ${w2} Follower von ${nm[0]} sind in der Schule. Das sind ${p2} % aller Follower. Wie viele Follower hat ${nm[0]} insgesamt?</div>`+work(50,`G = ${w2} · 100 : ${p2} = ${G(w2*100/p2)}`)+`<div style="margin-top:6px">(3) Ein Scooter kostet ${pr} €. ${pk(r)[0]} bekommt einen Preisnachlass von ${D(n3)} €. Wie viel Prozent sind das?</div>`+work(50,`p = ${D(n3)} · 100 : ${pr} = ${G(n3*100/pr)} %`);
+ const L0=r.p([813,649,1199]),q=r.p([8,15,20]);
+ const B=`Ein Laptop um ${F(L0)} € wird im Abverkauf um ${q} % ermäßigt. ${st('Wie viel kostet der Laptop nun?')}`+work(70,`${F(L0)} · ${G(1-q/100)} = ${D(L0*(1-q/100))} €`);
+ return[A,B];}};
+L.p3bA={ti:'Sachsituationen mit Prozenten',lz:'Ich kann Grundwert, Prozentwert und Prozentsatz unterscheiden und berechnen.',g(r){
+ const geh=r.p([1983,2140,1875]),q=r.p([12,8,10]),m1=r.p([625,580,700]),m2=m1+r.p([104,58,91]),pv=r.p([20,25,15]),neu=r.p([865.24,639.2,412.25]);
+ const A=`(1) Herr Maier verdient ${F(geh)} € im Monat. Eine andere Firma bietet ihm ein um ${q} % höheres Gehalt. ${st('Wie viel würde er dort verdienen?')}`+work(45,`${F(geh)} · ${G(1+q/100)} = ${D(geh*(1+q/100))} €`)+`<div style="margin-top:6px">(2) Frau Simoni bezahlte bisher ${m1} € Miete, seit der Erhöhung ${m2} €. ${st('Um wie viel Prozent zahlt sie nun mehr?')}</div>`+work(45,`${m2-m1} · 100 : ${m1} ≈ ${D((m2-m1)*100/m1)} %`)+`<div style="margin-top:6px">(3) Ein Handy ist um ${pv} % verbilligt worden und kostet jetzt ${D(neu)} €. ${st('Berechne den ursprünglichen Preis!')}</div>`+work(45,`${D(neu)} : ${G(1-pv/100)} = ${D(neu/(1-pv/100))} €`);
+ const B=`Auf Möbel werden in Österreich 20 % Mehrwertsteuer bezahlt. Ein Möbelgeschäft wirbt: „In diesem Monat schenken wir Ihnen die Mehrwertsteuer!“ Im Kleingedruckten steht, dass dies einer Ersparnis von ca. 16,67 % entspricht. ${st('Erkläre an einem selbstgewählten Beispiel, wie das Geschäft auf diese Zahl kommt.')}`+lines(3,'z. B. netto 100 €, brutto 120 €; man spart 20 € von 120 € → 20 : 120 = 16,67 %');
+ return[A,B];}};
+/* ---------- 1. SA: Ganze Zahlen ---------- */
+function cmpI(r,n){const ops=[];for(let i=0;i<n;i++){const t=r.i(0,3);let a,b,sa,sb;if(t===0){a=-r.i(2,12);b=r.i(1,9);sa=String(a).replace('-','− ');sb='+ '+b;}else if(t===1){a=-r.i(1,9);b=0;sa=String(a).replace('-','– ');sb='0';}else if(t===2){a=r.i(5,15);b=a;sa=`| – ${a} |`;sb=`| + ${a} |`;a=b;}else{a=-r.i(2,12);b=a-1;sa=String(a).replace('-','– ');sb=String(b).replace('-','– ');}ops.push(`${sa} ${bl(30,a<b?'<':a>b?'>':'=')} ${sb}`);}return row3(ops,30);}
+L.gz3a={ti:'Ganze Zahlen anwenden',lz:'Ich kann ganze Zahlen vergleichen, ordnen und auf der Zahlengerade darstellen.',g(r){
+ let Z;do{Z=r.sh([-r.i(1,8),r.i(1,8),-r.i(1,8),r.i(1,8)]);}while(new Set(Z).size<4);
+ const A=`${st('Stelle folgende Zahlen auf einer Zahlengerade dar:')} ${Z.map(z=>PZ(z)).join(', ')}`+zgS({a:-9,b:9,lab:v=>v%5===0,mk:S?Z.map(z=>[z,String(z).replace('-','−')]):[],sol:1});
+ const B=`${st('Setze <, > oder = ein!')}`+cmpI(r,4);const N=r.p([100,50,30,1000]);
+ const C=`${st(`Schreibe die ersten zwei negativen ganzen Zahlen auf, die größer als − ${N} sind!`)}<div style="margin-top:8px">${bl(200,`− ${N-1}, − ${N-2}`)}</div>`;
+ return[A,B,C];}};
+L.gz3aA={ti:'Ganze Zahlen anwenden',lz:'Ich kann ganze Zahlen vergleichen, ordnen und auf der Zahlengerade darstellen.',g(r){
+ const s0=r.i(1,4),u=r.i(1,3),d=r.i(4,8),tm=r.p([10,8,6]),dt=r.p([15,12,14]),nm=r.p(NM);
+ const A=`(1) ${nm[0]} fährt mit dem Aufzug. ${Sie(nm)} startet im ${s0}. Stock, fährt ${u} Stockwerke hinauf und dann ${d} Stockwerke hinunter. ${st('In welchem Stockwerk ist '+nm[1]+' nun?')} ${bl(60,s0+u-d)}<br>(2) Die Mittagstemperatur beträgt + ${tm} °C. ${st(`Welche Temperatur hatte es in der Nacht davor, wenn die Temperatur um ${dt} °C zugenommen hat?`)} ${bl(70,(tm-dt)+' °C')}`.replace(/−/g,'−');
+ const B=`${st('Setze <, > oder = ein!')}`+cmpI(r,4);const h=r.i(3,9)*1000+r.i(1,9)*100;
+ const C=`${st(`Wie lautet die größte ganze Zahl, die auf ganze Hunderter gerundet die Zahl − ${F(h)} ergibt?`)}<div style="margin-top:8px">${bl(120,'− '+F(h-50))}</div>`;
+ return[A,B,C];}};
+function ops4(r,n,dec){const t=[];const nn=()=>dec?r.sh([1,-1])[0]*r.i(5,129)/10:r.sh([1,-1])[0]*r.i(2,20);const P=dec?PQ:PZ,ff=x=>dec?DZ(x):String(x).replace('-','− ');
+ for(let i=0;i<n;i++){const a=nn(),b=nn(),op=i%2?'−':'+';t.push(`${P(a)} ${op} ${P(b)} = ${bl(80,ff(op==='+'?a+b:a-b))}`);}return t;}
+function md4(r,n,dec){const t=[];const P=dec?PQ:PZ,ff=x=>dec?DZ(x,2).replace(/,?0+$/,'')||'0':String(x).replace('-','− ');for(let i=0;i<n;i++){if(i%2===0){const a=dec?r.sh([1,-1])[0]*r.p([2.2,4.5,1.5,3.2,0.5,2.4]):r.sh([1,-1])[0]*r.i(2,12),b=dec?r.sh([1,-1])[0]*r.p([3,2,4,0.5,5]):r.sh([1,-1])[0]*r.i(2,9);t.push(`${P(a)} · ${P(b)} = ${bl(80,ff(a*b))}`);}else{const b=dec?r.sh([1,-1])[0]*r.p([2,0.8,0.2,4,0.5]):r.sh([1,-1])[0]*r.i(2,9),q=dec?r.sh([1,-1])[0]*r.p([6.2,4,31,1.5,4.6]):r.sh([1,-1])[0]*r.i(2,9);t.push(`${P(Math.round(b*q*100)/100)} : ${P(b)} = ${bl(80,ff(q))}`);}}return t;}
+const grid2=t=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;margin:8px 0 0 12px">${t.map(x=>`<span>${x}</span>`).join('')}</div>`;
+L.gz3b={ti:'Rechnen mit ganzen Zahlen',lz:'Ich weiß die Regeln für das Rechnen mit ganzen Zahlen und kann diese sicher bei einfachen Rechenoperationen anwenden.',g(r){
+ const A=`${st('Berechne: (Löse vorher die Klammern auf!)')}`+grid2(ops4(r,4,false));const B=`${st('Berechne:')}`+grid2(md4(r,4,false));
+ const s=r.p([65,40,80]),l=r.p([18,25,30]),k=r.p([12,15,20]),nm=r.p(NM);
+ const C=`${nm[0]} schuldet ${nm[1]==='er'?'seinem':'ihrem'} Bruder ${s} €. ${Sie(nm)} leiht sich dann noch von einer Freundin ${l} €, weil ${nm[1]} sich ein T-Shirt kaufen möchte. Das Shirt kostet dann doch nur ${k} €. Das Restgeld gibt ${nm[0]} der Freundin gleich zurück. ${st(`Wie viel Schulden hat ${nm[0]} dann?`)}`+work(70,`− ${s} − ${l} + ${l-k} = − ${s+k} € (Schulden: ${s+k} €)`);
+ return[A,B,C];}};
+L.gz3bA={ti:'Rechnen mit ganzen Zahlen',lz:'Ich weiß die Regeln für das Rechnen mit ganzen Zahlen und kann diese sicher bei einfachen Rechenoperationen anwenden.',g(r){
+ const A=`${st('Berechne: (Löse vorher die Klammern auf!)')}`+row3(ops4(r,3,false),26);const B=`${st('Berechne:')}`+row3(md4(r,3,false),26);
+ const neu=r.p([450,320,-80]),b=[-r.i(50,150),-r.i(80,200),r.i(900,1800)];const alt0=neu-b.reduce((a,c)=>a+c,0);
+ const C=`Frau Wegerer bekommt einen Kontoauszug. Der neue Kontostand beträgt ${neu<0?'− '+(-neu):neu} €. Folgende Buchungen wurden durchgeführt: ${b.map(x=>(x<0?'− ':'+ ')+F(Math.abs(x))+' €').join('; ')}. ${st('Welchen Kontostand hatte sie vor den Buchungen?')}`+work(70,`${neu} − (${b.join(' + ').replace(/\+ -/g,'− ')}) = ${alt0<0?'− '+F(-alt0):F(alt0)} €`);
+ return[A,B,C];}};
+/* ---------- 1. SA: Rationale Zahlen ---------- */
+function setTab(r){const Z=r.sh([['+'+fr(8,4),[1,1,1]],['+ 3,2',[0,0,1]],['−'+fr(2,3),[0,0,1]],['− 7',[0,1,1]],['+ 15',[1,1,1]],['− '+fr(12,3),[0,1,1]],['0,'+'<span style="text-decoration:overline">3</span>',[0,0,1]]]).slice(0,4);
+ return `${st('Kreuze an, in welcher Zahlenmenge die gegebene Zahl enthalten ist.')}<table style="border-collapse:collapse;margin:6px 0 0 6px;font-size:15px"><tr><td style="border:1.2px solid #000;padding:4px 10px"></td>${Z.map(z=>`<td style="border:1.2px solid #000;padding:4px 12px;text-align:center">${z[0]}</td>`).join('')}</tr>${['ℕ','ℤ','ℚ'].map((m,i)=>`<tr><td style="border:1.2px solid #000;padding:4px 10px;font-weight:700">${m}</td>${Z.map(z=>`<td style="border:1.2px solid #000;text-align:center;font-size:17px">${S&&z[1][i]?red('✗'):''}</td>`).join('')}</tr>`).join('')}</table>`;}
+L.rq3a={ti:'Rationale Zahlen anwenden',lz:'Ich kann rationale Zahlen vergleichen, ordnen und auf der Zahlengerade darstellen.',g(r){
+ let Z;do{Z=[-r.i(1,19)/10,r.i(1,19)/10,-r.i(1,19)/10,r.i(1,9)/10];}while(new Set(Z).size<4);
+ const A=`${st('Markiere die angegebenen Zahlen auf der Zahlengeraden.')} ${Z.map(z=>DZ(z)).join('&nbsp;&nbsp; ')}`+zgS({a:-2,b:2,st:.1,big:.5,lab:v=>Math.abs(v*2-Math.round(v*2))<1e-9,dp:1,mk:S?Z.map(z=>[z,DZ(z)]):[],sol:1});
+ const T=r.sh([-r.i(11,29)/10,r.i(11,29)/10,-r.i(51,129)/10,r.i(31,69)/10,0]);const so=T.slice().sort((a,b)=>a-b);
+ const B=`${st('Ordne die Temperaturen von der kältesten bis zur wärmsten! Setze das richtige Zeichen zwischen die Werte.')}<div style="margin:6px 0 0 12px">${T.map(t=>(t<0?'− ':t>0?'+ ':'')+D(Math.abs(t),1).replace(',0','')+' °C').join(' / ')}</div><div style="margin-top:8px">${bl(460,so.map(t=>(t<0?'− ':t>0?'+ ':'')+D(Math.abs(t),1).replace(',0','')+' °C').join(' < '))}</div>`;
+ return[A,B,setTab(r)];}};
+L.rq3aA={ti:'Rationale Zahlen anwenden',lz:'Ich kann rationale Zahlen vergleichen, ordnen und auf der Zahlengerade darstellen.',g(r){
+ const a=r.i(51,89)/10,b=r.i(51,89)/10,c=r.i(101,139)/10,d=r.i(91,119)/10;
+ const B=`${st('Setze <, > oder = ein!')}`+row3([`− ${D(a,1)} ${bl(30,-a<-b?'<':-a>-b?'>':'=')} − ${D(b,1)}`,`− ${D(c,1)} ${bl(30,'<')} ${D(d,1)}`,`${fr(3,4)} ${bl(30,'=')} 0,75`],34);
+ const n=r.i(5,19);
+ const C=`${st('Gib drei rationale Zahlen an, die für x eingesetzt werden können:')}<div style="margin:8px 0 0 12px">− ${n+1} &lt; x &lt; − ${n} &nbsp;&nbsp; x = ${bl(60,'−'+(n)+',2')}, x = ${bl(60,'−'+n+',5')}, x = ${bl(60,'−'+n+',9')}</div>`;
+ return[setTab(r),B,C];}};
+L.rq3b={ti:'Rechnen mit rationalen Zahlen',lz:'Ich weiß die Regeln für das Rechnen mit rationalen Zahlen und kann diese sicher bei einfachen Rechenoperationen anwenden.',g(r){
+ const A=`${st('Berechne: (Löse vorher die Klammern auf!)')}`+grid2(ops4(r,4,true));const B=`${st('Berechne:')}`+grid2(md4(r,4,true));
+ const p=r.p([759.9,649.5,1199]),u=r.p([85.3,120.4,64.75]),it=r.p(['einen Fernseher','ein Fahrrad','ein Handy']),nm=r.p(NM);
+ const C=`${nm[0]} hat ${it} um ${D(p)} € gekauft. Jetzt hat ${nm[1]} das Konto um ${D(u)} € überzogen. ${st('Berechne den Kontostand vor dem Einkauf!')}`+work(60,`− ${D(u)} + ${D(p)} = ${D(p-u)} €`);
+ return[A,B,C];}};
+L.rq3bA={ti:'Rechnen mit rationalen Zahlen',lz:'Ich weiß die Regeln für das Rechnen mit rationalen Zahlen und kann diese sicher bei einfachen Rechenoperationen anwenden.',g(r){
+ const A=`${st('Berechne: (Löse vorher die Klammern auf!)')}`+row3(ops4(r,3,true),24);const B=`${st('Berechne:')}`+row3(md4(r,3,true),24);
+ const a=r.p([2.4,1.5,3.2]),b=-r.p([5,4,2]),c=-r.p([4.2,3.6,2.4]),d=r.p([0.6,0.4,1.2]);
+ const C=`${st(`Addiere zum Produkt der Zahlen ${PQ(a)} und ${PQ(b)} den Quotienten der Zahlen ${PQ(c)} und ${PQ(d)}.`)}`+work(70,`${PQ(a)} · ${PQ(b)} + ${PQ(c)} : ${PQ(d)} = ${DZ(a*b)} + ${DZ(c/d)} = ${DZ(a*b+c/d)}`);
+ return[A,B,C];}};
+L.rqt3={ti:'Rationale Zahlen in Textbeispielen',lz:'Ich weiß die Regeln für das Rechnen mit rationalen Zahlen und kann diese bei Textbeispielen anwenden.',g(r){
+ const t0=-r.i(3,9),dt=r.i(10,18);const A=`Am Morgen hat es ${t0} °C. Bis Mittag steigt die Temperatur um ${dt} °C, bis zum Abend fällt sie um ${dt-3} °C. ${st('Wie warm ist es am Abend?')}`.replace(/-/g,'− ')+work(60,`${t0} + ${dt} − ${dt-3} = ${t0+3} °C`.replace(/-/g,'− '));
+ const h=r.p([2962,3798,1500]),d=r.p([-24,-11,-155]);const B=`Ein Berggipfel ist ${F(h)} m hoch, ein Bergwerksstollen liegt ${-d} m unter dem Meeresspiegel. ${st('Wie groß ist der Höhenunterschied?')}`+work(60,`${F(h)} − (− ${-d}) = ${F(h-d)} m`);
+ const k=r.p([-245.5,-120.75,-80.4]),e=r.p([380,420,250]),a2=r.p([96.3,150.2,75.9]);const C=`Ein Konto steht auf ${D(k)} €. Es kommen ${e} € Taschengeld-Ersparnisse dazu, dann wird ${D(a2)} € abgebucht. ${st('Wie hoch ist der Kontostand jetzt?')}`.replace(/-/g,'− ')+work(60,`${D(k)} + ${e} − ${D(a2)} = ${D(k+e-a2)} €`.replace(/-/g,'− '));
+ return[A,B,C];}};
+function deltFig(){return sv(170,150,PG([[85,10],[150,60],[85,140],[20,60]],{f:'#e3eed8'})+L2(85,10,85,140,{d:'4 3',w:1.2})+L2(20,60,150,60,{d:'4 3',w:1.2})+T2(92,100,'e',{i:1})+T2(118,52,'f',{i:1})+T2(122,28,'a',{i:1})+T2(124,104,'b',{i:1}));}
+L.dl3={ti:'Deltoid',lz:'Ich kann Berechnungen am Deltoid vornehmen. Ich kann mit Längen- und Flächenmaßen sicher umgehen.',g(r){
+ const e=r.i(6,14),f=r.i(4,10);const A=side(`${st('Berechne den Flächeninhalt des Deltoids:')} e = ${e} cm, f = ${f} cm`+work(60,`A = e · f : 2 = ${G(e*f/2)} cm²`),deltFig(),180);
+ const A2=r.p([42,36,60]),e2=r.p([12,9,15]);const B=`Ein Deltoid hat den Flächeninhalt A = ${A2} cm² und die Diagonale e = ${e2} cm. ${st('Berechne die Diagonale f.')}`+work(60,`f = 2A : e = ${G(2*A2/e2)} cm`);
+ const x=r.p([3.5,2.8,4.2]);const C=`Ein Drachen hat die Form eines Deltoids mit e = ${G(x*10)} dm und f = ${G(x*6)} dm. ${st('Wie viel m² Stoff braucht man (ohne Verschnitt)? Rechne in m² um.')}`+work(60,`A = ${G(x*10)} · ${G(x*6)} : 2 = ${G(x*x*30)} dm² = ${G(x*x*0.3)} m²`);
+ return[A,B,C];}};
+L.tz3={ti:'Trapez',lz:'Ich kann Berechnungen am Trapez vornehmen.',g(r){
+ const a=r.i(8,14),c=r.i(3,a-2),h=r.i(3,8);const A=side(`${st('Berechne den Flächeninhalt des Trapezes:')} a = ${a} cm, c = ${c} cm, h = ${h} cm`+work(60,`A = (a + c) · h : 2 = ${G((a+c)*h/2)} cm²`),trapFig(),210);
+ const A2=r.p([48,60,72]),a2=r.p([10,12]),c2=r.p([6,4]);const B=`Ein Trapez hat den Flächeninhalt ${A2} cm², a = ${a2} cm und c = ${c2} cm. ${st('Wie hoch ist das Trapez?')}`+work(60,`h = 2A : (a + c) = ${G(2*A2/(a2+c2))} cm`);
+ const C=`${st('Kreuze die richtigen Aussagen an.')}`+ckList(r.sh([['Ein Trapez hat mindestens zwei parallele Seiten.',1],['Jedes Rechteck ist auch ein Trapez.',1],['Die Höhe eines Trapezes ist immer gleich lang wie ein Schenkel.',0],['Beim gleichschenkeligen Trapez sind die Diagonalen gleich lang.',1],['Ein Trapez hat immer zwei rechte Winkel.',0]]).slice(0,4));
+ return[A,B,C];}};
+/* ---------- 2. SA: Vielecke, Potenzen, Zehnerpotenzen, Terme ---------- */
+function compFig(r){const t=r.i(0,2);if(t===0){const a=r.i(8,12),b=r.i(5,8),c=r.i(3,a-4),d=r.i(2,b-2);const k=12;const P=[[10,10],[10+a*k,10],[10+a*k,10+d*k],[10+c*k,10+d*k],[10+c*k,10+b*k],[10,10+b*k]];
+  return [sv(a*k+60,b*k+40,PG(P,{f:'#e3eed8'})+T2(10+a*k/2,4,a+' cm',{fs:12})+T2(16+a*k,10+d*k/2,d+' cm',{fs:12,a:'start'})+T2(10+c*k/2,20+b*k,c+' cm',{fs:12})+T2(4,10+b*k/2,b+' cm',{fs:12,a:'end'})),`A = ${a} · ${d} + ${c} · ${b-d} = ${a*d+c*(b-d)} cm²`];}
+ if(t===1){const a=r.i(8,12),b=r.i(4,7),h=r.i(2,4),k=12;const P=[[30,10+h*k],[30+a*k,10+h*k],[30+a*k,10+(h+b)*k],[30,10+(h+b)*k]];
+  return [sv(a*k+80,(h+b)*k+40,PG(P,{f:'#e3eed8'})+PG([[30,10+h*k],[30+a*k/2,10],[30+a*k,10+h*k]],{f:'#d9e6f2'})+L2(30+a*k/2,10,30+a*k/2,10+h*k,{d:'4 3',w:1})+T2(34+a*k/2,10+h*k/2,h+' cm',{fs:12,a:'start'})+T2(30+a*k/2,22+(h+b)*k,a+' cm',{fs:12})+T2(36+a*k,10+(h+b/2)*k,b+' cm',{fs:12,a:'start'})),`A = ${a} · ${b} + ${a} · ${h} : 2 = ${a*b+a*h/2} cm²`];}
+ const a=r.i(9,13),c=r.i(4,6),h1=r.i(3,5),h2=r.i(2,4),k=12,x0=20,off=(a-c)/2*k;const P=[[x0,10+h2*k],[x0+a*k,10+h2*k],[x0+a*k,10+(h1+h2)*k],[x0,10+(h1+h2)*k]];
+ return [sv(a*k+70,(h1+h2)*k+40,PG(P,{f:'#e3eed8'})+PG([[x0,10+h2*k],[x0+off,10],[x0+off+c*k,10],[x0+a*k,10+h2*k]],{f:'#d9e6f2'})+T2(x0+a*k/2,4,c+' cm',{fs:12})+T2(x0+a*k/2,22+(h1+h2)*k,a+' cm',{fs:12})+T2(x0+a*k+6,10+h2*k/2,h2+' cm',{fs:12,a:'start'})+T2(x0+a*k+6,10+(h2+h1/2)*k,h1+' cm',{fs:12,a:'start'})),`A = ${a} · ${h1} + (${a} + ${c}) · ${h2} : 2 = ${a*h1+(a+c)*h2/2} cm²`];}
+L.vf3={ti:'Vielecke und zusammengesetzte Flächen',lz:'Ich kann den Flächeninhalt von zusammengesetzten Flächen berechnen und ich kann regelmäßige Vielecke konstruieren.',g(r){
+ const n=r.p([[6,'Sechseck'],[8,'Achteck'],[5,'Fünfeck']]),a=r.p([3,3.5,4]);
+ const A=`${st(`Konstruiere das regelmäßige ${n[1]}:`)} ${n[0]===6?'a':'r'} = ${G(a)} cm`+work(200,n[0]===6?'Kreis mit r = a, Radius 6-mal abtragen':`Mittelpunktswinkel 360° : ${n[0]} = ${G(360/n[0])}°`);
+ const [fig,sol]=compFig(r);const B=side(`${st('Berechne den Flächeninhalt der dargestellten Figur.')}`+work(90,sol),fig,200);
+ const C=`${st('In welche Teilflächen kann man ein Sechseck zerlegen? Kreuze die beiden richtigen Antworten an.')}`+ckList(r.sh([['In 6 gleichseitige Dreiecke',1],['In ein Rechteck und zwei gleichschenkelige Dreiecke',1],['In 4 Quadrate',0],['In ein Quadrat und ein Dreieck',0],['In 5 Rechtecke',0]]));
+ return[A,B,C];}};
+L.vf3A={ti:'Vielecke und zusammengesetzte Flächen',lz:'Ich kann den Flächeninhalt von zusammengesetzten Flächen berechnen und ich kann regelmäßige Vielecke konstruieren.',g(r){
+ const n=r.p([[8,'Achteck'],[5,'Fünfeck'],[10,'Zehneck'],[12,'Zwölfeck']]),R0=r.p([3,3.5,4]);
+ const A=`${st(`Konstruiere das regelmäßige ${n[1]}:`)} r = ${G(R0)} cm. ${st('Berechne den Mittelpunktswinkel α und gib seine Größe an.')} α = ${bl(80,G(360/n[0])+'°')}`+work(200);
+ const w=r.p([3.2,2.8,3.6]),h=r.p([2.5,2.4,2.6]),tw=r.p([0.9,0.8,1]),th=r.p([2,2.1]);
+ const fig=sv(220,150,PG([[10,10],[210,10],[210,140],[10,140]],{f:'#d9e6f2'})+PG([[130,50],[190,50],[190,140],[130,140]],{f:'#fff'})+T2(110,4,G(w)+' m',{fs:12})+T2(214,75,G(h)+' m',{fs:12,a:'start'})+T2(160,44,G(tw)+' m',{fs:11})+T2(126,95,G(th)+' m',{fs:11,a:'end'})+T2(160,95,'Tür',{fs:11}));
+ const B=side(`Eine Badezimmerwand soll verfliest werden (ohne Tür). ${st('Wie viele m² Fliesen müssen mindestens bestellt werden?')}`+work(80,`${G(w)} · ${G(h)} − ${G(tw)} · ${G(th)} = ${D(w*h-tw*th)} m²`),fig,230);
+ const C=side(`${st('Gib eine Formel für den Flächeninhalt der Figur an.')}`+lines(2,'A = a · b + a · h : 2'),sv(170,130,PG([[10,50],[150,50],[150,120],[10,120]],{f:'#e3eed8'})+PG([[10,50],[80,10],[150,50]],{f:'#d9e6f2'})+L2(80,10,80,50,{d:'4 3',w:1})+T2(84,32,'h',{i:1,a:'start'})+T2(80,128,'a',{i:1})+T2(156,85,'b',{i:1,a:'start'})),180);
+ return[A,B,C];}};
+const SUP=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+function potA(r){const b=r.i(7,29),p=r.p([[3,5],[2,3],[3,8],[1,4]]),e=r.p([5,7,3]);return `${st('Berechne den Wert der Potenz!')}`+row3([`${b}⁰ = ${bl(50,'1')}`,`(+ ${fr(p[0],p[1])})² = ${bl(60,`${p[0]*p[0]}/${p[1]*p[1]}`)}`,`(−1)${SUP(e)} = ${bl(50,'−1')}`],36);}
+function potB(r){const a=r.i(2,8),b=r.i(2,7),c=r.i(8,17),d=r.i(2,c-2),e=r.i(2,8),f=r.i(2,4);return `${st('Schreib als Potenz mit einer Hochzahl!')}`+row3([`a${SUP(a)} · a${SUP(b)} = ${bl(50,'a'+SUP(a+b))}`,`x${SUP(c)} : x${SUP(d)} = ${bl(50,'x'+SUP(c-d))}`,`(y${SUP(e)})${SUP(f)} = ${bl(50,'y'+SUP(e*f))}`],36);}
+L.po3={ti:'Potenzen',lz:'Ich weiß, was Potenzen sind, und kenne die Rechenregeln.',g(r){
+ const a=r.i(2,3),k=r.i(2,6),c=r.i(1,3);const val=a**4-k*c**3;
+ const m=r.i(6,9);const C2=`${st('Berechne! Alle Zwischenergebnisse anschreiben!')}<div style="margin:6px 0 0 12px">${a}⁴ − ${k} · (${m} − ${m-c})³ =</div>`+work(70,`${a**4} − ${k} · ${c**3} = ${val}`);
+ return[potA(r),potB(r),C2];}};
+L.po3A={ti:'Potenzen',lz:'Ich weiß, was Potenzen sind, und kenne die Rechenregeln.',g(r){
+ const a=r.i(4,8),b=r.p([2,4]),c=r.i(2,3);const val=a*a-16/2+c**3;
+ const C=`${st('Berechne! Alle Zwischenergebnisse anschreiben!')}<div style="margin:6px 0 0 12px">${a}² − 4² : 2 + ${c}³ =</div>`+work(60,`${a*a} − 8 + ${c**3} = ${val}`);
+ const x=r.i(2,4),y=r.i(3,6);const Dd=`${st('Berechne und erkläre den Unterschied!')}<div style="margin:6px 0 0 12px">${x} · ${y} &nbsp; und &nbsp; ${x}${SUP(y)}</div>`+lines(2,`${x} · ${y} = ${x*y} (${x} wird ${y}-mal addiert); ${x}${SUP(y)} = ${x**y} (${x} wird ${y}-mal mit sich selbst multipliziert)`);
+ return[potA(r),potB(r),C,Dd];}};
+const ZP=n=>{const e=Math.floor(Math.log10(n)+1e-9),m=n/10**e;return `${G(m)} · 10${SUP(e)}`;};
+L.zp3={ti:'Zehnerpotenzen',lz:'Ich kenne Zehnerpotenzen und die Gleitkommadarstellung.',g(r){
+ const a=r.i(2,9),e=r.i(4,7),b=r.i(11,99)/10,f=r.i(3,5);
+ const A=`${st('Gib als natürliche Zahl an:')}`+row3([`${a} · 10${SUP(e)} = ${bl(130,F(a*10**e))}`,`${D(b,1)} · 10${SUP(f)} = ${bl(110,F(Math.round(b*10**f)))}`],30);
+ const x=r.i(4,7),y=r.i(2,4);
+ const n1=r.p([2,3,6]),B2=`${st('Gib als Zehnerpotenz an:')}`+row3([`${F(2*10**x)} = ${bl(80,'2 · 10'+SUP(x))}`,`${F(n1*10**y)} = ${bl(80,n1+' · 10'+SUP(y))}`],30);
+ const g1=r.i(11,99)*1000,g2=r.i(1001,9999)*10000;const C=`${st('Gib mit Gleitkommadarstellung an:')}`+row3([`${F(g1)} = ${bl(110,ZP(g1))}`,`${F(g2)} = ${bl(130,ZP(g2))}`],30);
+ const k=r.i(2,5),q=r.p([2,3,4]),z=r.i(3,6);const Dd=`${st('Bei der Rechnung ist eine Zahl verloren gegangen. Ergänze sie.')}`+row3([`10${'□'.replace('□',S?red(SUP(k)):'<sup>□</sup>')} = ${F(10**k)}`,`${S?red(q):'□'}³ = ${q**3}`,`${S?red(10):'□'}${SUP(z)} = ${F(10**z)}`],34);
+ return[A,B2,C,Dd];}};
+L.zp3A={ti:'Zehnerpotenzen',lz:'Ich kenne Zehnerpotenzen und die Gleitkommadarstellung.',g(r){
+ const a=r.i(2,9),e=r.i(6,9),b=r.i(11,99)/10,f=r.i(4,6);
+ const A=`${st('Gib als natürliche Zahl an:')}`+row3([`${a} · 10${SUP(e)} = ${bl(150,F(a*10**e))}`,`${D(b,1)} · 10${SUP(f)} = ${bl(130,F(Math.round(b*10**f)))}`],30);
+ const m=r.i(11,29),t=r.i(2,9);const B=`${st('Gib als Zehnerpotenz an:')}`+row3([`${m} Millionen = ${bl(100,ZP(m*1e6))}`,`${F(t*1e4)} = ${bl(90,t+' · 10⁴')}`],30);
+ const c=r.i(2001,2999)/1000,y=r.p([['Dinosaurier sind vor ca. 65 000 000 Jahren ausgestorben.',65e6],['Die Sonne ist ca. 150 000 000 km von der Erde entfernt.',15e7],['Die Erde ist ca. 4 600 000 000 Jahre alt.',46e8]]);
+ const C=`${st('Schreibe als natürliche Zahl:')} ${D(c,3)} · 10⁶ = ${bl(130,F(Math.round(c*1e6)))}<br>${st('Schreibe mithilfe der Gleitkommadarstellung:')} ${y[0]} ${bl(130,ZP(y[1]))}`;
+ const P=r.p([['Merkur',[['Abstand zur Sonne','57,9 Mill. km','5,79 · 10² Mill. km',0,'5,79 · 10¹ Mill. km'],['Durchmesser','4 878 km','4,878 · 10³ km',1,''],['Höchste Tagestemperatur','427 °C','4,27 · 10³ °C',0,'4,27 · 10² °C']]],['Mars',[['Abstand zur Sonne','228 Mill. km','2,28 · 10² Mill. km',1,''],['Durchmesser','6 792 km','6,792 · 10² km',0,'6,792 · 10³ km'],['Tiefste Temperatur','−143 °C','−1,43 · 10³ °C',0,'−1,43 · 10² °C']]]]);
+ const Dd=`${st(`Überprüfe, welche Daten des Planeten ${P[0]} richtig in Gleitkommadarstellung übertragen wurden. Kreuze richtige an und korrigiere die Fehler.`)}`+tb([['','Daten','Gleitkomma','Korrektur'],...P[1].map(x=>[`${bx(x[3])} ${x[0]}`,x[1],x[2],ans(x[4])])],{h:1,mw:90});
+ return[A,B,C,Dd];}};
+L.tb3={ti:'Terme allgemein',lz:'Ich weiß, was Terme sind, kann sie benennen, ihren Wert berechnen. Ich kann Terme aufstellen.',g(r){
+ const M=r.sh([['Eingliedriger Term','Monom'],['Zweigliedriger Term','Binom'],['Mehrgliedriger Term','Polynom']]),R2=r.sh(M.map(x=>x[1]));
+ const A=`${st('Verbinde die richtigen Aussagen:')}<table style="margin:6px 0 0 20px;font-size:15px;border-collapse:collapse">${M.map((x,i)=>`<tr><td style="padding:5px 50px 5px 0">${x[0]} &nbsp;•</td><td style="padding:5px 0">•&nbsp; ${R2[i]}</td></tr>`).join('')}</table>${S?`<div style="margin:4px 0 0 20px">${red(M.map(x=>x[0]+' – '+x[1]).join('; '))}</div>`:''}`;
+ const k=r.i(2,6),d=r.i(1,9),x=r.i(2,9);const B=`${st(`Gib den Wert des Terms an: T(x) = ${k}x − ${d}. Setze für x = ${x} ein!`)}`+work(40,`T(${x}) = ${k} · ${x} − ${d} = ${k*x-d}`);
+ const m=r.i(2,9);const C=`${st('Übersetze die Textaufgaben in einen Term.')}<div style="margin:6px 0 0 12px;line-height:2.4">(1) Multipliziere a mit ${m} und addiere b. ${bl(120,m+'a + b')}<br>(2) Die Summe von x und y. ${bl(120,'x + y')}</div>`;
+ const Dd=`${st('Stelle den Wert 2x + z durch eine Strecke dar.')}<div style="margin:6px 0 0 12px">${sv(300,40,L2(10,15,90,15,{w:2.5,c:'#1d5f86'})+T2(50,30,'x',{i:1})+L2(130,15,170,15,{w:2.5,c:'#c0392b'})+T2(150,30,'z',{i:1}))}</div>`+work(50,'x | x | z hintereinander abtragen');
+ return[A,B,C,Dd];}};
+L.ta3={ti:'Terme addieren und subtrahieren',lz:'Ich weiß die Regeln für das Addieren und Subtrahieren von Termen und kann diese anwenden.',g(r){
+ const a=r.i(3,9),b=r.i(8,16),c=r.i(a+1,12),d=r.i(2,b-1),e=r.i(10,30),f=r.i(2,6),g=r.i(3,9),h=r.i(10,20),i2=r.i(2,9),j=r.i(5,9),k=r.i(4,h-1);
+ const A=`${st('Vereinfache die Terme:')}<div style="margin:6px 0 0 12px;line-height:2.4">${a}x + ${b}b − ${c}x − ${d}b = ${bl(150,poly([[a-c,'x'],[b-d,'b']]))}<br>${e} + (${f}x − ${g}) = ${bl(150,poly([[f,'x'],[e-g,'']]))}<br>${h} + ${i2}a − (${j}a + ${k}) = ${bl(150,poly([[i2-j,'a'],[h-k,'']]))}</div>`;
+ const [fig,U,uw]=umfFig(r);const B=side(`${st('Gib eine Formel an, mit der du den Umfang der Figur berechnen kannst, und vereinfache sie!')}`+work(90,uw),fig,300);
+ return[A,B];}};
+L.ta3A={ti:'Terme addieren und subtrahieren',lz:'Ich weiß die Regeln für das Addieren und Subtrahieren von Termen und kann diese anwenden.',g(r){
+ const a=r.i(3,9),b=r.i(2,6),c=r.i(a+1,12),d=r.i(b+2,12);const res=poly([[a-c,'a'],[d-b,'b']]);
+ const A=`${st('Vereinfache den Term und mache die Probe mit a = 1 und b = 2!')}<div style="margin:6px 0 0 12px">${a}a − ${b}b − ${c}a + ${d}b = ${bl(150,res)}</div>`+work(50,`Probe: ${a-2*b-c+2*d} = ${(a-c)+2*(d-b)} ✓`);
+ const x=r.i(3,9),y=r.i(5,12),z=r.i(2,6),w=r.i(3,6),v=r.i(10,20);
+ const B=`${st('Vereinfache den Term:')}<div style="margin:6px 0 0 12px">${x}x − (${y}x + ${z}) + (− ${w}x − ${v}) = ${bl(160,poly([[x-y-w,'x'],[-z-v,'']]))}</div>`;
+ const p=r.p([[2,4,'Doppelte','vermindert',4,'Vierfache','vermehrt',8],[3,2,'Dreifache','vermehrt',2,'Doppelte','vermindert',5]]);
+ const C=`${st('Schreibe als Term!')}<div style="margin:6px 0 0 12px;font-style:italic">Multipliziere das ${p[2]} einer Zahl ${p[3]} um ${p[1]} mit dem ${p[5]} dieser Zahl ${p[6]} um ${p[7]}.</div><div style="margin-top:8px">${bl(240,`(${p[0]}x ${p[3]==='vermindert'?'−':'+'} ${p[1]}) · (${p[4]}x ${p[6]==='vermindert'?'−':'+'} ${p[7]})`)}</div>`;
+ return[A,B,C];}};
+L.tm3={ti:'Terme multiplizieren',lz:'Ich weiß die Regeln für das Multiplizieren und Herausheben von Termen und kann diese anwenden.',g(r){
+ const a=r.i(2,6),b=r.i(3,9),c=r.i(2,6),d=r.i(3,9),e=r.i(2,5),f=r.i(2,7),g=r.i(3,8);
+ const A=`${st('Berechne und vereinfache, wenn möglich:')}<div style="margin:6px 0 0 12px;line-height:2.4">(− ${a}a) · ${b}b = ${bl(150,`− ${a*b}ab`)}<br>${c}x · (${d} − ${e}y) = ${bl(150,`${c*d}x − ${c*e}xy`)}<br>(x + ${f}) · (x + ${g}) = ${bl(180,`x² + ${f+g}x + ${f*g}`)}</div>`;
+ const k=r.i(2,9),u=r.i(1,3),v=r.i(2,4);const B=`${st('Hebe alle gemeinsamen Faktoren heraus:')}<div style="margin:6px 0 0 12px">${k*u}ab + ${k*v}bc = ${bl(160,`${k}b(${u===1?'':u}a + ${v}c)`)}</div>`;
+ const pe=r.p([5,6,8]),pk2=r.p([2.5,3,4]),ne=r.i(2,4),nk=r.i(2,5);
+ const C=`(1) ${st('Übersetze in einen mathematischen Term:')} Der Eintritt in den Zoo kostet für Erwachsene ${pe} €, für Kinder ${D(pk2)} €. ${bl(140,`${pe}e + ${G(pk2)}k`)}<br>(2) ${st(`Berechne den Eintritt, wenn ${ne} Erwachsene und ${nk} Kinder in den Zoo gehen.`)}`+work(40,`${pe} · ${ne} + ${G(pk2)} · ${nk} = ${D(pe*ne+pk2*nk)} €`);
+ return[A,B,C];}};
+L.tm3A={ti:'Terme multiplizieren',lz:'Ich weiß die Regeln für das Multiplizieren und Herausheben von Termen und kann diese anwenden.',g(r){
+ const a=r.i(2,6),b=r.i(3,9),c=r.i(2,6),d=r.i(3,9),f=r.i(2,7),g=r.i(2,5),h=r.i(4,9);
+ const A=`${st('Berechne und vereinfache, wenn möglich:')}<div style="margin:6px 0 0 12px;line-height:2.4">(− ${a}a) · ${b}b = ${bl(150,`− ${a*b}ab`)}<br>${c}x · (${d} − y) = ${bl(150,`${c*d}x − ${c}xy`)}<br>(x + ${f}) · (${g}x − ${h}) = ${bl(200,poly([[g,'x²'],[f*g-h,'x'],[-f*h,'']]))}</div>`;
+ const k=r.i(2,5),u=r.i(2,4),v=r.i(3,7);const B=`${st('Hebe alle gemeinsamen Faktoren heraus:')}<div style="margin:6px 0 0 12px">${k*u}a²b − ${k*v}a = ${bl(160,`${k}a(${u}ab − ${v})`)}</div>`;
+ const fig=sv(200,130,PG([[10,10],[190,10],[190,120],[10,120]],{f:'#fff'})+PG([[10,10],[130,10],[130,120],[10,120]],{f:'#f4b183'})+T2(70,6,'a',{i:1,fs:13})+T2(160,6,'b',{i:1,fs:13})+T2(196,65,'d',{i:1,a:'start'}),'-webkit-print-color-adjust:exact;print-color-adjust:exact');
+ const C=side(`${st('Welche Terme stellen den Inhalt der färbigen Fläche dar? Kreuze an!')}`+ckList(r.sh([['(a + b) · d − b · d',1],['a · d',1],['(a − b) · d',0],['a · (b + d)',0]])),fig,210);
+ return[A,B,C];}};
+L.bi3={ti:'Binomische Formeln',lz:'Ich kenne die binomischen Formeln und kann sie richtig anwenden.',g(r){
+ const a=r.i(2,6),c=r.i(2,5),d=r.i(2,7),v=r.p(['x','a']),w=v==='x'?'y':'b';
+ const A=`${st('Berechne mithilfe der binomischen Formeln!')}<div style="margin:6px 0 0 12px;line-height:2.4">(1) (${a}${v} + ${w})² = ${bl(200,`${a*a}${v}² + ${2*a}${v}${w} + ${w}²`)}<br>(2) (${c}a + ${d}b) · (${c}a − ${d}b) = ${bl(200,`${c*c}a² − ${d*d}b²`)}</div>`;
+ const p=r.i(2,5),q=r.i(3,9);const B=`${st('Ergänze:')}<div style="margin:8px 0 0 12px">(${bl(50,p+'c')} + ${q}d)² = ${bl(60,p*p+'c²')} + ${2*p*q}cd + ${bl(60,q*q+'d²')}</div>`;
+ const m=r.i(2,5),n=r.i(2,4);const C=`${st('Finde die Fehler und stelle richtig!')}<div style="margin:8px 0 0 12px">(${m}x² − ${n}y³)² = ${m*m}x² − ${2*m*n}xy³ + ${n*n}y³</div><div style="margin-top:8px">richtig: ${bl(260,`${m*m}x⁴ − ${2*m*n}x²y³ + ${n*n}y⁶`)}</div>`;
+ return[A,B,C];}};
+/* ---------- 3. SA: Ähnlichkeit, Verhältnisse, Gleichungen, Prismen ---------- */
+L.ah3={ti:'Ähnlichkeit',lz:'Ich erkenne ähnliche Figuren und weiß, wie man Figuren proportional vergrößert und verkleinert.',g(r){
+ const v=r.p([[5,2],[3,4],[2,5],[4,3]]),L0=(v[0]+v[1])*r.p([1.2,1.1,0.9,1]);
+ const A=`${st(`Teile die Strecke AB = ${G(L0)} cm im Verhältnis ${v[0]} : ${v[1]}.`)} Kontrolliere deine Zeichnung mithilfe einer Rechnung!`+work(130,`${G(L0)} : ${v[0]+v[1]} = ${G(L0/(v[0]+v[1]))} cm; Teile: ${G(L0*v[0]/(v[0]+v[1]))} cm und ${G(L0*v[1]/(v[0]+v[1]))} cm`);
+ const k=r.p([2,3,4]),u=36/k*2.2,Z=[24,176],T0=[[Z[0]+u*1.1,Z[1]-u*.35],[Z[0]+u*2.1,Z[1]-u*.5],[Z[0]+u*1.5,Z[1]-u*1.4]];
+ const B=`${st(`Vergrößere die Figur mithilfe einer zentrischen Streckung. Verwende den Ähnlichkeitsfaktor k = ${k}!`)}<div>${sv(640,190,PG(T0,{f:'#d9e6f2'})+`<circle cx="${Z[0]}" cy="${Z[1]}" r="2.5"/>`+T2(Z[0]-8,Z[1]+6,'Z',{fs:13,a:'end'})+['A','B','C'].map((t,i)=>T2(T0[i][0]+(i===2?0:i?8:-8),T0[i][1]+(i===2?-9:8),t,{fs:11})).join('')+(S?PG(T0.map(p=>[Z[0]+(p[0]-Z[0])*k,Z[1]+(p[1]-Z[1])*k]),{c:RED,w:1.6})+T0.map(p=>L2(Z[0],Z[1],Z[0]+(p[0]-Z[0])*k,Z[1]+(p[1]-Z[1])*k,{c:RED,w:.8,d:'3 3'})).join(''):''))}</div>`;
+ const a=r.i(3,6),b=r.i(2,4),kk=r.p([1.5,2,2.5,3]);const fig=sv(260,110,PG([[10,90-b*12],[10+a*12,90-b*12],[10+a*12,90],[10,90]],{f:'#e3eed8'})+T2(10+a*6,98,a+' cm',{fs:11})+T2(14+a*12,90-b*6,b+' cm',{fs:11,a:'start'})+PG([[110,95-b*12*kk/1.5],[110+a*12*kk/1.5,95-b*12*kk/1.5],[110+a*12*kk/1.5,95],[110,95]],{f:'#e3eed8'})+T2(110+a*6*kk/1.5,104,G(a*kk)+' cm',{fs:11})+T2(114+a*12*kk/1.5,95-b*6*kk/1.5,'?',{fs:12,a:'start'}));
+ const C=side(`${st('Wie lang ist die fehlende Seite des ähnlichen Rechtecks? Gib auch den Ähnlichkeitsfaktor an.')}`+work(60,`k = ${G(a*kk)} : ${a} = ${G(kk)}; fehlende Seite = ${b} · ${G(kk)} = ${G(b*kk)} cm`),fig,270);
+ return[A,B,C];}};
+L.st3={ti:'Teilverhältnisse und Strahlensätze',lz:'Ich kann eine Strecke mit einem geometrischen Verfahren teilen und kann die Strahlensätze richtig anwenden.',g(r){
+ const v=r.p([[3,1,4],[2,3,1],[1,2,4]]),L0=r.p([86,72,90,64]);const s=v[0]+v[1]+v[2];
+ const A=`${st(`Teile die Strecke AB = ${L0} mm im Verhältnis ${v.join(' : ')}.`)}`+work(110,`${L0} : ${s} = ${G(L0/s)} mm; Teile: ${v.map(x=>G(L0*x/s)).join(' mm, ')} mm`);
+ const st0=r.p([1.5,2,1.8]),sh=r.p([1.2,1.6,2]),bs=r.p([9,12,15]);const H=st0*bs/sh;
+ const fig=sv(240,140,L2(10,125,230,125)+L2(150,125,150,85,{w:3,c:'#8a6d3b'})+L2(225,125,225,20,{w:4,c:'#2e7d32'})+`<circle cx="225" cy="25" r="14" fill="#a9d18e" stroke="#2e7d32"/>`+L2(10,125,225,20,{d:'4 3',w:1.1})+T2(80,137,G(sh)+' m (Schatten Stab)',{fs:10})+T2(150,80,G(st0)+' m',{fs:10})+T2(188,137,G(bs)+' m',{fs:10}));
+ const B=side(`Ein Stab mit ${G(st0)} m Länge wirft einen Schatten von ${G(sh)} m. Der Baum ist ${G(bs)} m vom Stab entfernt; die Schattenspitzen fallen zusammen. ${st('Berechne die Höhe des Baumes mithilfe eines Strahlensatzes.')}`+work(80,`h : ${G(st0)} = ${G(sh+bs)} : ${G(sh)} → h = ${D(st0*(sh+bs)/sh)} m`),fig,250);
+ const p=r.p([4,5,6]),q=r.p([2,3,4]),x=r.p([3,4,5]);const k=22,S0=[14,118],U=[Math.cos(-0.12),Math.sin(-0.12)],Vv=[Math.cos(-0.62),Math.sin(-0.62)];
+ const P=(d,t)=>[S0[0]+d[0]*t*k,S0[1]+d[1]*t*k];const A1=P(U,p),B1=P(U,p+q),A2=P(Vv,p*1.05),B2=P(Vv,(p+q)*1.05);
+ const fig2=sv(250,140,L2(...S0,...P(U,p+q+1.5))+L2(...S0,...P(Vv,p+q+1.2))+L2(...A1,...A2,{w:1.8,c:'#1d5f86'})+L2(...B1,...B2,{w:1.8,c:'#1d5f86'})+T2(S0[0]-6,S0[1]+6,'S',{fs:12,a:'end'})+T2((S0[0]+A1[0])/2,(S0[1]+A1[1])/2+12,String(p),{fs:12})+T2((A1[0]+B1[0])/2,(A1[1]+B1[1])/2+12,String(q),{fs:12})+T2((A1[0]+A2[0])/2-8,(A1[1]+A2[1])/2,String(x),{fs:12,a:'end'})+T2((B1[0]+B2[0])/2+8,(B1[1]+B2[1])/2,'a',{fs:13,i:1,a:'start'}));
+ const C=side(`${st('Betrachte die Abbildung (die blauen Strecken sind parallel) und kreuze die richtigen Strahlensätze an!')}`+ckList(r.sh([[`${p+q} : ${p} = a : ${x}`,1],[`${p} : ${p+q} = ${x} : a`,1],[`${p} : ${q} = ${x} : a`,0],[`${q} : ${p} = a : ${x}`,0],[`${p+q} : ${x} = ${p} : a`,0]])),fig2,260);
+ return[A,B,C];}};
+const gcd3=(a,b)=>b?gcd3(b,a%b):a;
+L.vh3={ti:'Verhältnisse',lz:'Ich kann Verhältnisse aufstellen, kürzen und berechnen.',g(r){
+ const k=r.i(2,8),a=r.i(2,7),b=r.i(a+1,11);const g0=gcd3(a,b);
+ const A=`${st('Kürze das Verhältnis so weit wie möglich!')}<div style="margin:6px 0 0 12px">${a*k} : ${b*k} = ${bl(80,`${a/g0} : ${b/g0}`)}</div>`;
+ const P=r.sh(NM).slice(0,2),v=r.p([[3,5],[2,3],[4,5],[1,3]]),T=(v[0]+v[1])*r.i(800,2000);
+ const B=`${P[0][0]} und ${P[1][0]} bekommen gemeinsam ${F(T)} € geschenkt und teilen im Verhältnis ${v[0]} : ${v[1]}. ${st('Wie viel Euro bekommt jede bzw. jeder?')}`+work(70,`1 Teil = ${F(T)} : ${v[0]+v[1]} = ${F(T/(v[0]+v[1]))} €; ${P[0][0]}: ${F(T*v[0]/(v[0]+v[1]))} €, ${P[1][0]}: ${F(T*v[1]/(v[0]+v[1]))} €`);
+ const x=r.p([['Sirup','Wasser',1,6],['Waschmittel','Wasser',1,40],['Zement','Sand',1,4]]);
+ const C=`Auf einer Packung steht: „Mischverhältnis ${x[0]} : ${x[1]} = ${x[2]} : ${x[3]}“. ${st('Beschreibe in eigenen Worten, was das bedeutet, und gib ein Beispiel an.')}`+lines(3,`Auf 1 Teil ${x[0]} kommen ${x[3]} Teile ${x[1]}, z. B. 100 ml ${x[0]} und ${x[3]*100} ml ${x[1]}.`);
+ return[A,B,C];}};
+L.vh3A={ti:'Verhältnisse',lz:'Ich kann Verhältnisse aufstellen, kürzen und berechnen.',g(r){
+ const k=r.i(4,12),a=r.i(2,7),b=r.i(a+1,13);const g0=gcd3(a,b);const n=r.p([6,4,3,8]),m=r.i(2,5);
+ const A=`(1) ${st('Kürze so weit wie möglich!')} ${a*k} : ${b*k} = ${bl(80,`${a/g0} : ${b/g0}`)}<br><div style="margin-top:8px">(2) ${st('Erweitere auf ein ganzzahliges Verhältnis!')} ${m} : ${fr(1,n)} = ${bl(80,`${m*n} : 1`)}</div>`;
+ const P=r.sh(NM).slice(0,3),v=r.p([[5,2,4],[3,4,2],[2,3,5]]),t=r.i(3000,9000);const T=t*(v[0]+v[1]+v[2]);
+ const B=`${P[0][0]}, ${P[1][0]} und ${P[2][0]} teilen eine Erbschaft im Verhältnis ${v.join(' : ')}. ${P[0][0]} bekommt ${F(t*v[0])} €.<br>(1) ${st('Wie viel bekommen die anderen?')}<br>(2) ${st('Wie groß ist die gesamte Erbschaft?')}`+work(90,`1 Teil = ${F(t)} €; ${P[1][0]}: ${F(t*v[1])} €, ${P[2][0]}: ${F(t*v[2])} €; gesamt ${F(T)} €`);
+ const w=r.p([[2,3],[3,5],[1,4]]),L0=(w[0]+w[1])*r.i(8,15);const fig=sv(260,40,L2(10,20,250,20,{w:2})+L2(10+240*w[0]/(w[0]+w[1]),12,10+240*w[0]/(w[0]+w[1]),28)+T2(10,8,'A',{fs:12})+T2(250,8,'B',{fs:12})+T2(10+120*w[0]/(w[0]+w[1]),34,`${w[0]} Teile`,{fs:11})+T2(10+240*w[0]/(w[0]+w[1])+120*w[1]/(w[0]+w[1]),34,`${w[1]} Teile`,{fs:11}));
+ const C=`Die Strecke AB ist ${L0} mm lang und im Verhältnis ${w[0]} : ${w[1]} geteilt. ${st('Wie lang ist der erste Teil der Strecke?')}`+fig+work(40,`${L0} : ${w[0]+w[1]} · ${w[0]} = ${G(L0*w[0]/(w[0]+w[1]))} mm`);
+ return[A,B,C];}};
+L.pp3={ti:'Verhältnisgleichungen und Maßstab',lz:'Ich kann Verhältnisgleichungen lösen und den Maßstab richtig anwenden.',g(r){
+ const b=r.i(2,5),a=r.p([3,5,7,9,11,13].filter(x=>x!==b)),k=r.i(2,4);const A=`${st('Bestimme die Variable in folgender Proportion:')}<div style="margin:6px 0 0 12px">${a} : ${b} = x : ${b*k} &nbsp;&nbsp; x = ${bl(70,a*k)}</div>`;
+ const m=r.p([[1,3,'Frostschutzmittel','Wasser',18],[2,5,'Sirup','Wasser',10],[1,4,'Zement','Sand',24]]);
+ const B=`${pk(r)[0]} mischt ${m[2]} und ${m[3]} im Verhältnis ${m[0]} : ${m[1]}. ${st(`Wie viel ${m[2]} braucht man für ${m[4]} l ${m[3]}?`)} Schreibe eine Rechnung an!`+work(60,`x : ${m[4]} = ${m[0]} : ${m[1]} → x = ${G(m[4]*m[0]/m[1])} l`);
+ const w=r.p([[65,26],[120,24],[250,50],[90,18]]);const M=w[0]*1000/w[1];
+ const C=`Ein Weg mit einer Länge von ${w[0]} m ist auf einer Karte durch eine ${w[1]} mm lange Strecke dargestellt. ${st('Welcher Maßstab wurde verwendet?')} Schreibe eine Rechnung an.`+work(60,`${w[0]} m = ${F(w[0]*1000)} mm; ${F(w[0]*1000)} : ${w[1]} = ${F(M)} → M 1 : ${F(M)}`);
+ return[A,B,C];}};
+L.pp3A={ti:'Verhältnisgleichungen und Maßstab',lz:'Ich kann Verhältnisgleichungen lösen und den Maßstab richtig anwenden.',g(r){
+ const x=r.p([['des Big Ben in London','des Schiefen Turms von Pisa',5,3,57,'Big Ben','der Turm von Pisa'],['des Stephansdoms','des Linzer Mariendoms',4,3,102,'der Stephansdom','der Mariendom'],['des Eiffelturms','des Donauturms',12,10,252,'der Eiffelturm','der Donauturm']]);
+ const A=`Die Höhen ${x[0]} und ${x[1]} verhalten sich wie ${x[2]} : ${x[3]}. ${st(`Wie hoch ist ${x[5]}, wenn ${x[6]} ${x[4]} m hoch ist?`)} Stelle eine Proportion auf und löse sie.`+work(60,`h : ${x[4]} = ${x[2]} : ${x[3]} → h = ${G(x[4]*x[2]/x[3])} m`);
+ const s=r.p([['Die Ringstraße in Wien','4,5 km',4500,50000],['Die Donau in Linz','8 km',8000,25000],['Der Wiener Prater (Hauptallee)','4,4 km',4400,20000]]);
+ const B=`${s[0]} ist rund ${s[1]} lang. ${st(`Wie lang ist sie auf einem Stadtplan im Maßstab 1 : ${F(s[3])}?`)} Schreibe eine Rechnung an.`+work(60,`${F(s[2]*100)} cm : ${F(s[3])} = ${G(s[2]*100/s[3])} cm`);
+ const C=`Österreich hat ca. 84 000 km² und ca. 8 Mill. Einwohner:innen. Die Flächen Österreich : Niederlande verhalten sich etwa wie 2 : 1, die Einwohnerzahlen ungefähr wie 1 : 2. ${st('Kreuze an.')}`+rf(r.sh([['Die Niederlande haben etwa 4 Millionen Einwohner:innen.',0],['Die Niederlande haben einen Flächeninhalt von ca. 42 000 km².',1],['Die Niederlande haben etwa 16 Millionen Einwohner:innen.',1],['In den Niederlanden leben auf einem km² etwa viermal so viele Menschen wie in Österreich.',1]]));
+ return[A,B,C];}};
+L.gl3={ti:'Gleichungen',lz:'Ich kann Gleichungen durch Äquivalenzumformungen lösen.',g(r){
+ const y=r.i(2,9),a=r.i(3,8),b=r.i(2,9);const A=`${st('Löse die Gleichung und mache die Probe!')}<div style="margin:6px 0 0 12px">${a}y − ${b} = ${a*y-b} &nbsp;&nbsp;&nbsp; Probe:</div>`+work(60,`y = ${y}; Probe: ${a} · ${y} − ${b} = ${a*y-b} ✓`);
+ const x=r.i(2,8),p=r.i(5,9),q=r.i(2,p-1),c=r.i(5,15);const B=`${st('Löse die Gleichung mithilfe von Äquivalenzumformungen!')}<div style="margin:6px 0 0 12px">${p}x − ${c} = ${q}x + ${(p-q)*x-c}</div>`.replace('+ -','− ')+work(70,`${p-q}x = ${(p-q)*x} → x = ${x}`);
+ const x2=r.i(2,9),u=r.i(10,20),k=r.i(2,4),m=r.i(4,9),z=r.i(2,4),w=r.i(5,12);// u − k x − 5 + m x = z x + R − 2x
+ const lhs=(m-k)*x2+u-5,R=lhs-(z-2)*x2;
+ const C=`${st('Löse die Gleichung mithilfe von Äquivalenzumformungen!')}<div style="margin:6px 0 0 12px">${u} − ${k}x − 5 + ${m}x = ${z}x + ${R} − 2x</div>`.replace('+ -','− ')+work(70,`${m-k}x + ${u-5} = ${z-2}x + ${R} → x = ${x2}`);
+ return[A,B,C];}};
+L.gl3A={ti:'Gleichungen',lz:'Ich kann Gleichungen durch Äquivalenzumformungen lösen.',g(r){
+ const y=r.i(3,15),a=r.i(12,18),b=r.i(2,a-2),c=r.i(5,15);const d=(a-b)*y-c;
+ const A=`${st('Löse die Gleichung und mache die Probe.')}<div style="margin:6px 0 0 12px">${a}y − ${c} = ${d} + ${b}y</div>`.replace('= -','= −')+work(70,`${a-b}y = ${d+c} → y = ${y}`);
+ const x=r.i(-6,-1),p=r.i(3,6),q=r.i(2,3),s=r.i(2,6),t=r.i(2,4),v=r.i(2,8);// p x − q(t x + s) = ... choose rhs: 2x − v + w
+ const L0=p*x-q*(t*x+s),w=L0-2*x+v;
+ const B=`${st('Löse die Gleichung mithilfe von Äquivalenzumformungen!')}<div style="margin:6px 0 0 12px">${p}x − ${q} · (${t}x + ${s}) = 2x − ${v} ${w<0?'− '+(-w):'+ '+w}</div>`+work(80,`x = ${x}`.replace('-','−'));
+ const F2=r.p([['Für den Umfang eines gleichschenkeligen Trapezes gilt: u = a + 2b + c','b','b = (u − a − c) : 2'],['Für den Umfang eines Deltoids gilt: u = 2a + 2b','a','a = (u − 2b) : 2'],['Für den Flächeninhalt eines Trapezes gilt: A = (a + c) · h : 2','h','h = 2A : (a + c)']]);
+ const C=`${F2[0]}. ${st(`Gib eine Formel für ${F2[1]} an (Umformungsschritte anschreiben).`)}`+work(70,F2[2]);
+ return[A,B,C];}};
+L.tg3={ti:'Textgleichungen',lz:'Ich kann Textgleichungen lösen.',g(r){
+ const P=r.sh(NM).slice(0,2),b=r.i(8,14),d=r.i(2,6),it=r.p([['englische Bücher gelesen','Bücher'],['Tore geschossen','Tore'],['Bilder gemalt','Bilder']]);
+ const A=`${st('Löse mithilfe einer Gleichung!')} ${P[0][0]} und ${P[1][0]} haben zusammen ${2*b-d} ${it[0]}. ${P[0][0]} hat um ${d} ${it[1]} weniger als ${P[1][0]}. ${st(`Wie viele ${it[1]} hat ${P[1][0]}?`)}`+work(70,`x + (x − ${d}) = ${2*b-d} → x = ${b}`);
+ const k=r.i(2,5),a=r.i(2,9),x=r.i(4,15);const B=`${st('Löse mithilfe einer Gleichung!')} Erhöht man das ${['','','Doppelte','Dreifache','Vierfache','Fünffache'][k]} einer Zahl um ${a}, so erhält man ${k*x+a}. Wie heißt die Zahl?`+work(60,`${k}x + ${a} = ${k*x+a} → x = ${x}`);
+ const T=[['Von einer Zahl wird 3 subtrahiert, um 12 zu erhalten.','x − 3 = 12'],['Addiere 4 zu einer Zahl und multipliziere die Summe mit 8.','(x + 4) · 8'],['Multipliziere eine Zahl mit 5 und addiere 6.','x · 5 + 6']];const E=r.sh(['x − 3 = 12','(x + 4) · 8','x · 5 + 6','3 − x = 12','x + 4 · 8','(x + 6) · 5']);
+ const C=`${st('Welche Gleichung bzw. welcher Term gehört zu welchem Text? Schreibe die passende Nummer dazu!')}<div style="margin:6px 0 0 12px;line-height:1.9">${T.map((t,i)=>`(${i+1}) ${t[0]}`).join('<br>')}</div><div style="display:flex;flex-wrap:wrap;gap:10px 26px;margin:8px 0 0 12px">${E.map(e=>`<span>${e} ${bl(30,(T.findIndex(t=>t[1]===e)+1)||'–')}</span>`).join('')}</div>`;
+ return[A,B,C];}};
+L.tg3A={ti:'Textgleichungen',lz:'Ich kann Textgleichungen lösen.',g(r){
+ const s=r.i(9,15),k=r.p([3,4]),nm=r.p(NM);const A=`${st('Löse mithilfe einer Gleichung!')}<br>(1) ${gen(nm[0])} Mutter ist ${k===3?'dreimal':'viermal'} so alt wie ${nm[1]==='er'?'ihr Sohn':'ihre Tochter'}. Zusammen sind sie ${s*(k+1)} Jahre alt. ${st('Wie alt sind beide?')}`+work(60,`x + ${k}x = ${s*(k+1)} → x = ${s}; Mutter ${k*s} Jahre`);
+ const x=r.i(100,200),d=r.i(30,80);const sum=x+2*x+(x-d);const B=`(2) Von drei Zahlen ist die zweite doppelt so groß wie die erste, die dritte ist um ${d} kleiner als die erste. Die Summe der Zahlen ist ${sum}. ${st('Wie lauten die drei Zahlen?')}`+work(70,`x + 2x + (x − ${d}) = ${sum} → x = ${x}; ${x}, ${2*x}, ${x-d}`);
+ const C=`${st('Sind die Texte jeweils richtig als Formeln umgesetzt? Kreuze an!')}`+rf(r.sh([['Die Differenz aus dem Doppelten der Zahl z und dem Dreifachen der Zahl s ergibt 17: 3z − 2s = 17',0],['Die Anzahl der Schafe s ist um 17 größer als die doppelte Anzahl der Ziegen z: s − 17 = 2z',1],['Multipliziert man 4 mit der Differenz der Zahlen a und b, so ergibt sich 11: 4 · a − b = 11',0],['Das Dreifache einer Zahl vermehrt um 5 ergibt 20: 3x + 5 = 20',1]]).slice(0,3));
+ return[A,B,C];}};
+L.pr3={ti:'Prismen',lz:'Ich kann die Oberfläche von Prismen berechnen und Schrägrisse konstruieren.',g(r){
+ const a=r.i(3,9);const A=side(`${st('Berechne die Oberfläche des Würfels:')} a = ${a} cm`+work(60,`O = 6 · a² = 6 · ${a*a} = ${6*a*a} cm²`),cuboid(a,a,a,{la:'a',lb:'a',lh:'a'}),170);
+ const g=r.p([[2.2,4.4,'ein rechtwinkeliges Dreieck mit a = 2,2 cm, b = 4,4 cm'],[3,3,'ein gleichschenkelig-rechtwinkeliges Dreieck mit a = b = 3 cm'],[3.5,2,'ein Rechteck mit a = 3,5 cm, b = 2 cm']]),h=r.p([7,8,6.5]);
+ const B=`${st('Konstruiere den Schrägriss des liegenden Prismas und beschrifte es vollständig.')} Die Grundfläche ist ${g[2]}; h = ${G(h)} cm, α = 45°, v = ${fr(1,2)}.`+work(220);
+ const C=`${st('Kreuze an, ob die Aussagen richtig oder falsch sind:')}`+rf(r.sh([['Bei geraden Prismen steht die Höhe normal auf die Grundfläche.',1],['Bei geraden Prismen besteht der Mantel immer aus Rechtecken.',1],['Grundfläche und Mantel eines Prismas sind kongruent.',0],['Ein Würfel ist ein besonderes Prisma.',1],['Ein Prisma hat nur eine Grundfläche.',0]]).slice(0,4));
+ return[A,B,C];}};
+L.pr3A={ti:'Prismen',lz:'Ich kann die Oberfläche von Prismen berechnen und Schrägrisse richtig konstruieren.',g(r){
+ const a=r.i(4,9),b=r.i(2,6),h=r.i(3,8);const A=side(`${st('Berechne die Oberfläche des Quaders:')} a = ${a} cm, b = ${b} cm, h = ${h} cm`+work(60,`O = 2 · (${a*b} + ${a*h} + ${b*h}) = ${2*(a*b+a*h+b*h)} cm²`),cuboid(a,b,h),190);
+ const ga=r.p([4.2,3.6,4.8]),h2=r.p([7.4,6.8,8]);const B=`${st('Konstruiere den Schrägriss des liegenden Prismas und beschrifte es vollständig.')} Die Grundfläche ist ein gleichseitiges Dreieck mit a = ${G(ga)} cm; h = ${G(h2)} cm, α = 45°, v = ${fr(1,2)}.`+work(220);
+ const C=`Bei einem Quader wird die Länge der Höhe verdoppelt. ${st('Entscheide, ob die Behauptung wahr oder falsch ist, und begründe.')}`+wf([['Die Mantelfläche verdoppelt sich.',1],['Die Oberfläche verdoppelt sich.',0]])+lines(2,'M = u · h → doppelt; die Grundflächen bleiben gleich, daher verdoppelt sich O nicht.');
+ return[A,B,C];}};
+/* ---------- 4. SA: Proportionalität, Statistik, Pyramide, Zinsen ---------- */
+L.dp3={ti:'Proportionalität 1',lz:'Ich kann direkte und indirekte Proportionalität unterscheiden und berechnen.',g(r){
+ const p=r.p([1.6,1.8,2.4]),h=r.p([18,24,12]),n=r.p([5,4,6]);
+ const A=`${st('Ergänze die Tabellen.')}<div style="display:flex;gap:40px;margin-top:4px"><div>(1) direkte Zuordnung${tb([['Liter','€'],['2',D(p)],['1',ans(D(p/2))],['7',ans(D(p*3.5))]],{h:1})}</div><div>(2) indirekte Zuordnung${tb([['Arbeiter','Zeit (h)'],[String(n),String(h)],['1',ans(n*h)],['3',ans(G(n*h/3))]],{h:1})}</div></div>`;
+ const k=r.p([5,4,6]),pr=r.p([4.95,3.6,7.2]),m=r.p([7,9,3]),it=r.p(['Schachteln Kekse','Hefte','Packungen Saft']);
+ const B=`${k} ${it} kosten ${D(pr)} €. ${st(`Wie viel kosten ${m} ${it}?`)} (Tabelle oder Proportion)`+work(60,`${D(pr)} : ${k} · ${m} = ${D(pr/k*m)} €`);
+ const C=`${st('In welchen Fällen handelt es sich um indirekt proportionale Zusammenhänge? Kreuze an.')}`+ckList(r.sh([['Für 10 Kühe reicht der Futtervorrat 15 Tage, für 5 Kühe 30 Tage.',1],['Ein Karton enthält 24 Flaschen, 5 Kartons enthalten 120 Flaschen.',0],['Mit 60 km/h braucht man für eine Strecke 5 h, mit 100 km/h 3 h.',1],['4 Brötchen kosten 2 €, 10 Brötchen kosten 5 €.',0]]));
+ return[A,B,C];}};
+L.dp3A={ti:'Proportionalität 1',lz:'Ich kann direkte und indirekte Proportionalität unterscheiden und berechnen.',g(r){
+ const A=L.dp3.g(r)[0].replace('Ergänze die Tabellen.','Entscheide, ob es sich um eine direkte oder indirekte Zuordnung handelt, und fülle die Tabellen aus.');
+ const g0=r.p([500,250]),pr=r.p([4.85,2.4,3.6]),kg=r.p([3.8,2.5,1.5]);const B=`${g0} g Nudeln kosten ${D(pr)} €. ${st(`Wie viel kosten ${G(kg)} kg?`)} (Tabelle oder Proportion)`+work(60,`${D(pr)} : ${g0} · ${G(kg*1000)} = ${D(pr/g0*kg*1000)} €`);
+ const n=r.p([4,5,6]),h=r.p([48,60,36]),d=r.p([12,10,6]);const rest=(h-d)*n/(n-1);
+ const C=`Zum Aufstellen von Verkehrszeichen brauchen ${n} Arbeiter ${h} Stunden. Nach ${d} Arbeitsstunden erkrankt ein Arbeiter, die anderen arbeiten weiter. ${st('Welche Verzögerung tritt durch die Erkrankung ein?')}`+work(80,`Restarbeit: ${n} Arbeiter · ${h-d} h; mit ${n-1} Arbeitern: ${G(rest)} h → Verzögerung ${G(rest-(h-d))} h`);
+ return[A,B,C];}};
+L.dp3b={ti:'Proportionalität 2',lz:'Ich kann direkte und indirekte Proportionalität unterscheiden, berechnen und passende Grafen konstruieren.',g(r){
+ const p=r.p([6,4,5]),it=r.p(['Erdbeeren','Kirschen','Äpfel']);
+ const A=side(`1 kg ${it} kostet ${p} €. (1) ${st('Ergänze die Tabelle!')} (2) ${st('Zeichne den Grafen!')}`+tb([['kg','€'],['1',String(p)],['2',ans(2*p)],['4',ans(4*p)],['7',ans(7*p)]],{h:1}),grid({xs:[0,8],ys:[0,8],u:15,sy:p,nx:'kg',ny:'€',lines:S?[{p:[[0,0],[8,8*p]],c:RED}]:[]}),180);
+ const a=r.p([3,4,2]),t=r.p([16,12,18]),b=r.p([8,6,9]);const B=`${a} Arbeiter benötigen für einen Dachausbau ${t} Tage. ${st(`Wie lange brauchen ${b} Arbeiter?`)} (Tabelle oder Proportion)`+work(60,`${a} · ${t} : ${b} = ${G(a*t/b)} Tage`);
+ const N=r.p([48,50,60]),c=r.p([56,45,40]),w=r.p([8,5,10]);const C=`Wenn alle ${N} Schüler:innen auf die Projektwoche mitfahren, zahlt jede:r ${c} €. ${w} Schüler:innen fahren nicht mit. ${st('Wie viel muss jede:r Teilnehmende zahlen, wenn die Gesamtkosten gleich bleiben?')}`+work(60,`${N} · ${c} : ${N-w} = ${D(N*c/(N-w))} €`);
+ return[A,B,C];}};
+L.dp3bA={ti:'Proportionalität 2',lz:'Ich kann direkte und indirekte Proportionalität unterscheiden, berechnen und passende Grafen konstruieren.',g(r){
+ const n=r.p([3,4,2]),t=r.p([40,30,60]);const A=side(`${n} Kinder brauchen zum Aufräumen ${t} min. (1) ${st('Ergänze die Tabelle!')} (2) ${st('Zeichne den Grafen!')}`+tb([['Kinder','Zeit (min)'],[String(n),String(t)],['1',ans(n*t)],['6',ans(G(n*t/6))],['8',ans(G(n*t/8))]],{h:1}),grid({xs:[0,8],ys:[0,8],u:15,sy:Math.ceil(n*t/8/10)*10,nx:'Kinder',ny:'min',lines:S?[{p:[1,1.5,2,3,4,6,8].map(k=>[k,n*t/k]).filter(p=>p[1]<=8*Math.ceil(n*t/8/10)*10),c:RED}]:[]}),190);
+ const B=subG('dp3b',r)[2];
+ const kg=r.p([3,4]),pr=r.p([33.6,28.8]);const C=`${kg} kg Schokolade kosten ${D(pr)} €. ${st('Bestimme, ob die Aussagen richtig oder falsch sind.')}`+rf(r.sh([[`1 kg kostet ${D(pr/kg)} €.`,1],[`${kg*2} kg kosten ${D(pr*2)} €.`,1],[`500 g kosten ${D(pr/kg)} €.`,0],[`Der Preis ist indirekt proportional zur Menge.`,0]]));
+ return[A,B,C];}};
+function haeuf(r,typ){const sp=r.sh(['Fußball','Eislaufen','Klettern','Schwimmen','Tennis']).slice(0,3);let c;do{c=sp.map(()=>r.i(3,12));}while(c.reduce((a,b)=>a+b,0)%5!==0&&c.reduce((a,b)=>a+b,0)%4!==0);const N=c.reduce((a,b)=>a+b,0);
+ const strich=n=>'IIII '.repeat(Math.floor(n/5)).replace(/IIII /g,'<s>IIII</s> ')+'I'.repeat(n%5);
+ return `Eine Gruppe von Jugendlichen wurde nach ihrer Lieblingssportart befragt.<br>(1) ${st('Vervollständige die Tabelle!')}`+tb([['Sportart','Strichliste','absolute H.','relative H.','prozentuelle H.'],...sp.map((s,i)=>[s,strich(c[i]),ans(c[i]),ans(D(c[i]/N,2)),ans(D(c[i]/N*100,1)+' %')])],{h:1,mw:70})+`<div style="margin-top:4px">(2) ${st(`Stelle die Werte in einem ${typ} dar.`)}</div>`+work(140);}
+L.sh3={ti:'Statistik II',lz:'Ich kann Häufigkeiten berechnen und Diagramme zeichnen.',g(r){
+ const lab=['Mo','Di','Mi','Do','Fr'];const v=lab.map(()=>r.i(2,9));const mx=Math.max(...v),mn=Math.min(...v);
+ const B=side(`Das Diagramm zeigt, wie viele Bücher in einer Woche in der Schulbibliothek ausgeliehen wurden. ${st('Kreuze richtig oder falsch an!')}`+rf(r.sh([[`Am ${['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'][v.indexOf(mx)]} wurden die meisten Bücher ausgeliehen.`,1],[`Insgesamt wurden ${v.reduce((a,b)=>a+b,0)} Bücher ausgeliehen.`,1],[`Am ${['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'][v.indexOf(mn)]} wurden ${mn+1} Bücher ausgeliehen.`,0],[`Der Unterschied zwischen dem besten und dem schwächsten Tag beträgt ${mx-mn} Bücher.`,1]]).slice(0,3)),bars(lab,v,{max:10,step:2,W:230,H:150}),240);
+ return[haeuf(r,'Säulendiagramm'),B];}};
+L.sh3A={ti:'Statistik II',lz:'Ich kann Häufigkeiten berechnen und Diagramme zeichnen.',g(r){
+ const B=subG('sh3',r)[1];const a=r.i(10,14),n=7,arr=[...Array(n).keys()].map(i=>a+i);const mean=a+3;
+ const opts=r.sh([a-1,a+n,mean,200]);
+ const C=`${st(`Welcher der folgenden Werte könnte der Mittelwert der Zahlen ${arr.join(', ')} sein? Begründe, warum die anderen nicht zutreffen!`)}<div style="display:flex;gap:30px;margin:6px 0 0 12px">${opts.map(o=>`<span>${bx(o===mean)} ${o}</span>`).join('')}</div>`+lines(2,`${mean}; der Mittelwert liegt zwischen Minimum (${a}) und Maximum (${a+n-1}).`);
+ return[haeuf(r,'Balkendiagramm'),B,C];}};
+L.sk3={ti:'Statistik I',lz:'Ich kenne die verschiedenen Begriffe der Statistik und kann diese anwenden.',g(r){
+ const A=kenn(r,9,false).replace(/Eine kleine Firma stellt die Anzahl der Fehltage ihrer Mitarbeiter:innen fest:|Die Schüler:innen einer Klasse geben an, wie viele Bücher sie im letzten Jahr gelesen haben:|Ein Sportverein notiert die Anzahl der Tore seiner Spieler:innen in einer Saison:/,'Die Befragung nach der Höhe des Taschengeldes (in €) pro Woche in einer 3. Klasse brachte folgendes Ergebnis:');
+ const hin=r.p([2,1.5]),auf=r.p([1,0.5,1.5]),zur=r.p([2,2.5,3]),km=180;const P=[[0,0],[hin,km],[hin+auf,km],[hin+auf+zur,0]];
+ const B=side(`Das Weg-Zeit-Diagramm zeigt eine Zugfahrt Wien – Linz – Wien: Hinfahrt, Aufenthalt und Rückfahrt. ${st('Beantworte:')}<div style="line-height:2;margin-top:4px">(1) Dauer der Hinfahrt? ${bl(60,G(hin)+' h')}<br>(2) Dauer des Aufenthalts? ${bl(60,G(auf)+' h')}<br>(3) Dauer der Rückfahrt? ${bl(60,G(zur)+' h')}<br>(4) Entfernung Wien – Linz? ${bl(60,km+' km')}<br>(5) Gleiche Geschwindigkeit bei der Rückfahrt? ${bl(60,hin===zur?'ja':'nein')}</div>`,grid({xs:[0,12],ys:[0,10],u:14,sx:.5,lx:2,sy:20,ly:2,nx:'h',ny:'km',lines:[{p:P}]}),220);
+ return[A,B];}};
+L.sk3A={ti:'Statistik I',lz:'Ich kenne die verschiedenen Begriffe der Statistik und kann diese anwenden.',g(r){
+ const A=kenn(r,10,false).replace(/Eine kleine Firma stellt die Anzahl der Fehltage ihrer Mitarbeiter:innen fest:|Die Schüler:innen einer Klasse geben an, wie viele Bücher sie im letzten Jahr gelesen haben:|Ein Sportverein notiert die Anzahl der Tore seiner Spieler:innen in einer Saison:/,'Die Befragung nach der Höhe des Taschengeldes (in €) pro Woche in einer 3. Klasse brachte folgendes Ergebnis:');
+ const B=`${st('Kreuze richtig oder falsch an!')}`+rf(pickTF(r,STW,4));
+ const wk=['40','44','48','52','2','6','10'],v=[2,5,12,20,14,7,3].map(x=>x*r.p([80,100,120]));
+ const C=side(`Die Abbildung zeigt die Anzahl der Grippeinfektionen pro Kalenderwoche. ${st('Welche Aussagen kannst du zur Grafik treffen? Formuliere mindestens 3 Sätze.')}`+lines(3,'z. B. Höchstwert in KW 52; ab KW 40 steigt die Zahl; danach sinkt sie wieder.'),bars(wk,v,{W:240,H:150,step:Math.max(...v)/4,max:Math.max(...v)}),250);
+ return[A,B,C];}};
+L.py3p={ti:'Pyramide',lz:'Ich kann den Schrägriss von quadratischen Pyramiden konstruieren und das Volumen und die Masse berechnen.',g(r){
+ const a=r.p([4,3.5,4.5]),h=r.p([5.5,5,6]);const A=`${st('Konstruiere den Schrägriss einer quadratischen Pyramide und beschrifte ihn vollständig:')} a = ${G(a)} cm; h = ${G(h)} cm; α = 45°; v = ${fr(1,2)}`+work(200);
+ const a2=r.p([8.9,7.5,6.4]),h2=r.p([6.3,8,5.5]),rho=2.5;const V=a2*a2*h2/3;
+ const B=side(`Gegeben ist eine gläserne Pyramide mit quadratischer Grundfläche: a = ${G(a2)} cm, h = ${G(h2)} cm, ρ = 2,5 g/cm³. ${st('Berechne das Volumen und die Masse der Pyramide.')}`+work(70,`V = a² · h : 3 ≈ ${D(V)} cm³; m ≈ ${D(V*rho)} g`),pyr({A:80,H:70}),130);
+ const C=`${st('Welche beiden Aussagen über Pyramiden sind korrekt? Kreuze an.')}`+ckList(r.sh([['Jede Pyramide besitzt eine Spitze und eine Grundfläche.',1],['Der Mantel einer Pyramide besteht aus Rechtecken.',0],['Jede Pyramide besitzt mindestens vier Mantelflächen.',0],['Jede Pyramide wird nach ihrer Grundfläche benannt.',1]]));
+ return[A,B,C];}};
+L.py3pA={ti:'Pyramide',lz:'Ich kann den Schrägriss einer Pyramide konstruieren und das Volumen und die Masse berechnen.',g(r){
+ const a=r.p([5,4.5]),b=r.p([4,3.5]),h=r.p([5.5,6]);const A=`${st('Konstruiere den Schrägriss einer rechteckigen Pyramide und beschrifte ihn vollständig:')} a = ${G(a)} cm; b = ${G(b)} cm; h = ${G(h)} cm; α = 45°; v = ${fr(1,2)}`+work(200);
+ const l=r.p([65,72,58]),w=r.p([3.5,4,3]),h2=r.p([8.3,7.5,9]);const V=l/10*w*h2/3;
+ const B=`Gegeben ist eine gläserne Pyramide mit rechteckiger Grundfläche: Länge = ${l} mm, Breite = ${G(w)} cm, Höhe = ${G(h2)} cm, ρ = 2,5 g/cm³. ${st('Berechne das Volumen und die Masse der Pyramide.')}`+work(80,`${l} mm = ${G(l/10)} cm; V = ${G(l/10)} · ${G(w)} · ${G(h2)} : 3 ≈ ${D(V)} cm³; m ≈ ${D(V*2.5)} g`);
+ const C=`${st('Wahr oder falsch? Begründe mit einer Rechnung.')} Halbiert man die Kantenlänge a der Grundfläche einer quadratischen Pyramide, so halbiert sich auch ihr Volumen.`+lines(3,'Falsch: V = a² · h : 3; mit a/2 wird a² zu a²/4 → das Volumen wird ein Viertel.');
+ return[A,B,C];}};
+L.zi3={ti:'Zinsen',lz:'Ich kann Zinsen berechnen.',g(r){
+ const M=[['Kapital','Grundwert'],['Zinssatz','Prozentsatz'],['Zinsen','Prozentwert']],R2=r.sh(M.map(x=>x[1]));
+ const A=`${st('Verbinde, was zusammengehört:')}<table style="margin:6px 0 0 20px;font-size:15px">${M.map((x,i)=>`<tr><td style="padding:5px 50px 5px 0">${x[0]} &nbsp;•</td><td>•&nbsp; ${R2[i]}</td></tr>`).join('')}</table>${S?`<div style="margin:4px 0 0 20px">${red(M.map(x=>x.join(' – ')).join('; '))}</div>`:''}`;
+ const K=r.p([25000,15000,8000]),pe=r.p([3.5,1.5,2.25]),nm=r.p(['Frau Sommer','Herr Winter','Frau Berger']);
+ const B=`${nm} legt ${F(K)} € auf ein Sparbuch und bekommt ${G(pe)} % effektive Zinsen für 1 Jahr.<br>(1) ${st('Wie hoch sind die Zinsen nach einem Jahr?')}<br>(2) ${st('Wie hoch ist das Guthaben nach einem Jahr?')}`+work(70,`Z = ${D(K*pe/100)} €; K₁ = ${D(K*(1+pe/100))} €`);
+ const W=r.p([['p = K · Z : 100','p = Z · 100 : K'],['Z = K · 100 : p','Z = K · p : 100']]),nm2=r.p(NM);
+ const C=`${nm2[0]} schreibt eine Zinsformel ins Heft. Leider ist dabei ein Fehler passiert. ${st('Finde den Fehler und stelle die Formel richtig!')}<div style="margin:8px 0 0 14px;font-size:17px;font-family:'Comic Sans MS','Segoe Print',cursive">${W[0]}</div><div style="margin:8px 0 0 14px">richtig: ${bl(200,W[1])}</div>`;
+ return[A,B,C];}};
+L.zz3={ti:'Zinsen und Zinseszinsen',lz:'Ich kann Zinsen und Zinseszinsen richtig berechnen.',g(r){
+ const A=subG('zi3',r)[1];const y=r.p([2008,2010,2012]),pp=r.p([3,2,2.5]),nm=r.p(NM);const pe=pp*0.75;
+ const B=`${nm[0]} wurde im Jahr ${y} geboren. In diesem Jahr legt ${nm[1]==='er'?'sein':'ihr'} Großvater ${F(y)} € auf ein Sparbuch, das mit ${G(pp)} % verzinst wird.<br>(1) ${st('Wie hoch ist der effektive Zinssatz?')}<br>(2) ${st(`Wie viel € erhält ${nm[0]} mit 18 Jahren?`)}`+work(80,`p<sub>eff</sub> = ${G(pe)} %; K₁₈ = ${F(y)} · ${G(1+pe/100)}¹⁸ ≈ ${D(y*(1+pe/100)**18)} €`);
+ const C=`${st('Kreuze an, ob die Aussagen richtig oder falsch sind:')}`+rf(r.sh([['Zinsen erhöhen das Kapital oder die Schulden.',1],['p<sub>eff</sub> < p',1],['Prozentsatz und Zinssatz werden gleich berechnet.',1],['K₀ > K<sub>n</sub> (bei positivem Zinssatz)',0]]));
+ return[A,B,C];}};
+/* Pythagoras (aus 2025) als eigene Lernziele der 3. Klasse */
+L.pt3a={ti:'Lehrsatz des Pythagoras I',lz:'Ich weiß, wie man mithilfe des Satzes des Pythagoras die fehlende dritte Seite eines rechtwinkeligen Dreiecks berechnen kann.',g(r){const o=L.py1.g(r);return[o[0],o[1],o[3]];}};
+L.pt3b={ti:'Lehrsatz des Pythagoras II',lz:'Ich kann den Satz des Pythagoras an ebenen Figuren und in Alltagsbeispielen anwenden.',g(r){const a=L.py2.g(r),b=L.py3.g(r);return[a[0],a[1],b[0]];}};
+const SAS3={
+ '3s1':['p3a','p3b','gz3a','gz3b','rq3a','rq3b'],'3a1':['p3aA','p3bA','gz3aA','gz3bA','rq3aA','rq3bA'],
+ '3s2':['vf3','po3','zp3','tb3','ta3','tm3'],'3a2':['vf3A','po3A','zp3A','ta3A','tm3A','bi3'],
+ '3s3':['ah3','vh3','pp3','gl3','tg3','pr3'],'3a3':['st3','vh3A','pp3A','gl3A','tg3A','pr3A'],
+ '3s4':['dp3','dp3b','sh3','sk3','py3p','zi3'],'3a4':['dp3A','dp3bA','sk3A','sh3A','zz3','py3pA']};
+const K3=new Set([...Object.values(SAS3).flat(),'rqt3','dl3','tz3','pt3a','pt3b']);
+const TT3={'3s1':3,'3a1':3,'3s2':2,'3a2':2};
+
 const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt'],'3':['dz','dzr','dza','wi','dzm','bke'],'4':['lm','rqk','ru','rf','st1','st2']};
-Object.assign(SAS,SAS4);
-const LBL=k=>{const n=Object.keys(SAS).find(n=>SAS[n].includes(k));if(K4.has(k))return n?`4. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'4. Kl. Zusatz';return n?n+'. SA':'Check-up';};
-const saKey=it=>it.ck?it.sn:(it.kls==='4'?'4'+(it.niv==='a'?'a':'s')+it.sn:it.sn);
+Object.assign(SAS,SAS4,SAS3);
+const KLS=k=>K4.has(k)?'4':K3.has(k)?'3':'1';
+const LBL=k=>{const n=Object.keys(SAS).find(n=>SAS[n].includes(k));if(K3.has(k))return n?`3. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'3. Kl. Zusatz';if(K4.has(k))return n?`4. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'4. Kl. Zusatz';return n?n+'. SA':'Check-up';};
+const saKey=it=>it.ck?it.sn:(it.kls==='4'||it.kls==='3'?it.kls+(it.niv==='a'?'a':'s')+it.sn:it.sn);
 const SAT=['sarb','ckup'];
 const SAN={'1':'1. Schularbeit','2':'2. Schularbeit','3':'3. Schularbeit','4':'4. Schularbeit'};
 /* ================= Aufbau ================= */
@@ -19052,14 +19428,14 @@ function raster(ks,it){return `<div style="font:14px/1.35 Arial,Helvetica,sans-s
 let MZ=null;const meas=h=>{if(!MZ){MZ=document.createElement('div');MZ.className='sarbx';MZ.style.cssText='position:absolute;left:-20000px;top:0;width:714px;visibility:hidden';document.body.appendChild(MZ);}MZ.innerHTML=h;return MZ.offsetHeight;};
 const CH=1040,HD=44,FT=26;
 function pagesFor(it,grp){const sl=slots(it),ks=sl.map((k,i)=>k==='__f'?'__f'+i:k).filter(Boolean);const seed=(it.seed||1)+(grp==='B'?7919:0);it._nv=it._nv||{};it._av=it._av||{};
- const S0=S;const build=()=>{const U=[];let num=0;if(!it.ck&&it.kls==='4'&&it.ac!==false)U.push({b:-2,html:'<div style="font:700 15px Arial,Helvetica,sans-serif;color:#000;margin:-4px 0 -6px">ACHTUNG: Ergebnisse auf zwei Dezimalstellen runden!</div>',first:1});sl.forEach((k,slot)=>{if(k==='__f'){const i=num++;U.push({b:i,html:freeHTML(it,slot,i+1,grp),first:1,newp:it['fp'+slot]!==false});return;}if(!k||!L[k])return;const i=num++;const sf=subsFor(it,slot,k,seed*31+slot*1013+Object.keys(L).indexOf(k)*17);const R=blockRows(k,i+1,sf.out,{slot,nv:sf.nv,av:sf.av,it});U.push({b:i,tr:R[0]+R[1],first:1,slot,k,i,ri:1});R.slice(2).forEach((t,q)=>U.push({b:i,tr:t,slot,k,i,ri:q+2}));});
+ const S0=S;const build=()=>{const U=[];let num=0;if(!it.ck&&it.kls==='4'&&it.ac!==false)U.push({b:-2,html:'<div style="font:700 15px Arial,Helvetica,sans-serif;color:#000;margin:-4px 0 -6px">ACHTUNG: Ergebnisse auf zwei Dezimalstellen runden!</div>',first:1});const TTH=t=>({b:-3,html:`<div style="font:700 15px Arial,Helvetica,sans-serif;color:#000;margin:-4px 0 -6px">${t}</div>`,first:1});sl.forEach((k,slot)=>{if(!it.ck&&it.tt&&k&&(k==='__f'||L[k])){if(num===0)U.push(TTH('TEIL 1 – MIT TASCHENRECHNER'));if(num+1===+it.tt)U.push(TTH('<div style="font-weight:400;font-style:italic;margin-bottom:4px">Gib deinen Taschenrechner ab und hole dir den 2. Teil der Schularbeit!</div>TEIL 2 – OHNE TASCHENRECHNER'));}if(k==='__f'){const i=num++;U.push({b:i,html:freeHTML(it,slot,i+1,grp),first:1,newp:it['fp'+slot]!==false});return;}if(!k||!L[k])return;const i=num++;const sf=subsFor(it,slot,k,seed*31+slot*1013+Object.keys(L).indexOf(k)*17);const R=blockRows(k,i+1,sf.out,{slot,nv:sf.nv,av:sf.av,it});U.push({b:i,tr:R[0]+R[1],first:1,slot,k,i,ri:1});R.slice(2).forEach((t,q)=>U.push({b:i,tr:t,slot,k,i,ri:q+2}));});
  if(it.ra!==false)U.push({b:-1,html:it.ck?ckEnd(it):raster(ks,it),end:1,first:1});return U;};
  S=false;const U0=build();S=S0;const U=S0?build():U0;
  const avail=CH-HD-FT-(window.__SAAV||0),pages=[[]];let used=0;
  const rowFor=(u,wf,sm)=>{const S1=S;WF=wf;S=sm;try{const sf=subsFor(it,u.slot,u.k,seed*31+u.slot*1013+Object.keys(L).indexOf(u.k)*17);const R=blockRows(u.k,u.i+1,sf.out,{slot:u.slot,nv:sf.nv,av:sf.av,it});return u.ri===1?R[0]+R[1]:R[u.ri];}finally{WF=1;S=S1;}};
  U.forEach((u,ix)=>{const u0=U0[ix]||u;let h=(u0.html?meas(u0.html):meas(TBO+u0.tr+'</table>')-1.5)+(u.first?16:0);const pg=pages[pages.length-1];
   if(u.newp&&pg.length){pages.push([]);used=0;}
-  if(!u.html&&u.k&&it.kls!=='4'&&used+h>avail&&pg.length&&used+h-avail<h){for(const wf of [.6,.35]){const t0=rowFor(u,wf,false),hh=meas(TBO+t0+'</table>')-1.5+(u.first?16:0);
+  if(!u.html&&u.k&&(!it.kls||it.kls==='1')&&used+h>avail&&pg.length&&used+h-avail<h){for(const wf of [.6,.35]){const t0=rowFor(u,wf,false),hh=meas(TBO+t0+'</table>')-1.5+(u.first?16:0);
     const prev=pg.filter(x=>x.k&&!x.html).map(x=>{const t=rowFor(x,wf,false);return[x,t,meas(TBO+t+'</table>')-1.5+(x.first?16:0)];});const sav=prev.reduce((a,[x,,nh])=>a+Math.max(0,x._h-nh),0);
     if(used-sav+hh<=avail){h=hh;u.tr=S0?rowFor(u,wf,true):t0;prev.forEach(([x,t,nh])=>{if(nh<x._h){x.tr=S0?rowFor(x,wf,true):t;used-=x._h-nh;x._h=nh;}});break;}}}
   if(u.end&&used+h>avail&&pg.length){for(const sz of [90,64]){MOS=sz;const hh=meas(it.ck?ckEnd(it):raster(ks,it))+16;if(used+hh<=avail){u.html=it.ck?ckEnd(it):raster(ks,it);h=hh;break;}}MOS=120;}
@@ -19074,7 +19450,7 @@ function saBlk(it){if(!it.d)it.d=[1];S=!!it.show;RP=it.rp||'k';if(!it.seed)it.se
  S=false;return sp+html;}
 let MIX=false;
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rq-act="mix"]'))MIX=true;},true);
-{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(SAT.includes(it.type)){it.d=[1];if(it.mo===undefined)it.mo=moK(it);if(it.type==='ckup')it.ck=1;if(!it.seed||MIX)it.seed=1+Math.floor(Math.random()*1e6);MIX=false;const kk=saKey(it);if(it._sn!==kk){if(it._sn!==undefined||it.z1===undefined){const ks=(it.ck?CKS[it.sn]||CKS.c1:SAS[kk]||SAS['1']);for(let i=1;i<=6;i++)it['z'+i]=ks[i-1]||'';it.ov={};}it._sn=kk;}if(!it.ck){if(it.kls==='4'&&(!it.kl||it.kl==='Mathematik 1'))it.kl='Mathematik 4';if(it.kls==='4'&&!it._rp4){it._rp4=1;if(it.rp==='k')it.rp='l';}if(it.kls!=='4'&&it.kl==='Mathematik 4')it.kl='Mathematik 1';}
+{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(SAT.includes(it.type)){it.d=[1];if(it.mo===undefined)it.mo=moK(it);if(it.type==='ckup')it.ck=1;if(!it.seed||MIX)it.seed=1+Math.floor(Math.random()*1e6);MIX=false;const kk=saKey(it);if(it._sn!==kk){if(it._sn!==undefined||it.z1===undefined){const ks=(it.ck?CKS[it.sn]||CKS.c1:SAS[kk]||SAS['1']);for(let i=1;i<=6;i++)it['z'+i]=ks[i-1]||'';it.ov={};if(!it.ck&&it._sn!==undefined)it.tt=String(TT3[kk]||'');}it._sn=kk;}if(!it.ck){const kz=it.kls||'1';if(!it.kl||/^Mathematik [134]$/.test(it.kl))it.kl='Mathematik '+kz;if(kz!=='1'&&!it._rp4){it._rp4=1;if(it.rp==='k')it.rp='l';}}
   if(!it._init){it._init=1;try{['hn','hdt','hpg'].forEach(id=>{const e=document.getElementById(id);if(e&&e.checked){e.checked=false;e.dispatchEvent(new Event('change'));}});const f=document.getElementById('ft');if(f&&f.value!=='0'){f.value='0';f.dispatchEvent(new Event('change'));}}catch(e){}}return;}return _g(it);};
  rqBlk=function(it){return SAT.includes(it.type)?saBlk(it):_b(it);};rqSol=function(it){return SAT.includes(it.type)?[]:_s(it);};}
 {const _h=hasSol;hasSol=function(){const keep=items;items=keep.filter(i=>!SAT.includes(i.type));try{return _h.apply(this,arguments);}finally{items=keep;}};}
@@ -19084,7 +19460,7 @@ RQP.sarb=[['sn','sel',[['1','1. Schularbeit (1. Klasse): + und −, Runden, Stel
  ['rp','sel',[['k','Karofeld zum Rechnen'],['l','leerer Platz zum Rechnen'],['n','kein Platz (Rechnen auf Beiblatt / im Heft)']],'Platz zum Rechnen'],
  ...[1,2,3,4,5,6].map(i=>['z'+i,'sel',[['','– kein Lernziel –'],['__f','✏️ eigenes Lernziel (Aufgaben selbst hineinziehen)'],...Object.keys(L).map(k=>[k,LBL(k)+' · '+L[k].ti])],'Lernziel '+i]),['ra','ck','Beurteilungsraster und Note am Ende'],['mo','sel',MOO(),'Motivationsbild am Ende',it=>it.ra!==false]];
 {const _r=renderPo;renderPo=function(){_r.apply(this,arguments);const it=items.find(i=>i.id===sel&&SAT.includes(i.type));const g=$('#g-po');if(!it||!g)return;
- slots(it);if(!it.ck){const k4=it.kls==='4';g.querySelectorAll('select[data-rq^="z"]').forEach(e=>{[...e.options].forEach(o=>{if(!o.value||o.value==='__f'||o.value===e.value)return;if(K4.has(o.value)!==k4)o.remove();});});const sn=g.querySelector('select[data-rq="sn"]');if(sn&&k4){const T4=it.niv==='a'?{'1':'Pythagoras, Reelle Zahlen, Terme','2':'Gleichungen, Kreisring, Formeln, Kreissektor/-segment, Kreis','3':'Statistik, Prisma, Quaderdiagonalen, Zylinder, Prozente, Zinseszinsen','4':'Kegel, Kugel, Pyramide, Funktionen, Gleichungssysteme'}:{'1':'Reelle Zahlen, Terme, Pythagoras','2':'Kreisumfang/-fläche, Kreisring, Kreissektor, Gleichungen','3':'Statistik, Prisma, Zylinder, Zinsen, Prozente','4':'Kugel, Funktionen, Pyramide, Kegel'};[...sn.options].forEach(o=>{o.textContent=`${o.value}. Schularbeit (4. Klasse ${it.niv==='a'?'AHS':'Standard'}): ${T4[o.value]}`;});}}
+ slots(it);if(!it.ck){const kz=it.kls||'1',k4=kz!=='1';g.querySelectorAll('select[data-rq^="z"]').forEach(e=>{[...e.options].forEach(o=>{if(!o.value||o.value==='__f'||o.value===e.value)return;if(KLS(o.value)!==kz)o.remove();});});const sn=g.querySelector('select[data-rq="sn"]');if(sn&&k4){const T4=kz==='3'?(it.niv==='a'?{'1':'Prozente, Ganze Zahlen, Rationale Zahlen','2':'Vielecke, Potenzen, Zehnerpotenzen, Terme, Binomische Formeln','3':'Strahlensätze, Verhältnisse, Proportionen, Gleichungen, Prismen','4':'Proportionalität, Statistik, Zinseszinsen, Pyramide'}:{'1':'Prozente, Ganze Zahlen, Rationale Zahlen','2':'Vielecke, Potenzen, Zehnerpotenzen, Terme','3':'Ähnlichkeit, Verhältnisse, Proportionen, Gleichungen, Prismen','4':'Proportionalität, Statistik, Pyramide, Zinsen'}):it.niv==='a'?{'1':'Pythagoras, Reelle Zahlen, Terme','2':'Gleichungen, Kreisring, Formeln, Kreissektor/-segment, Kreis','3':'Statistik, Prisma, Quaderdiagonalen, Zylinder, Prozente, Zinseszinsen','4':'Kegel, Kugel, Pyramide, Funktionen, Gleichungssysteme'}:{'1':'Reelle Zahlen, Terme, Pythagoras','2':'Kreisumfang/-fläche, Kreisring, Kreissektor, Gleichungen','3':'Statistik, Prisma, Zylinder, Zinsen, Prozente','4':'Kugel, Funktionen, Pyramide, Kegel'};[...sn.options].forEach(o=>{o.textContent=`${o.value}. Schularbeit (${kz}. Klasse ${it.niv==='a'?'AHS':'Standard'}): ${T4[o.value]}`;});}}
  g.querySelectorAll('select[data-rq^="z"]').forEach(e=>{e.value=it[e.dataset.rq]||'';const i=+e.dataset.rq.slice(1)-1;if(it[e.dataset.rq]==='__f'){const lab=e.closest('label')||e.parentNode;lab.insertAdjacentHTML('afterend',`<div style="margin:2px 0 8px 12px;padding:6px 8px;border-left:3px solid #2f6fed;background:rgba(47,111,237,.06);font-size:13px"><label style="display:block">Lernziel-Text<input type="text" data-rq="ft${i}" value="${String(it['ft'+i]||'').replace(/"/g,'&quot;')}" placeholder="${it.ck?'Ich kann …':'z. B. Teilbarkeit'}" style="width:100%;box-sizing:border-box"></label><label style="display:block;margin-top:4px">Höhe des Rahmens <select data-rq="fh${i}">${[['q','¼ Seite'],['t','⅓ Seite'],['h','½ Seite'],['d','¾ Seite'],['g','ganze Seite']].map(([v,l])=>`<option value="${v}"${(it['fh'+i]||'t')===v?' selected':''}>${l}</option>`).join('')}</select></label><label style="display:block;margin-top:4px"><input type="checkbox" data-rq="fp${i}"${it['fp'+i]!==false?' checked':''}> beginnt auf einer neuen Seite</label></div>`);}});
  const T=(k,lab,ph)=>`<label style="display:block">${lab}<input type="text" data-rq="${k}" value="${String(it[k]||'').replace(/"/g,'&quot;')}" placeholder="${ph}" style="width:100%;box-sizing:border-box"></label>`;
  g.insertAdjacentHTML('beforeend',`<div style="margin-top:8px;border-top:1px solid var(--line,#ddd);padding-top:6px">${T('sat','Titel',it.ck?'Check-up: '+(CKN[it.sn]||''):SAN[it.sn]||'')}${it.ck?'':T('kl','Kopfzeile links','Mathematik 1')}${T('ft','Fußzeile links (z. B. Schule)','z. B. MS Musterstadt')}${T('fm','Fußzeile Mitte','z. B. Klasse 4a oder Name der Lehrkraft')}${T('dt','Fußzeile rechts (Datum)','z. B. 19.11.2026')}</div>
@@ -19149,7 +19525,8 @@ RQP.ckup=[['sn','sel',Object.keys(CKS).map(k=>[k,'Check-up: '+CKN[k]+' ('+CKS[k]
    items.forEach(o=>{if(o===it||SAT.includes(o.type))return;const cx=(o.x||0)+(o.w||100)/2;if(o.y>=a.y-10&&o.y<a.y+a.h&&cx>=a.x-10&&cx<=a.x+a.w+10){o.y+=dy;o.x+=dx;moved=true;}});});
   it._fp=np;});return moved;}
  render=function(){const r=_rd.apply(this,arguments);if(!busy){busy=true;try{if(fix())_rd.apply(this,arguments);}catch(e){console.error(e);}finally{busy=false;}}return r;};})();
-RQP.sarb.unshift(['kls','sel',[['1','1. Klasse'],['4','4. Klasse']],'Klasse'],['niv','sel',[['s','Standard'],['a','AHS']],'Niveau (4. Klasse)',it=>it.kls==='4']);
+RQP.sarb.unshift(['kls','sel',[['1','1. Klasse'],['3','3. Klasse'],['4','4. Klasse']],'Klasse'],['niv','sel',[['s','Standard'],['a','AHS']],'Niveau',it=>it.kls==='4'||it.kls==='3']);
+{const ix=RQP.sarb.findIndex(o=>o[0]==='rp');RQP.sarb.splice(ix+1,0,['tt','sel',[['','– keine Teile –'],['2','Teil 2 (ohne Taschenrechner) ab Lernziel 2'],['3','Teil 2 (ohne Taschenrechner) ab Lernziel 3'],['4','Teil 2 (ohne Taschenrechner) ab Lernziel 4'],['5','Teil 2 (ohne Taschenrechner) ab Lernziel 5'],['6','Teil 2 (ohne Taschenrechner) ab Lernziel 6']],'Teil 1 mit / Teil 2 ohne Taschenrechner']);}
 {const ix=RQP.sarb.findIndex(o=>o[0]==='ra');RQP.sarb.splice(ix,0,['ac','ck','Hinweis „Ergebnisse auf zwei Dezimalstellen runden!“ oben',it=>it.kls==='4']);}
 window.SA_TEST={CKS,L,SAS,saKey,RNG,blockHTML,pagesFor,subsFor,slots,note,set:(s,rp)=>{S=s;RP=rp||'k';}};
 }catch(e){console.error(e);}})();
