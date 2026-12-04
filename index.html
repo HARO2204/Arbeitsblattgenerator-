@@ -20628,7 +20628,7 @@ window.SA_TEST={CKS,L,SAS,saKey,RNG,blockHTML,pagesFor,subsFor,slots,note,set:(s
 (function(){try{
 POT.push('hm');TLT.push('hm');RQT.push('hm');
 TLN.hm='Handmaterial';
-TLD.hm={w:714,ex:true,md:'kl',th:'e1x1',n:12,rb:true,st:'all',rh:'7',dr:'z1',dn:12,wn:12,wd:'g',ks:'',kp:'mix'};
+TLD.hm={w:714,ex:true,md:'kl',th:'e1x1',n:12,rb:true,st:'all',rh:'7',dr:'z1',dn:12,wn:12,wd:'g',ks:'',kp:'mix',lg:'e1x1',ln:12,lk:'3'};
 const MM=96/25.4,RED='#c0392b',CH=1040;
 function RNG(seed){let a=seed>>>0;const f=()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
  return{f,i:(x,y)=>x+Math.floor(f()*(y-x+1)),p:A=>A[Math.floor(f()*A.length)],sh:A=>{A=A.slice();for(let k=A.length-1;k>0;k--){const j=Math.floor(f()*(k+1));[A[k],A[j]]=[A[j],A[k]];}return A;}};}
@@ -20864,6 +20864,84 @@ function hmBlk(it){S=!!it.show;const m=M[it.md]||M.kl,r=RNG((it.seed||1)*7+3);le
  rqBlk=function(it){return it.type==='hm'?hmBlk(it):_b(it);};rqSol=function(it){return it.type==='hm'?[]:_s(it);};}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rq-act="mix"]'))window.__hmMix=true;},true);
 {const _h=hasSol;hasSol=function(){const keep=items;items=keep.filter(i=>i.type!=='hm');try{return _h.apply(this,arguments);}finally{items=keep;}};}
+/* ================= Lernspiele: Domino, Memory, Trimino (1.–4. Klasse) ================= */
+const LSUP=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join('');
+const LDZ=v=>{const s=(Math.round(v*1000)/1000).toString().replace('.',',');return s.replace(/^-/,'− ');};
+const LGI=(a,b)=>b?LGI(b,a%b):Math.abs(a);
+const LF=(z,n)=>({h:frH(z,n),t:z+'/'+n});
+const LP=(q,a,qt,at)=>({q,a,qt:qt==null?q:qt,at:at==null?a:at});
+const LMN=v=>v<0?'− '+(-v):String(v);
+/* Themen: f(r) liefert ein Paar; fx = feste Liste */
+const LTH={
+ e1x1:{k:1,n:'Einmaleins',f:r=>{const a=r.i(2,9),b=r.i(2,9);return LP(`${a} · ${b}`,String(a*b));}},
+ kr1:{k:1,n:'Kopfrechnen + und −',f:r=>{const a=r.i(12,89),b=r.i(11,49);return r.i(0,1)?LP(`${a} + ${b}`,String(a+b)):LP(`${a+b} − ${b}`,String(a));}},
+ g1x1:{k:1,n:'Großes Einmaleins und Division',f:r=>{const a=r.i(11,19),b=r.i(2,9);return r.i(0,1)?LP(`${a} · ${b}`,String(a*b)):LP(`${a*b} : ${b}`,String(a));}},
+ ru1:{k:1,n:'Runden (Zehner, Hunderter, Tausender)',f:r=>{const n=r.i(1001,9999),s=r.p([[10,'Z'],[100,'H'],[1000,'T']]);const v=Math.round(n/s[0])*s[0];return LP(`${n} ≈ ? (${s[1]})`,String(v).replace(/\B(?=(\d{3})+$)/,' '));}},
+ lm1:{k:1,n:'Längenmaße umwandeln',f:r=>{const t=r.p([()=>{const v=r.i(11,99)/10;return[`${LDZ(v)} m`,`${Math.round(v*100)} cm`];},()=>{const v=r.i(11,99);return[`${v} mm`,`${LDZ(v/10)} cm`];},()=>{const v=r.i(11,49)/10;return[`${LDZ(v)} km`,`${Math.round(v*1000)} m`];},()=>{const v=r.i(2,9);return[`${v} dm`,`${v*10} cm`];}])();return LP(t[0],t[1]);}},
+ dz1:{k:1,n:'Dezimalzahl ↔ Bruch',f:r=>{const n=r.p([10,100]),z=n===10?r.i(1,9):r.i(11,99);if(n===100&&z%10===0)return null;const F=LF(z,n);return LP(LDZ(z/n),F.h,LDZ(z/n),F.t);}},
+ bk2:{k:2,n:'Brüche kürzen',f:r=>{const n=r.i(3,9),z=r.i(1,n-1);if(LGI(z,n)>1)return null;const k=r.i(2,6),A=LF(z*k,n*k),B=LF(z,n);return LP(A.h,B.h,A.t,B.t);}},
+ bd2:{k:2,n:'Bruch ↔ Dezimalzahl',fx:[[1,2,'0,5'],[1,4,'0,25'],[3,4,'0,75'],[1,5,'0,2'],[2,5,'0,4'],[3,5,'0,6'],[4,5,'0,8'],[1,10,'0,1'],[3,10,'0,3'],[7,10,'0,7'],[9,10,'0,9'],[1,8,'0,125'],[3,8,'0,375'],[1,20,'0,05'],[3,20,'0,15'],[1,25,'0,04'],[1,50,'0,02'],[7,20,'0,35'],[9,20,'0,45'],[1,100,'0,01']].map(([z,n,d])=>{const F=LF(z,n);return LP(F.h,d,F.t,d);})},
+ bp2:{k:2,n:'Bruchrechnen (+, −, ·, :)',f:r=>{const n=r.p([3,4,5,6,8]),a=r.i(1,n-1),b=r.i(1,n-1),op=r.p(['+','−','·',':']);let z,m;if(op==='+'){z=a+b;m=n;}else if(op==='−'){if(a<=b)return null;z=a-b;m=n;}else if(op==='·'){z=a*b;m=n*n;}else{z=a;m=b;}const g=LGI(z,m);z/=g;m/=g;const A=LF(a,n),B=op===':'?LF(b,1):LF(b,n);const R=m===1?{h:String(z),t:String(z)}:LF(z,m);const Bq=op===':'?{h:String(b),t:String(b)}:B;return LP(`${A.h} ${op} ${Bq.h}`,R.h,`${A.t} ${op} ${Bq.t}`,R.t);}},
+ gz2:{k:2,n:'Ganze Zahlen addieren und subtrahieren',f:r=>{const a=r.i(-12,12),b=r.i(-12,12),op=r.p(['+','−']);const v=op==='+'?a+b:a-b;const P=x=>`(${x<0?'− '+(-x):'+ '+x})`;return LP(`${P(a)} ${op} ${P(b)}`,LMN(v));}},
+ tl2:{k:2,n:'ggT und kgV',f:r=>{const a=r.p([4,6,8,9,10,12,14,15,16,18,20,24]),b=r.p([4,6,8,9,10,12,14,15,16,18,20,24]);if(a===b)return null;return r.i(0,1)?LP(`ggT(${a}, ${b})`,String(LGI(a,b))):LP(`kgV(${a}, ${b})`,String(a*b/LGI(a,b)));}},
+ fl2:{k:2,n:'Flächenformeln',fx:[['Rechteck','a · b'],['Quadrat','a · a'],['Parallelogramm','a · hₐ'],['Dreieck','c · h꜀ : 2'],['Raute','a · h'],['Deltoid','e · f : 2'],['Trapez','(a + c) · h : 2'],['rechtwinkeliges Dreieck','a · b : 2']].map(x=>LP(x[0],x[1]))},
+ po3:{k:3,n:'Potenzen',f:r=>{const b=r.p([2,3,4,5,10,-2,-3]),e=b===10?r.i(2,6):Math.abs(b)===2?r.i(2,7):r.i(2,4);const v=Math.pow(b,e);const bs=b<0?`(− ${-b})`:String(b);return LP(bs+LSUP(e),LMN(v).replace(/\B(?=(\d{3})+$)/,' '));}},
+ qw3:{k:3,n:'Quadratzahlen und Quadratwurzeln',f:r=>{const a=r.i(4,20);return r.i(0,1)?LP(`${a}²`,String(a*a)):LP(`√${a*a}`,String(a));}},
+ te3:{k:3,n:'Terme vereinfachen',f:r=>{const v=r.p(['a','b','x','y']),a=r.i(2,9),b=r.i(1,9),c=r.i(1,6);const op=r.p([1,-1]);const s=a+op*b-c;if(s===0||s===1||s===-1)return null;return LP(`${a}${v} ${op>0?'+':'−'} ${b}${v} − ${c}${v}`,`${s<0?'− '+(-s):s}${v}`);}},
+ gl3:{k:3,n:'Gleichungen lösen',f:r=>{const x=r.i(-12,20),a=r.i(2,7),b=r.i(1,15);const c=a*x+b;return LP(`${a}x + ${b} = ${LMN(c)}`,`x = ${LMN(x)}`);}},
+ gm3:{k:3,n:'Ganze Zahlen · und :',f:r=>{const a=r.i(-9,9),b=r.i(-9,9);if(!a||!b)return null;const P=x=>`(${x<0?'− '+(-x):'+ '+x})`;return r.i(0,1)?LP(`${P(a)} · ${P(b)}`,LMN(a*b)):LP(`${P(a*b)} : ${P(b)}`,LMN(a));}},
+ pz3:{k:3,n:'Prozent ↔ Bruch',fx:[[50,1,2],[25,1,4],[75,3,4],[20,1,5],[40,2,5],[60,3,5],[80,4,5],[10,1,10],[30,3,10],[70,7,10],[90,9,10],[5,1,20],[2,1,50],[1,1,100],[12.5,1,8],[4,1,25],[35,7,20],[15,3,20]].map(([p,z,n])=>{const F=LF(z,n);return LP(`${LDZ(p)} %`,F.h,`${LDZ(p)} %`,F.t);})},
+ pr3:{k:3,n:'Prozentrechnen (Anteil)',f:r=>{const p=r.p([10,20,25,50,5,1,75,30]),g=r.p([40,60,80,120,200,300,400,500]);const v=p*g/100;if(v!==Math.round(v))return null;return LP(`${p} % von ${g}`,String(v));}},
+ bf4:{k:4,n:'Binomische Formeln',f:r=>{const v=r.p(['x','a','y']),b=r.i(1,9),t=r.i(0,2);if(t===0)return LP(`(${v} + ${b})²`,`${v}² + ${2*b}${v} + ${b*b}`);if(t===1)return LP(`(${v} − ${b})²`,`${v}² − ${2*b}${v} + ${b*b}`);return LP(`(${v} + ${b}) · (${v} − ${b})`,`${v}² − ${b*b}`);}},
+ zp4:{k:4,n:'Gleitkommadarstellung',f:r=>{const m=r.i(11,99)/10,e=r.i(3,8);const n=Math.round(m*Math.pow(10,e));return LP(String(n).replace(/\B(?=(\d{3})+$)/g,' '),`${LDZ(m)} · 10${LSUP(e)}`);}},
+ py4:{k:4,n:'Pythagoras (fehlende Seite)',fx:[[3,4,5],[6,8,10],[5,12,13],[8,15,17],[9,12,15],[12,16,20],[7,24,25],[20,21,29],[15,20,25],[10,24,26],[12,35,37],[9,40,41]].flatMap(([a,b,c])=>[LP(`a = ${a}, b = ${b}, c = ?`,`c = ${c}`),LP(`c = ${c}, a = ${a}, b = ?`,`b = ${b}`)])},
+ kf4:{k:4,n:'Formeln für Kreis und Körper',fx:[['Kreis: Fläche','r² · π'],['Kreis: Umfang','2 · r · π'],['Würfel: Volumen','a³'],['Quader: Volumen','a · b · c'],['Prisma: Volumen','G · h'],['Zylinder: Volumen','r² · π · h'],['Kegel: Volumen','r² · π · h : 3'],['Pyramide: Volumen','G · h : 3'],['Kugel: Volumen','4 · r³ · π : 3'],['Kugel: Oberfläche','4 · r² · π'],['Würfel: Oberfläche','6 · a²'],['Zylinder: Mantel','2 · r · π · h']].map(x=>LP(x[0],x[1]))}
+};
+function lsPairs(th,r,n){const T=LTH[th]||LTH.e1x1,out=[],sq=new Set(),sa=new Set();
+ if(T.fx){r.sh(T.fx.slice()).forEach(p=>{if(out.length<n&&!sq.has(p.qt)&&!sa.has(p.at)){sq.add(p.qt);sa.add(p.at);out.push(p);}});return out;}
+ for(let g=0;out.length<n&&g<3000;g++){const p=T.f(r);if(!p||sq.has(p.qt)||sa.has(p.at))continue;sq.add(p.qt);sa.add(p.at);out.push(p);}return out;}
+const lsName=th=>{const T=LTH[th]||LTH.e1x1;return `${T.k}. Klasse – ${T.n}`;};
+const LS_TH_OPTS=Object.entries(LTH).map(([k,v])=>[k,`${v.k}. Kl.: ${v.n}`]);
+const lsFit=(s,base)=>{const L=String(s).replace(/<[^>]+>/g,'').length;return Math.max(14,Math.min(base,Math.round(base*11/Math.max(11,L))));};
+/* ---------- Domino ---------- */
+M.ld={n:'Lernspiel: Domino (Thema wählbar, 1.–4. Klasse)',g(it,r){const n=+it.ln||12,P=lsPairs(it.lg||'e1x1',r,n),m=P.length,W=340,H=140;
+ const cards=P.map((p,i)=>{const pv=P[(i-1+m)%m];return `<div style="position:absolute;inset:0;display:flex"><div style="width:50%;border-right:2px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 6px;text-align:center;background:#eef4fb">${i===0?'<div style="font-size:11px;color:#c0392b;font-weight:700">★ START</div>':''}<div style="font-size:${lsFit(pv.at,30)}px;font-weight:800">${pv.a}</div></div><div style="width:50%;display:flex;align-items:center;justify-content:center;padding:0 6px;text-align:center"><div style="font-size:${lsFit(p.qt,28)}px;font-weight:700">${p.q}</div>${S?`<div style="position:absolute;right:6px;bottom:2px;color:${RED};font-size:12px;font-weight:700">${i+1}</div>`:''}</div></div>`;});
+ const sh=S?cards:[cards[0],...r.sh(cards.slice(1))];
+ return grid(sh,2,6,W,H,{foot:p=>`Domino · ${lsName(it.lg||'e1x1')} · ${m} Steine${m<n?' (mehr gibt es zu diesem Thema nicht)':''} · Seite ${p+1}`});}};
+/* ---------- Memory ---------- */
+M.lm={n:'Lernspiel: Memory (Thema wählbar, 1.–4. Klasse)',g(it,r){const n=+it.ln||12,P=lsPairs(it.lg||'e1x1',r,n);const cards=[];
+ P.forEach((p,i)=>{const nr=S?`<div style="position:absolute;left:5px;top:3px;font-size:11px;color:${RED}">${i+1}</div>`:'';cards.push(`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;border-bottom:7px solid #3f6fae"><div style="font-size:${lsFit(p.qt,28)}px;font-weight:700">${p.q}</div>${nr}</div>`);cards.push(`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;border-bottom:7px solid #d68910"><div style="font-size:${lsFit(p.at,30)}px;font-weight:800">${p.a}</div>${nr}</div>`);});
+ const sh=S?cards:r.sh(cards.map((c,i)=>i)).map(i=>cards[i]);
+ return grid(sh,4,6,160,150,{foot:p=>`Memory · ${lsName(it.lg||'e1x1')} · ${P.length} Paare · Seite ${p+1}`});}};
+/* ---------- Trimino ---------- */
+const lsEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function lsTri(lab,S0,rot,sol){const H=S0*Math.sqrt(3)/2,P=[[S0/2,0],[0,H],[S0,H]],C=[S0/2,2*H/3];
+ const E=[[P[1],P[2],0],[P[1],P[0],-60],[P[0],P[2],60]];let g=`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="#fff" stroke="#333" stroke-width="1.6" ${sol?'':'stroke-dasharray="6 3"'}/>`;
+ E.forEach(([A,B,ang],i)=>{const t=lab[i];if(!t)return;const mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2,dx=C[0]-mx,dy=C[1]-my,d=Math.hypot(dx,dy),o=S0*0.085;const x=mx+dx/d*o,y=my+dy/d*o;const fs=Math.max(8,Math.min(S0*0.075,S0*0.62/Math.max(6,String(t).length)*1.9));
+  g+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${fs.toFixed(1)}" font-family="Arial" font-weight="700" text-anchor="middle" dominant-baseline="middle" transform="rotate(${ang} ${x.toFixed(1)} ${y.toFixed(1)})">${lsEsc(t)}</text>`;});
+ const RC=rot===180?[S0/2,H/2]:C;return `<g transform="rotate(${rot} ${RC[0]} ${RC[1]})">${g}</g>`;}
+M.lt={n:'Lernspiel: Trimino-Puzzle (Thema wählbar, 1.–4. Klasse)',g(it,r){const K=it.lk==='4'?4:3,need=K===4?18:9,P=lsPairs(it.lg||'e1x1',r,need);
+ if(P.length<need)return [head('Trimino','')+box(`Zu diesem Thema gibt es nur ${P.length} verschiedene Paare – für ein Trimino mit ${K*K} Teilen braucht man ${need}. Bitte ein anderes Thema oder die kleinere Größe wählen.`,'#c0392b')];
+ /* Teile: U(k,j) j=0..k, D(k,j) j=0..k-1; Kanten [unten,links,rechts] in aufrechter Lage */
+ const U={},D={};for(let k=0;k<K;k++){for(let j=0;j<=k;j++)U[k+','+j]=['','',''];for(let j=0;j<k;j++)D[k+','+j]=['','',''];}
+ let pi=0;const put=(a,ai,b,bi)=>{const p=P[pi++];if(r.i(0,1)){a[ai]=p.qt;b[bi]=p.at;}else{a[ai]=p.at;b[bi]=p.qt;}};
+ /* D aufrecht gedreht (180°): Kante oben -> unten(0); linke Kante -> rechts(2); rechte Kante -> links(1) */
+ for(let k=1;k<K;k++)for(let j=0;j<k;j++){const d=D[k+','+j];put(d,2,U[k+','+j],2);put(d,1,U[k+','+(j+1)],1);put(d,0,U[(k-1)+','+j],0);}
+ /* Lösung */
+ const s=Math.min(170,640/K),h=s*Math.sqrt(3)/2,W0=K*s;let sol='';
+ for(let k=0;k<K;k++){for(let j=0;j<=k;j++){const x=(j-k/2-0.5)*s+W0/2,y=k*h;sol+=`<g transform="translate(${x} ${y})">${lsTri(U[k+','+j],s,0,1)}</g>`;}for(let j=0;j<k;j++){const x=(j-k/2)*s+W0/2,y=k*h;sol+=`<g transform="translate(${x} ${y})">${lsTri(D[k+','+j],s,180,1)}</g>`;}}
+ const solP=head('Trimino – Lösung',lsName(it.lg||'e1x1'))+`<div style="display:flex;justify-content:center;margin-top:20px"><svg width="${W0+10}" height="${K*h+10}" viewBox="-5 -5 ${W0+10} ${K*h+10}">${sol}</svg></div>`+box('Die Teile passen so zusammen, dass an jeder inneren Kante Aufgabe und Ergebnis aneinanderliegen. Die Außenkanten bleiben leer.','#2e8b57');
+ /* Teile-Seiten */
+ const pieces=r.sh([...Object.values(U),...Object.values(D)]),S0=200,PH0=S0*Math.sqrt(3)/2,cols=3,rows=5,per=cols*rows,pages=[];
+ for(let p=0;p*per<pieces.length;p++){const sl=pieces.slice(p*per,p*per+per);let svg='';sl.forEach((lab,i)=>{const c=i%cols,rw=Math.floor(i/cols);svg+=`<g transform="translate(${c*(S0+30)} ${rw*(PH0+14)})">${lsTri(lab,S0,r.p([0,120,240]),0)}</g>`;});
+  pages.push(head('Trimino – Teile zum Ausschneiden',`${lsName(it.lg||'e1x1')} · ${pieces.length} Teile`)+`<div style="display:flex;justify-content:center"><svg width="${cols*(S0+30)}" height="${rows*(PH0+14)}">${svg}</svg></div>`);}
+ return S?[solP,...pages]:[...pages,solP];}};
+Object.assign(EX,{
+ ld:{w:'Dominosteine mit einer Aufgabe rechts und einem Ergebnis links. Die Steine bilden eine geschlossene Kette. Das Thema (1.–4. Klasse) ist wählbar.',m:['Dominosteine (auf festem Papier oder laminiert)','Kuvert pro Gruppe'],v:['Thema und Anzahl wählen, ausdrucken, ausschneiden (und laminieren).','Pro Gruppe einen Satz in ein Kuvert geben.'],s:['Lege den Stein mit ★ START hin.','Rechne die Aufgabe rechts auf dem Stein.','Suche den Stein, auf dem links dein Ergebnis steht, und lege ihn an.','Am Ende passt der letzte Stein wieder an den Start.'],d:['Weniger Steine (8) für schwächere Kinder.','Gegen die Zeit spielen.','Partnerarbeit: Ein Kind rechnet, eines kontrolliert.'],t:'Mit „Lösung zeigen“ werden die Steine in der richtigen Reihenfolge nummeriert ausgedruckt.'},
+ lm:{w:'Ein Memory mit Aufgabe und Ergebnis als Paar. Das Thema (1.–4. Klasse) ist wählbar.',m:['Karten (auf festem Papier oder laminiert)'],v:['Thema und Anzahl wählen, ausdrucken, ausschneiden (und laminieren).'],s:['Alle Karten verdeckt auflegen.','Der Reihe nach zwei Karten umdrehen.','Passen Aufgabe und Ergebnis zusammen? Dann darfst du sie behalten und noch einmal.','Wer am Ende die meisten Paare hat, gewinnt.'],d:['Offen spielen: alle Karten aufgedeckt zuordnen (leichter).','Gegen die Zeit spielen.','Nur die Aufgaben-Karten nehmen und im Heft rechnen.'],t:'Blaue Linie = Aufgabe, orange Linie = Ergebnis. Mit „Lösung zeigen“ sind die Paare nummeriert.'},
+ lt:{w:'Ein Dreiecks-Puzzle (Trimino): An den Kanten der Dreiecke stehen Aufgaben und Ergebnisse. Richtig zusammengelegt ergibt sich ein großes Dreieck.',m:['Teile-Seiten (auf festem Papier oder laminiert)','Lösungsseite für die Kontrolle'],v:['Thema und Größe (9 oder 16 Teile) wählen und ausdrucken.','Dreiecke entlang der strichlierten Linien ausschneiden.','Lösungsseite behalten oder zur Selbstkontrolle bereitlegen.'],s:['Lege alle Dreiecke offen vor dich hin.','Suche zwei Kanten, auf denen eine Aufgabe und das passende Ergebnis stehen, und lege sie aneinander.','Kanten ohne Text gehören an den Rand.','Am Ende ergibt sich ein großes Dreieck.'],d:['9 Teile für den Einstieg, 16 Teile als Herausforderung.','Zu zweit lösen.','Mit der Lösungsseite selbst kontrollieren.'],t:'Brüche stehen auf den Dreiecken als 3/4.'}
+});
+
 const THO=Object.entries(TH);
 RQP.hm=[['md','sel',Object.entries(M).map(([k,v])=>[k,v.n]),'Material'],['ex','ck','📖 Anleitung als erste Seite (Lehrkraft + Kinder-Karte)'],
  ['th','sel',THO,'Thema',it=>['kl','ih'].includes(it.md)],
@@ -20876,7 +20954,8 @@ RQP.hm=[['md','sel',Object.entries(M).map(([k,v])=>[k,v.n]),'Material'],['ex','c
  ['dr','sel',[['z1','Dezimalzahl ↔ Bruch oder Hunderterfeld'],['f','Dezimalzahl ↔ Bruch'],['h','Dezimalzahl ↔ Hunderterfeld'],['g','Dezimalzahl ↔ Geld (€ und c)'],['w','Dezimalzahl ↔ Zahlwort'],['mix','alles gemischt']],'Paare',it=>it.md==='dm'],
  ['dn','sel',[[8,'8 Paare'],[12,'12 Paare'],[18,'18 Paare']],'Anzahl',it=>it.md==='dm'],
  ['wd','sel',Object.entries(ZLR).map(([k,v])=>[k,v[0]]),'Zahlenbereich',it=>it.md==='zl'],
- ['wn','sel',[[8,'8 Karten'],[12,'12 Karten'],[16,'16 Karten'],[24,'24 Karten']],'Anzahl',it=>it.md==='zl']];
+ ['wn','sel',[[8,'8 Karten'],[12,'12 Karten'],[16,'16 Karten'],[24,'24 Karten']],'Anzahl',it=>it.md==='zl'],
+ ['lg','sel',LS_TH_OPTS,'Thema',it=>['ld','lm','lt'].includes(it.md)],['ln','sel',[[8,'8'],[12,'12'],[16,'16'],[24,'24']],'Anzahl (Steine bzw. Paare)',it=>['ld','lm'].includes(it.md)],['lk','sel',[['3','9 Teile (leichter)'],['4','16 Teile']],'Größe',it=>it.md==='lt']];
 {const _r=renderPo;renderPo=function(){_r.apply(this,arguments);const it=items.find(i=>i.id===sel&&i.type==='hm');const g=$('#g-po');if(!it||!g)return;
  if(it.md==='ks')g.insertAdjacentHTML('beforeend',`<label style="display:block;margin-top:6px">Zahlen für die Streifen (mit ; getrennt, leer = zufällig)<input type="text" data-rq="ks" value="${String(it.ks||'').replace(/"/g,'&quot;')}" placeholder="z. B. 3,45; 0,7; 12,05" style="width:100%;box-sizing:border-box"></label>`);
  g.insertAdjacentHTML('beforeend',`<div style="font-size:12px;color:var(--mut);margin-top:6px">Mehrseitige Druckvorlage. Beim Drucken <b>100 %</b> wählen. „Neu mischen“ erzeugt neue Zahlen, „Lösung zeigen“ eine Kontrollversion.</div>`);};}
@@ -20889,7 +20968,7 @@ RQP.hm=[['md','sel',Object.entries(M).map(([k,v])=>[k,v.n]),'Material'],['ex','c
  +hd('Dezimalzahlen')+b('ks','↔️','Komma-Schieber','Stellenwerttafel mit Zahlenstreifen')+b('dm','🃏','Dezimal-Memory','Dezimalzahl ↔ Bruch, Bild, Geld, Wort')+b('zl','🧺','Zahlenstrahl-Wäscheleine','große Karten zum Ordnen')
  +hd('Winkel')+b('ws','👀','Winkel-Schätzkarten','Lösung auf der Rückseite')+b('wd','🁢','Winkel-Domino','Bild ↔ Gradzahl, gradgenau')+b('wj','🔍','Winkeljagd','im Klassenzimmer suchen und messen')
  +hd('Rechteck und Quadrat')+b('gb','📌','Geobrett-Karten','spannen oder zeichnen, Lösung hinten')+b('sm','🗂️','Sortiermatte','Rechteck – beide – Quadrat')+b('cm','🟨','cm²-Legeplättchen','Plättchen + Lege-Aufträge')
- +`<div style="margin-top:14px;font-weight:800;font-size:13.5px;color:#1F4E79">📋 Vorlagen für die Lehrkraft</div>`+b('ep','🗣️','Protokoll Elterngespräch','2 Seiten: Teilnehmende, Anlass, Sichtweisen, Vereinbarungen, Unterschriften')+`<a href="${EPDOCX}" download="Protokoll_Elterngespraech.docx" style="display:block;text-align:center;padding:7px 9px;border:1px dashed #1F4E79;border-radius:8px;color:#1F4E79;font-size:12.5px;text-decoration:none;margin-bottom:6px">⬇️ Protokoll als Word-Datei (.docx) herunterladen</a>`+b('kps','📝','Kurzprotokoll Elternsprechtag','2 Kurzprotokolle pro A4-Seite + Übersichtsliste für den ganzen Abend')+`<a href="${KPDOCX}" download="Kurzprotokoll_Elternsprechtag.docx" style="display:block;text-align:center;padding:7px 9px;border:1px dashed #1F4E79;border-radius:8px;color:#1F4E79;font-size:12.5px;text-decoration:none;margin-bottom:6px">⬇️ Kurzprotokoll als Word-Datei (.docx) herunterladen</a>`;
+ +hd('🎲 Lernspiele (1.–4. Klasse, Thema wählbar)')+b('ld','🁢','Domino','Aufgabe ↔ Ergebnis, geschlossene Kette')+b('lm','🃏','Memory','Aufgabe und Ergebnis als Paar')+b('lt','🔺','Trimino-Puzzle','Dreiecke mit Aufgaben an den Kanten, 9 oder 16 Teile')+`<div style="margin-top:14px;font-weight:800;font-size:13.5px;color:#1F4E79">📋 Vorlagen für die Lehrkraft</div>`+b('ep','🗣️','Protokoll Elterngespräch','2 Seiten: Teilnehmende, Anlass, Sichtweisen, Vereinbarungen, Unterschriften')+`<a href="${EPDOCX}" download="Protokoll_Elterngespraech.docx" style="display:block;text-align:center;padding:7px 9px;border:1px dashed #1F4E79;border-radius:8px;color:#1F4E79;font-size:12.5px;text-decoration:none;margin-bottom:6px">⬇️ Protokoll als Word-Datei (.docx) herunterladen</a>`+b('kps','📝','Kurzprotokoll Elternsprechtag','2 Kurzprotokolle pro A4-Seite + Übersichtsliste für den ganzen Abend')+`<a href="${KPDOCX}" download="Kurzprotokoll_Elternsprechtag.docx" style="display:block;text-align:center;padding:7px 9px;border:1px dashed #1F4E79;border-radius:8px;color:#1F4E79;font-size:12.5px;text-decoration:none;margin-bottom:6px">⬇️ Kurzprotokoll als Word-Datei (.docx) herunterladen</a>`;
  P.insertAdjacentHTML('beforeend',html);
  const mk=(bt,oc)=>bt.onclick=()=>{const md=bt.dataset.md;if(items.length&&window.__hmOk!==md){window.__hmOk=md;toast('Das Blatt wird durch die Druckvorlage ersetzt. Zum Bestätigen noch einmal klicken (Rückgängig ist möglich).');setTimeout(()=>{if(window.__hmOk===md)window.__hmOk=0;},4000);return;}
   window.__hmOk=0;rec();items.length=0;add('hm',40,16);const it=items[items.length-1];Object.assign(it,JSON.parse(JSON.stringify(TLD.hm)),{md,x:40,y:16,w:714});if(md==='ws')it.n=12;if(md==='wd')it.n=12;if(md==='ih')it.n=25;if(md==='kl')it.n=12;
