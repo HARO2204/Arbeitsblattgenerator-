@@ -443,7 +443,7 @@ function add(t,x,y){if(SWAPG!==null&&t!=='n'&&t!=='a'&&t!=='head')return doSwap(
  :t==='nb'?{id:uid++,type:'nb',x:x??60,y:y??100,w:420,fs:22,col:def.col,fb:false,fi:false,fu:false,...DEFS.cp,rows:nbGen(DEFS.cp)}
  :t==='cmp'?{id:uid++,type:'cmp',x:x??40,y:y??100,w:340,fs:24,col:def.col,fb:false,fi:false,fu:false,...DEFS.cp,pairs:cmpGen(DEFS.cp)}
  :t==='zs'?(()=>{const z={id:uid++,type:'zs',x:x??60,y:y??100,w:454,...DEFS.zs};if(za){z.aufg=za;if(za==='lesen')z.show=false;}if(z.aufg==='mark'){z.show=false;zsRoll(z,z.zrs);}return z;})()
- :t==='wk'?{id:uid++,type:'wk',x:x??60,y:y??100,w:wkW(DEFS.wk),...DEFS.wk,d:DEFS.wk.rnd?5*(1+Math.floor(Math.random()*72)):DEFS.wk.d}
+ :t==='wk'?{id:uid++,type:'wk',x:x??60,y:y??100,w:wkW(DEFS.wk),...DEFS.wk,d:DEFS.wk.rnd?wkRnd(DEFS.wk,5):DEFS.wk.d}
  :{id:uid++,type:t,x:x??60,y:y??100,vl:def.vl,sl:def.sl,A:def.A,u:def.u,w:def.w,md:def.md,un:def.un,sh:def.sh,fs:def.fs,col:def.col,fb:false,fi:true,fu:false,nl:def.nl,par:{...PAR[t]}};
  if(!it.ff)it.ff=def.ff;it.x=Math.max(0,Math.min(it.x,794-it.w));it.y=Math.max(0,it.y);items.push(it);sel=it.id;render();if(x===undefined){try{const e=elOf(it.id),w=e?e.offsetWidth:0;if(w>=600&&w<=794){const nx=Math.round((794-w)/2);if(Math.abs(nx-it.x)>1){it.x=nx;render();const w2=elOf(it.id).offsetWidth;if(w2!==w){it.x=Math.round((794-w2)/2);render();}}}}catch(_){}}sync();}
 const MANX=['text','num','deko','img','tb','zs','wk','kb','frm','ckf','lb'];
@@ -9785,8 +9785,9 @@ function wkSvg(d,mirror,i,letter){
  return `<svg viewBox="-115 -68 230 136" aria-label="Winkel"><g transform="${mirror?'scale(-1,1) ':''}translate(${-bx} ${-by})"><line x1="0" y1="0" x2="${L1}" y2="0" stroke="#000" stroke-width="1.4"/><line x1="0" y1="0" x2="${L2*c}" y2="${-L2*s}" stroke="#000" stroke-width="1.4"/>${arc}</g>${txt}</svg>`;
 }
 function wkW(o){const n=+o.n||1,co=n>1?Math.min(n,2,Math.max(1,+o.co||2)):1;return co===1?230:714;}
+function wkRnd(it,t){const st=it&&String(it.gst)==='5'?5:1,R=(a,b)=>st*Math.ceil(a/st)+st*Math.floor(Math.random()*(Math.floor((b-st*Math.ceil(a/st))/st)+1));if(t==null)t=[0,0,1,2,2,3,4,4][Math.floor(Math.random()*8)];return t===0?R(5,85):t===1?90:t===2?R(95,175):t===3?180:t===4?R(185,355):R(5,355);}
 function wkAng(it){const n=Math.max(1,Math.min(12,+it.n||1)),d0=Math.min(360,Math.max(1,Math.round(it.d)||1));
- const ds=Array.isArray(it.ds)?it.ds.slice(0,n):[];ds[0]=d0;const rr=()=>{const t=[0,0,1,2,2,3,4,4][Math.floor(Math.random()*8)];return t===0?5*(1+Math.floor(Math.random()*17)):t===1?90:t===2?5*(19+Math.floor(Math.random()*17)):t===3?180:5*(37+Math.floor(Math.random()*35));};
+ const ds=Array.isArray(it.ds)?it.ds.slice(0,n):[];ds[0]=d0;const rr=()=>wkRnd(it);
  while(ds.length<n){let d=rr(),g=0;while(ds.includes(d)&&g++<30)d=rr();ds.push(d);}
  it.ds=ds;return ds;}
 function wkBlock(it){
@@ -10624,7 +10625,7 @@ $('#rp').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(b.dataset.act==='zroll'){if(T.item){rec();zsRoll(T.o,T.o.zrs);render();renderProps();}return;}
  if(b.dataset.act==='roll'){if(T.item){rec();regen(T.o);render();}return;}
  if(b.dataset.act!=='rnd')return;
- const d=5*(1+Math.floor(Math.random()*72));if(T.item){rec();T.o.d=d;T.o.ds=null;render();}else T.o.d=d;renderProps();});
+ const d=wkRnd(T.o,5);if(T.item){rec();T.o.d=d;T.o.ds=null;render();}else T.o.d=d;renderProps();});
 document.querySelectorAll('#left .cat').forEach(b=>b.onclick=()=>{const c=b.dataset.c;cat=(cat===c&&!sel)?null:c;select(null);});
 applyCat();renderProps();
 function ex(n,t){return Array.from({length:n||0},(_,k)=>'<div class="x"><i class="s">'+(k===0&&t?t:'')+'</i></div>').join('');}
@@ -22904,7 +22905,7 @@ rows:[['1','Schreibe die Merkkästen „Umfang“ und „Flächeninhalt“ ins H
 
 /* ===== Winkel messen: jeden Winkel einzeln bearbeiten, Lage drehen, lange Schenkel (V652) ===== */
 (function(){try{
-const WKART=[['sp','spitz',()=>5*kri(3,17)],['re','recht',()=>90],['st','stumpf',()=>5*kri(19,35)],['ge','gestreckt',()=>180],['er','erhaben',()=>5*kri(37,71)],['vo','voll',()=>360]];
+const WKART=[['sp','spitz',it=>wkRnd(it,0)],['re','recht',()=>90],['st','stumpf',it=>wkRnd(it,2)],['ge','gestreckt',()=>180],['er','erhaben',it=>wkRnd(it,4)],['vo','voll',()=>360]];
 const artOf=d=>d<90?'sp':d===90?'re':d<180?'st':d===180?'ge':d<360?'er':'vo';
 const ROT=[[0,'Scheitel links (Standard)'],[45,'um 45° gedreht'],[90,'Scheitel unten'],[135,'um 135° gedreht'],[180,'Scheitel rechts'],[225,'um 225° gedreht'],[270,'Scheitel oben'],[315,'um 315° gedreht']];
 const used=it=>it.ro||it.gs||it.lg||it.mi;
@@ -22929,11 +22930,12 @@ wkBlock=function(it){if(!used(it))return _wkB(it);
   if(it.qS)h+=`<div class="wr"><span class="k">Schätzung:</span><span class="ln"></span><span>°</span></div>`;if(it.qG)h+=`<div class="wr"><span class="k">${g} =</span><span class="ln">${sol?d:''}</span><span>°</span></div>`;
   if(it.qA)h+=`<div class="wr"><span class="k">Winkelart:</span><span class="ln">${sol?wkArt(d):''}</span></div>`;return h+'</div></div>';};
  return n===1?card(ds[0],0):`<div style="display:grid;grid-template-columns:repeat(${co},minmax(0,1fr));gap:12px">${ds.map(card).join('')}</div>`;};
+{const _b2=wkBlock;wkBlock=function(it){const h=_b2(it);return it.gz?h:h.replace(/<span>°<\/span>/g,'');};}
 const _wkW=wkW;wkW=function(o){const w=_wkW(o);return o&&o.lg&&w<700?420:w;};
 function panel(){const g=$('#g-wk'),it=items.find(i=>i.id===sel&&i.type==='wk');if(!g||!it)return;
  const n=nOf(it),ds=wkAng(it),list=items.filter(i=>i.type==='wk'),idx=Math.max(0,list.indexOf(it)),off=list.slice(0,idx).reduce((a,x)=>a+nOf(x),0);
  const op=(a,v)=>a.map(([x,t])=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${t}</option>`).join('');
- let h=`<div style="margin-top:10px;padding-top:8px;border-top:1.5px solid #dde3ee"><div style="font-weight:700;margin-bottom:4px">Lage und Schenkel</div>
+ let h=`<div style="margin-top:10px;padding-top:8px;border-top:1.5px solid #dde3ee"><label class="ck"><input type="checkbox" data-wkx="gz"${it.gz?' checked':''}> Gradzeichen (°) hinter der Linie</label><label>Zufallswinkel in<select data-wkx="gst"><option value="1"${String(it.gst)!=='5'?' selected':''}>Einserschritten (z. B. 37°)</option><option value="5"${String(it.gst)==='5'?' selected':''}>Fünferschritten (z. B. 35°)</option></select></label><div style="font-weight:700;margin-bottom:4px">Lage und Schenkel</div>
  <label class="ck"><input type="checkbox" data-wkx="lg"${it.lg?' checked':''}> Lange Schenkel zum Messen (echte Größe, ca. ${n>1&&(+it.co||2)===2?'5':'6,5'} cm)</label>
  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0"><button data-wkx-act="rot">Lage zufällig</button><button data-wkx-act="rot0">Alle wieder Standard</button></div>
  <div style="font-weight:700;margin:8px 0 4px">Jeden Winkel einzeln bearbeiten</div>`;
@@ -22950,11 +22952,12 @@ const _rp=renderProps;renderProps=function(){const r=_rp.apply(this,arguments);t
 const arr=(it,key,n)=>{if(!Array.isArray(it[key]))it[key]=[];while(it[key].length<n)it[key].push(null);return it[key];};
 function upd(e){const t=e.target,key=t.dataset.wkx;if(!key)return;const it=items.find(i=>i.id===sel&&i.type==='wk');if(!it)return;const n=nOf(it),k=+t.dataset.k;
  if(key==='deg'&&e.type==='input')return; rec('wkx'+key+k);
+ if(key==='gz'){it.gz=t.checked;render();return;}if(key==='gst'){it.gst=t.value;DEFS.wk.gst=t.value;it.ds=null;if(!it.ro)it.ro=null;it.d=wkRnd(it);render();renderProps();return;}
  if(key==='lg'){it.lg=t.checked;it.w=wkW(it);if(it.w>=700)it.x=40;else it.x=Math.min(it.x,794-it.w-40);}
  else if(key==='gs')arr(it,'gs',n)[k]=t.value;
  else if(key==='ro')arr(it,'ro',n)[k]=+t.value;
  else if(key==='mi')arr(it,'mi',n)[k]=t.checked;
- else{const ds=wkAng(it);let d;if(key==='art'){const a=WKART.find(x=>x[0]===t.value);let g=0;do{d=a[2]();}while(ds.includes(d)&&ds[k]!==d&&g++<20&&a[0]!=='re'&&a[0]!=='ge'&&a[0]!=='vo');}else d=Math.min(360,Math.max(1,Math.round(+t.value)||1));ds[k]=d;it.ds=ds;if(k===0)it.d=d;}
+ else{const ds=wkAng(it);let d;if(key==='art'){const a=WKART.find(x=>x[0]===t.value);let g=0;do{d=a[2](it);}while(ds.includes(d)&&ds[k]!==d&&g++<20&&a[0]!=='re'&&a[0]!=='ge'&&a[0]!=='vo');}else d=Math.min(360,Math.max(1,Math.round(+t.value)||1));ds[k]=d;it.ds=ds;if(k===0)it.d=d;}
  if(!it.ro)it.ro=[];render();renderProps();}
 $('#rp').addEventListener('change',upd);
 $('#rp').addEventListener('click',e=>{const b=e.target.closest('[data-wkx-act]');if(!b)return;const it=items.find(i=>i.id===sel&&i.type==='wk');if(!it)return;rec();const n=nOf(it);
