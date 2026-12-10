@@ -22945,7 +22945,7 @@ rows:[['1','Schreibe die Merkkästen „Umfang“ und „Flächeninhalt“ ins H
 (function(){try{
 const WKART=[['sp','spitz',it=>wkRnd(it,0)],['re','recht',()=>90],['st','stumpf',it=>wkRnd(it,2)],['ge','gestreckt',()=>180],['er','erhaben',it=>wkRnd(it,4)],['vo','voll',()=>360]];
 const artOf=d=>d<90?'sp':d===90?'re':d<180?'st':d===180?'ge':d<360?'er':'vo';
-const ROT=[[0,'Scheitel links (Standard)'],[45,'um 45° gedreht'],[90,'Scheitel unten'],[135,'um 135° gedreht'],[180,'Scheitel rechts'],[225,'um 225° gedreht'],[270,'Scheitel oben'],[315,'um 315° gedreht']];
+const ROT=[[0,'Scheitel links (Standard)'],[180,'Scheitel rechts'],[45,'um 45° gedreht'],[90,'Scheitel unten'],[135,'um 135° gedreht'],[225,'um 225° gedreht'],[270,'Scheitel oben'],[315,'um 315° gedreht']];
 const used=it=>it.ro||it.gs||it.lg||it.mi;
 const nOf=it=>Math.max(1,Math.min(12,+it.n||1));
 /* eigene Zeichnung: Drehung, Spiegelung je Winkel, optional lange Schenkel in echter Größe */
@@ -22963,7 +22963,7 @@ const _wkB=wkBlock;
 wkBlock=function(it){if(!used(it))return _wkB(it);
  const n=nOf(it),sol=it.show||SOL,list=items.filter(i=>i.type==='wk'),idx=Math.max(0,list.indexOf(it)),off=list.slice(0,idx).reduce((a,x)=>a+nOf(x),0),ds=wkAng(it),co=n>1?Math.min(n,2,Math.max(1,+it.co||2)):1,rw=Math.ceil(n/co),SH=rw>=4?145:rw===3?165:200;
  const card=(d,k)=>{const g=(it.gs&&it.gs[k])||GRK[(off+k)%GRK.length],ro=(it.ro&&+it.ro[k])||0,mi=it.mi&&it.mi[k]!=null?!!it.mi[k]:!!it.mir;
-  const S2=svg2(d,ro,mi,g,!!it.lg,off+k,co),kf=it.lg?1:n===1?1:SH/136,st=`style="width:${(S2.W*kf).toFixed(0)}px;height:${(S2.H*kf).toFixed(0)}px;${it.lg?'max-width:none':'max-width:100%'};display:block"`;
+  const S2=svg2(d,ro,ro===180?!mi:mi,g,!!it.lg,off+k,co),kf=it.lg?1:n===1?1:SH/136,st=`style="width:${(S2.W*kf).toFixed(0)}px;height:${(S2.H*kf).toFixed(0)}px;${it.lg?'max-width:none':'max-width:100%'};display:block"`;
   let h=`<div style="${it.wf?`border:1.5px solid ${it.wfc||'#c5cde8'};border-radius:14px;padding:8px 12px 10px;`:''}min-width:0;display:flex;flex-direction:column;height:100%"><div style="flex:1;display:flex;align-items:center;justify-content:center"><svg ${st} ${S2.s}</div>`+(it.wf?`<div style="border-top:1.5px dashed ${it.wfc||'#c5cde8'};margin-top:4px"></div>`:'')+'<div class="wa">';
   if(it.qS)h+=`<div class="wr"><span class="k">Schätzung:</span><span class="ln"></span><span>°</span></div>`;if(it.qG)h+=`<div class="wr"><span class="k">${g} =</span><span class="ln">${sol?d:''}</span><span>°</span></div>`;
   if(it.qA)h+=`<div class="wr"><span class="k">Winkelart:</span><span class="ln">${sol?wkArt(d):''}</span></div>`;return h+'</div></div>';};
