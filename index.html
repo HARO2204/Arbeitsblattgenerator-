@@ -15116,14 +15116,18 @@ const FR=(a,b)=>`<span style="display:inline-flex;flex-direction:column;vertical
 const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;},FRk=(a,b)=>{const g=gcd(a,b);a/=g;b/=g;if(b===1)return F(a);if(a>b){const w=Math.floor(a/b),r=a%b;return r?F(w)+' '+FR(r,b):F(w);}return FR(a,b);};
 const eu=x=>{const v=Math.round(x*100)/100;return Number.isInteger(v)?F(v):dc(v).replace(/,(\d)$/,',$10');};
 const Q=(q,a,o)=>Object.assign({q,a},o||{});
+const PVH={},PV=(k,a)=>{const h=PVH[k]=PVH[k]||[];let c=a.map((x,i)=>i).filter(i=>!h.includes(i));if(!c.length){h.length=0;c=a.map((x,i)=>i);}const i=P(c);h.push(i);if(h.length>=a.length)h.splice(0,h.length-Math.max(0,a.length-2));return a[i];};
 /* ================= Aufgabengeneratoren ================= */
 const G={
  /* Zahlen und Stellenwert */
- zsSchreib:()=>{const ZT=R(1,9),T=R(1,9),Z=R(1,9),E=R(1,9),H=R(1,9),drop=P(['H','T','Z']);const v={ZT,T,H,Z,E};v[drop]=0;const s=['ZT','T','H','Z','E'].filter(k=>v[k]).map(k=>v[k]+' '+k).join(' ');return Q(`Schreibe als Zahl: ${s} =`,F(v.ZT*1e4+v.T*1e3+v.H*100+v.Z*10+v.E));},
- zsZiffer:()=>{let n;do n=R(100000,999999);while(new Set(String(n)).size<6);const k=R(1,5),nm=['Einer','Zehner','Hunderter','Tausender','Zehntausender','Hunderttausender'][k];return Q(`Welche Ziffer steht in ${F(n)} an der ${nm}stelle?`,String(n)[5-k],{w:'f'});},
- zsOrd:()=>{let d;do d=[R(1,9),R(0,9),R(1,9),R(0,9),R(1,9)];while(new Set(d).size<4);const S=new Set();let g=0;while(S.size<4&&g++<100){const p=SH(d);if(p[0])S.add(+p.join(''));}const L=[...S];return Q(`Ordne der Größe nach, beginne mit der kleinsten Zahl: ${SH(L).map(F).join(';  ')}`,L.sort((a,b)=>a-b).map(F).join(' < '),{w:'f'});},
- zsRund:()=>{const n=R(10000,99999),k=P([['Hunderter',100],['Tausender',1000]]);return Q(`Runde ${F(n)} auf ${k[0]}:`,F(Math.round(n/k[1])*k[1]));},
- zsNach:()=>{const n=R(2,99)*1000;return Q(`Vorgänger und Nachfolger von ${F(n)}:`,F(n-1)+' und '+F(n+1),{w:'f'});},
+ zsSchreib:()=>{const len=PV('zsS',[4,5,6,7]),U=['M','HT','ZT','T','H','Z','E'].slice(7-len),v=U.map((_,i)=>R(1,9)),nz=PV('zsSz',[0,1,1,2]);for(let k=0;k<nz;k++)v[R(1,len-1)]=0;const parts=U.map((u,i)=>v[i]?v[i]+' '+u:'').filter(Boolean),mix=PV('zsSv',[0,0,1]);const n=+v.join('');return Q(`Schreibe als Zahl: ${(mix?SH(parts):parts).join(' ')} =`,F(n));},
+ zsZiffer:()=>{const len=PV('zsZl',[4,5,6,7]);let n;do n=R(10**(len-1),10**len-1);while(new Set(String(n)).size<len);const NM=['Einer','Zehner','Hunderter','Tausender','Zehntausender','Hunderttausender','Millionen'],k=PV('zsZk'+len,[...Array(len).keys()]),d=String(n)[len-1-k];
+  return PV('zsZv',[0,1])?Q(`Welchen Stellenwert hat die Ziffer ${d} in ${F(n)}?`,NM[k],{w:'f'}):Q(`Welche Ziffer steht in ${F(n)} an der ${NM[k]}stelle?`,d,{w:'f'});},
+ zsOrd:()=>{const len=PV('zsOl',[3,4,5,6]);let d;do d=Array.from({length:len},()=>R(0,9));while(new Set(d).size<Math.min(len,4)||!d.some(x=>x));const S=new Set();let g=0;while(S.size<4&&g++<200){const p=SH(d);if(p[0])S.add(+p.join(''));}const L=[...S],up=PV('zsOv',[1,1,0]);return Q(`Ordne der Größe nach, beginne mit der ${up?'kleinsten':'größten'} Zahl: ${SH(L).map(F).join(';  ')}`,L.sort((a,b)=>up?a-b:b-a).map(F).join(up?' < ':' > '),{w:'f'});},
+ zsRund:()=>{const len=PV('zsRl',[3,4,5,6,7]),NM=['Zehner','Hunderter','Tausender','Zehntausender','Hunderttausender'],k=PV('zsRk'+len,[...Array(Math.min(len-1,5)).keys()].map(x=>x+1));let n;do n=R(10**(len-1),10**len-1);while(n%10**k===0);return Q(`Runde ${F(n)} auf ${NM[k-1]}:`,F(Math.round(n/10**k)*10**k));},
+ zsNach:()=>{const v=PV('zsNv',['vn','vn','nz','nh','nt']);
+  if(v==='vn'){const t=PV('zsNt',['T','H','ZT','x','x']),n=t==='T'?R(2,99)*1000:t==='H'?R(11,99)*100:t==='ZT'?R(2,99)*10000:R(1001,99999);return Q(`Vorgänger und Nachfolger von ${F(n)}:`,F(n-1)+' und '+F(n+1),{w:'f'});}
+  const st=v==='nz'?10:v==='nh'?100:1000;let n;do n=R(1001,99999);while(n%st===0);const lo=Math.floor(n/st)*st;return Q(`Zwischen welchen ${v==='nz'?'Zehnern':v==='nh'?'Hundertern':'Tausendern'} liegt ${F(n)}?`,F(lo)+' und '+F(lo+st),{w:'f'});},
  /* Einmaleins und Kopfrechnen */
  mal:()=>{const a=R(3,9),b=R(4,9);return Q(`${a} · ${b} =`,a*b);},
  geteilt:()=>{const a=R(3,9),b=R(4,9);return Q(`${a*b} : ${a} =`,b);},
