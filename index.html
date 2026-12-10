@@ -21023,7 +21023,7 @@ function exPage(md){const e=EX[md];if(!e)return null;const li=a=>a.map(x=>`<li s
 /* ---------- Block ---------- */
 function hmBlk(it){S=!!it.show;const m=M[it.md]||M.kl,r=RNG((it.seed||1)*7+3);let pages;try{pages=m.g(it,r);}catch(e){console.error(e);pages=['Fehler: '+e.message];}if(it.ex!==false&&!(it.md==='tr'&&(it.tf||'k')!=='k')){const x=exPage(it.md);if(x)pages.unshift(x);}S=false;
  const top=(it.y||0)%PH,sp=top>TOPM+30?`<div style="height:${PH-top+TOPM}px"></div>`:'';
- return (sp+pages.map(p=>`<div style="height:${CH}px;position:relative;overflow:hidden;background:#fff">${p}</div>`).join(`<div style="height:${PH-CH}px"></div>`)).replace(/<svg width="([\d.]+)" height="([\d.]+)"( style=")?/g,(m,w,h,st)=>`<svg width="${w}" height="${h}" style="width:${w}px;height:${h}px;max-width:none;flex:none;${st?'':'" data-x="'}`);}
+ return (sp+pages.map(p=>`<div style="height:${CH}px;position:relative;overflow:hidden;background:#fff">${p}</div>`).join(`<div style="height:${PH-CH}px"></div>`)).replace(/<svg width="([\d.]+)" height="([\d.]+)"( style=")?/g,(m,w,h,st)=>`<svg width="${w}" height="${h}" style="width:${w}px;height:${h}px;max-width:none;flex:none;${st?'':'"'}`);}
 {const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(it.type==='hm'){if(!it.seed||window.__hmMix)it.seed=1+Math.floor(Math.random()*1e6);window.__hmMix=false;it.d=[1];return;}return _g(it);};
  rqBlk=function(it){return it.type==='hm'?hmBlk(it):_b(it);};rqSol=function(it){return it.type==='hm'?[]:_s(it);};}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-rq-act="mix"]'))window.__hmMix=true;},true);
