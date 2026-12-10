@@ -23003,9 +23003,16 @@ const fixNb=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{
 const SK=['text','head','tb'];
 const BAD='div,p,table,svg,li,ul,ol,input,select,img,textarea,button,canvas,iframe,.tlln,.ln,.hb';
 function wireEd(e,it){const C=[];e.querySelectorAll('div,p,li,span').forEach(x=>{if(x.closest('svg,table,.no-print,.kved,.h,.trash,.mv,[contenteditable="true"]'))return;if(x.querySelector(BAD))return;if(C.some(c=>c.contains(x)))return;const t=(x.textContent||'').replace(/\s+/g,' ').trim();if(t.length<8||/^[_.\s…–-]+$/.test(t))return;C.push(x);});
+ const bold=x=>{const fw=+getComputedStyle(x).fontWeight||400;if(fw>=600)return true;const b=x.querySelector('b,strong');return !!b&&b.textContent.trim().length>=(x.textContent||'').trim().length*.6;};
+ const hd=e.querySelector('.wnh')||(C[0]&&bold(C[0])?C[0]:null);if(hd){e.dataset.ang='1';if(it.noAng)hd.style.display='none';}
  const O=it.txo||{};C.forEach((x,i)=>{const sig=(x.textContent||'').replace(/\s+/g,' ').trim();x.classList.add('kved','ged');x.dataset.kk='g'+i;x.dataset.sig=sig;x.setAttribute('contenteditable','true');x.setAttribute('spellcheck','false');const ov=O['g'+i];if(ov&&ov.o===sig)x.innerHTML=ov.h;});}
 
 const _mk=mk;mk=function(it){const r=_mk.apply(this,arguments);try{if(!SK.includes(it.type)&&!it.man){const e=document.querySelector(`#sheet .item[data-id="${it.id}"]`);if(e){fixNb(e);if(!(typeof KVT!=='undefined'&&KVT.includes(it.type)))wireEd(e,it);}}}catch(x){console.error(x);}return r;};
+/* Angabe (Arbeitsauftrag) ausblendbar – für alle Aufgabenarten */
+const _rp2=renderProps;renderProps=function(){const r=_rp2.apply(this,arguments);try{const old=document.getElementById('g-ang');if(old)old.remove();const it=items.find(i=>i.id===sel);if(!it||SK.includes(it.type)||(typeof KVT!=='undefined'&&KVT.includes(it.type))||it.man)return r;const e=document.querySelector(`#sheet .item[data-id="${it.id}"]`);if(!e||(!e.dataset.ang&&!it.noAng))return r;
+ const rp=document.getElementById('rp'),d=document.createElement('div');d.id='g-ang';d.style.cssText='margin:6px 0 8px;padding:6px 8px;border:1px solid #dde3ee;border-radius:8px;background:#fafbfe';d.innerHTML=`<label class="ck" style="margin:0"><input type="checkbox" id="ang-cb"${it.noAng?' checked':''}> Arbeitsauftrag (Angabe) ausblenden</label><div style="font-size:11.5px;color:#666;margin-top:3px">Texte kannst du direkt am Blatt anklicken und ändern.</div>`;
+ const first=[...rp.children].find(c=>c.classList&&c.classList.contains('grp')&&c.offsetParent!==null);if(first)first.parentNode.insertBefore(d,first);else rp.appendChild(d);
+ d.querySelector('#ang-cb').onchange=ev=>{rec();it.noAng=ev.target.checked;render();renderProps();};}catch(x){console.error(x);}return r;};
 const st=document.createElement('style');st.textContent='.kved{outline:none;border-radius:3px}.item.sel .kved:hover{box-shadow:0 0 0 1px #9fb7e6}.kved:focus{box-shadow:0 0 0 2px #4a7bd6;background:#f5f8ff}@media print{.kved:hover,.kved:focus{box-shadow:none;background:none}}';document.head.appendChild(st);
 }catch(e){console.error(e);}})();
 
