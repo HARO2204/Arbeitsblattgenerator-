@@ -20612,6 +20612,95 @@ const SAX=(k,j,fns)=>{if(!L[k])return;const g0=L[k].g;L[k].g=function(r){const o
 const sxW=n=>{const t=Math.floor(n/1000),e=n%1000;let s=(t?(t===1?'ein':w999(t))+'tausend':'')+(e?w999(e):'');if(e%100===1)s+='s';return cap(s);};
 const SXSTN=['Einer','Zehner','Hunderter','Tausender','Zehntausender','Hunderttausender','Millionen','Zehnmillionen','Hundertmillionen'];
 const sxGrid=a=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin:8px 0 0 14px">${a.map(x=>`<span>${x}</span>`).join('')}</div>`;
+/* ---------- Zusätzliche Varianten für die Schularbeiten der 4. Klasse (V671) ---------- */
+(function(){const lf=(k,d)=>lin(k,d).replace(/(\d)\.(\d)/g,'$1,$2'),sg=n=>n<0?`− ${-n}`:`+ ${n}`,c1=(n,v)=>(n===1?'':n===-1?'−':n)+v,gd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a;};
+/* Terme addieren und subtrahieren */
+const tB=[r=>{const a=r.i(4,9),b=r.i(2,7),c=r.i(2,6),d=r.i(3,9),e=r.i(1,a+c-1),f=r.i(2,9);const res=poly([[a+c-e,'a'],[d-b,'b'],[-f,'']]);
+  return `${st('Vereinfache so weit wie möglich!')}<div style="margin:8px 0 0 14px">${a}a − (${b}b − ${c}a) + ${d}b − (${c1(e,'a')} + ${f}) = ${bl(200,res)}</div>`+work(60,`${a}a − ${b}b + ${c}a + ${d}b − ${c1(e,'a')} − ${f} = ${res}`);},
+ r=>{const p=r.i(5,9),q=r.i(2,8),s=r.i(1,p-1),t=r.i(2,9),u=r.i(2,8),w=r.i(3,12);const res=poly([[p-s,'x²'],[t-q,'x'],[w-u,'']]);
+  return `${st('Vereinfache so weit wie möglich!')}<div style="margin:8px 0 0 14px">${p}x² − ${q}x − (${c1(s,'x²')} − ${t}x + ${u}) + ${w} = ${bl(200,res)}</div>`+work(60,`${p}x² − ${q}x − ${c1(s,'x²')} + ${t}x − ${u} + ${w} = ${res}`);},
+ r=>{const a=r.i(2,6),b=r.i(2,7),c=r.i(3,8),d=r.i(2,5),e=r.i(2,9);const r1=poly([[a+c,'xy'],[-b,'x'],[d-e,'y']]),r2=poly([[c-a,'xy'],[b,'x'],[-d-e,'y']]);
+  return `${st('Vereinfache so weit wie möglich!')}<div style="margin:8px 0 0 14px;line-height:2.4">${a}xy − ${b}x + ${c}xy + ${d}y − ${e}y = ${bl(200,r1)}<br>${c}xy − (${a}xy − ${b}x + ${d}y) − ${e}y = ${bl(200,r2)}</div>`;}];
+const tC=[r=>{const a=r.i(3,9),b=r.i(2,8),c=r.i(2,6),d=r.i(2,7),v=r.p(['x','a','m']);
+  return `${st('Ergänze die fehlenden Terme!')}<div style="margin:8px 0 0 14px;line-height:2.4">${a}${v} + ${bl(80,b+v)} = ${a+b}${v}<br>${bl(80,(c+d)+v+'²')} − ${c}${v}² = ${d}${v}²<br>${a+b}${v} − ${bl(80,b+v)} + ${c}${v}² = ${a}${v} + ${c}${v}²</div>`;},
+ r=>{const p=r.i(2,5),q=r.i(1,6),m=r.i(1,4),n=r.i(1,q);const res=poly([[2*(p+m),'x'],[2*(q-n),'']]);
+  return `Ein Rechteck hat die Seitenlängen a = (${p}x + ${q}) cm und b = (${c1(m,'x')} − ${n}) cm. ${st('Stelle einen Term für den Umfang auf und vereinfache so weit wie möglich.')}`+work(90,`u = 2 · (${p}x + ${q}) + 2 · (${c1(m,'x')} − ${n}) = ${res}`);},
+ r=>{const p=r.i(2,5),q=r.i(2,5),nm=r.p(NM);
+  return `${nm[0]} behauptet: „${p}a + ${q}b = ${p+q}ab“ und „${p}a² + ${q}a = ${p+q}a³“. ${st('Hat '+nm[0]+' recht? Begründe und stelle richtig.')}`+work(70,`Nein. Ungleichartige Terme kann man nicht zusammenfassen: ${p}a + ${q}b und ${p}a² + ${q}a bleiben so.`);}];
+SAX('tas',1,tB);SAX('tas',2,tC);SAX('tasa',1,tB);SAX('tasa',2,tC);
+/* Terme multiplizieren */
+const mA=[r=>{const p=r.i(2,9),q=r.i(2,8),m=r.i(2,5),n=r.i(2,6),k=r.i(2,4),l=r.i(2,7),f=r.i(2,9);
+  return `${st('Berechne:')}<div style="margin:8px 0 0 14px;line-height:2.4">${p}a² · (− ${q}a) = ${bl(140,`− ${p*q}a³`)}<br>(− ${m}x) · (− ${n}x²) · ${k} = ${bl(140,`${m*n*k}x³`)}<br>${k}x · (${l}x − ${f}) = ${bl(160,`${k*l}x² − ${k*f}x`)}</div>`;},
+ r=>{const a=r.i(2,6),b=r.i(2,7),c=r.i(2,5),e=r.i(2,5),f=r.i(2,4),g=r.i(2,8);
+  return `${st('Berechne:')}<div style="margin:8px 0 0 14px;line-height:2.4">${a}m · ${b}n · (− 1) = ${bl(140,`− ${a*b}mn`)}<br>(− ${c}y<sup>${e}</sup>) · (− y) = ${bl(140,`${c}y<sup>${e+1}</sup>`)}<br>− ${f}a · (${g}a − b + 1) = ${bl(180,`− ${f*g}a² + ${f}ab − ${f}a`)}</div>`;}];
+const mB=[r=>{const a=r.i(2,5),b=r.i(2,7),c=r.i(2,4),d=r.i(2,6);
+  return `${st('Berechne und vereinfache so weit wie möglich:')}<div style="margin:8px 0 0 14px">(${a}x − ${b}) · (${c}x − ${d}) = ${bl(240,poly([[a*c,'x²'],[-(a*d+b*c),'x'],[b*d,'']]))}</div>`+work(60);},
+ r=>{const a=r.i(2,6),b=r.i(2,5),c=r.i(2,4);
+  return `${st('Berechne und vereinfache so weit wie möglich:')}<div style="margin:8px 0 0 14px">(x + ${a}) · (x − ${b}) − x · (x − ${c}) = ${bl(200,poly([[a-b+c,'x'],[-a*b,'']]))}</div>`+work(70,`x² − ${b}x + ${a}x − ${a*b} − x² + ${c}x = ${poly([[a-b+c,'x'],[-a*b,'']])}`);}];
+SAX('tmua',0,mA);SAX('tmua',1,mB);SAX('tmu',1,mB.slice(0,1));
+/* Herausheben */
+const hH=[r=>{let m,n;do{m=r.i(1,5);n=r.i(2,6);}while(gd(m,n)>1);const k=r.i(2,6),g=r.i(2,7),h=r.i(2,9);
+  return `${st('Hebe den größten gemeinsamen Faktor heraus.')}`+grid2([`${k*m}a²b + ${k*n}ab² = ${bl(150,`${k}ab(${c1(m,'a')} + ${n}b)`)}`,`${g}x³ − ${g*h}x² = ${bl(130,`${g}x²(x − ${h})`)}`]);},
+ r=>{let u,w;do{u=r.i(2,6);w=r.i(1,5);}while(gd(u,w)>1);const k=r.i(2,5),p=r.i(2,4);
+  return `${st('Hebe gemeinsame Faktoren heraus.')}`+grid2([`${k*u}m² − ${k*w}m = ${bl(130,`${k}m(${u}m − ${w})`)}`,`${p}ab + ${p}ac − ${p}a = ${bl(140,`${p}a(b + c − 1)`)}`]);}];
+SAX('tm4',1,hH);SAX('bf4',0,hH);
+/* Binomische Formeln */
+const bB=[r=>{const a=r.i(2,6),b=r.i(2,7),c=r.i(2,9),e=r.i(2,5),f=r.i(2,8);
+  return `${st('Wende die binomischen Formeln an.')}<div style="line-height:2.4;margin:4px 0 0 12px">(${a}x − ${b}y)² = ${bl(200,`${a*a}x² − ${2*a*b}xy + ${b*b}y²`)}<br>(${c} + k)² = ${bl(200,`${c*c} + ${2*c}k + k²`)}<br>(${e}m + ${f})(${e}m − ${f}) = ${bl(200,`${e*e}m² − ${f*f}`)}</div>`;},
+ r=>{const a=r.i(2,5),b=r.i(2,6),c=r.i(2,4);
+  return `${st('Wende die binomischen Formeln an.')}<div style="line-height:2.4;margin:4px 0 0 12px">(a² + ${b})² = ${bl(200,`a⁴ + ${2*b}a² + ${b*b}`)}<br>(${a}x − ${c})² − ${a*a}x² = ${bl(200,`− ${2*a*c}x + ${c*c}`)}</div>`;}];
+const bL=[r=>{const p=r.i(2,6),q=r.i(2,5);
+  return `${st('Fülle die Lücken aus!')}<div style="margin:10px 0 0 14px;line-height:2.4">(${bl(50,p+'a')} + ${q}b)² = ${p*p}a² + ${bl(60,2*p*q+'ab')} + ${bl(60,q*q+'b²')}<br>(x − ${bl(40,q)})(x + ${q}) = x² − ${q*q}</div>`;},
+ r=>{const n=r.i(2,9);
+  return `${st('Kreuze die richtigen Aussagen an.')}`+ckList(r.sh([[`(x + ${n})² = x² + ${n*n}`,0],[`(x + ${n})² = x² + ${2*n}x + ${n*n}`,1],[`(x − ${n})² = x² − ${2*n}x − ${n*n}`,0],[`(x + ${n})(x − ${n}) = x² − ${n*n}`,1]]));}];
+SAX('bf4',1,bB);SAX('bf4',2,bL);SAX('bin',1,bL.slice(0,1));SAX('bin',2,bL.slice(1));
+/* Gleichungen */
+const gA=[r=>{let a,c,x,b,d;do{a=r.i(2,6);c=r.i(1,9);x=r.i(-4,9);b=r.i(1,6);d=a*(x-b)-c*x;}while(a===c||x===0);const p=r.p([2,3,4,5]),q=r.i(2,9),s2=r.i(1,6);
+  return `${st('Berechne jeweils den Wert von x.')}`+row3([`${a}(x − ${b}) = ${c1(c,'x')} ${sg(d)}`,`${fr('x',p)} − ${q} = ${s2}`],60)+work(100,`x = ${x}; &nbsp; x = ${p*(s2+q)}`);},
+ r=>{let x,a,b;do{x=r.i(2,10);a=r.i(3,9);b=r.i(2,8);}while(a===b);const c=(a-b)*x,k=r.p([2,3,4]),m=r.i(1,9);
+  return `${st('Berechne jeweils den Wert von x.')}`+row3([`${a}x = ${c1(b,'x')} + ${c}`,`${k}(x + ${m}) = ${k*m+k*x}`],60)+work(100,`x = ${x}; &nbsp; x = ${x}`);}];
+const gB=[r=>{let X,a,b,c,d,e,f;do{X=r.i(1,8);a=r.i(5,9);b=r.i(1,4);c=r.i(2,9);d=r.i(2,4);e=r.i(1,5);f=d*(X+e)-((a-b)*X+c);}while(a-b===d||f===0);
+  return `${st('Löse die Gleichung.')}<div style="margin:6px 0 0 14px">${a}x − (${c1(b,'x')} − ${c}) = ${d}(x + ${e}) ${sg(-f)}</div>`+work(100,`${a-b}x + ${c} = ${d}x ${sg(d*e-f)} → ${c1(a-b-d,'x')} = ${d*e-f-c} → x = ${X}`);},
+ r=>{let X,p,q,u,w;do{X=r.i(1,9);p=r.i(2,5);q=r.i(1,6);u=r.i(2,5);w=r.i(1,6);}while(p===u);const R=p*(X+q)-u*(X-w);
+  return `${st('Löse die Gleichung.')}<div style="margin:6px 0 0 14px">${p}(x + ${q}) − ${u}(x − ${w}) = ${R}</div>`+work(100,`${p}x + ${p*q} − ${u}x + ${u*w} = ${R} → ${c1(p-u,'x')} = ${R-p*q-u*w} → x = ${X}`);}];
+SAX('gla',0,gA);SAX('gla',1,gB);SAX('gl',1,gB);
+/* Formeln */
+const fA=[r=>{const a=r.i(2,6),b=r.i(2,7);
+  return `Gegeben ist die Formel: ${st(`${a}x = y + ${b}z`)}. ${st('Welche Umformung nach y ist richtig? Kreuze an.')}`+ckList(r.sh([[`y = ${a}x − ${b}z`,1],[`y = ${a}x + ${b}z`,0],[`y = ${b}z − ${a}x`,0],[`y = (x − ${b}z) : ${a}`,0]]));},
+ r=>{const n=r.p([2,3,4]);
+  return `Gegeben ist die Formel: ${st(`A = ${fr('a · h',n)}`)}. ${st('Welche Umformung nach h ist richtig? Kreuze an.')}`+ckList(r.sh([[`h = ${fr(n+' · A','a')}`,1],[`h = ${fr('A',''+n+' · a')}`,0],[`h = ${n} · A · a`,0],[`h = ${fr('a','A')} · ${n}`,0]]));}];
+const fC=[r=>{const C=r.p([[`V = ${fr('a² · h','3')}`,'h','3V : a²'],[`A = ${fr('(a + c) · h','2')}`,'h','2A : (a + c)'],[`O = 2a² + 4ah`,'h','(O − 2a²) : (4a)'],[`V = r² · π · h`,'r','√(V : (π · h))'],[`V = ${fr('r² · π · h','3')}`,'r','√(3V : (π · h))'],[`u = 2a + 2b`,'b','(u − 2a) : 2']]);
+  return `${st(`Forme die gegebene Formel so um, dass die gesuchte Größe ${C[1]} berechnet werden kann!`)}<div style="margin:8px 0 0 14px;font-size:16px">${C[0]} &nbsp;&nbsp;&nbsp; ${C[1]} = ${bl(160,C[2])}</div>`+work(60);}];
+SAX('fo',0,fA);SAX('fo',2,fC);
+/* Wurzelziehen */
+const wB=[r=>{const R=r.p([3.5,4.2,5.8,6.3,7.4]),A=Math.round(R*R*PI*100)/100;return `${st(`Ein Kreis hat einen Flächeninhalt von ${D(A)} cm². Berechne seinen Radius.`)}`+work(50,`r = √(${D(A)} : π) ≈ ${D(Math.sqrt(A/PI))} cm`);},
+ r=>{const a=r.p([18,24,32,45,56,64]);return `${st(`Ein quadratisches Grundstück hat einen Flächeninhalt von ${F(a*a)} m². Wie viele Meter Zaun braucht man, um es einzuzäunen?`)}`+work(50,`a = √${F(a*a)} = ${a} m; u = 4 · ${a} = ${4*a} m`);}];
+const wC=[r=>{const k=r.p([4,5,6,7,8,12]);return `${st(`Ein Würfel hat ein Volumen von ${F(k**3)} cm³. Berechne seine Oberfläche.`)}`+work(60,`a = ∛${F(k**3)} = ${k} cm; O = 6 · ${k}² = ${F(6*k*k)} cm²`);},
+ r=>{const k=r.p([2,3,4,5]);return `${st(`Ein würfelförmiger Behälter fasst genau ${k**3} Liter. Wie lang ist eine Kante in cm?`)}`+work(60,`${k**3} l = ${k**3} dm³; a = ∛${k**3} = ${k} dm = ${k*10} cm`);}];
+SAX('wz4',1,wB);SAX('wz4',2,wC);SAX('wz4A',1,wB);SAX('wz4A',2,wC);
+/* Höhen- und Kathetensatz */
+SAX('hks',0,[r=>{const t=r.p([[4,9,6],[2,8,4],[3,12,6],[4,16,8],[9,16,12],[5,20,10],[2,18,6]]);return `In einem rechtwinkeligen Dreieck ist die Höhe h = ${t[2]} cm und der Hypotenusenabschnitt p = ${t[0]} cm. ${st('Berechne q mit dem Höhensatz.')}`+work(80,`h² = p · q → q = ${t[2]}² : ${t[0]} = ${t[1]} cm`);},
+ r=>{const c=r.i(10,18),q=r.i(3,c-3);return `In einem rechtwinkeligen Dreieck ist c = ${c} cm und q = ${q} cm. ${st('Berechne die Kathete b mit dem Kathetensatz.')}`+work(80,`b² = c · q = ${c*q} → b ≈ ${D(Math.sqrt(c*q))} cm`);}]);
+SAX('hks',2,[r=>{const c=r.i(10,18),a=r.i(5,c-3),p=a*a/c;return `In einem rechtwinkeligen Dreieck ist c = ${c} cm und a = ${a} cm. ${st('Berechne p, q und die Höhe h.')}`+work(90,`p = a² : c ≈ ${D(p)} cm; q = c − p ≈ ${D(c-p)} cm; h = √(p · q) ≈ ${D(Math.sqrt(p*(c-p)))} cm`);}]);
+/* Diagonalen im Quader */
+SAX('qd',0,[r=>{const a=r.i(4,15);return `${st(`Ein Würfel hat die Kantenlänge a = ${a} cm. Berechne die Länge der Raumdiagonale.`)}`+work(80,`d = √(${a}² + ${a}² + ${a}²) ≈ ${D(Math.sqrt(3*a*a))} cm`);},
+ r=>{const a=r.i(30,80),b=r.i(20,50),h=r.i(15,40);return `Eine Schachtel ist ${a} cm lang, ${b} cm breit und ${h} cm hoch. ${st('Wie lang darf ein gerader Stab höchstens sein, damit er (schräg) hineinpasst?')}`+work(80,`d = √(${a}² + ${b}² + ${h}²) ≈ ${D(Math.sqrt(a*a+b*b+h*h))} cm`);}]);
+SAX('qd',2,[r=>{const a=r.p([5,6,8,10,12]),d=Math.sqrt(3)*a;return `Die Raumdiagonale eines Würfels ist ${D(d)} cm lang. ${st('Berechne die Kantenlänge a des Würfels.')}`+work(80,`d² = 3a² → a = √(${D(d)}² : 3) ≈ ${a} cm`);}]);
+/* Funktionen */
+SAX('fu1',0,[r=>{const k=r.p([2,1,0.5]),d=r.p([1,2,3]),xs=[0,1,2,3,4],ys=xs.map(x=>k*x+d);
+  return side(`${st(`Ergänze die Wertetabelle und zeichne den Grafen der Funktion ${lf(k,d)}.`)}`+tb([['x',...xs],['y',...xs.map((x,i)=>ans(G(ys[i])))]],{h0:1,mw:36}),grid({xs:[0,5],ys:[0,Math.max(6,Math.ceil(k*4+d)+1)],u:18,lines:S?[{p:[[0,d],[5,5*k+d]],c:RED}]:[]}),150);},
+ r=>{const o=r.p([[1,5],[1,6],[1.5,6],[2,8]]),k=-o[0],d=o[1],xs=[0,1,2,3,4],ys=xs.map(x=>k*x+d);
+  return side(`${st(`Ergänze die Wertetabelle und zeichne den Grafen der Funktion ${lf(k,d)}.`)}`+tb([['x',...xs],['y',...xs.map((x,i)=>ans(G(ys[i])))]],{h0:1,mw:36}),grid({xs:[0,5],ys:[0,d+1],u:18,lines:S?[{p:[[0,d],[d/o[0]>5?5:d/o[0],d/o[0]>5?d-5*o[0]:0]],c:RED}]:[]}),150);}]);
+const CTX=[['Ein Taxi verlangt eine Grundgebühr von {f} € und {p} € pro gefahrenem Kilometer.','km','Strecke',[3,2],[4,5,6]],['Ein Parkhaus verrechnet {f} € Einfahrtsgebühr und {p} € pro angefangener Stunde.','h','Parkdauer',[2,3],[2,3,4]],['Ein Fahrradverleih verlangt {f} € für den Helm und {p} € pro Stunde.','h','Leihdauer',[4,5],[5,6,8]],['Eine Druckerei verlangt {f} € Grundpreis und {p} € pro Plakat.','Stück','Anzahl',[3,4],[10,12,15]]];
+SAX('fua1',0,CTX.map(c=>r=>{const p=r.p(c[3]),f=r.p(c[4]),t=c[0].replace('{f}',f).replace('{p}',p);
+  return side(`${t}<br>(1) ${st('Gib die Funktionsgleichung an:')} ${bl(140,`y = ${p}x + ${f}`)}<br>(2) ${st('Ergänze die Wertetabelle.')}<br>(3) ${st('Zeichne ein geeignetes Schaubild.')}`+tb([[c[2],'Preis'],...[0,1,2,5].map(m=>[`${m} ${c[1]}`,ans(p*m+f+' €')])],{h:1,mw:60}),grid({xs:[0,6],ys:[0,10],u:15,sy:Math.ceil((p*6+f)/10/5)*5,ly:2,nx:c[1],ny:'€',lines:S?[{p:[[0,f],[6,6*p+f]],c:RED}]:[]}),180);}));
+SAX('fua1',1,[r=>{const k=r.p([2,3,1.5]),d=r.p([4,5,6]),n=r.p([3,4,5]);
+  return `Ein Taxiunternehmen berechnet den Fahrpreis mit der Formel ${st(`K = ${G(k)}x + ${d}`)} (K … Kosten in €, x … Strecke in km). ${st('Kreuze die beiden richtigen Aussagen an.')}`+ckList(r.sh([[`Für jeden Kilometer mehr zahlt man ${k%1?G(k)+'0':G(k)} € mehr.`,1],[`Die Grundgebühr beträgt ${d} €.`,1],[`Für ${2*n} km zahlt man doppelt so viel wie für ${n} km.`,0],[`Für 10 km zahlt man ${G(10*k)} €.`,0],[`Die Grundgebühr beträgt ${k%1?G(k)+'0':G(k)} €.`,0]]));}]);
+SAX('fua2',0,[r=>{const k=r.p([2,3,-1,-2,0.5]),d=r.p([1,-2,3,4,-1]),xs=[0,1,2,3];
+  return `${st('Die Tabelle gehört zu einer linearen Funktion. Gib die Funktionsgleichung an.')}`+tb([['x',...xs],['y',...xs.map(x=>G(k*x+d).replace('-','−'))]],{h0:1,mw:40})+`<div style="margin-top:10px">${bl(160,lf(k,d))}</div>`;},
+ r=>{const k=r.p([2,3,-1,-2,4]),d=r.p([1,-3,2,5,-2]),x2=r.p([2,3,4]);
+  return `${st(`Der Graf einer linearen Funktion geht durch die Punkte P(0 | ${G(d).replace('-','−')}) und Q(${x2} | ${G(k*x2+d).replace('-','−')}). Gib die Funktionsgleichung an.`)}`+work(70,`d = ${G(d).replace('-','−')}; k = (${G(k*x2+d).replace('-','−')} ${sg(-d)}) : ${x2} = ${G(k).replace('-','−')} → ${lf(k,d)}`);}]);
+})();
 /* 1. SA: Addition und Subtraktion */
 SAX('as',0,[r=>{const x=r.i(21000,68999),y=r.i(3002,29899),z=r.i(1,9)*10000;return `${st('Addiere schriftlich')} und mache die ${st('Probe')} mit der Subtraktion:<div style="margin:8px 0 0 24px">${F(x)} + ${F(y)}</div>`+work(120,`${F(x)} + ${F(y)} = ${F(x+y)}; Probe: ${F(x+y)} − ${F(y)} = ${F(x)}`);},
  r=>{const a=r.i(30000,79999),b=r.i(2001,9899),c=r.i(1001,8999);return `${st('Subtrahiere schriftlich')} nacheinander und mache vorher eine ${st('Überschlagsrechnung')} (auf Tausender runden):<div style="margin:8px 0 0 24px">${F(a)} − ${F(b)} − ${F(c)}</div>`+work(130,`Ü: ${F(rnd(a,3))} − ${F(rnd(b,3))} − ${F(rnd(c,3))} = ${F(rnd(a,3)-rnd(b,3)-rnd(c,3))}; genau: ${F(a)} − ${F(b)} − ${F(c)} = ${F(a-b-c)}`);}]);
