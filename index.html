@@ -22949,8 +22949,8 @@ const ROT=[[0,'Scheitel links (Standard)'],[180,'Scheitel rechts'],[45,'um 45° 
 const used=it=>it.ro||it.gs||it.lg||it.mi;
 const nOf=it=>Math.max(1,Math.min(12,+it.n||1));
 /* eigene Zeichnung: Drehung, Spiegelung je Winkel, optional lange Schenkel in echter Größe */
-function svg2(d,rot,mir,letter,lg,i,co){
- const F=0.7,L1=lg?(co===2?52:66)*MMPX:(120+(i*37)%20)*F,L2=lg?L1:(105+(i*53)%25)*F,sg=mir?-1:1;
+function svg2(d,rot,mir,letter,lg,i,co,ex){ex=ex||0;
+ const F=0.7,L1=(lg?(co===2?52:66)*MMPX:(120+(i*37)%20)*F)+ex,L2=(lg?(co===2?52:66)*MMPX:(105+(i*53)%25)*F)+ex,sg=mir?-1:1;
  const b=lg?Math.max(30,L1*.28):(30+d/360*28)*F,r=d<60?Math.max(b,Math.min((lg?150:100)*F,16*F/Math.sin(rad(d/2)))):b;
  const P=(a,l)=>[l*Math.cos(rad(a)),-l*Math.sin(rad(a))],a1=rot,a2=rot+sg*d;
  const e1=P(a1,L1),e2=P(a2,L2),s1=P(a1,r),s2=P(a2,r),mid=(a1+a2)/2,lp=P(mid,r*0.7);
@@ -22963,7 +22963,7 @@ const _wkB=wkBlock;
 wkBlock=function(it){if(!used(it))return _wkB(it);
  const n=nOf(it),sol=it.show||SOL,list=items.filter(i=>i.type==='wk'),idx=Math.max(0,list.indexOf(it)),off=list.slice(0,idx).reduce((a,x)=>a+nOf(x),0),ds=wkAng(it),co=n>1?Math.min(n,2,Math.max(1,+it.co||2)):1,rw=Math.ceil(n/co),SH=rw>=4?145:rw===3?165:200;
  const card=(d,k)=>{const g=(it.gs&&it.gs[k])||GRK[(off+k)%GRK.length],ro=(it.ro&&+it.ro[k])||0,mi=it.mi&&it.mi[k]!=null?!!it.mi[k]:!!it.mir;
-  const S2=svg2(d,ro,ro===180?!mi:mi,g,!!it.lg,off+k,co),kf=it.lg?1:n===1?1:SH/136,st=`style="width:${(S2.W*kf).toFixed(0)}px;height:${(S2.H*kf).toFixed(0)}px;${it.lg?'max-width:none':'max-width:100%'};display:block"`;
+  const kf=it.lg?1:n===1?1:SH/136,S2=svg2(d,ro,ro===180?!mi:mi,g,!!it.lg,off+k,co,(+it.lx||0)*MMPX/kf),st=`style="width:${(S2.W*kf).toFixed(0)}px;height:${(S2.H*kf).toFixed(0)}px;${it.lg?'max-width:none':'max-width:100%'};display:block"`;
   let h=`<div style="${it.wf?`border:1.5px solid ${it.wfc||'#c5cde8'};border-radius:14px;padding:8px 12px 10px;`:''}min-width:0;display:flex;flex-direction:column;height:100%"><div style="flex:1;display:flex;align-items:center;justify-content:center"><svg ${st} ${S2.s}</div>`+(it.wf?`<div style="border-top:1.5px dashed ${it.wfc||'#c5cde8'};margin-top:4px"></div>`:'')+'<div class="wa">';
   if(it.qS)h+=`<div class="wr"><span class="k">Schätzung:</span><span class="ln"></span><span>°</span></div>`;if(it.qG)h+=`<div class="wr"><span class="k">${g} =</span><span class="ln">${sol?d:''}</span><span>°</span></div>`;
   if(it.qA)h+=`<div class="wr"><span class="k">Winkelart:</span><span class="ln">${sol?wkArt(d):''}</span></div>`;return h+'</div></div>';};
@@ -22975,6 +22975,7 @@ function panel(){const g=$('#g-wk'),it=items.find(i=>i.id===sel&&i.type==='wk');
  const op=(a,v)=>a.map(([x,t])=>`<option value="${x}"${String(x)===String(v)?' selected':''}>${t}</option>`).join('');
  let h=`<div style="margin-top:10px;padding-top:8px;border-top:1.5px solid #dde3ee"><label class="ck"><input type="checkbox" data-wkx="gz"${it.gz?' checked':''}> Gradzeichen (°) hinter der Linie</label><label>Zufallswinkel in<select data-wkx="gst"><option value="1"${String(it.gst)!=='5'?' selected':''}>Einserschritten (z. B. 37°)</option><option value="5"${String(it.gst)==='5'?' selected':''}>Fünferschritten (z. B. 35°)</option></select></label><div style="font-weight:700;margin-bottom:4px">Lage und Schenkel</div>
  <label class="ck"><input type="checkbox" data-wkx="lg"${it.lg?' checked':''}> Lange Schenkel zum Messen (echte Größe, ca. ${n>1&&(+it.co||2)===2?'5':'6,5'} cm)</label>
+ <label>Schenkel zusätzlich verlängern<select data-wkx="lx">${[[0,'nein'],[3,'um 3 mm'],[5,'um 5 mm'],[8,'um 8 mm'],[12,'um 12 mm']].map(([v,t])=>`<option value="${v}"${String(+it.lx||0)===String(v)?' selected':''}>${t}</option>`).join('')}</select></label>
  <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0"><button data-wkx-act="rot">Lage zufällig</button><button data-wkx-act="rot0">Alle wieder Standard</button></div>
  <div style="font-weight:700;margin:8px 0 4px">Jeden Winkel einzeln bearbeiten</div>`;
  ds.forEach((d,k)=>{const g=(it.gs&&it.gs[k])||GRK[(off+k)%GRK.length],ro=(it.ro&&+it.ro[k])||0,mi=it.mi&&it.mi[k]!=null?!!it.mi[k]:!!it.mir;
@@ -22990,7 +22991,7 @@ const _rp=renderProps;renderProps=function(){const r=_rp.apply(this,arguments);t
 const arr=(it,key,n)=>{if(!Array.isArray(it[key]))it[key]=[];while(it[key].length<n)it[key].push(null);return it[key];};
 function upd(e){const t=e.target,key=t.dataset.wkx;if(!key)return;const it=items.find(i=>i.id===sel&&i.type==='wk');if(!it)return;const n=nOf(it),k=+t.dataset.k;
  if(key==='deg'&&e.type==='input')return; rec('wkx'+key+k);
- if(key==='gz'){it.gz=t.checked;render();return;}if(key==='gst'){it.gst=t.value;DEFS.wk.gst=t.value;it.ds=null;if(!it.ro)it.ro=null;it.d=wkRnd(it);render();renderProps();return;}
+ if(key==='lx'){it.lx=+t.value;if(!it.ro)it.ro=[];render();renderProps();return;} if(key==='gz'){it.gz=t.checked;render();return;}if(key==='gst'){it.gst=t.value;DEFS.wk.gst=t.value;it.ds=null;if(!it.ro)it.ro=null;it.d=wkRnd(it);render();renderProps();return;}
  if(key==='lg'){it.lg=t.checked;it.w=wkW(it);if(it.w>=700)it.x=40;else it.x=Math.min(it.x,794-it.w-40);}
  else if(key==='gs')arr(it,'gs',n)[k]=t.value;
  else if(key==='ro')arr(it,'ro',n)[k]=+t.value;
