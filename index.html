@@ -156,6 +156,58 @@ body.pv .pgb{display:none}
 @media print{.ipc{display:none!important}}
 @media (pointer:coarse){.ipc button{font-size:17px;padding:7px 10px}.ipc{top:-14px;right:-14px}}
 </style><style id="smcss">#smo{position:fixed;inset:0;z-index:99999;background:#fff;display:none;flex-direction:column}#smo.on{display:flex}#smo .smb{display:flex;align-items:center;gap:12px;padding:8px 12px;background:#1f2a37;color:#fff;font:600 15px system-ui,sans-serif}#smo .smb button{font:inherit;padding:6px 12px;border-radius:8px;border:0;background:#fff;color:#1f2a37;cursor:pointer}#smo iframe{flex:1;border:0;width:100%}@media print{#smo{display:none!important}}</style></head><body>
+<div id="bwGate" style="display:none;position:fixed;inset:0;z-index:2147483000;background:#f4f6fb;font-family:system-ui,-apple-system,Segoe UI,sans-serif;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;max-width:380px;width:100%;border-radius:14px;box-shadow:0 6px 30px rgba(0,0,0,.12);padding:28px 24px;text-align:center">
+<div style="font-size:26px;font-weight:700;color:#1f3b73;margin-bottom:4px">Blattwerk</div>
+<div style="color:#555;font-size:14px;margin-bottom:18px">Arbeitsblattgenerator · Testphase</div>
+<form id="bwForm" style="display:flex;flex-direction:column;gap:10px">
+<input id="bwMail" type="email" required placeholder="deine E-Mail-Adresse" autocomplete="email" style="font-size:16px;padding:11px 12px;border:1px solid #c9d1e0;border-radius:9px">
+<button id="bwBtn" type="submit" style="font-size:16px;padding:11px;border:0;border-radius:9px;background:#1f3b73;color:#fff;cursor:pointer">Anmeldelink schicken</button>
+</form>
+<div id="bwMsg" style="margin-top:14px;font-size:14px;color:#333;min-height:1.2em"></div>
+<div style="margin-top:14px;font-size:12px;color:#888">Du bekommst einen Link per E-Mail, ein Passwort ist nicht nötig.</div>
+</div></div>
+<button id="bwOut" type="button" style="display:none;position:fixed;right:10px;bottom:10px;z-index:2147482000;font-size:12px;padding:6px 10px;border:1px solid #c9d1e0;border-radius:8px;background:#fff;color:#1f3b73;cursor:pointer" class="noprint">Abmelden</button>
+<style>@media print{#bwGate,#bwOut{display:none!important}}</style>
+<script>
+(function(){
+  var ON=/blattwerk\.html$/i.test(location.pathname);
+  if(!ON){var g=document.getElementById('bwGate');if(g)g.remove();var o=document.getElementById('bwOut');if(o)o.remove();return;}
+  var URL_='https://zlizfidgzomardsnhjfe.supabase.co',KEY='sb_publishable_W4wVojL53yN_0eLZGcQYJQ_QZBPDgwU';
+  var gate=document.getElementById('bwGate'),msg=document.getElementById('bwMsg'),out=document.getElementById('bwOut');
+  gate.style.display='flex';
+  function show(t,c){msg.textContent=t;msg.style.color=c||'#333';}
+  function open_(){gate.style.display='none';out.style.display='block';}
+  function lock(){gate.style.display='flex';out.style.display='none';}
+  var s=document.createElement('script');
+  s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  s.onerror=function(){show('Die Anmeldung konnte nicht geladen werden. Bitte Internetverbindung prüfen und neu laden.','#b00020');};
+  s.onload=function(){
+    var sb=window.supabase.createClient(URL_,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
+    sb.auth.onAuthStateChange(function(ev,ses){if(ses)open_();else lock();});
+    sb.auth.getSession().then(function(r){if(r&&r.data&&r.data.session)open_();});
+    var h=location.hash||'';
+    if(/error_description=/.test(h)){show('Der Link ist abgelaufen oder wurde schon verwendet. Bitte einen neuen anfordern.','#b00020');}
+    document.getElementById('bwForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      var m=document.getElementById('bwMail').value.trim(),b=document.getElementById('bwBtn');
+      if(!m)return;b.disabled=true;show('Einen Moment …');
+      sb.auth.signInWithOtp({email:m,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}).then(function(r){
+        b.disabled=false;
+        if(r.error){
+          var t=String(r.error.message||'');
+          if(/signup|not allowed|not found/i.test(t))show('Diese E-Mail-Adresse ist für die Testphase nicht freigeschaltet.','#b00020');
+          else if(/rate|seconds|too many/i.test(t))show('Bitte kurz warten und dann noch einmal versuchen.','#b00020');
+          else show('Das hat nicht geklappt: '+t,'#b00020');
+        }else show('Erledigt! Schau in dein Postfach und klick auf den Link.','#1b7a3a');
+      });
+    });
+    out.addEventListener('click',function(){sb.auth.signOut();});
+  };
+  document.head.appendChild(s);
+})();
+</script>
+
 <div class="bar no-print">
 <strong>Arbeitsblatt-Generator</strong> <button type="button" class="tg" id="tgL">☰ Elemente</button><button type="button" class="tg" id="tgR">⚙ Eigenschaften</button>
 <label><input type="checkbox" id="hn"> Name</label><select id="hnp" title="Name links oder rechts oben"><option value="l">links</option><option value="r">rechts</option></select><label><input type="checkbox" id="hdt"> Datum</label><label><input type="checkbox" id="hpg"> Seite</label><label><input type="checkbox" id="hu"> Unterschrift</label>
