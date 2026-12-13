@@ -1,0 +1,16 @@
+Fremde Bestandteile und ihre Lizenzen
+=====================================
+
+Schriften (Ordner fonts/, lokal eingebunden, keine Verbindung zu Google)
+  Andika, Nunito, Patrick Hand, Atkinson Hyperlegible, Bricolage Grotesque, Grandstander
+  Lizenz: SIL Open Font License 1.1 – Lizenztexte in fonts/LICENSE-*.txt
+  Die Schriften dürfen mit der Software weitergegeben werden, aber nicht einzeln verkauft werden.
+
+Programmbibliotheken (werden beim Gebrauch nachgeladen)
+  jsPDF 2.5.1 – MIT-Lizenz (Copyright (c) 2010-2021 James Hall, yWorks GmbH)
+  html2canvas 1.4.1 – MIT-Lizenz (Copyright (c) 2012 Niklas von Hertzen)
+  PeerJS 1.5.4 – MIT-Lizenz (Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com)
+  supabase-js 2.45.4 – MIT-Lizenz (Copyright (c) 2020 Supabase)
+
+Illustrationen
+  Mit KI erstellt (ChatGPT, OpenAI).
