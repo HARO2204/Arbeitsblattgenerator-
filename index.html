@@ -23459,7 +23459,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   per.forEach((p,pi)=>{const quota=Math.max(1,Math.floor(want/per.length)+(pi<want%per.length?1:0));
    const tasks=p.R.filter(x=>isTask(x.e));if(!tasks.length)return;const top=tasks[0];
    const core=tasks.filter(x=>x.cov>=top.cov-0.01&&x.s>=top.s-1.6&&x.k>=0.9).map(x=>x.e);if(!core.length)core.push(top.e);
-   let got=0;const take=e=>{const k=e.c+'|'+e.t;if(used.has(k)||got>=quota)return;used.add(k);picked.push({e,on:true});got++;};
+   let got=0;const take=e=>{const k=e.c+'|'+e.t;if(used.has(k)||got>=quota)return;used.add(k);picked.push({e,on:true,words:p.words});got++;};
    if(o.n&&core.length<quota&&top.cov>=2.4){const k=Math.min(core.length,3);core.slice(0,k).forEach((e,j)=>{const before=got;take(e);if(got>before)picked[picked.length-1].cnt=Math.floor(o.n/k)+(j<o.n%k?1:0);});got=quota;}
    core.forEach(take);
    if(got<quota){const c=top.e.c,fill=[];tasks.forEach(x=>{if(x.e.c===c&&x.k>=0.9&&!core.includes(x.e))fill.push(x.e);});ALL.forEach(e=>{if(e.c===c&&isTask(e)&&klOk(e,o.kl)>=0.9&&!fill.includes(e)&&!core.includes(e))fill.push(e);});
@@ -23468,13 +23468,24 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
    p.cat=top.e;});
   const main=per.find(p=>p.cat);
   if(o.zr&&main){const z=ALL.find(e=>e.zr&&e.c===main.cat.c);if(z)picked.push({e:z,on:true});}
-  if(o.merk)per.forEach(p=>{if(!p.cat)return;const M=ALL.filter(e=>e.merk&&e.c===p.cat.c).map(e=>[score(e,p.words).s*klOk(e,o.kl)+(e.h===p.cat.h?1:0),e]).sort((a,b)=>b[0]-a[0]);if(M.length&&!picked.some(x=>x.e===M[0][1]))picked.push({e:M[0][1],on:true,merk:true});});
+  if(o.merk)per.forEach(p=>{if(!p.cat)return;const M=ALL.filter(e=>e.merk&&e.c===p.cat.c).map(e=>[score(e,p.words).s*klOk(e,o.kl)+(e.h===p.cat.h?1:0),e]).sort((a,b)=>b[0]-a[0]);if(M.length&&!picked.some(x=>x.e===M[0][1]))picked.push({e:M[0][1],on:true,merk:true,words:p.words,alts:M.slice(1,4).map(z=>z[1])});});
   return{picked,title:o.tt||(main?titleOf(o):''),miss:per.filter(p=>!p.cat).map(p=>p.words.join(' '))};}
  function titleOf(o){const segs=String(o.raw).split(/[,;+]/).map(x=>x.trim()).filter(Boolean);
   const clean=x=>{x=x.replace(/\b(mit|ohne)\s+(merk\S*|l[öo]sung\S*|4[.,]?0\S*|überschrift|titel|heft\S*)(\s+und\s+\S+)?/gi,' ').replace(/\b\d\s*\.?\s*(klasse|schulstufe)\b/gi,' ').replace(/\b\d+\s*(aufgaben?|übungen|beispiele)\b/gi,' ').replace(/\b(leicht|einfach|schwer|schwierig)\w*\b/gi,' ').replace(/\s+/g,' ').trim();
    const w=x.split(' ');while(w.length&&STOP.has(nz(w[0])))w.shift();while(w.length&&STOP.has(nz(w[w.length-1])))w.pop();return w.join(' ');};
   const t=segs.map(clean).filter(x=>x&&x.split(' ').some(w=>!STOP.has(nz(w)))).join(', ');return t?t.charAt(0).toUpperCase()+t.slice(1):'';}
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ /* Unterart passend zum Wunsch wählen (z. B. nur „Kürzen“) */
+ function optScore(txt,words){const T=nz(txt),toks=T.split(' ').filter(t=>t.length>=5&&!STOP.has(t));let m=0;words.forEach(w=>{const syn=(SYN[w]||'').split(' ').filter(Boolean);if(hit(T,w)||syn.some(x=>hit(T,x)))m++;});
+  const extra=toks.filter(t=>!words.some(w=>hit(t,w)||(SYN[w]||'').split(' ').filter(Boolean).some(x=>hit(t,x)))).length;return{m,sc:m-0.35*extra};}
+ async function autoTune(it,words){if(!it||!words||!words.length)return 0;try{sel=it.id;renderProps();}catch(_){return 0;}await sleep(30);let best=0,main=-9,mainN=0;
+  const sels=[...document.querySelectorAll('#rp select')].filter(s=>s.offsetParent&&s.options.length>=2&&s.options.length<=14&&s.id!=='ff'&&!/ff|font|lab/.test(s.dataset.k||s.id||'')&&![...s.options].every(o=>/^[\d\s.,a-z)]*$/i.test(o.text.trim()))&&[...s.options].filter(o=>/^\s*\d/.test(o.text)).length*2<s.options.length&&![...s.options].some(o=>/Eule|Stecknadel|Arial|doppelter Rahmen|Blau/.test(o.text)));
+  for(const s of sels){const cur=optScore(s.options[s.selectedIndex]?s.options[s.selectedIndex].text:'',words);let bi=-1,bs=cur;
+   [...s.options].forEach((o,i)=>{const r=optScore(o.text,words);if(r.m>0&&(r.sc>bs.sc+0.01||(r.m>bs.m&&r.sc>=bs.sc-0.01))){bi=i;bs=r;}});
+   if(bi>=0&&bi!==s.selectedIndex){s.selectedIndex=bi;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));await sleep(40);}
+   best=Math.max(best,bs.sc);if(s.options.length>mainN){mainN=s.options.length;main=bs.sc;}}
+  return mainN?main:best;}
+
  async function build(o,P){const list=P.picked.filter(x=>x.on);if(!list.length)return null;
   if(o.clear&&items.length){rec();items=[];sel=null;render();}
   const sol=document.getElementById('solpdf');if(sol&&o.loes!==null&&sol.checked!==o.loes)sol.click();
@@ -23483,6 +23494,11 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   const tasks=list.filter(x=>!x.merk),merks=list.filter(x=>x.merk);const seq=o.merkTop?merks.concat(tasks):tasks.concat(merks);
   const na0=document.getElementById('numall');let k=0;for(const x of seq){const e=x.e;if(!e.cb.classList.contains('on'))e.cb.click();await sleep(60);const before=new Set(items.map(i=>i.id)),HH=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;},prevBot=Math.max(0,...items.filter(i=>i.type!=='num').map(i=>i.y+HH(i)));
    window.__palT=Date.now();try{e.el.click();}catch(_){}await sleep(90);
+   {let nw=items.filter(i=>!before.has(i.id)&&i.type!=='num');
+    if(x.words&&nw.length){let sc=await autoTune(nw[0],x.words);
+     if(x.merk&&x.alts&&x.alts.length){for(const alt of x.alts){if(sc>=0.99)break;const b2=new Set(items.map(i=>i.id));if(!alt.cb.classList.contains('on'))alt.cb.click();await sleep(50);window.__palT=Date.now();try{alt.el.click();}catch(_){}await sleep(90);const n2=items.filter(i=>!b2.has(i.id)&&i.type!=='num');if(!n2.length)continue;const s2=await autoTune(n2[0],x.words);
+       if(s2>sc){const ids=new Set(nw.map(i=>i.id));const y0=Math.min(...nw.map(i=>i.y)),y1=Math.min(...n2.map(i=>i.y));items=items.filter(i=>!ids.has(i.id));n2.forEach(i=>i.y+=y0-y1);nw=n2;sc=s2;}else{const ids=new Set(n2.map(i=>i.id));items=items.filter(i=>!ids.has(i.id));}
+       render();await sleep(30);}}}}
    if(x.cnt){try{items.filter(i=>!before.has(i.id)&&i.type!=='num').forEach(i=>{const key=({bd:'bn',be:'en',bz:'zc'})[i.type]||(typeof AST_CK!=='undefined'&&AST_CK[i.type])||'n',v=+i[key];if(v>0&&v!==x.cnt){i[key]=x.cnt;try{if(typeof TLT!=='undefined'&&TLT.includes(i.type))tlGen(i);else regen(i,key);}catch(_){}}});render();await sleep(40);}catch(_){}}
    try{const nw=items.filter(i=>!before.has(i.id)&&i.type!=='num');if(nw.length&&!o.n&&!x.merk&&typeof astScale==='function'){const top=Math.min(...nw.map(i=>i.y)),pe=(Math.floor(prevBot/PH)+1)*PH;
     if(top>=pe&&pe-prevBot>160){const snap=JSON.stringify(nw);let ok=false;for(const f of [.8,.75,.7,.7]){nw.forEach(i=>{try{astScale(i,f);}catch(_){}});render();await sleep(30);const t2=Math.min(...nw.map(i=>i.y)),h=Math.max(...nw.map(i=>i.y+HH(i)))-t2;if(prevBot+26+h<=pe-40){const dy=prevBot+26-t2;nw.forEach(i=>i.y+=dy);render();ok=true;break;}}
