@@ -23445,7 +23445,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   m=/(?:überschrift|ueberschrift|titel)\s*:?\s*(?:ist\s+|soll\s+|lautet\s+)?["„“]?([^,;"„“]+)/i.exec(String(raw));o.tt=m?m[1].trim().replace(/\s+(dann|danach|und dann)$/i,''):'';
   {const im=v.search(/merk|regel|zusammenfassung/),ia=v.search(/\d+\s*(aufgaben|uebungen|beispiele)|aufgaben|uebungen/);o.merkTop=o.merk&&(/(merk\w*|regel\w*)\s+(\w+\s+){0,3}(oben|zuerst|zu beginn|am anfang|unter der ueberschrift|unter die ueberschrift)|(oben|zuerst|zu beginn|am anfang|unter der ueberschrift)\s+(\w+\s+){0,3}(merk|regel)/.test(v)||(im>=0&&ia>=0&&im<ia));}
   /* Themen-Teile */
-  let t=v.replace(/\d\s*klasse|\b(erste|zweite|dritte|vierte)n? klasse/g,' ').replace(/\d+\s*(aufgaben|aufgabe|uebungen|beispiele|teile|stueck)/g,' ').replace(/(ohne|mit) (loesung\w*|ueberschrift|titel|merk\w*)/g,' ').replace(/\b(merk\w*|regel\w*|zusammenfassung|theorie|loesungsblatt|heft\w*|4 ?0|knobel\w*|denkaufgabe\w*|leicht\w*|schwer\w*|mittel|einfach\w*|schwierig\w*)\b/g,' ');
+  let t=(o.tt?v.replace(/(ueberschrift|titel)\s*/,' ').replace(nz(o.tt),' '):v).replace(/\d\s*klasse|\b(erste|zweite|dritte|vierte)n? klasse/g,' ').replace(/\d+\s*(aufgaben|aufgabe|uebungen|beispiele|teile|stueck)/g,' ').replace(/(ohne|mit) (loesung\w*|ueberschrift|titel|merk\w*)/g,' ').replace(/\b(merk\w*|regel\w*|zusammenfassung|theorie|loesungsblatt|heft\w*|4 ?0|knobel\w*|denkaufgabe\w*|leicht\w*|schwer\w*|mittel|einfach\w*|schwierig\w*)\b/g,' ');
   const parts=String(t).split(/,|;|\+/).map(p=>p.split(' ').filter(w=>w&&!STOP.has(w)&&!/^\d+$/.test(w))).filter(p=>p.length);
   o.parts=parts;o.level=/leicht|einfach/.test(v)?'leicht':/schwer|schwierig/.test(v)?'schwer':'';return o;}
  function klOk(e,kl){if(!kl)return 1;let s=1;if(e.kl&&!e.kl.includes(String(kl)))s*=0.25;const hm=/\b(\d)(?:\s+(\d))?\s+klasse/.exec(e.H);if(hm&&hm[1]!=String(kl)&&hm[2]!=String(kl))s*=0.4;return s;}
@@ -23470,10 +23470,11 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   if(o.zr&&main){const z=ALL.find(e=>e.zr&&e.c===main.cat.c);if(z)picked.push({e:z,on:true});}
   if(o.merk)per.forEach(p=>{if(!p.cat)return;const M=ALL.filter(e=>e.merk&&e.c===p.cat.c).map(e=>[score(e,p.words).s*klOk(e,o.kl)+(e.h===p.cat.h?1:0),e]).sort((a,b)=>b[0]-a[0]);if(M.length&&!picked.some(x=>x.e===M[0][1]))picked.push({e:M[0][1],on:true,merk:true,words:p.words,alts:M.slice(1,4).map(z=>z[1])});});
   return{picked,title:o.tt||(main?titleOf(o):''),miss:per.filter(p=>!p.cat).map(p=>p.words.join(' '))};}
- function titleOf(o){const segs=String(o.raw).split(/[,;+]/).map(x=>x.trim()).filter(Boolean);
-  const clean=x=>{x=x.replace(/\b(mit|ohne)\s+(merk\S*|l[öo]sung\S*|4[.,]?0\S*|überschrift|titel|heft\S*)(\s+und\s+\S+)?/gi,' ').replace(/\b\d\s*\.?\s*(klasse|schulstufe)\b/gi,' ').replace(/\b\d+\s*(aufgaben?|übungen|beispiele)\b/gi,' ').replace(/\b(leicht|einfach|schwer|schwierig)\w*\b/gi,' ').replace(/\s+/g,' ').trim();
-   const w=x.split(' ');while(w.length&&STOP.has(nz(w[0])))w.shift();while(w.length&&STOP.has(nz(w[w.length-1])))w.pop();return w.join(' ');};
-  const t=segs.map(clean).filter(x=>x&&x.split(' ').some(w=>!STOP.has(nz(w)))).join(', ');return t?t.charAt(0).toUpperCase()+t.slice(1):'';}
+ function titleOf(o){const W=new Set(o.parts.flat());const toks=String(o.raw).replace(/(?:überschrift|ueberschrift|titel)\s*:[^,;]*/i,' ').split(/([\s,;+]+)/);const out=[];let pend=null;
+  toks.forEach(t=>{if(/^[\s,;+]+$/.test(t)){if(/[,;+]/.test(t))pend=out.length?', ':null;return;}if(!t)return;const n=nz(t);
+   if(W.has(n)){if(out.length&&pend)out.push(pend);else if(out.length)out.push(' ');out.push(t.replace(/[.:!?]+$/,''));pend=null;}
+   else if((n==='und'||n==='sowie')&&out.length){pend=' und ';}else if(out.length&&pend===null){pend=' ';}});
+  let t=out.join('').replace(/\s+/g,' ').trim();return t?t.charAt(0).toUpperCase()+t.slice(1):'';}
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  /* Unterart passend zum Wunsch wählen (z. B. nur „Kürzen“) */
  function optScore(txt,words){const T=nz(txt),toks=T.split(' ').filter(t=>t.length>=5&&!STOP.has(t));let m=0;words.forEach(w=>{const syn=(SYN[w]||'').split(' ').filter(Boolean);if(hit(T,w)||syn.some(x=>hit(T,x)))m++;});
