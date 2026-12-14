@@ -23626,6 +23626,12 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   groups.forEach(([gl,list])=>{const els=list.map(get).filter(Boolean);if(!els.length)return;if(!first){const s=document.createElement('span');s.className='rbsep';p.appendChild(s);}first=false;
    const g=document.createElement('div');g.className='rbgrp';const l=document.createElement('span');l.className='rbgl';l.textContent=gl;g.appendChild(l);els.forEach(e=>g.appendChild(e));p.appendChild(g);});
   pans[k]=p;});
+ {const g=document.createElement('div');g.className='rbgrp';g.innerHTML='<span class="rbgl">Einfügen</span><button type="button" data-ins="head">🅷 Überschrift</button><button type="button" data-ins="text">🔤 Text</button>';
+  g.addEventListener('click',e=>{const b=e.target.closest('[data-ins]');if(!b)return;const t=b.dataset.ins;const el=document.querySelector('#left .catp[data-c="tx"] .pal[data-t="'+t+'"]');
+   const HH=i=>{try{const q=elOf(i.id);return q?q.offsetHeight:0;}catch(_){return 0;}};const had=new Set(items.map(i=>i.id));const bot=items.length?Math.max(...items.map(i=>i.y+HH(i))):0;
+   if(el){try{window.__palT=Date.now();el.click();}catch(_){}}else{try{add(t);}catch(_){}}
+   try{const nw=items.filter(i=>!had.has(i.id));if(nw.length&&had.size){const top=Math.min(...nw.map(i=>i.y));const dy=bot+12-top;if(dy>0){nw.forEach(i=>i.y+=dy);render();}}}catch(_){}});
+  const s=document.createElement('span');s.className='rbsep';pans.start.insertBefore(s,pans.start.firstChild);pans.start.insertBefore(g,pans.start.firstChild);}
  const q=document.createElement('div');q.className='rbq';QUICK.map(get).filter(Boolean).forEach(e=>q.appendChild(e));
  {const pc=document.createElement('button');pc.type='button';pc.id='pdfq';pc.className='pri';pc.textContent='📄 PDF';pc.title='PDF speichern';pc.addEventListener('click',()=>{const p=document.getElementById('pdfb');if(p)p.click();});q.appendChild(pc);}
  const old=document.createElement('a');old.className='rbold';old.href=location.pathname.replace(/vorschau\.html$/i,'')+'';old.textContent='alte Ansicht';old.title='Zur bisherigen Oberfläche wechseln';
