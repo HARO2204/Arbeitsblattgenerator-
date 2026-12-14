@@ -23485,6 +23485,37 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
 }catch(e){console.error(e);}})();
 
 
+/* ===== Arbeitsauftrag für Aufgabenarten ohne eigene Angabe (V691) ===== */
+(function(){try{
+ const ANG={gzs:'Berechne!',gzr:'Berechne!',st:'Schreibe als Zahl bzw. in dekadischen Einheiten!',swt:'Trage die Zahlen in die Stellenwerttabelle ein!',swl:'Trage die Zahlen in die Stellenwerttabelle ein!',rd:'Runde auf die angegebene Stelle!',cmp:'Setze <, = oder > ein!',nb:'Schreibe die Nachbarzahlen an!',
+  as:'Rechne schriftlich!',vr:'Rechne vorteilhaft!',vk:'Berechne! Rechne zuerst die Klammern aus.',vl:'Vervollständige die Rechnung!',vp:'Schreibe für die Rechnung eine passende Probe an!',vf:'Gib an, ob die Aussagen richtig oder falsch sind!',ak:'Schreibe stellenwertrichtig untereinander und rechne!',
+  mm:'Multipliziere schriftlich!',mv:'Dividiere schriftlich!',mx:'Rechne im Kopf!',py:'Vervollständige die Rechenpyramiden!',rh:'Vervollständige die Rechenhäuser!',rt:'Fülle die Rechentabelle aus!',rs:'Löse die Rechenschlange!',
+  tdv:'Setze ∣ oder ∤ ein!',ttr:'Kreuze an, durch welche Zahlen die Zahlen ohne Rest teilbar sind!',tpz:'Zerlege in Primfaktoren!',tsv:'Markiere mit dem Sieb des Eratosthenes alle Primzahlen!',ttm:'Gib die Teilermengen an!',tgg:'Bestimme den ggT!',tkm:'Bestimme das kgV!',
+  pob:'Berechne den Wert der Potenzen!',poz:'Schreibe als Zehnerpotenz!',pog:'Schreibe in Gleitkommadarstellung!',pom:'Schreibe als Potenz mit einer Hochzahl!',pov:'Multipliziere bzw. dividiere die Potenzen!',pot:'Berechne!',pvr:'Berechne! Beachte die Rechenreihenfolge.',pvz:'Berechne und begründe, ob das Ergebnis positiv oder negativ ist!',pka:'Kreuze die richtigen Aussagen an!',pvm:'Ordne jeweils das richtige Ergebnis zu!',pvl:'Ergänze die Lücken!',ppq:'Schreibe als Potenz mit einer Hochzahl!',pfe:'In der Rechnung ist ein Fehler. Finde ihn und stelle die Rechnung richtig!',pbv:'Berechne den Wert der Potenzen und erkläre den Unterschied!',pgx:'Löse die Aufgaben zur Gleitkommadarstellung!',pbs:'Schreibe in Potenzschreibweise!',
+  bd:'Welcher Bruchteil ist gefärbt? Schreibe als Bruch!',be:'Erweitere bzw. kürze die Brüche!',bz:'Berechne und kürze das Ergebnis, wenn möglich!',bvg:'Vergleiche bzw. ordne die Brüche!',bdz:'Schreibe als Dezimalzahl bzw. als Bruch!',
+  prd:'Wie viel Prozent sind gefärbt?',prr:'Berechne die fehlenden Werte!',prb:'Schreibe als Bruch, als Dezimalzahl und in Prozent!',prm:'Berechne die Mehrwertsteuer und den Bruttopreis!',zin:'Berechne die fehlenden Werte!',
+  gel:'Löse die Gleichungen!',gep:'Mache die Probe: Ist die angegebene Zahl die Lösung der Gleichung?',glr:'Löse die Gleichungssysteme!',glp:'Mache die Probe: Ist das Zahlenpaar eine Lösung des Gleichungssystems?',glg:'Löse die Gleichungssysteme grafisch!',
+  spa:'Zeichne alle Symmetrieachsen ein und gib ihre Anzahl an!',aha:'Untersuche, ob die Figuren ähnlich sind!',kt:'Zähle die Ecken, Kanten und Flächen und trage sie in die Tabelle ein!',ob:'Berechne den Oberflächeninhalt!',pyb:'Berechne die fehlende Seite des rechtwinkeligen Dreiecks!',
+  sa:'Gib jeweils die Länge der gezeichneten Strecke an!',sz:'Zeichne die Strecken und beschrifte sie!',ke:'Ermittle die Koordinaten der eingezeichneten Punkte!',ke4:'Ermittle die Koordinaten der eingezeichneten Punkte!',kz:'Zeichne die Punkte ein!',kz4:'Zeichne die Punkte ein!',um:'Wandle um!',wzb:'Gib die Wahrscheinlichkeiten der Ereignisse an!',zs:'Welche Zahlen sind am Zahlenstrahl markiert? Schreibe sie unter die Kreuze!'};
+ try{AST.forEach(g=>g[1].forEach(a=>{if(/^fk:/.test(a[0])&&!ANG[a[0]])ANG[a[0]]=a[2];}));}catch(e){}
+ const keyOf=it=>{if(it.type==='fk'){const s=it.ft||it.md||it.sub;return s&&ANG['fk:'+s]?'fk:'+s:null;}return ANG[it.type]?it.type:null;};
+ const SENT=/^(?:[a-z]\)|\d+[.)])?\s*[A-ZÄÖÜ][a-zäöüß]+\b[^\t]{5,}[.!?:]/;
+ const firstLine=e=>{const cl=e.cloneNode(true);cl.querySelectorAll('.no-print,.h,.trash,.mv,button,select,input,.wnhx').forEach(z=>z.remove());cl.style.cssText='position:absolute;left:-9999px;top:0;width:'+(e.offsetWidth||700)+'px';document.body.appendChild(cl);const L=(cl.innerText||'').split('\n').map(s=>s.trim()).filter(Boolean);cl.remove();return L;};
+ const grouped=it=>it.gid&&items.some(j=>j!==it&&j.gid===it.gid&&j.type==='text');
+ const _add=add;add=function(){const ids=new Set(items.map(i=>i.id));const r=_add.apply(this,arguments);try{let n=0;items.forEach(i=>{if(!ids.has(i.id)&&keyOf(i)&&!items.some(j=>j.type==='text'&&!j.head&&j.y<=i.y&&i.y-j.y<120)){i.ang2=1;n++;}});if(n)render();}catch(e){}return r;};
+ const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const _mk=mk;mk=function(it){const r=_mk.apply(this,arguments);try{if(it&&it.ang2&&!it.noAng&&!it.man){const k=keyOf(it);const e=k&&document.querySelector(`#sheet .item[data-id="${it.id}"]`);
+   if(e&&!e.querySelector('.wnhx')&&!grouped(it)){const L=firstLine(e);if(!(L[0]&&SENT.test(L[0]))&&!(L[1]&&L[0].length<4&&SENT.test(L[1]))){
+    const d=document.createElement('div');d.className='wnh wnhx';d.style.cssText='font-weight:700;margin:0 0 .5em;outline:none';d.setAttribute('contenteditable','true');d.setAttribute('spellcheck','false');let tx=ANG[k];if(it.type==='be'){if(/kuerz|kürz/i.test(it.em||''))tx='Kürze die Brüche!';else if(/^erw/i.test(it.em||''))tx='Erweitere die Brüche!';}d.innerHTML=it.angTxt!=null?esc(it.angTxt):esc(tx);
+    const kids=[...e.children];const at=kids.find(c=>!c.matches('.h,.trash,.mv,.no-print,.rsz,.hd'))||null;e.insertBefore(d,at);try{const ref=at&&at.querySelector?(at.querySelector('div,span,td')||at):at;const fs=ref?parseFloat(getComputedStyle(ref).fontSize):0;if(fs>=10)d.style.fontSize=fs+'px';}catch(_){}e.dataset.ang='1';}else if(it.ang2&&L.length)it.ang2=0;}}
+   else if(it&&it.noAng&&it.ang2){const e=document.querySelector(`#sheet .item[data-id="${it.id}"]`);if(e)e.dataset.ang='1';}}catch(x){console.error(x);}return r;};
+ const sh=document.getElementById('sheet');
+ if(sh){sh.addEventListener('input',e=>{const d=e.target.closest&&e.target.closest('.wnhx');if(!d)return;const el=d.closest('.item');const it=el&&items.find(i=>i.id===+el.dataset.id);if(it){try{rec('ang'+it.id);}catch(_){}it.angTxt=d.textContent;}});
+  sh.addEventListener('pointerdown',e=>{const d=e.target.closest&&e.target.closest('.wnhx');if(!d)return;const el=d.closest('.item');if(el&&sel===+el.dataset.id)e.stopPropagation();},true);
+  sh.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.wnhx'))e.stopPropagation();},true);}
+ window.__ANG=ANG;
+}catch(e){console.error(e);}})();
+
 /* ===== Wunschzeile: Arbeitsblatt aus einem Satz erstellen (V680) ===== */
 (function(){try{
  const nz=t=>String(t||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[²³⁴⁵⁶⁷⁸⁹]/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
