@@ -23496,7 +23496,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  const stem=w=>{const r=w.replace(/(en|er|es|n|e|s)$/,'');return r.length>=5?r:w;};
  const hit=(text,w)=>{const s=stem(w);if(s.length<3)return (' '+text+' ').includes(' '+w+' ');return text.split(' ').some(t=>t.startsWith(s));};
  let ALL=null;
- function collect(){const out=[],seen=new Set();document.querySelectorAll('#left .catp').forEach(P=>{const c=P.dataset.c,cb=document.querySelector('#left .cat[data-c="'+c+'"]');if(!cb||['tx','dk','kf','lb','lk','gsp','sm'].includes(c))return;const spec=['sarb','ckup','bist','mfit','fm'].includes(c);
+ function collect(){const out=[],seen=new Set();document.querySelectorAll('#left .catp').forEach(P=>{const c=P.dataset.c,cb=document.querySelector('#left .cat[data-c="'+c+'"]');if(!cb||['tx','dk','kf','lb','lk','gsp','sm'].includes(c))return;const spec=['sarb','ckup','bist','mfit','fm','scrn'].includes(c);
    const cn=cb.textContent.replace(/^[^A-Za-zÄÖÜäöü0-9]+/,'').trim(),kl=cb.dataset.kl||'';
    P.querySelectorAll('.pal[data-t]').forEach((x,ix)=>{const t=x.dataset.t;if(!t||t==='head'||t==='text')return;const k=c+'|'+t+'|'+(x.dataset.md||'');if(seen.has(k))return;seen.add(k);
     let h='',e=x;while(e&&e!==P&&!h){let s=e.previousElementSibling;while(s){const st=s.getAttribute&&s.getAttribute('style')||'';if(s.matches&&(s.matches('.vkh,.ssh')||/font-weight:\s*700/.test(st))&&!s.classList.contains('pal')){h=s.textContent.trim();break;}s=s.previousElementSibling;}e=e.parentElement;}
@@ -23523,7 +23523,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
    s+=b;});return{s:s+(cat?3:0),cov:cl+0.5*ch+(cat?1.5:0),cat};}
  function plan(o){ALL=ALL||collect();
   if(o.mode){const e=ALL.find(x=>x.t===o.mode);const words=o.parts.flat();return{picked:e?[{e,on:true,words,special:true}]:[],title:'',miss:e?[]:[o.mode]};}
-  const ALLX=ALL;ALL=ALLX.filter(e=>!e.spec||(o.fm&&e.c==='fm'));try{return plan2(o);}finally{ALL=ALLX;}}
+  const ALLX=ALL;ALL=ALLX.filter(e=>!e.spec||(o.fm&&(e.c==='fm'||e.c==='scrn')));try{return plan2(o);}finally{ALL=ALLX;}}
  function plan2(o){const want=o.n||Math.max(o.parts.length,3),picked=[],used=new Set();
   const isTask=e=>!e.merk&&!e.zr&&!e.tool;
   const per=o.parts.map(words=>{const R=ALL.map(e=>{const r=score(e,words),k=klOk(e,o.kl);return{e,s:r.s*k,cov:r.cov,cat:r.cat,k};}).filter(x=>x.cov>0&&x.s>=1.5).sort((a,b)=>b.cov-a.cov||b.s-a.s||a.e.ix-b.e.ix);return{words,R};});
@@ -23629,6 +23629,23 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
 }catch(e){console.error(e);}})();
 
 
+/* ===== Eigener Bereich „Screening“ (online und auf Papier) ===== */
+(function(){try{
+ const L=document.getElementById('left');if(!L||L.querySelector('.cat[data-c="scrn"]'))return;
+ const bist=L.querySelector('.cat[data-c="bist"]'),bistP=L.querySelector('.catp[data-c="bist"]'),fmP=L.querySelector('.catp[data-c="fm"]');if(!bist||!bistP)return;
+ const b=document.createElement('button');b.className='cat';b.dataset.c='scrn';b.textContent='📋 Screening';
+ const P=document.createElement('div');P.className='catp';P.dataset.c='scrn';P.style.display='none';
+ const head=t=>{const d=document.createElement('div');d.style.cssText='font-weight:700;margin:6px 0 6px';d.textContent=t;return d;};
+ P.appendChild(head('💻 Online (iPad, mit Auswertung)'));
+ [...bistP.children].forEach(e=>{if(/Online-Screening/.test(e.textContent)&&e.tagName==='DIV'&&!e.classList.contains('pal')&&e.textContent.length<60)e.remove();});
+ [...bistP.querySelectorAll('button')].filter(e=>/Screening/.test(e.textContent)).forEach(e=>P.appendChild(e));
+ P.appendChild(head('📄 Auf Papier'));
+ if(fmP)['scr','sca','sbr'].forEach(t=>{const e=fmP.querySelector('.pal[data-t="'+t+'"]');if(e)P.appendChild(e);});
+ const hint=document.createElement('div');hint.style.cssText='font-size:12px;color:var(--mut);margin-top:6px';hint.textContent='Screeningbogen, Auswerteraster mit Ampel und Elternbrief zum Ausdrucken.';P.appendChild(hint);
+ bistP.after(b);b.after(P);
+ try{if(typeof CATS==='object')CATS.scrn='Screening';}catch(e){}
+ b.onclick=()=>{cat=(cat==='scrn'&&!sel)?null:'scrn';select(null);};
+}catch(e){console.error(e);}})();
 /* ===== Neue Oberfläche mit Reitern (Vorschau: vorschau.html) ===== */
 (function(){try{
  const ON=/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search);
@@ -23697,7 +23714,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  setTab(LSG('top')||'start');
  /* ---------- Linke Spalte: Reiter ---------- */
  const L=document.getElementById('left');if(!L)return;
- const LT=[['themen','Themen',null],['pruefen','Prüfen',['sarb','ckup','bist','lb']],['ueben','Üben',['mfit','kr','fm','gsp','ra','sm']],['gestalten','Gestalten',['tx','dk','kf','lk']]];
+ const LT=[['themen','Themen',null],['pruefen','Prüfen',['sarb','ckup','bist','scrn','lb']],['ueben','Üben',['mfit','kr','fm','gsp','ra','sm']],['gestalten','Gestalten',['tx','dk','kf','lk']]];
  const inOther=new Set(LT.filter(t=>t[2]).flatMap(t=>t[2]).filter(c=>c!=='kr'));
  const bx=document.createElement('div');bx.className='rbl';bx.innerHTML=LT.map(([k,n])=>`<button type="button" data-lt="${k}">${n}</button>`).join('');
  const anchor=L.querySelector('.lsw')||L.firstElementChild;anchor.parentNode.insertBefore(bx,anchor);
