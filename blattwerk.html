@@ -9763,10 +9763,48 @@ cusCat();
 const DKHIDE=new Set('giraffe affe schildkroete marienkaefer einhorn drache dino rakete loewe baer schwein kuh pinguin eule frosch maus biene schmetterling katze_grau katze_schwarz katze_weiss katze_getigert katze_gescheckt katze_liegend katze_liegend_grau katze_buckel katze_schlafend einhorn_blau einhorn_rosa einhorn_lila einhorn_regenbogen einhorn_kopf grashuepfer schwarm herz sternschnuppe sternenschauer wolken schmetterling_blau fuchs_schlaf'.split(' '));
 let dkQ='',dkC='';
 const dkNorm=t=>String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ß/g,'ss');
+/* Bildersuche (verbessert): mehrere Wörter, Mehrzahl, Tippfehler, Oberbegriffe */
+const DKN=t=>dkNorm(t).replace(/[^a-z0-9 ]+/g,' ').replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u').replace(/\s+/g,' ').trim();
+const DKSYN={weihnachten:'tannenbaum tannenzweig stern rentier schnee schneemann schlitten zapfen geschenk kerze nikolaus christbaum',advent:'tannenbaum tannenzweig stern kerze rentier schnee',christbaum:'tannenbaum',weihnachtsbaum:'tannenbaum',tanne:'tannenbaum tannenzweig tannen',
+ ostern:'hase hasen tulpe krokus fruehling kueken ei',halloween:'kuerbis geist hexenhut fledermaus spinne spinnennetz',fasching:'luftballons krone maske',karneval:'luftballons krone',geburtstag:'luftballons krone herz geschenk',feier:'luftballons krone',party:'luftballons',
+ schnee:'schneemann schneeflocken schneekugel schlitten winter',kalt:'winter schnee schneemann',warm:'sommer sonne eis',sommer:'eis sonne liegestuhl wassermelone',
+ kind:'kinder junge maedchen strichmaennchen strichjunge',kinder:'junge maedchen kinder',bub:'junge',bursche:'junge',madchen:'maedchen',person:'junge maedchen strichmaennchen',mensch:'junge maedchen strichmaennchen',
+ blume:'tulpe gaensebluemchen sonnenblume mohnblume krokus bluete blume',blumen:'tulpe gaensebluemchen sonnenblume mohnblume krokus blume',bluete:'blume bluete',
+ vogel:'eule pinguin vogel',vogel2:'',insekt:'biene marienkaefer schmetterling grashuepfer libelle spinne',kaefer:'marienkaefer',kafer:'marienkaefer',
+ obst:'apfel banane erdbeere birne orange trauben wassermelone',frucht:'apfel banane erdbeere birne orange trauben wassermelone',gemuse:'karotte kuerbis avocado',gemuese:'karotte kuerbis avocado',
+ essen:'pizza spaghetti brot semmel muesli jause jausenbox apfel',jause:'jausenbox brot semmel apfel',trinken:'kakao',getrank:'kakao',suss:'eis keks muffins',sussigkeit:'eis keks muffins',
+ sport:'fussball basketball ski hanteln skateboard',ball:'fussball basketball luftballons',spiel:'gamepad gamecontroller fussball rutsche',spielen:'kinder rutsche gamepad',
+ auto:'cabrio kleinwagen',fahrzeug:'cabrio kleinwagen roller rakete ufo papierflieger schlitten',fahrrad:'roller',flugzeug:'papierflieger',
+ glueck:'glueck klee kleeblatt',gluck:'glueck kleeblatt',motivation:'glueck erfolg schaffst kannst',lob:'haekchen stern smiley krone',richtig:'haekchen',falsch:'kreuz',super:'stern smiley krone haekchen',
+ mathe:'rechnung zahlen rechenrahmen taschenrechner monster prozent geodreieck',rechnen:'rechnung zahlen rechenrahmen taschenrechner',zahl:'zahlen',zahlen:'zahlen zahlenbaum',
+ geometrie:'dreieck quadrat rechteck kreis geodreieck zirkel lineal winkel',form:'dreieck quadrat rechteck kreis',formen:'dreieck quadrat rechteck kreis formen',
+ schule:'buch stifte schultasche rucksack tafel bleistift',buch:'buch buecher zauberbuch',stift:'stifte bleistift',
+ handy:'smartphone',telefon:'smartphone',computer:'laptop',pc:'laptop',fernsehen:'fernseher',tv:'fernseher',musik:'kopfhoerer buehne',
+ katze:'katze kaetzchen',katzchen:'katze kaetzchen',kaetzchen:'katze',hase:'hase hasen',haschen:'hase',hund:'hund',hundchen:'hund',
+ baum:'baum herbstbaum kirschbaum tannenbaum zahlenbaum',blatt:'blatt blaetter ahornblatt eichenblatt laub',laub:'laub blaetter ahornblatt',pilz:'pilz pilze fliegenpilz',
+ drache:'drache drachen',dinosaurier:'dino',saurier:'dino',monster:'monster geist',gespenst:'geist',hexe:'hexenhut',zauberer:'zauberbuch hexenhut',zauber:'zauberbuch hexenhut einhorn fee',
+ geld:'euro muenzen geld',munze:'euro muenzen',muenze:'euro muenzen',kleidung:'kleid tshirt jeans schuhe sneaker haube',gewand:'kleid tshirt jeans schuhe',
+ wetter:'sonne wolken regenbogen blitz schneeflocken regenschirm',regen:'regenschirm wolken',sonne:'sonne',stern:'stern sterne sternschnuppe sternenschauer',
+ herz:'herz',liebe:'herz',freund:'freunde tierfreunde obstfreunde',freunde:'freunde tierfreunde obstfreunde',lustig:'comic smiley lachend lachender',comic:'comic'};
+function dkStem(w){if(w.length<=4)return w;let r=w.replace(/(chen|lein)$/,'');if(r!==w&&r.length>=3)return r;r=w.replace(/(innen|en|er|es|e|n|s)$/,'');return r.length>=4?r:w;}
+function dkLev1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;continue;}if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++;}}return d+(a.length-i)+(b.length-j)<=1;}
+function dkWordHit(w,words,full){const s=dkStem(w);let best=0;
+ for(const x of words){if(x===w||x===s){best=Math.max(best,5);continue;}if(x.startsWith(s)&&s.length>=3){best=Math.max(best,4);continue;}
+  if(s.length>=4&&x.includes(s)){best=Math.max(best,3);continue;}if(x.length>=4&&w.startsWith(x)&&x.length>=w.length-2){best=Math.max(best,2.5);continue;}
+  if(w.length>=5&&(dkLev1(w,x)||(s.length>=5&&dkLev1(s,dkStem(x)))||(x.length>w.length&&dkLev1(w,x.slice(0,w.length)))))best=Math.max(best,1.5);}
+ if(!best&&s.length>=4&&full.includes(s))best=2;return best;}
+function dkScore(k,q){const toks=q.split(' ').filter(t=>t.length>=2);if(!toks.length)return 1;
+ const nm=DKN((ART[k]&&ART[k].n)||''),cats=Object.keys(DKCATS).filter(c=>DKCATS[c].has(k)).map(DKN).join(' ');
+ const nw=(nm+' '+k.replace(/_/g,' ')).split(' ').filter(Boolean),cw=cats.split(' ').filter(Boolean),full=nm+' '+k.replace(/_/g,'');
+ let tot=0,hits=0,strong=0;for(const t of toks){let b=dkWordHit(t,nw,full);let c=dkWordHit(t,cw,cats)*0.5;
+  if(DKSYN[t]){const sy=DKSYN[t].split(' ').filter(Boolean).map(DKN);for(const y of sy){b=Math.max(b,dkWordHit(y,nw,full)*0.8);}}
+  const v=Math.max(b,c);if(v>0)hits++;if(v>=2)strong++;tot+=v;}
+ return hits===toks.length?tot+10+(strong===toks.length?100:0):(hits?tot:0);}
 function dkGrid(){const g=$('#dkgrid');if(!g)return;
  const th=(key,name,x)=>`<div draggable="true" data-m="${key.replace(/"/g,'&quot;')}" title="${name}" style="position:relative;text-align:center;cursor:grab;user-select:none;border:1px solid var(--line);border-radius:6px;padding:3px;background:#fff;color:#000">${dkSvg({art:key,m:dkMode,txt:null})}<div style="font:11px Arial;margin-top:1px">${name}</div>${x||''}</div>`;
- const q=dkNorm(dkQ.trim());
- const ks=Object.keys(ART).filter(k=>!DKHIDE.has(k)&&(!dkC||DKCATS[dkC].has(k))&&(!q||dkNorm(ART[k].n+' '+k).includes(q)||Object.keys(DKCATS).some(c=>DKCATS[c].has(k)&&dkNorm(c).includes(q))));
+ const q=DKN(dkQ.trim());
+ let ks=Object.keys(ART).filter(k=>!DKHIDE.has(k)&&(!dkC||DKCATS[dkC].has(k)));
+ if(q){const sc=new Map(ks.map(k=>[k,dkScore(k,q)]));const strong=ks.filter(k=>sc.get(k)>=110),all=strong.length?strong:ks.filter(k=>sc.get(k)>=10);ks=(all.length?all:ks.filter(k=>sc.get(k)>0)).sort((a,b)=>sc.get(b)-sc.get(a));}
  const bs=dkC?[]:DKBUB.filter(b=>!q||dkNorm(b[1]).includes(q)||dkNorm('sprechblase').includes(q));
  const plus=`<div id="dkplus" title="Eigenes Bild hinzufügen" style="display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:2px dashed var(--acc,#2563eb);border-radius:6px;padding:3px;background:#fff;color:var(--acc,#2563eb);min-height:70px;user-select:none"><div style="font:700 34px/1 Arial">+</div><div style="font:11px Arial">Eigenes Bild</div></div>`;
  g.innerHTML=plus+(ks.length||bs.length?'':'<div style="grid-column:1/-1;font-size:12px;color:var(--mut);padding:8px 2px">Nichts gefunden.</div>')+ks.map(k=>CUS[k]?th(k,'Mein Bild','<span data-cx="'+k+'" title="Dieses Bild aus der Palette entfernen" style="position:absolute;right:4px;top:0;cursor:pointer;font:700 15px Arial;color:#c0392b">×</span>'):th(k,ART[k].n)).join('')+(bs.length?`<div style="grid-column:1/-1;font-size:12px;color:var(--mut);margin-top:4px">Sprechblasen</div>`+bs.map(b=>th('bub|'+b[0]+'|'+b[1],b[1])).join(''):'');
