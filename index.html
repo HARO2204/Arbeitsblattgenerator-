@@ -23660,6 +23660,38 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
 }catch(e){console.error(e);}})();
 
 
+/* ===== Hilfe: Kurzanleitung im Generator ===== */
+(function(){try{
+ const css=document.createElement('style');css.textContent=`#hlpm{position:fixed;inset:0;background:rgba(20,30,50,.4);z-index:100001;display:flex;justify-content:center;align-items:flex-start;padding:4vh 12px;overflow:auto}
+ #hlpm .b{background:#fff;color:#1d2433;width:min(760px,100%);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:20px 24px 24px;font:15px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+ #hlpm h2{font-size:22px;margin:0 0 4px}#hlpm h3{font-size:17px;margin:20px 0 6px;color:#1f3b73}#hlpm .sub{color:#5b6475;margin-bottom:10px}
+ #hlpm nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}#hlpm nav a{font-size:13px;padding:3px 10px;border:1px solid #d5dbe6;border-radius:999px;color:#1f3b73;text-decoration:none;background:#f4f6fa}
+ #hlpm table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}#hlpm td,#hlpm th{border:1px solid #dde3ee;padding:5px 8px;text-align:left;vertical-align:top}#hlpm th{background:#f4f6fa}
+ #hlpm ul,#hlpm ol{margin:4px 0 4px 1.3em;padding:0}#hlpm li{margin:2px 0}#hlpm .x{float:right;font:inherit;font-size:20px;border:0;background:none;cursor:pointer;color:#5b6475}
+ #hlpm .tip{background:#fff7e0;border:1px solid #f0d58a;border-radius:8px;padding:8px 10px;margin:8px 0}#hlpm code{background:#f3f5f9;padding:1px 5px;border-radius:4px;font-size:13px}
+ #hlpm dl dt{font-weight:600;margin-top:8px}#hlpm dl dd{margin:2px 0 0}`;document.head.appendChild(css);
+ const H=`<div class="b" role="dialog" aria-label="Kurzanleitung"><button class="x" data-hx aria-label="Schließen">✕</button><h2>❓ Kurzanleitung</h2><div class="sub">So findest du dich im Arbeitsblattgenerator schnell zurecht.</div>
+ <nav><a href="#hl1">Aufbau</a><a href="#hl2">Wunschblatt</a><a href="#hl3">Selbst zusammenstellen</a><a href="#hl4">Speichern und Drucken</a><a href="#hl5">Prüfen und Screening</a><a href="#hl6">Häufige Fragen</a></nav>
+ <h3 id="hl1">Aufbau</h3><ul><li><b>Links:</b> alle Aufgabenarten nach Themen, mit Suche und Klassenfilter (1.–4. Klasse)</li><li><b>Mitte:</b> dein Arbeitsblatt im A4-Format</li><li><b>Rechts:</b> die Einstellungen der Aufgabe, die du angeklickt hast</li></ul>
+ <div class="tip">Sieht etwas anders aus als hier beschrieben? Einmal <b>Cmd+Shift+R</b> (Mac) bzw. <b>Strg+F5</b> (Windows) drücken – dann lädt die neueste Version.</div>
+ <h3 id="hl2">Der schnellste Weg: ✨ Wunschblatt</h3><ol><li>Auf <b>✨ Wunschblatt</b> klicken.</li><li>Einen Satz schreiben, z. B. „Brüche kürzen, 1. Klasse, mit Merkkasten“.</li><li>Darunter siehst du, welche Aufgaben kommen – einzelne abhaken, Überschrift ändern.</li><li><b>Blatt erstellen</b> klicken.</li></ol>
+ <table><tr><th>Du schreibst</th><th>Das passiert</th></tr><tr><td>ein Thema, z. B. „Prozentrechnung“</td><td>passende Aufgaben zum Thema</td></tr><tr><td>„2. Klasse“</td><td>nur Aufgaben für diese Klasse</td></tr><tr><td>„5 Aufgaben“</td><td>so viele Aufgaben bzw. Teilaufgaben</td></tr><tr><td>„mit Merkkasten“, „Merkkasten oben“</td><td>Merkkasten unten bzw. oben</td></tr><tr><td>„mit 4.0-Aufgabe“</td><td>eine 4.0-Aufgabe am Ende</td></tr><tr><td>„ins Heft“, „ohne Lösung“</td><td>Heft-Modus bzw. kein Lösungsblatt</td></tr><tr><td>„Überschrift: Mein Titel“</td><td>genau diese Überschrift</td></tr><tr><td>„Check-up Brüche“, „Schularbeit Gleichungen 3. Klasse“, „Mathe-Fit Dezimalzahlen“</td><td>der passende Check-up, die Schularbeit oder das Mathe-Fit</td></tr></table>
+ <h3 id="hl3">Selbst zusammenstellen</h3><ul><li><b>Einfügen:</b> links ein Thema öffnen (oder im Suchfeld ein Stichwort eingeben) und eine Aufgabenart <b>anklicken</b> oder aufs Blatt <b>ziehen</b>.</li><li><b>Anpassen:</b> Aufgabe am Blatt anklicken – rechts stellst du Anzahl, Schwierigkeit, Zahlenraum, Rechenzeilen usw. ein. <b>🎲</b> würfelt neue Zahlen.</li><li><b>Texte ändern:</b> Arbeitsauftrag und Texte direkt am Blatt anklicken und überschreiben. Rechts kannst du den Arbeitsauftrag auch ausblenden.</li><li><b>Verschieben:</b> an der Leiste „hier ziehen“ fassen. <b>Löschen:</b> 🗑️ oder Entf-Taste, zurück mit <b>↶ Rückgängig</b>.</li><li><b>Nummerieren</b> setzt 1., 2., 3. vor alle Aufgaben. <b>Rechen-/Antwortzeilen</b> und <b>Heft-Modus</b> regeln den Platz zum Rechnen.</li><li><b>Überschrift, Text, Bilder:</b> links unter „Text und Nummern“ bzw. „Bilder“ (mit Bildersuche, z. B. „Herbst“).</li></ul>
+ <h3 id="hl4">Speichern, PDF, Drucken</h3><ul><li><b>PDF speichern</b> – z. B. zum Ablegen in OneDrive oder Teams.</li><li><b>Lösungsblatt im PDF</b> – Häkchen setzen, dann kommt das Lösungsblatt automatisch dazu.</li><li><b>Vorschau</b> – Blatt ohne Bearbeitungsrahmen, mit „Lösung anzeigen“.</li><li><b>Drucken</b> – im Druckfenster Skalierung <b>100 %</b> wählen, damit Längen in cm stimmen.</li><li><b>Word speichern</b> – zum Weiterbearbeiten in Word.</li><li><b>📁 Meine Blätter</b> – Blätter speichern, in Ordnern ordnen, später neu würfeln und per Link mit Kolleginnen und Kollegen teilen.</li></ul>
+ <div class="tip">Ein Blatt sollte auf eine A4-Seite passen. Die rote Linie „Seite 2“ zeigt, wo die erste Seite endet.</div>
+ <h3 id="hl5">Prüfen: Check-up, Schularbeit, Screening</h3><p><b>Check-up und Schularbeit:</b> links anklicken, rechts Klasse, Thema, Gruppe A/B und Lernziele wählen. 4.0-Skala und Feld für die Beurteilung sind dabei.</p>
+ <p><b>Screening 1. Klasse mit QR-Karten:</b> Jedes Kind bekommt eine Nummer („Schüler 1“ …) mit eigenem QR-Code, die Ergebnisse kommen automatisch an. Namen werden nirgends gespeichert.</p>
+ <ol><li>Links <b>📋 Screening → Screening 1. Klasse</b> öffnen.</li><li>Unter „3 · QR-Codes für jedes Kind“ die Anzahl eingeben, <b>Klassenliste erstellen</b>.</li><li><b>QR-Karten</b> drucken und ausschneiden, <b>Liste für dich</b> drucken und Namen von Hand eintragen.</li><li>Die Kinder scannen mit dem iPad, machen das Screening und tippen auf „Abgeben“.</li><li><b>📥 Ergebnisse abrufen</b> – Auswertung mit Ampel und Förderempfehlungen.</li></ol>
+ <p>Der <b>Klassen-Schlüssel</b> auf deiner Liste öffnet die Klasse auch an einem anderen Gerät – bitte geheim halten. Auf Papier gibt es unter 📋 Screening auch Screeningbogen, Auswerteraster und Elternbrief.</p>
+ <h3 id="hl6">Häufige Fragen</h3><dl><dt>Ich habe aus Versehen etwas gelöscht.</dt><dd>↶ Rückgängig (Cmd+Z bzw. Strg+Z).</dd><dt>Dasselbe Blatt mit anderen Zahlen?</dt><dd>🎲 Alles neu würfeln und ein zweites PDF speichern.</dd><dt>Verschiedene Niveaus oder Blatt A und B?</dt><dd>🎚️ Niveaus / A-B: drei Niveaus (leicht, mittel, schwer) oder Blatt A und B mit anderen Zahlen, jeweils mit Lösungen.</dd><dt>Die Kinder rechnen ins Heft.</dt><dd>Heft-Modus einschalten – dann steht nur die Angabe am Blatt.</dd><dt>Ich finde ein Thema nicht.</dt><dd>Links ins Suchfeld ein Stichwort eingeben oder das Wunschblatt fragen.</dd></dl></div>`;
+ function open(){if(document.getElementById('hlpm'))return;const m=document.createElement('div');m.id='hlpm';m.innerHTML=H;document.body.appendChild(m);
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-hx]')){m.remove();return;}const a=e.target.closest('nav a');if(a){e.preventDefault();const t=m.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}});
+  const k=e=>{if(e.key==='Escape'){m.remove();document.removeEventListener('keydown',k,true);}};document.addEventListener('keydown',k,true);}
+ const b=document.createElement('button');b.id='hlpb';b.type='button';b.textContent='❓ Hilfe';b.title='Kurzanleitung öffnen';b.onclick=open;
+ const w=document.getElementById('wzb'),bar=document.querySelector('.bar');if(w)w.after(b);else if(bar)bar.appendChild(b);
+ window.__hilfe=open;
+}catch(e){console.error(e);}})();
+
 /* ===== Eigener Bereich „Screening“ (online und auf Papier) ===== */
 (function(){try{
  const L=document.getElementById('left');if(!L||L.querySelector('.cat[data-c="scrn"]'))return;
@@ -23712,7 +23744,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   ['aufg','Aufgaben',[['Nummern',[()=>lab(/^Aufgabe automatisch nummerieren/),'numall','numdel']],['Platz',[()=>lab(/^Rechen-\/Antwortzeilen/),()=>lab(/^Heft-Modus/),'heftsp']],['Differenzieren',['lvb','vqb']]]],
   ['unt','Unterricht',[['Im Unterricht',['bmb','ueb','tmrBtn']],['Zu Hause',['hub']],['Saison',['advBtn']]]],
   ['save','Speichern und Drucken',[['Ansehen',['pv']],['Speichern',['pdfb',()=>lab(/^Lösungsblatt im PDF/),'solart','dxb','dxe']],['Drucken',['prn']]]]];
- const QUICK=['wzb','undo','redo'];
+ const QUICK=['wzb','hlpb','undo','redo'];
  const used=new Set();const get=x=>{const e=typeof x==='function'?x():byId(x);if(e&&!used.has(e)){used.add(e);return e;}return null;};
  const wrap=document.createElement('div');wrap.className='rbwrap';
  const top=document.createElement('div');top.className='rbtop';
