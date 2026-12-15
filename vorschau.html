@@ -23753,10 +23753,11 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   m=/(\d+)\s*(aufgaben|aufgabe|uebungen|beispiele|teile|stueck)/.exec(v);if(m)o.n=Math.max(1,Math.min(10,+m[1]));
   if(/ohne loesung/.test(v))o.loes=false;else if(/mit loesung|loesungsblatt|loesungen/.test(v))o.loes=true;
   if(/ohne (ueberschrift|titel)/.test(v))o.title=false;
+  {const pm=/\b(\d|eine|ein|zwei|drei|vier)\s*(?:a4[- ]?)?(seite|seiten|blatt|blaetter)\b/.exec(v);o.pg=pm?({eine:1,ein:1,zwei:2,drei:3,vier:4}[pm[1]]||Math.min(6,+pm[1])):(/einseitig/.test(v)?1:/doppelseitig|vorder\w* und rueckseite/.test(v)?2:0);}
   m=/(?:überschrift|ueberschrift|titel)\s*:?\s*(?:ist\s+|soll\s+|lautet\s+)?["„“]?([^,;"„“]+)/i.exec(String(raw));o.tt=m?m[1].trim().replace(/\s+(dann|danach|und dann)$/i,''):'';
   {const im=v.search(/merk|regel|zusammenfassung/),ia=v.search(/\d+\s*(aufgaben|uebungen|beispiele)|aufgaben|uebungen/);o.merkTop=o.merk&&(/(merk\w*|regel\w*)\s+(\w+\s+){0,3}(oben|zuerst|zu beginn|am anfang|unter der ueberschrift|unter die ueberschrift)|(oben|zuerst|zu beginn|am anfang|unter der ueberschrift)\s+(\w+\s+){0,3}(merk|regel)/.test(v)||(im>=0&&ia>=0&&im<ia));}
   /* Themen-Teile */
-  let t=(o.tt?v.replace(/(ueberschrift|titel)\s*/,' ').replace(nz(o.tt),' '):v).replace(/\d\s*klasse|\b(erste|zweite|dritte|vierte)n? klasse/g,' ').replace(/\d+\s*(aufgaben|aufgabe|uebungen|beispiele|teile|stueck)/g,' ').replace(/(ohne|mit) (loesung\w*|ueberschrift|titel|merk\w*)/g,' ').replace(/\b(merk\w*|regel\w*|zusammenfassung|theorie|loesungsblatt|heft\w*|4 ?0|knobel\w*|denkaufgabe\w*|leicht\w*|schwer\w*|mittel|einfach\w*|schwierig\w*)\b/g,' ');
+  let t=(o.tt?v.replace(/(ueberschrift|titel)\s*/,' ').replace(nz(o.tt),' '):v).replace(/\d\s*klasse|\b(erste|zweite|dritte|vierte)n? klasse/g,' ').replace(/\d+\s*(aufgaben|aufgabe|uebungen|beispiele|teile|stueck)/g,' ').replace(/\b(\d|eine|ein|zwei|drei|vier)\s*(a4[- ]?)?(seite|seiten|blatt|blaetter)\b|\b(einseitig|doppelseitig|a4)\b/g,' ').replace(/(ohne|mit) (loesung\w*|ueberschrift|titel|merk\w*)/g,' ').replace(/\b(merk\w*|regel\w*|zusammenfassung|theorie|loesungsblatt|heft\w*|4 ?0|knobel\w*|denkaufgabe\w*|leicht\w*|schwer\w*|mittel|einfach\w*|schwierig\w*)\b/g,' ');
   const parts=String(t).split(/,|;|\+/).map(p=>p.split(' ').filter(w=>w&&!STOP.has(w)&&!/^\d+$/.test(w))).filter(p=>p.length);
   o.mode=/check ?up/.test(v)?'ckup':/schularbeit/.test(v)?'sarb':/mathe ?fit/.test(v)?'mft':/kompetenz|bildungsstandard|\bikm\b/.test(v)?'bst':'';
   o.fm=/foerder|screening|lernstand|spickzettel|elternbrief|fehlerprotokoll/.test(v);
@@ -23804,7 +23805,36 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
    best=Math.max(best,bs.sc);if(s.options.length>mainN){mainN=s.options.length;main=bs.sc;}}
   return mainN?main:best;}
 
- async function build(o,P){const list=P.picked.filter(x=>x.on);if(!list.length)return null;
+ async function fitPages(o,list,ids0){const HH=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;},BM=40;
+  const mt=new Set(list.filter(x=>x.merk).map(x=>x.e.t));
+  const isTask=i=>!ids0.has(i.id)&&i.type!=='num'&&!i.head&&!mt.has(i.type)&&i.type!=='bq'&&!/k$/.test(i.type);
+  const KEY=i=>{const k=({bd:'bn',be:'en',bz:'zc'})[i.type]||(typeof AST_CK!=='undefined'&&AST_CK[i.type])||'n';return (i[k]!=null&&!isNaN(+i[k])&&+i[k]>0)?k:null;};
+  const bot=()=>Math.max(0,...items.filter(i=>i.type!=='num'&&elOf(i.id)).map(i=>i.y+HH(i)));
+  const used=()=>Math.max(1,Math.ceil((bot()-BM/2)/PH));
+  const grp=()=>{const G=new Map();items.filter(i=>!ids0.has(i.id)&&i.type!=='num').forEach(i=>{const k=i.gid||('i'+i.id);if(!G.has(k))G.set(k,[]);G.get(k).push(i);});return [...G.values()].map(g=>({g,t:Math.min(...g.map(i=>i.y)),b:Math.max(...g.map(i=>i.y+HH(i)))})).sort((a,b)=>a.t-b.t);};
+  const reflow=async()=>{render();await sleep(30);const L=grp();if(!L.length)return;let cur=L[0].t;for(const x of L){const dy=cur-x.t;if(dy)x.g.forEach(i=>i.y=Math.round(i.y+dy));cur=x.b+dy+16;}render();await sleep(20);try{paginate();}catch(_){}render();await sleep(30);};
+  const setN=async(i,k,v)=>{i[k]=v;try{if(typeof TLT!=='undefined'&&TLT.includes(i.type))tlGen(i);else regen(i,k);}catch(_){}await reflow();};
+  await reflow();
+  const u0=used(),last=(bot()-(u0-1)*PH)/PH;let T=o.pgSel>0?o.pgSel:(o.pg||0);
+  if(!T)T=u0===1?1:(last<0.4?u0-1:u0);
+  const lim=()=>T*PH-BM;let note='';
+  /* zu lang: Anzahl verringern, dann letzte Aufgaben entfernen, dann verkleinern */
+  for(let g=0;g<60&&bot()>lim();g++){const ts=items.filter(isTask).filter(i=>KEY(i)&&+i[KEY(i)]>2).sort((a,b)=>(+b[KEY(b)])-(+a[KEY(a)])||b.y-a.y);
+   if(ts.length){const i=ts[0],k=KEY(i);await setN(i,k,+i[k]-1);continue;}
+   const all=items.filter(isTask).sort((a,b)=>b.y-a.y);if(all.length>1){const x=all[0],ids=new Set((x.gid?items.filter(j=>j.gid===x.gid):[x]).map(j=>j.id));items=items.filter(j=>!ids.has(j.id));note=' (gekürzt)';await reflow();continue;}
+   if(all.length===1&&typeof astScale==='function'){try{astScale(all[0],.85);}catch(_){}await reflow();continue;}break;}
+  /* zu kurz: Anzahl erhöhen, bis die Seite gut gefüllt ist */
+  if(!o.n){const maxed=new Set();for(let g=0;g<80&&bot()<lim()-110;g++){const ts=items.filter(isTask).filter(i=>KEY(i)&&!maxed.has(i.id)&&+i[KEY(i)]<24).sort((a,b)=>(+a[KEY(a)])-(+b[KEY(b)])||a.y-b.y);if(!ts.length)break;
+    const i=ts[0],k=KEY(i),old=+i[k],b0=bot();await setN(i,k,old+1);
+    if(bot()>lim()||used()>T){await setN(i,k,old);maxed.add(i.id);}else if(bot()<=b0+2)maxed.add(i.id);}}
+  /* noch Platz: Aufgaben mit neuen Zahlen ergänzen */
+  if(!o.n){const fail=new Set();let added=0;for(let g=0;g<14&&bot()<lim()-110;g++){const ts=items.filter(isTask).filter(i=>!i.gid&&!fail.has(i.src||i.id)).sort((a,b)=>a.y-b.y);if(!ts.length)break;const src=ts[g%ts.length];
+    const c=JSON.parse(JSON.stringify(src));c.id=uid++;c.src=src.src||src.id;delete c.pof;delete c.pk;c.y=bot()+16;items.push(c);render();await sleep(30);
+    try{select(c.id);await sleep(30);const bt=[...document.querySelectorAll('#rp button')].find(x=>x.offsetParent&&/neu (mischen|würfeln)|neue zahlen|neu erzeugen/i.test(x.textContent));if(bt){bt.click();await sleep(40);}}catch(_){}
+    await reflow();if(bot()>lim()||used()>T){items=items.filter(j=>j.id!==c.id);fail.add(c.src);await reflow();}else added++;}
+   try{select(null);}catch(_){}items.forEach(i=>{delete i.src;});if(added)note=note||' (mit zusätzlichen Aufgaben aufgefüllt)';}
+  const u=used();return u>T?' (passt nicht ganz auf '+T+(T===1?' Seite':' Seiten')+' – bitte eine Aufgabe entfernen)':note;}
+ async function build(o,P){const list=P.picked.filter(x=>x.on);if(!list.length)return null;const ids0=new Set(items.map(i=>i.id));
   if(o.clear&&items.length){rec();items=[];sel=null;render();}
   const sol=document.getElementById('solpdf');if(sol&&o.loes!==null&&sol.checked!==o.loes)sol.click();
   const hf=document.getElementById('heft');if(hf&&hf.checked!==!!o.heft)hf.click();
@@ -23827,9 +23857,10 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
     if(top>=pe&&pe-prevBot>160){const snap=JSON.stringify(nw);let ok=false;for(const f of [.8,.75,.7,.7]){nw.forEach(i=>{try{astScale(i,f);}catch(_){}});render();await sleep(30);const t2=Math.min(...nw.map(i=>i.y)),h=Math.max(...nw.map(i=>i.y+HH(i)))-t2;if(prevBot+26+h<=pe-40){const dy=prevBot+26-t2;nw.forEach(i=>i.y+=dy);render();ok=true;break;}}
      if(!ok){const old=JSON.parse(snap);old.forEach(o2=>{const k=items.findIndex(i=>i.id===o2.id);if(k>=0)items[k]=o2;});render();}}}}catch(err){console.warn(err);}if(!x.merk&&k===0&&na0&&o.num!==false&&!items.some(i=>i.type==='num')){na0.click();await sleep(60);}if(!x.merk)k++;}
   try{render();if(typeof sync==='function')sync();}catch(_){}
+  let fitNote='';try{if(!o.mode&&o.pgSel!==-1)fitNote=await fitPages(o,list,ids0);}catch(err){console.warn(err);}
   await sleep(80);const na=document.getElementById('numall');if(na&&o.num!==false){na.click();await sleep(80);}
   let pages=1;try{const mk=new Set();list.filter(x=>x.merk).forEach(x=>{});const bot=Math.max(...items.filter(i=>!(i.type==='bq'||/k$/.test(i.type)&&list.some(x=>x.merk&&x.e.t===i.type))).map(i=>{const e=elOf(i.id);return i.y+(e?e.offsetHeight:0);}));pages=Math.max(1,Math.ceil(bot/PH));}catch(_){}
-  return{n:tasks.length,m:merks.length,pages};}
+  const nT=items.filter(i=>!ids0.has(i.id)&&i.type!=='num'&&!i.head&&!list.some(x=>x.merk&&x.e.t===i.type)).length;return{n:nT||tasks.length,m:merks.length,pages,fitNote};}
  /* ---------- Oberfläche ---------- */
  const css=document.createElement('style');css.textContent=`#wzb{font-weight:600;background:#fff4d6;border-color:#e0b43c;color:#6b4b00}
  #wzm{position:fixed;inset:0;background:rgba(20,30,50,.35);z-index:100000;display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto}
@@ -23852,22 +23883,22 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   <textarea id="wzq" placeholder="z. B. Brüche kürzen und erweitern, 4 Aufgaben, mit Merkkasten, 1. Klasse">${esc(last)}</textarea>
   <div class="ex">${EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>
   <div id="wzr"></div>
-  <div class="f"><label><input type="checkbox" id="wzc" checked> neues Blatt (das aktuelle Blatt wird ersetzt)</label><span id="wzmp" style="display:none;font-size:13px">Merkkasten <select id="wzms"><option value="0">unten</option><option value="1">oben</option></select></span><button type="button" data-a="x">Abbrechen</button><button type="button" class="go" data-a="go" disabled>Blatt erstellen</button></div></div>`;
+  <div class="f"><label><input type="checkbox" id="wzc" checked> neues Blatt (das aktuelle Blatt wird ersetzt)</label><span style="font-size:13px">Länge <select id="wzpg" title="Das Blatt wird auf genau so viele A4-Seiten gebracht: Aufgaben werden ergänzt oder gekürzt."><option value="0">ganze Seiten (automatisch)</option><option value="1">1 Seite</option><option value="2">2 Seiten</option><option value="3">3 Seiten</option><option value="4">4 Seiten</option><option value="-1">wie es kommt</option></select></span><span id="wzmp" style="display:none;font-size:13px">Merkkasten <select id="wzms"><option value="0">unten</option><option value="1">oben</option></select></span><button type="button" data-a="x">Abbrechen</button><button type="button" class="go" data-a="go" disabled>Blatt erstellen</button></div></div>`;
   document.body.appendChild(m);const q=m.querySelector('#wzq');q.focus();q.setSelectionRange(q.value.length,q.value.length);
   const upd=()=>{last=q.value;const r=m.querySelector('#wzr'),go=m.querySelector('[data-a="go"]');if(nz(q.value).length<3){r.innerHTML='';go.disabled=true;P=null;return;}
-   O=parse(q.value);P=plan(O);const ch=[];if(O.mode)ch.push({ckup:'Check-up',sarb:'Schularbeit',mft:'Mathe-Fit',bst:'Kompetenzaufgaben'}[O.mode]);if(O.kl)ch.push(O.kl+'. Klasse');if(O.n)ch.push(O.n+' Aufgaben');if(O.merk)ch.push(O.merkTop?'Merkkasten oben':'Merkkasten unten');if(O.zr)ch.push('mit 4.0-Aufgabe');if(O.loes===false)ch.push('ohne Lösungsblatt');if(O.loes===true)ch.push('mit Lösungsblatt');if(O.heft)ch.push('Heft-Modus');
+   O=parse(q.value);P=plan(O);const ch=[];if(O.mode)ch.push({ckup:'Check-up',sarb:'Schularbeit',mft:'Mathe-Fit',bst:'Kompetenzaufgaben'}[O.mode]);if(O.kl)ch.push(O.kl+'. Klasse');if(O.n)ch.push(O.n+' Aufgaben');if(O.pg)ch.push(O.pg+(O.pg===1?' Seite':' Seiten'));if(O.merk)ch.push(O.merkTop?'Merkkasten oben':'Merkkasten unten');if(O.zr)ch.push('mit 4.0-Aufgabe');if(O.loes===false)ch.push('ohne Lösungsblatt');if(O.loes===true)ch.push('mit Lösungsblatt');if(O.heft)ch.push('Heft-Modus');
    let h=ch.length?`<div class="chips">${ch.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:'';
    if(O.level)h+=`<div class="note">Hinweis: „${O.level}“ stellst du danach bei der Aufgabe rechts unter Eigenschaften ein.</div>`;
    if(P.miss.length)h+=`<div class="note">Nichts gefunden zu: ${esc(P.miss.join(', '))}. Versuch ein anderes Wort.</div>`;
    if(P.picked.length){h+=`<div class="ls">`+(O.title?`<label class="tt"><span style="white-space:nowrap;padding-top:4px">Überschrift</span><input id="wzt" value="${esc(P.title)}"></label>`:'')+P.picked.map((x,i)=>`<label><input type="checkbox" data-i="${i}"${x.on?' checked':''}><span>${esc(x.e.lab)}${x.cnt?' – '+x.cnt+' Aufgaben':''}<small>${esc(x.e.cn+(x.e.h?' · '+x.e.h:''))}</small></span></label>`).join('')+`</div>`;}
    else if(!P.miss.length)h+=`<div class="note">Noch kein passendes Thema erkannt.</div>`;
-   r.innerHTML=h;go.disabled=!P.picked.some(x=>x.on);const mp=m.querySelector('#wzmp');mp.style.display=O.merk?'':'none';m.querySelector('#wzms').value=O.merkTop?'1':'0';};
+   r.innerHTML=h;go.disabled=!P.picked.some(x=>x.on);const mp=m.querySelector('#wzmp');mp.style.display=O.merk?'':'none';m.querySelector('#wzms').value=O.merkTop?'1':'0';if(O.pg!==m._pg){m._pg=O.pg;m.querySelector('#wzpg').value=String(Math.min(4,O.pg||0));}};
   let tm=null;q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(upd,180);});
   m.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!=null&&P){P.picked[+i].on=e.target.checked;m.querySelector('[data-a="go"]').disabled=!P.picked.some(x=>x.on);}});
   m.addEventListener('input',e=>{if(e.target.id==='wzt'&&P)P.title=e.target.value;});
   m.addEventListener('click',async e=>{const ex=e.target.dataset&&e.target.dataset.ex;if(ex){q.value=ex;upd();q.focus();return;}
    const a=e.target.dataset&&e.target.dataset.a;if(e.target===m||a==='x'){m.remove();return;}
-   if(a==='go'&&P&&O){O.clear=m.querySelector('#wzc').checked;O.merkTop=O.merk&&m.querySelector('#wzms').value==='1';const go=e.target;go.disabled=true;go.textContent='Wird erstellt …';const r=await build(O,P);m.remove();try{toast(!r?'Keine Aufgabe ausgewählt.':'Wunschblatt erstellt: '+r.n+(r.n===1?' Aufgabe':' Aufgaben')+(r.m?' und Merkkasten':'')+(r.pages>1?' – das Blatt hat '+r.pages+' Seiten. Für eine Seite: eine Aufgabe löschen oder rechts die Anzahl verringern.':'.')+' Jede Aufgabe lässt sich rechts anpassen.');}catch(_){}}});
+   if(a==='go'&&P&&O){O.clear=m.querySelector('#wzc').checked;O.merkTop=O.merk&&m.querySelector('#wzms').value==='1';O.pgSel=+m.querySelector('#wzpg').value;const go=e.target;go.disabled=true;go.textContent='Wird erstellt …';const r=await build(O,P);m.remove();try{toast(!r?'Keine Aufgabe ausgewählt.':'Wunschblatt erstellt: '+r.n+(r.n===1?' Aufgabe':' Aufgaben')+(r.m?' und Merkkasten':'')+(' – '+r.pages+(r.pages===1?' A4-Seite':' A4-Seiten')+(r.fitNote||'')+'.')+' Jede Aufgabe lässt sich rechts anpassen.');}catch(_){}}});
   q.addEventListener('keydown',e=>{if(e.key==='Escape')m.remove();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();const go=m.querySelector('[data-a="go"]');if(!go.disabled)go.click();}});
   if(last)upd();}
  b.addEventListener('click',open);
