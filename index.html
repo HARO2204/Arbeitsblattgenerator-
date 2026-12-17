@@ -18156,6 +18156,114 @@ const route=()=>{if(location.hash==='#advent')setTimeout(()=>advOpen(),300);};ro
 window.ADV_TEST={Q,ORD};
 }catch(e){console.error(e);}})();
 
+/* ===== Live-Tafel (V710): Kinder schreiben am iPad, die Tafel zeigt es live ===== */
+(function(){try{
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const MIR='https://haro2204.github.io/Arbeitsblattgenerator-/';
+ const base=()=>/github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/blattwerk\.html$/,''):MIR;
+ let peerLib=null;
+ function loadPeer(){if(peerLib)return peerLib;peerLib=new Promise(res=>{if(window.Peer)return res(true);const s=document.createElement('script');s.src=window.PEER_SRC||'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=()=>res(!!window.Peer);s.onerror=()=>res(false);document.head.appendChild(s);setTimeout(()=>res(!!window.Peer),6000);});return peerLib;}
+ const PCFG=()=>window.PEER_CFG||{};
+ const COL=['#1f3a8a','#c0392b','#1b8a3a','#8e44ad','#d35400','#00838f','#6d4c41','#ad1457','#2e7d32','#283593'];
+ /* ---------- Zeichnen ---------- */
+ function Board(cv,o){const B={cv,ctx:cv.getContext('2d'),bg:{t:'leer',ar:1400/900},img:null,S:[],o:o||{}};
+  B.fit=()=>{const box=cv.parentElement.getBoundingClientRect(),ar=B.bg.ar;let w=box.width,h=w/ar;if(h>box.height){h=box.height;w=h*ar;}const d=window.devicePixelRatio||1;cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*d);cv.height=Math.round(h*d);B.draw();};
+  B.paperBg=()=>{const c=B.ctx,W=cv.width,H=cv.height;c.fillStyle='#fff';c.fillRect(0,0,W,H);
+   if(B.bg.t==='sheet'&&B.img){c.drawImage(B.img,0,0,W,H);return;}
+   c.strokeStyle='#b9c4d6';c.lineWidth=Math.max(1,W/1400);
+   if(B.bg.t==='lin'){const n=16;for(let i=1;i<n;i++){const y=H*i/n;c.beginPath();c.moveTo(W*.03,y);c.lineTo(W*.97,y);c.stroke();}}
+   if(B.bg.t==='kar'){const s=W/48;c.strokeStyle='#d5dceb';for(let x=s;x<W;x+=s){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}for(let y=s;y<H;y+=s){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();}}
+   if(B.bg.t==='zs'){const y=H*.5;c.strokeStyle='#000';c.lineWidth=W/500;c.beginPath();c.moveTo(W*.05,y);c.lineTo(W*.95,y);c.stroke();c.beginPath();c.moveTo(W*.93,y-W*.012);c.lineTo(W*.95,y);c.lineTo(W*.93,y+W*.012);c.stroke();for(let i=0;i<=10;i++){const x=W*.07+i*W*.084;c.beginPath();c.moveTo(x,y-W*.012);c.lineTo(x,y+W*.012);c.stroke();}}};
+  B.line=(s,i0)=>{const c=B.ctx,W=cv.width,H=cv.height,p=s.p;if(p.length<2)return;c.strokeStyle=s.c;c.lineWidth=Math.max(1,s.w*W);c.lineCap='round';c.lineJoin='round';c.globalCompositeOperation=s.c==='er'?'destination-out':'source-over';if(s.c==='er'){c.globalCompositeOperation='source-over';c.strokeStyle='#ffffff';c.lineWidth=Math.max(2,s.w*W*4);}
+   c.beginPath();const st=Math.max(0,(i0||0)-2);c.moveTo(p[st]*W,p[st+1]*H);for(let i=st+2;i<p.length;i+=2)c.lineTo(p[i]*W,p[i+1]*H);if(p.length===2)c.lineTo(p[0]*W+.1,p[1]*H);c.stroke();c.globalCompositeOperation='source-over';};
+  B.draw=()=>{B.paperBg();B.S.forEach(s=>B.line(s,0));};
+  B.find=id=>B.S.find(s=>s.id===id);
+  B.apply=m=>{if(m.t==='s0'){B.S.push({id:m.id,c:m.c,w:m.w,p:m.p.slice(),who:m.who});B.line(B.find(m.id),0);}
+   else if(m.t==='sp'){const s=B.find(m.id);if(!s)return;const i0=s.p.length;s.p.push(...m.p);B.line(s,i0);}
+   else if(m.t==='del'){B.S=B.S.filter(s=>s.id!==m.id);B.draw();}
+   else if(m.t==='clear'){B.S=m.who?B.S.filter(s=>s.who!==m.who):[];B.draw();}
+   else if(m.t==='all'){B.S=m.S||[];B.draw();}};
+  B.setBg=(bg,cb)=>{B.bg=bg;B.img=null;if(bg.t==='sheet'&&bg.img){const im=new Image();im.onload=()=>{B.img=im;B.fit();cb&&cb();};im.src=bg.img;}else{B.fit();cb&&cb();}};
+  /* Eingabe */
+  let cur=null,buf=[],tm=null;const pos=e=>{const r=cv.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))].map(v=>Math.round(v*10000)/10000);};
+  const flush=()=>{if(cur&&buf.length){B.o.emit&&B.o.emit({t:'sp',id:cur.id,p:buf});buf=[];}};
+  cv.addEventListener('pointerdown',e=>{if(B.o.locked&&B.o.locked())return;if(e.pointerType==='touch'&&B.o.pencilOnly&&B.o.pencilOnly())return;e.preventDefault();cv.setPointerCapture(e.pointerId);const t=B.o.tool();cur={id:(B.o.me||'L')+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),c:t.c,w:t.w,p:pos(e),who:B.o.me||'L'};B.apply({t:'s0',...cur});B.o.emit&&B.o.emit({t:'s0',...cur});B.o.mine&&B.o.mine.push(cur.id);tm=setInterval(flush,50);});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];evs.forEach(ev=>{const q=pos(ev);B.apply({t:'sp',id:cur.id,p:q});buf.push(...q);});});
+  const up=()=>{if(!cur)return;flush();clearInterval(tm);cur=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.style.touchAction='none';addEventListener('resize',()=>B.fit());return B;}
+ const CSS=`<style>#ltf,#ltk{position:fixed;inset:0;z-index:2147483000;background:#2b2f3a;display:flex;flex-direction:column;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;user-select:none;-webkit-user-select:none}
+ .lt-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#1f3a8a;color:#fff}.lt-bar button,.lt-bar select{font-size:15px;padding:6px 10px;border-radius:8px;border:1px solid #c5cbe0;background:#fff;color:#1f2937;cursor:pointer}
+ .lt-bar .on{background:#fbbf24;border-color:#fbbf24;font-weight:700}.lt-st{flex:1;display:flex;align-items:center;justify-content:center;padding:10px;min-height:0;position:relative}.lt-st canvas{background:#fff;box-shadow:0 4px 24px rgba(0,0,0,.4);border-radius:4px}
+ .lt-qr{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:12px;padding:10px;text-align:center;box-shadow:0 4px 20px rgba(0,0,0,.35);max-width:260px;font-size:14px}.lt-ppl{font-size:13px;opacity:.95}
+ .lt-dot{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid #fff;vertical-align:middle;cursor:pointer}.lt-dot.on{outline:3px solid #fbbf24}
+ .lt-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}.lt-msg div{background:rgba(255,255,255,.95);padding:18px 26px;border-radius:14px;font-size:20px;max-width:80%;text-align:center}</style>`;
+ const tools=(c0)=>`${['#111827','#1f3a8a','#c0392b','#1b8a3a'].map(c=>`<span class="lt-dot${c===c0?' on':''}" data-c="${c}" style="background:${c}"></span>`).join('')}<select data-w><option value=".0025">dünn</option><option value=".004" selected>mittel</option><option value=".008">dick</option></select>`;
+ /* ---------- Lehrkraft ---------- */
+ async function host(){if(document.getElementById('ltf'))return;const code=Math.random().toString(36).slice(2,7).replace(/[^a-z0-9]/g,'x');
+  const o=document.createElement('div');o.id='ltf';const pages=Math.max(1,Math.ceil(Math.max(0,...items.map(i=>{const e=elOf(i.id);return i.y+(e?e.offsetHeight:0);}))/PH));
+  o.innerHTML=CSS+`<div class="lt-bar"><b style="font-size:17px">🖍️ Live-Tafel</b><select data-a="bg"><option value="leer">leeres Blatt</option><option value="lin">liniert</option><option value="kar">kariert</option><option value="zs">Zahlenstrahl</option>${items.length?Array.from({length:pages},(_,k)=>`<option value="sheet:${k}">Arbeitsblatt, Seite ${k+1}</option>`).join(''):''}</select>
+  <button data-a="lock">✏️ Kinder dürfen schreiben</button><button data-a="undo">↶ Rückgängig</button><button data-a="clr">🧽 Alles löschen</button><span class="lt-tl">${tools('#c0392b')}</span><button data-a="qr">📱 QR-Code</button><span class="lt-ppl" style="flex:1"></span><button data-a="x">✕ Schließen</button></div>
+  <div class="lt-st"><canvas></canvas><div class="lt-qr"><div class="lt-qrs">⏳ Verbindung wird aufgebaut …</div></div></div>`;document.body.appendChild(o);
+  let tool={c:'#c0392b',w:.004},locked=false;const peers={};let ncol=0;const mine=[];
+  const B=Board(o.querySelector('canvas'),{tool:()=>tool,locked:()=>false,me:'L',mine,emit:m=>bc(m)});B.fit();
+  let net=null;const bc=(m,ex)=>{if(!net)return;Object.keys(peers).forEach(p=>{if(p!==ex)net.send(p,m);});};
+  const ppl=()=>{const n=Object.keys(peers).length;o.querySelector('.lt-ppl').innerHTML=n?`👥 ${n} verbunden: `+Object.values(peers).map(p=>`<span style="color:#fff;background:${p.col};border-radius:6px;padding:1px 6px;margin-right:3px">${esc(p.name)}</span>`).join(''):'';};
+  const bgMsg=()=>({t:'bg',bg:B.bg});
+  async function setBg(v){if(v.startsWith('sheet:')){const k=+v.split(':')[1];const st=o.querySelector('.lt-qrs');try{const solB=typeof SOL!=='undefined'?SOL:false;const prev=sel;try{SOL=false;}catch(_){}sel=null;render();
+     const c=await html2canvas(document.getElementById('sheet'),{scale:1.4,backgroundColor:'#ffffff',useCORS:true,windowWidth:1100,x:0,y:k*PH,width:794,height:PH,scrollX:0,scrollY:0,onclone:d=>{d.body.classList.add('pv');const s=d.querySelector('#sheet');if(s){s.style.boxShadow='none';s.style.margin='0';}}});
+     try{SOL=solB;}catch(_){}render();B.setBg({t:'sheet',ar:794/PH,img:c.toDataURL('image/jpeg',.72)});}catch(e){console.error(e);toast&&toast('Das Arbeitsblatt konnte nicht als Hintergrund geladen werden.');B.setBg({t:'leer',ar:1400/900});}}
+   else B.setBg({t:v,ar:v==='zs'?1400/600:1400/900});bc(bgMsg());}
+  const qrBox=()=>{const u=base()+'#tafel-'+code;o.querySelector('.lt-qr').innerHTML=`${typeof window.__qrSvg==='function'?window.__qrSvg(u,190):''}<div style="font-weight:700;margin-top:4px">Scannen und mitschreiben</div><div style="font-size:12px;color:#555;word-break:break-all">${esc(u)}</div><div style="font-size:12px;color:#555;margin-top:3px">Code: <b>${code}</b></div>`;};
+  o.addEventListener('click',e=>{const d=e.target.closest('.lt-dot');if(d){tool.c=d.dataset.c;o.querySelectorAll('.lt-dot').forEach(x=>x.classList.toggle('on',x===d));return;}
+   const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.a;
+   if(a==='x'){try{net&&net.close();}catch(_){}o.remove();return;}
+   if(a==='lock'){locked=!locked;b.textContent=locked?'🔒 Kinder gesperrt':'✏️ Kinder dürfen schreiben';b.classList.toggle('on',locked);bc({t:'lock',v:locked});return;}
+   if(a==='clr'){B.apply({t:'clear'});bc({t:'clear'});return;}
+   if(a==='undo'){const id=mine.pop()||(B.S.length?B.S[B.S.length-1].id:null);if(id){B.apply({t:'del',id});bc({t:'del',id});}return;}
+   if(a==='qr'){const q=o.querySelector('.lt-qr');q.style.display=q.style.display==='none'?'':'none';return;}});
+  o.addEventListener('change',e=>{if(e.target.matches('[data-w]'))tool.w=+e.target.value;if(e.target.matches('[data-a="bg"]'))setBg(e.target.value);});
+  const ok=await loadPeer();if(!ok){o.querySelector('.lt-qrs').textContent='⚠️ Keine Verbindung möglich (Internet?)';return;}
+  let peer;try{peer=new Peer('tfl-'+code,PCFG());}catch(e){return;}const conns={};
+  net={send:(to,m)=>{const c=conns[to];if(c&&c.open)try{c.send(m);}catch(_){}},close:()=>{try{peer.destroy();}catch(_){}}};
+  peer.on('open',qrBox);peer.on('error',e=>{o.querySelector('.lt-qr').innerHTML='⚠️ Verbindung gestört ('+esc(e.type||'x')+'). Bitte Live-Tafel schließen und neu öffnen.';});
+  peer.on('connection',c=>{conns[c.peer]=c;c.on('data',m=>{if(!m||!m.t)return;
+    if(m.t==='hi'){peers[c.peer]={name:String(m.name||'Kind').slice(0,20),col:COL[ncol++%COL.length]};net.send(c.peer,{t:'hello',col:peers[c.peer].col,bg:B.bg,S:B.S,lock:locked});ppl();return;}
+    if(locked&&/^s[0p]$/.test(m.t))return;
+    if(m.t==='s0'||m.t==='sp'){if(m.t==='s0'&&!String(m.id).startsWith(c.peer))return;B.apply(m);bc(m,c.peer);return;}
+    if(m.t==='del'&&String(m.id).startsWith(c.peer)){B.apply(m);bc(m,c.peer);return;}
+    if(m.t==='clrme'){B.apply({t:'clear',who:c.peer});bc({t:'clear',who:c.peer});}});
+   c.on('close',()=>{delete peers[c.peer];delete conns[c.peer];ppl();});c.on('error',()=>{});});}
+ /* ---------- Kind ---------- */
+ async function kid(code){document.querySelectorAll('#ltk').forEach(x=>x.remove());const o=document.createElement('div');o.id='ltk';
+  o.innerHTML=CSS+`<div class="lt-bar"><b>🖍️ Tafel</b><span class="lt-tl">${tools('#1f3a8a')}</span><button data-a="undo">↶ Zurück</button><button data-a="clr">🧽 Meins löschen</button><span style="flex:1"></span><span class="lt-who"></span></div><div class="lt-st"><canvas></canvas><div class="lt-msg"><div>⏳ Verbinde mit der Tafel …</div></div></div>`;
+  document.body.appendChild(o);let tool={c:'#1f3a8a',w:.004},locked=false,net=null;const mine=[];
+  const msg=t=>{const m=o.querySelector('.lt-msg');m.style.display=t?'':'none';if(t)m.firstElementChild.innerHTML=t;};
+  let me='?';const B=Board(o.querySelector('canvas'),{tool:()=>tool,locked:()=>locked,get me(){return me;},mine,emit:m=>net&&net.send(m)});
+  Object.defineProperty(B.o,'me',{get:()=>me});B.fit();
+  o.addEventListener('click',e=>{const d=e.target.closest('.lt-dot');if(d){tool.c=d.dataset.c;o.querySelectorAll('.lt-dot').forEach(x=>x.classList.toggle('on',x===d));return;}const b=e.target.closest('[data-a]');if(!b)return;
+   if(b.dataset.a==='undo'){const id=mine.pop();if(id){B.apply({t:'del',id});net&&net.send({t:'del',id});}}
+   if(b.dataset.a==='clr'){B.apply({t:'clear',who:me});mine.length=0;net&&net.send({t:'clrme'});}});
+  o.addEventListener('change',e=>{if(e.target.matches('[data-w]'))tool.w=+e.target.value;});
+  let name='';try{name=localStorage.getItem('vk_lt_name')||'';}catch(_){}
+  name=await new Promise(res=>{msg(`<div style="font-size:20px;margin-bottom:8px">Wie heißt du?</div><input id="ltn" value="${esc(name)}" style="font-size:20px;padding:8px;border-radius:8px;border:1px solid #aaa;width:220px;pointer-events:auto"><br><button id="ltgo" style="margin-top:10px;font-size:18px;padding:8px 18px;border-radius:8px;border:0;background:#1f3a8a;color:#fff;pointer-events:auto">Los geht's ▶</button>`);
+   o.querySelector('.lt-msg').style.pointerEvents='auto';const go=()=>{const v=o.querySelector('#ltn').value.trim()||'Kind';try{localStorage.setItem('vk_lt_name',v);}catch(_){}res(v);};o.querySelector('#ltgo').onclick=go;o.querySelector('#ltn').onkeydown=e=>{if(e.key==='Enter')go();};});
+  o.querySelector('.lt-msg').style.pointerEvents='none';msg('⏳ Verbinde mit der Tafel …');o.querySelector('.lt-who').textContent='👤 '+name;
+  const ok=await loadPeer();if(!ok){msg('⚠️ Keine Verbindung möglich. Ist das iPad im Internet?');return;}
+  const peer=new Peer(undefined,PCFG());let conn,t=setTimeout(()=>msg('⚠️ Die Tafel wurde nicht gefunden. Ist die Live-Tafel an der Tafel noch offen?'),15000);
+  peer.on('error',e=>{clearTimeout(t);msg('⚠️ Die Tafel wurde nicht gefunden ('+esc(e.type||'x')+'). Bitte den QR-Code neu scannen.');});
+  peer.on('open',id=>{me=id;conn=peer.connect('tfl-'+code,{reliable:true});net={send:m=>{if(conn&&conn.open)try{conn.send(m);}catch(_){}}};
+   conn.on('open',()=>{clearTimeout(t);conn.send({t:'hi',name});});
+   conn.on('data',m=>{if(!m||!m.t)return;if(m.t==='hello'){tool.c=tool.c;B.S=m.S||[];locked=!!m.lock;B.setBg(m.bg,()=>msg(locked?'🔒 Gerade darf nicht geschrieben werden.':''));return;}
+    if(m.t==='bg'){B.setBg(m.bg);return;}if(m.t==='lock'){locked=!!m.v;msg(locked?'🔒 Gerade darf nicht geschrieben werden.':'');return;}
+    if(m.t==='clear'&&(!m.who||m.who===me))mine.length=0;B.apply(m);});
+   conn.on('close',()=>msg('Die Tafel wurde geschlossen. 👋'));});}
+ /* ---------- Einstieg ---------- */
+ const b=document.createElement('button');b.id='ltb';b.textContent='🖍️ Live-Tafel';b.title='Leeres Blatt oder Arbeitsblatt an der Tafel zeigen – Kinder schreiben per QR-Code mit dem iPad mit';b.onclick=host;
+ const ref=document.getElementById('bmb')||document.getElementById('svb');if(ref)ref.parentNode.insertBefore(b,ref.nextSibling);
+ const chk=()=>{const m=/^#tafel-([a-z0-9]{4,8})$/.exec(location.hash);if(m)kid(m[1]);};addEventListener('hashchange',chk);setTimeout(chk,300);
+ window.__liveTafel={host,kid};
+}catch(e){console.error(e);}})();
+
 /* ===== Online-Screening 1. Klasse (Wiederholung Volksschule) mit Ergebnisdatei und Klassenauswertung ===== */
 (function(){try{
 const AREAS={vs:'Zahlen bis zur Million (Volksschule)',rq:'Rechteck und Quadrat (Umfang, Eigenschaften)',fq:'Fläche von Rechteck und Quadrat',wk:'Winkel und Winkelarten',lm:'Längenmaße',lk:'Logisches Denken',le:'Leseverständnis bei Sachaufgaben',kr:'Kopfrechnen',ad:'Schriftlich addieren',su:'Schriftlich subtrahieren',mu:'Schriftlich multiplizieren',di:'Schriftlich dividieren',zs:'Zahlenstrahl',sg:'Strecke, Strahl, Gerade'};
@@ -24160,7 +24268,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   ['start','Start',[['Erstellen',['asst','qadd','rollall','svb']],['Bearbeiten',['del','clr','symb']]]],
   ['seite','Seite',[['Kopf',[()=>lab(/^Name$/),'hnp',()=>lab(/^Datum$/),()=>lab(/^Seite$/),()=>lab(/^Unterschrift$/)]],['Rahmen',[()=>lab(/^Rahmen$/),()=>lab(/^Rahmenart/),labEmpty,'margsel']],['Layout',['halfm',()=>lab(/^Fußzeile/),'hfb',()=>lab(/^Seiten ab/),'pgo']]]],
   ['aufg','Aufgaben',[['Nummern',[()=>lab(/^Aufgabe automatisch nummerieren/),'numall','numdel']],['Platz',[()=>lab(/^Rechen-\/Antwortzeilen/),()=>lab(/^Heft-Modus/),'heftsp']],['Differenzieren',['lvb','vqb']]]],
-  ['unt','Unterricht',[['Im Unterricht',['bmb','ueb','tmrBtn']],['Zu Hause',['hub']],['Saison',['advBtn']]]],
+  ['unt','Unterricht',[['Im Unterricht',['bmb','ltb','ueb','tmrBtn']],['Zu Hause',['hub']],['Saison',['advBtn']]]],
   ['save','Speichern und Drucken',[['Ansehen',['pv']],['Speichern',['pdfb',()=>lab(/^Lösungsblatt im PDF/),'solart','dxb','dxe']],['Drucken',['prn']]]]];
  const QUICK=['wzb','hlpb','undo','redo'];
  const used=new Set();const get=x=>{const e=typeof x==='function'?x():byId(x);if(e&&!used.has(e)){used.add(e);return e;}return null;};
