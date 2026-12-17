@@ -18391,7 +18391,7 @@ const DIAG={nl:['Stellenwert: leere Stelle (Null) vergessen','Zahlen mit Plättc
  zw:['Textaufgabe: falsche Zahlen verwendet','Feste Struktur „Gegeben – Gesucht – Rechnung – Antwort“; Angaben, die man nicht braucht, durchstreichen.']};
 const DGS=x=>(x.dg||[]).map(c=>DIAG[c]).filter(Boolean),cnt=(x,ch)=>[...x.bits].filter(c=>c===ch).length;
 /* ---------- Bewertung ---------- */
-const num=s=>{let x=String(s).replace(/[−–]/g,'-').replace(/[\s ]/g,'');if(!x.includes(',')&&/^-?\d+\.(\d{1,2}|\d{4,})$/.test(x))return parseFloat(x);return parseFloat(x.replace(/\./g,'').replace(',','.'));};
+const num=s=>{let x=String(s).replace(/[−–]/g,'-').replace(/[a-zäöüß°€%]+[²³]?(?:[23](?!\d))?/gi,' ').replace(/[²³]/g,'').trim().replace(/[\s ]/g,'');if(!x.includes(',')&&/^-?\d+\.(\d{1,2}|\d{4,})$/.test(x))return parseFloat(x);return parseFloat(x.replace(/\./g,'').replace(',','.'));};
 const isOk=(it,v)=>v==null||v===''?false:it.ty==='sc'?+v===it.ok:Math.abs(num(v)-num(it.sol))<1e-9;
 const amp=p=>p>=80?'🟢':p>=50?'🟡':'🔴';
 /* ---------- Schüleransicht ---------- */
