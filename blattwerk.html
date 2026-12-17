@@ -24425,6 +24425,65 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  let o=false;try{o=localStorage.getItem('vk_fmt_open')==='1';}catch(_){}set(o);tb.onclick=()=>set(!pan.classList.contains('on'));
 }catch(e){console.error(e);}})();
 
+/* ===== Automatisch formatieren: Titel, Nummern, ausrichten, Abstände, Seitenumbrüche (V713) ===== */
+(function(){try{
+ const bar=document.querySelector('.bar');if(!bar)return;
+ const LG=(k,d)=>{try{const v=localStorage.getItem('vk_af_'+k);return v==null?d:v;}catch(_){return d;}},LS=(k,v)=>{try{localStorage.setItem('vk_af_'+k,v);}catch(_){}};
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const isTitle=i=>i&&i.type==='text'&&(i.head||i.hd);
+ const plain=i=>{const d=document.createElement('div');d.innerHTML=String(i.html!=null?i.html:i.text||'');return d.textContent.replace(/\s+/g,' ').trim();};
+ const HH=i=>{const e=elOf(i.id);return e?e.offsetHeight:0;};
+ const KEEPX=['iab','lqr'];
+ function tidy(gap){const L=40,M=40;
+  const hd=document.getElementById('hd');const Y0=hd&&getComputedStyle(hd).display!=='none'&&hd.offsetHeight?Math.max(50,hd.offsetTop+hd.offsetHeight+14):50;
+  const nums=items.filter(i=>i.type==='num'),blocks=items.filter(i=>i.type!=='num');
+  const att=new Map(),free=[];
+  nums.forEach(n=>{let t=n.gid?blocks.find(b=>b.gid===n.gid):null;if(!t)t=blocks.filter(b=>Math.abs(b.y-n.y)<30&&b.x>n.x-10&&b.x<n.x+90).sort((a,b)=>Math.abs(a.y-n.y)-Math.abs(b.y-n.y))[0];
+   if(t){if(!att.has(t))att.set(t,[]);att.get(t).push(n);}else free.push(n);});
+  const all=blocks.concat(free).sort((a,b)=>(isTitle(b)&&b.y<200?1:0)-(isTitle(a)&&a.y<200?1:0)||a.y-b.y||a.x-b.x);
+  const rows=[];all.forEach(b=>{const h=Math.max(10,HH(b)),r=rows[rows.length-1];
+   const side=r&&r.it.every(q=>b.x>=q.x+(elOf(q.id)||{offsetWidth:q.w||0}).offsetWidth-12||b.x+(elOf(b.id)||{offsetWidth:b.w||0}).offsetWidth<=q.x+12);
+   if(r&&side&&!isTitle(b)&&!r.title&&b.y<r.bot-12&&b.y>=r.top-12){r.it.push(b);r.bot=Math.max(r.bot,b.y+h);}else rows.push({it:[b],top:b.y,bot:b.y+h,title:isTitle(b)});});
+  const mv=(i,dx,dy)=>{i.y=Math.round(i.y+dy);if(dx&&!KEEPX.includes(i.type)){i.x=Math.max(0,Math.round(i.x+dx));if(i.w&&i.x+i.w>794-20)i.w=Math.max(60,794-20-i.x);}};
+  let y=Y0;rows.forEach(r=>{const h=r.bot-r.top,pg=Math.floor(y/PH);
+   if(y+h>(pg+1)*PH-M&&h<PH-2*M&&y>pg*PH+M+5)y=(pg+1)*PH+M;
+   const mx=Math.min(...r.it.filter(i=>!KEEPX.includes(i.type)).map(i=>i.x).concat([9999])),dx=mx<9999?L-mx:0,dy=y-r.top;
+   r.it.forEach(i=>{mv(i,dx,dy);(att.get(i)||[]).forEach(n=>{n.y=Math.round(n.y+dy);if(dx)n.x=Math.max(2,Math.round(n.x+dx));});});
+   y+=h+(r.title?Math.max(14,gap-6):gap);});}
+ async function run(o){if(!items.length){toast&&toast('Das Blatt ist noch leer.');return;}
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));rec();const R0=rec;
+  try{
+   if(o.t){let t=items.find(i=>isTitle(i)&&i.y<PH);const v=(o.tx||'Übungsblatt').trim()||'Übungsblatt';
+    if(!t){const had=new Set(items.map(i=>i.id));rec=()=>{};const el=document.querySelector('#left .catp[data-c="tx"] .pal[data-t="head"]');if(el){window.__palT=Date.now();el.click();}else add('head');rec=R0;await wait(60);t=items.find(i=>!had.has(i.id)&&isTitle(i));if(t)t.y=-1000;}
+    if(t){if(t.html!=null)t.html=esc(v);t.text=v;t.x=40;t.w=714;if(t.y>-1000)t.y=Math.min(t.y,-1);}
+    render();await wait(40);}
+   if(o.n&&typeof numberAll==='function'){rec=()=>{};try{numberAll();}finally{rec=R0;}await wait(60);}
+   if(o.a){if(items.some(i=>i.type==='cutl'))toast&&toast('Bei halben Seiten wird nicht verschoben, nur Titel und Nummern.');else{for(let k=0;k<2;k++){tidy(+o.g||22);render();await wait(60);}}}
+   else{const t=items.find(i=>isTitle(i)&&i.y<0);if(t){const h=HH(t)+16;items.forEach(i=>{if(i!==t&&i.y<PH)i.y+=h;});t.y=50;render();}}
+   sel=null;render();try{sync();}catch(_){}
+   toast&&toast('✨ Das Blatt ist formatiert. Mit „Rückgängig“ kommst du zurück.');
+  }catch(e){console.error(e);rec=R0;toast&&toast('Das Formatieren hat nicht geklappt.');}}
+ /* Knopf und kleines Fenster */
+ const b=document.createElement('button');b.type='button';b.id='afmt';b.textContent='✨ Automatisch formatieren';b.title='Titel einfügen, Aufgaben nummerieren, sauber untereinander ausrichten, Seitenumbrüche ordnen';
+ b.style.cssText='background:#eef7ee;border:1px solid #2e7d32;color:#1b5e20;font-weight:600';
+ const pop=document.createElement('div');pop.id='afpop';pop.style.cssText='position:fixed;z-index:10050;display:none;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccd);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:12px 14px;font:14px system-ui,sans-serif;width:min(330px,92vw)';
+ pop.innerHTML=`<div style="font-weight:700;margin-bottom:8px">✨ Automatisch formatieren</div>
+ <label style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" data-k="t"> Titel:</label><input type="text" data-k="tx" maxlength="60" style="width:100%;box-sizing:border-box;font:inherit;padding:5px 7px;margin-bottom:6px">
+ <label style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" data-k="n"> Aufgaben nummerieren</label>
+ <label style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" data-k="a"> Untereinander ausrichten und Seitenumbrüche ordnen</label>
+ <label style="display:flex;gap:6px;align-items:center;margin:4px 0 10px 24px">Abstand <select data-k="g" style="font:inherit"><option value="12">eng</option><option value="22">normal</option><option value="36">weit</option></select></label>
+ <div style="display:flex;gap:8px"><button type="button" data-a="go" class="pri" style="flex:1">✨ Jetzt formatieren</button><button type="button" data-a="x">Abbrechen</button></div>`;
+ document.body.appendChild(pop);const f=k=>pop.querySelector('[data-k="'+k+'"]');
+ function show(){const t=items.find(i=>isTitle(i)&&i.y<PH);f('t').checked=LG('t','1')==='1';f('tx').value=t?plain(t):LG('tx','Übungsblatt');f('n').checked=LG('n','1')==='1';f('a').checked=LG('a','1')==='1';f('g').value=LG('g','22');
+  const r=b.getBoundingClientRect();pop.style.left=Math.max(8,Math.min(innerWidth-345,r.left))+'px';pop.style.top=Math.min(innerHeight-330,r.bottom+6)+'px';pop.style.display='block';}
+ b.onclick=e=>{e.stopPropagation();if(pop.style.display==='block')pop.style.display='none';else show();};
+ pop.addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('[data-a]');if(!x)return;if(x.dataset.a==='x'){pop.style.display='none';return;}
+  const o={t:f('t').checked,tx:f('tx').value,n:f('n').checked,a:f('a').checked,g:f('g').value};LS('t',o.t?'1':'0');LS('tx',o.tx);LS('n',o.n?'1':'0');LS('a',o.a?'1':'0');LS('g',o.g);pop.style.display='none';run(o);});
+ document.addEventListener('click',e=>{if(pop.style.display==='block'&&!pop.contains(e.target)&&e.target!==b)pop.style.display='none';});
+ window.__autoFormat=run;
+ const ft=document.getElementById('fmtTab');if(ft)ft.after(b);else{const s=bar.querySelector('strong');if(s)s.after(b);else bar.prepend(b);}
+}catch(e){console.error(e);}})();
+
 /* ===== Neue Oberfläche mit Reitern (Vorschau: vorschau.html) ===== */
 (function(){try{
  const ON=/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search);
@@ -24456,7 +24515,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  const labEmpty=()=>{const ra=lab(/^Rahmenart/);if(!ra)return null;const n=ra.nextElementSibling;return n&&n.tagName==='LABEL'&&!(n.textContent||'').trim()?n:null;};
  const TABS=[
   ['start','Start',[['Erstellen',['asst','qadd','rollall','svb']],['Bearbeiten',['del','clr','symb']]]],
-  ['seite','Formatierung',[['Nummern',[()=>lab(/^Aufgabe automatisch nummerieren/),'numall','numdel']],['Kopf',[()=>lab(/^Name$/),'hnp',()=>lab(/^Datum$/),()=>lab(/^Seite$/),()=>lab(/^Unterschrift$/)]],['Rahmen',[()=>lab(/^Rahmen$/),()=>lab(/^Rahmenart/),labEmpty,'margsel']],['Layout',['halfm',()=>lab(/^Fußzeile/),'hfb',()=>lab(/^Seiten ab/),'pgo']]]],
+  ['seite','Formatierung',[['Schnell',['afmt']],['Nummern',[()=>lab(/^Aufgabe automatisch nummerieren/),'numall','numdel']],['Kopf',[()=>lab(/^Name$/),'hnp',()=>lab(/^Datum$/),()=>lab(/^Seite$/),()=>lab(/^Unterschrift$/)]],['Rahmen',[()=>lab(/^Rahmen$/),()=>lab(/^Rahmenart/),labEmpty,'margsel']],['Layout',['halfm',()=>lab(/^Fußzeile/),'hfb',()=>lab(/^Seiten ab/),'pgo']]]],
   ['aufg','Aufgaben',[['Platz',[()=>lab(/^Rechen-\/Antwortzeilen/),()=>lab(/^Heft-Modus/),'heftsp']],['Differenzieren',['lvb','vqb']]]],
   ['unt','Unterricht',[['Im Unterricht',['bmb','ltb','ueb','tmrBtn']],['Zu Hause',['hub']],['Saison',['advBtn']]]],
   ['save','Speichern und Drucken',[['Ansehen',['pv']],['Speichern',['pdfb',()=>lab(/^Lösungsblatt im PDF/),'solart','dxb','dxe']],['Drucken',['prn']]]]];
