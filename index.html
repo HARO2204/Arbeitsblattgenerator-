@@ -24396,6 +24396,35 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  try{if(typeof CATS==='object')CATS.scrn='Screening';}catch(e){}
  b.onclick=()=>{cat=(cat==='scrn'&&!sel)?null:'scrn';select(null);};
 }catch(e){console.error(e);}})();
+/* ===== Reiter „Formatierung“ in der normalen Ansicht (V712) ===== */
+(function(){try{
+ if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))return;
+ const bar=document.querySelector('.bar');if(!bar)return;
+ const kids=[...bar.children],byId=id=>document.getElementById(id);
+ const lab=re=>kids.find(e=>e.tagName==='LABEL'&&re.test((e.textContent||'').replace(/\s+/g,' ').trim()));
+ const labEmpty=()=>{const ra=lab(/^Rahmenart/);if(!ra)return null;const n=ra.nextElementSibling;return n&&n.tagName==='LABEL'&&!(n.textContent||'').trim()?n:null;};
+ const G=[['Nummerierung',[()=>lab(/^Aufgabe automatisch nummerieren/),'numall','numdel']],
+  ['Titel und Kopfzeile',['fmtTit',()=>lab(/^Name$/),'hnp',()=>lab(/^Datum$/),()=>lab(/^Seite$/),()=>lab(/^Unterschrift$/)]],
+  ['Rahmen',[()=>lab(/^Rahmen$/),()=>lab(/^Rahmenart/),labEmpty]],
+  ['Seite',['margsel','halfm',()=>lab(/^Fußzeile/),'hfb',()=>lab(/^Seiten ab/)]]];
+ const st=document.createElement('style');st.textContent=`#fmtTab{font-weight:600}#fmtTab.on{background:#fbbf24;border-color:#fbbf24}
+ #fmtPan{flex-basis:100%;display:none;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--panel,#fff)}
+ #fmtPan.on{display:flex}#fmtPan .fg{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}#fmtPan .fl{font-size:11px;color:var(--mut,#666);text-transform:uppercase;letter-spacing:.04em}
+ #fmtPan .fs{width:1px;align-self:stretch;background:var(--line,#ccd);margin:0 4px}`;document.head.appendChild(st);
+ const tb=document.createElement('button');tb.type='button';tb.className='pri';tb.style.cssText='background:#fff;color:#1f3a8a;border:1px solid #1f3a8a';tb.textContent='🎨 Formatierung';tb.title='Nummerierung, Titel, Rahmen, Seitenrand, halbe Seite';
+ const tit=document.createElement('button');tit.type='button';tit.id='fmtTit';tit.textContent='🅷 Titel einfügen';tit.title='Überschrift oben aufs Blatt';
+ tit.onclick=()=>{try{const had=new Set(items.map(i=>i.id));const el=document.querySelector('#left .catp[data-c="tx"] .pal[data-t="head"]');if(el){window.__palT=Date.now();el.click();}else add('head');
+  const nw=items.filter(i=>!had.has(i.id));if(nw.length&&had.size){const t=Math.min(...nw.map(i=>i.y));const top=Math.min(...items.filter(i=>had.has(i.id)).map(i=>i.y));if(t>top){const dy=nw.reduce((a,i)=>Math.max(a,(elOf(i.id)||{offsetHeight:40}).offsetHeight),0)+12;items.filter(i=>had.has(i.id)&&Math.floor(i.y/PH)===0).forEach(i=>i.y+=dy);nw.forEach(i=>i.y=top);render();}}}catch(e){console.error(e);}};
+ const pan=document.createElement('div');pan.id='fmtPan';const used=new Set();let first=true;
+ G.forEach(([gl,list])=>{const els=list.map(x=>x==='fmtTit'?tit:(typeof x==='function'?x():byId(x))).filter(e=>e&&!used.has(e));if(!els.length)return;els.forEach(e=>used.add(e));
+  if(!first){const s=document.createElement('span');s.className='fs';pan.appendChild(s);}first=false;
+  const g=document.createElement('div');g.className='fg';g.innerHTML='<span class="fl">'+gl+'</span>';els.forEach(e=>g.appendChild(e));pan.appendChild(g);});
+ const t0=kids.find(e=>e.tagName==='STRONG');if(t0)t0.after(tb);else bar.prepend(tb);
+ const z=bar.querySelector('button:not(#fmtTab)');bar.insertBefore(pan,tb.nextSibling);
+ tb.id='fmtTab';const set=v=>{pan.classList.toggle('on',v);tb.classList.toggle('on',v);tb.textContent=v?'🎨 Formatierung ▴':'🎨 Formatierung ▾';try{localStorage.setItem('vk_fmt_open',v?'1':'0');}catch(_){}};
+ let o=false;try{o=localStorage.getItem('vk_fmt_open')==='1';}catch(_){}set(o);tb.onclick=()=>set(!pan.classList.contains('on'));
+}catch(e){console.error(e);}})();
+
 /* ===== Neue Oberfläche mit Reitern (Vorschau: vorschau.html) ===== */
 (function(){try{
  const ON=/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search);
@@ -24427,8 +24456,8 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  const labEmpty=()=>{const ra=lab(/^Rahmenart/);if(!ra)return null;const n=ra.nextElementSibling;return n&&n.tagName==='LABEL'&&!(n.textContent||'').trim()?n:null;};
  const TABS=[
   ['start','Start',[['Erstellen',['asst','qadd','rollall','svb']],['Bearbeiten',['del','clr','symb']]]],
-  ['seite','Seite',[['Kopf',[()=>lab(/^Name$/),'hnp',()=>lab(/^Datum$/),()=>lab(/^Seite$/),()=>lab(/^Unterschrift$/)]],['Rahmen',[()=>lab(/^Rahmen$/),()=>lab(/^Rahmenart/),labEmpty,'margsel']],['Layout',['halfm',()=>lab(/^Fußzeile/),'hfb',()=>lab(/^Seiten ab/),'pgo']]]],
-  ['aufg','Aufgaben',[['Nummern',[()=>lab(/^Aufgabe automatisch nummerieren/),'numall','numdel']],['Platz',[()=>lab(/^Rechen-\/Antwortzeilen/),()=>lab(/^Heft-Modus/),'heftsp']],['Differenzieren',['lvb','vqb']]]],
+  ['seite','Formatierung',[['Nummern',[()=>lab(/^Aufgabe automatisch nummerieren/),'numall','numdel']],['Kopf',[()=>lab(/^Name$/),'hnp',()=>lab(/^Datum$/),()=>lab(/^Seite$/),()=>lab(/^Unterschrift$/)]],['Rahmen',[()=>lab(/^Rahmen$/),()=>lab(/^Rahmenart/),labEmpty,'margsel']],['Layout',['halfm',()=>lab(/^Fußzeile/),'hfb',()=>lab(/^Seiten ab/),'pgo']]]],
+  ['aufg','Aufgaben',[['Platz',[()=>lab(/^Rechen-\/Antwortzeilen/),()=>lab(/^Heft-Modus/),'heftsp']],['Differenzieren',['lvb','vqb']]]],
   ['unt','Unterricht',[['Im Unterricht',['bmb','ltb','ueb','tmrBtn']],['Zu Hause',['hub']],['Saison',['advBtn']]]],
   ['save','Speichern und Drucken',[['Ansehen',['pv']],['Speichern',['pdfb',()=>lab(/^Lösungsblatt im PDF/),'solart','dxb','dxe']],['Drucken',['prn']]]]];
  const QUICK=['wzb','hlpb','undo','redo'];
