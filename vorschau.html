@@ -24783,6 +24783,21 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  const ft=document.getElementById('fmtTab');if(ft)ft.after(b);else{const s=bar.querySelector('strong');if(s)s.after(b);else bar.prepend(b);}
 }catch(e){console.error(e);}})();
 
+/* ===== Reiter „Extras“ in der normalen Ansicht (V718) ===== */
+(function(){try{
+ if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))return;
+ const bar=document.querySelector('.bar');if(!bar)return;
+ const ids=['advBtn','vqb','ueb','hub','lvb','tmrBtn','bmb'],els=ids.map(i=>document.getElementById(i)).filter(Boolean);if(!els.length)return;
+ const tb=document.createElement('button');tb.type='button';tb.id='extTab';tb.style.cssText='background:#fff;color:#1f3a8a;border:1px solid #1f3a8a;font-weight:600';tb.title='Adventkalender, Video-QR, Übung, Hausübung, Niveaus, Timer, Beamer';
+ const pan=document.createElement('div');pan.id='extPan';pan.style.cssText='flex-basis:100%;display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--panel,#fff)';
+ pan.innerHTML='<span style="font-size:11px;color:var(--mut,#666);text-transform:uppercase;letter-spacing:.04em;margin-right:4px">Extras</span>';els.forEach(e=>pan.appendChild(e));
+ const anchor=document.getElementById('fmtPan')||document.getElementById('afmt')||document.getElementById('fmtTab');
+ const ft=document.getElementById('afmt')||document.getElementById('fmtTab');if(ft)ft.after(tb);else{const s=bar.querySelector('strong');s?s.after(tb):bar.prepend(tb);}
+ (document.getElementById('fmtPan')||tb).after(pan);
+ const set=v=>{pan.style.display=v?'flex':'none';tb.textContent=v?'🧰 Extras ▴':'🧰 Extras ▾';tb.style.background=v?'#fbbf24':'#fff';try{localStorage.setItem('vk_ext_open',v?'1':'0');}catch(_){}};
+ let o=false;try{o=localStorage.getItem('vk_ext_open')==='1';}catch(_){}set(o);tb.onclick=()=>set(pan.style.display==='none');
+}catch(e){console.error(e);}})();
+
 /* ===== Neue Oberfläche mit Reitern (Vorschau: vorschau.html) ===== */
 (function(){try{
  const ON=/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search);
