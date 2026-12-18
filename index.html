@@ -24812,6 +24812,20 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  const paint=()=>[...document.querySelectorAll('#left .klg')].filter(g=>g.id!=='fvG').forEach((g,i)=>g.style.setProperty('--kc',C[i%C.length]));paint();setTimeout(paint,1500);
 }catch(e){console.error(e);}})();
 
+/* ===== Neue Kategorien „Jahreskreis“ und „Übungsformate“ (V726) ===== */
+(function(){try{
+ const P=document.querySelector('#left .catp[data-c="mfit"]');if(!P)return;
+ const mk=(c,label,after)=>{after.insertAdjacentHTML('afterend',`<button class="cat" data-c="${c}">${label}</button><div class="catp" data-c="${c}" style="display:none"></div>`);const B=document.querySelector('#left .cat[data-c="'+c+'"]');B.onclick=()=>{cat=(cat===c&&!sel)?null:c;select(null);};return document.querySelector('#left .catp[data-c="'+c+'"]');};
+ const UF=mk('ubf','🎲 Übungsformate',P),JK=mk('jkr','🎄 Jahreskreis',P);
+ /* Advent → Jahreskreis */
+ [...P.children].forEach(e=>{const tx=(e.textContent||'');if(e.dataset.t==='adk'||/Adventkalender/.test(tx)&&!e.dataset.t)JK.appendChild(e);});
+ JK.insertAdjacentHTML('afterbegin','<div style="font-size:12px;color:var(--mut);margin:2px 0 8px">Material passend zur Jahreszeit und zu Festen.</div>');
+ /* Bewegung, Reise, Rallye, Partnersuche → Übungsformate */
+ const mv=['rse','rsz','srl','psk'];let hdr=[...P.children].find(e=>!e.dataset.t&&/Übungsstunde mit Bewegung/.test(e.textContent||''));if(hdr)UF.appendChild(hdr);
+ mv.forEach(t=>{const e=P.querySelector('.pal[data-t="'+t+'"]');if(e)UF.appendChild(e);});
+ /* Kompetenz-/Beamer-Übung bleibt bei Kompetenzaufgaben */
+}catch(e){console.error(e);}})();
+
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
 (function(){try{
  const classic=!(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search));
@@ -24954,7 +24968,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  setTab(LSG('top')||'start');
  /* ---------- Linke Spalte: Reiter ---------- */
  const L=document.getElementById('left');if(!L)return;
- const LT=[['themen','Themen',null],['pruefen','Prüfen',['sarb','ckup','bist','scrn','lb']],['ueben','Üben',['mfit','kr','fm','gsp','ra','sm']],['gestalten','Gestalten',['tx','dk','kf','lk']]];
+ const LT=[['themen','Themen',null],['pruefen','Prüfen',['sarb','ckup','bist','scrn','lb']],['ueben','Üben',['mfit','ubf','jkr','kr','fm','gsp','ra','sm']],['gestalten','Gestalten',['tx','dk','kf','lk']]];
  const inOther=new Set(LT.filter(t=>t[2]).flatMap(t=>t[2]).filter(c=>c!=='kr'));
  const bx=document.createElement('div');bx.className='rbl';bx.innerHTML=LT.map(([k,n])=>`<button type="button" data-lt="${k}">${n}</button>`).join('');
  const anchor=L.querySelector('.lsw')||L.firstElementChild;anchor.parentNode.insertBefore(bx,anchor);
