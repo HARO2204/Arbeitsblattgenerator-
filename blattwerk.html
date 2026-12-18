@@ -2364,7 +2364,7 @@ $('#rp').addEventListener('change',e=>{const t=e.target,k=t.dataset.zzk;if(!k)re
 $('#rp').addEventListener('click',e=>{const b=e.target.closest('[data-zzk-act]');if(!b)return;const it=items.find(i=>i.id===sel&&i.type==='zzk');if(!it)return;rec();zzGen(it);render();});
 /* ===== Winkel konstruieren ===== */
 Object.assign(TLN,{wkk:'Winkel konstruieren'});
-Object.assign(TLD,{wkk:{w:714,n:6,co:2,ar:'mix',st:1,ro:'r',lab:'a'}});
+Object.assign(TLD,{wkk:{w:714,n:2,co:2,ar:'mix',st:1,ro:'r',lab:'a'}});
 const WKG=['α','β','γ','δ','ε','φ','ψ','ω'];
 function wkGen(it){const n=+it.n||1,st=+it.st||5,ar=it.ar||'mix',ang=[];
  const lo=ar==='st'?95:ar==='er'?190:10,hi=ar==='sp'?85:ar==='al'||ar==='er'?350:170;let g=0;
@@ -9979,7 +9979,7 @@ function zsBlock(l){
  return{W:Math.round(W*MMPX),html,w,err:''};
 }
 let SOL=false;
-const DEFS={zs:{start:'0',end:'10',step:'1',len:'10',lab:'ends',marks:'2, 4, 7',show:true,info:false,aufg:'lesen',zk:3,zrs:false},wk:{d:35,mir:false,qG:true,qA:true,show:false,rnd:false,n:1,co:2,wf:false},cp:{mg:'mix',art:'nat',max:100,dec:1,n:4,eq:true,co:3,lab:'a',show:false,nn:5,gv:'z',stp:1},st:{dir:'mix',nd:3,dd:0,n:4,lab:'a',show:false,ul:'v',lv:2},rd:{art:'nat',nd:'m',pl:'mix',rm:'ab',n:4,co:2,lab:'a',show:false},as:{xo:'mix',xa:'nat',xr:1000,xd:1,xn:3,xl:2,xc:true,xw:true,op:'add',art:'nat',nd:3,dec:1,n:4,sm:2,ue:false,lab:'a',show:false},kr:{mo:'mal',mf:1,mt:10,mn:12,mc:3,mm:'e',mu:true,lab:'none',show:false,ps:4,pm:10,pg:'b',pn:2,qz:1,qg:4,qn:2,hn:2,hs:4,hm:10,tm:'mal',tz:4,tr:20,tg:'leer',tn:2,sm:'pmm',ss:5,sr:20,sn:3},sg:{an:4,ag:'h',ar:10,ae:'mm',zn:4,zf:'mix',zm:10,pm:'std',pn:1,kt:'theorie',kn:4,kk:'any',vn:5,vl:'alle',show:false},br:{bm:'mix',bs:'mix',bx:8,bn:6,em:'mix',ed:'faktor',ex:10,en:6,zo:'add',zn:'gleich',zx:8,zc:6,zl:false,lab:'a',show:false},kd:{xm:10,ym:6,np:7,ka:true,lt:'P',kc:37.795,show:false},mu:{ut:'l',uf:'e',uz:'i',ur:100,ua:'nb',ud:'mix',un:6,uc:2,lab:'a',show:false}};
+const DEFS={zs:{start:'0',end:'10',step:'1',len:'10',lab:'ends',marks:'2, 4, 7',show:true,info:false,aufg:'lesen',zk:3,zrs:false},wk:{d:35,mir:false,qG:true,qA:true,show:false,rnd:false,n:2,co:2,wf:false},cp:{mg:'mix',art:'nat',max:100,dec:1,n:4,eq:true,co:3,lab:'a',show:false,nn:5,gv:'z',stp:1},st:{dir:'mix',nd:3,dd:0,n:4,lab:'a',show:false,ul:'v',lv:2},rd:{art:'nat',nd:'m',pl:'mix',rm:'ab',n:4,co:2,lab:'a',show:false},as:{xo:'mix',xa:'nat',xr:1000,xd:1,xn:3,xl:2,xc:true,xw:true,op:'add',art:'nat',nd:3,dec:1,n:4,sm:2,ue:false,lab:'a',show:false},kr:{mo:'mal',mf:1,mt:10,mn:12,mc:3,mm:'e',mu:true,lab:'none',show:false,ps:4,pm:10,pg:'b',pn:2,qz:1,qg:4,qn:2,hn:2,hs:4,hm:10,tm:'mal',tz:4,tr:20,tg:'leer',tn:2,sm:'pmm',ss:5,sr:20,sn:3},sg:{an:4,ag:'h',ar:10,ae:'mm',zn:4,zf:'mix',zm:10,pm:'std',pn:1,kt:'theorie',kn:4,kk:'any',vn:5,vl:'alle',show:false},br:{bm:'mix',bs:'mix',bx:8,bn:6,em:'mix',ed:'faktor',ex:10,en:6,zo:'add',zn:'gleich',zx:8,zc:6,zl:false,lab:'a',show:false},kd:{xm:10,ym:6,np:7,ka:true,lt:'P',kc:37.795,show:false},mu:{ut:'l',uf:'e',uz:'i',ur:100,ua:'nb',ud:'mix',un:6,uc:2,lab:'a',show:false}};
 
 function cmpRat(o){const R=kri,P=tpick,n=Math.max(1,+o.n||4),rt=o.rt||'mix';
  const frH=(v)=>`<span class="fr"><span>${Math.abs(v[0])}</span><span>${v[1]}</span></span>`,sg=v=>v[0]<0?'−':'';
