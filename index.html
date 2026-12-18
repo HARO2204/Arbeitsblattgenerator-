@@ -24823,7 +24823,10 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  /* Bewegung, Reise, Rallye, Partnersuche → Übungsformate */
  const mv=['rse','rsz','srl','psk'];let hdr=[...P.children].find(e=>!e.dataset.t&&/Übungsstunde mit Bewegung/.test(e.textContent||''));if(hdr)UF.appendChild(hdr);
  mv.forEach(t=>{const e=P.querySelector('.pal[data-t="'+t+'"]');if(e)UF.appendChild(e);});
- /* Kompetenz-/Beamer-Übung bleibt bei Kompetenzaufgaben */
+ /* Partnerrätsel → Übungsformate */
+ {const pt=document.querySelector('#left .catp[data-c="lk"] .pal[data-t="ptr"]');if(pt){const nx=pt.nextElementSibling,pv=pt.previousElementSibling;UF.appendChild(pt);if(nx&&!nx.dataset.t&&/Zwei Blätter für zwei Kinder/.test(nx.textContent||''))UF.appendChild(nx);else if(pv&&!pv.dataset.t&&/Zwei Blätter für zwei Kinder/.test(pv.textContent||''))pt.before(pv);}}
+ /* Selbstkontrolle (QR-Code) → oben bei Extras */
+ {const sk=document.querySelector('#left .catp[data-c="lk"] .pal[data-t="skq"]'),ep=document.getElementById('extPan');if(sk&&ep){const b=document.createElement('button');b.type='button';b.id='skqBtn';b.textContent='🔳 Selbstkontrolle (QR-Code)';b.title='Klicken zum Einfügen oder aufs Blatt ziehen';b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain','skq');b.onclick=()=>sk.click();ep.appendChild(b);sk.style.display='none';const nx=sk.nextElementSibling;if(nx&&!nx.dataset.t&&!nx.classList.contains('pal')&&/QR|scann/i.test(nx.textContent||'')&&(nx.textContent||'').length<200)nx.style.display='none';}}
 }catch(e){console.error(e);}})();
 
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
