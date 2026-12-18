@@ -18567,7 +18567,7 @@ const LSK='vk_scn_state';const LS=(v)=>{try{if(v===undefined)return JSON.parse(l
 let S=null;
 /* ---------- Online-Abgabe (Supabase, nur Pseudonyme wie „Schüler 7“) ---------- */
 const SB='https://zlizfidgzomardsnhjfe.supabase.co',SBK='sb_publishable_W4wVojL53yN_0eLZGcQYJQ_QZBPDgwU';
-const rpc=(fn,args)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(r=>r.ok?r.json():r.text().then(x=>{throw new Error(r.status+' '+x);}));
+const rpc=(fn,args)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(r=>r.ok?r.json():r.text().then(x=>{throw new Error(r.status+' '+x);}));window.__scnRpc=rpc;
 const KLK='vk_scn_klasse',KLS='vk_scn_kls';const KLL=(v)=>{try{if(v===undefined){let L=JSON.parse(localStorage.getItem(KLS)||'null');if(!Array.isArray(L)){L=[];const o=JSON.parse(localStorage.getItem(KLK)||'null');if(o&&o.kid)L.push(o);localStorage.setItem(KLS,JSON.stringify(L));}return L;}localStorage.setItem(KLS,JSON.stringify(v));}catch(e){return [];}};
 const KL=(v)=>{try{const L=KLL();if(v===undefined){const id=localStorage.getItem(KLK+'_akt');return L.find(k=>k.kid===id)||(id===''?null:L[L.length-1])||null;}if(v===null){localStorage.setItem(KLK+'_akt','');return;}const i=L.findIndex(k=>k.kid===v.kid);if(i>=0)L[i]=v;else L.push(v);KLL(L);localStorage.setItem(KLK+'_akt',v.kid);}catch(e){return null;}};
 const KDT=k=>k&&k.d?new Date(k.d).toLocaleDateString('de-AT',{day:'2-digit',month:'2-digit',year:'numeric'}):'',KNM=k=>[k.b||'ohne Klasse',k.g&&GR[k.g]?(k.g===5?'Allgemein':k.g+'. Kl.'):'',KDT(k)].filter(Boolean).join(' · ');
@@ -25160,6 +25160,145 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
  setTimeout(()=>{try{const b=document.createElement('button');b.id='sbb';b.type='button';b.textContent='🧑‍🏫 Stundenbild';b.title='Eine fertige Stunde: Übungsblatt mit Merktext, Hausübung und Ablaufplan für die Lehrkraft';b.onclick=open;
   const w=document.getElementById('wzb');if(w)w.after(b);else{const bar=document.querySelector('.bar');bar&&bar.appendChild(b);}
   if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))b.style.cssText+='';}catch(e){console.error(e);}},0);
+}catch(e){console.error(e);}})();
+
+/* ===== Kompetenztest online mit QR-Karten (V743): wie das Screening – jedes Kind eine Nummer, Abgabe automatisch, Auswertung nach H und I ===== */
+(function(){try{const IK=window.IKM_TEST;if(!IK||!IK.A)return;const A=IK.A;
+ const MIR='https://haro2204.github.io/Arbeitsblattgenerator-/';
+ const base=()=>{const h=location.href.split('#')[0];return /github\.io/.test(h)?h.replace(/(blattwerk|vorschau)\.html$/i,''):MIR;};
+ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const rpc=(...a)=>window.__scnRpc?window.__scnRpc(...a):Promise.reject(new Error('Online-Abgabe nicht verfügbar'));
+ const rid=n=>{const a='abcdefghijkmnpqrstuvwxyz23456789';let s='';const r=new Uint32Array(n);crypto.getRandomValues(r);r.forEach(x=>s+=a[x%a.length]);return s;};
+ const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+ const seeded=(seed,fn)=>{const o=Math.random;Math.random=rng(seed);try{return fn();}finally{Math.random=o;}};
+ const OKT=['sc','mc2','lt','zo','rf','inp'];
+ /* Test aus der Einstellung erzeugen (immer gleich für denselben seed) */
+ function makeTest(D){return seeded(D.seed,()=>{const ib=D.ib&&D.ib.length?D.ib:['I1','I2','I3','I4'];const sw=D.sw||'alle';
+  let cand=A.map((a,i)=>i).filter(i=>{const a=A[i];return ib.includes(a.I)&&(sw==='alle'||(sw==='lm'?a.sw!=='schwierig':a.sw===sw));});
+  const o=[];for(let i=cand.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cand[i],cand[j]]=[cand[j],cand[i]];}
+  /* möglichst gleichmäßig über die Inhaltsbereiche */
+  const by={};cand.forEach(i=>{(by[A[i].I]=by[A[i].I]||[]).push(i);});const keys=Object.keys(by);let k=0,g=0;
+  while(o.length<D.n&&g++<500){const L=by[keys[k%keys.length]];k++;while(L&&L.length&&o.length<D.n){const i=L.shift();let d=null;for(let t=0;t<40&&!d;t++){try{d=A[i].g();}catch(_){d=null;}}if(d&&A[i].gx)d=A[i].gx(d);if(d&&OKT.includes(d.ty)){o.push({i,d});break;}}if(keys.every(q=>!by[q].length))break;}
+  return o;});}
+ const nrm=s=>String(s==null?'':s).replace(/<[^>]*>/g,'').replace(/[\s\u00a0\u202f]/g,'').replace(/−/g,'-').replace(/,/g,'.').toLowerCase();
+ const nnum=s=>{const x=nrm(s).replace(/[^0-9.\-\/:]/g,'');return x;};
+ function correct(d,a){if(a==null||a==='')return false;try{
+  if(d.ty==='sc')return +a===d.ok;
+  if(d.ty==='mc2')return String(a).split('').map(Number).sort().join()===d.ok.slice().sort().join();
+  if(d.ty==='lt')return String(a)===''+d.ok1+d.ok2;
+  if(d.ty==='zo')return String(a)===d.ok.join('');
+  if(d.ty==='rf')return String(a)===d.ok.map(v=>v?'1':'0').join('');
+  if(d.ty==='inp'){const s=nnum(d.sol),x=nnum(a);if(s&&x)return s===x||(+s===+x&&!isNaN(+s));return nrm(a)===nrm(d.sol);}
+ }catch(_){}return false;}
+ const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+ const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/')))));
+ const css=document.createElement('style');css.textContent=`#ikt,#iktL{position:fixed;inset:0;z-index:100001;background:#f4f6fa;overflow:auto;font:17px system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#1d2433}
+ #ikt .w,#iktL .w{max-width:780px;margin:0 auto;padding:14px 14px 40px}#iktL .w{max-width:1100px}.ikc{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:16px 18px;margin-bottom:14px}
+ .ikbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#1f3a8a;color:#fff;padding:10px 14px;position:sticky;top:0;z-index:2}.ikbar b{font-size:17px}
+ #ikt button,#iktL button{font:inherit;font-size:15px;padding:8px 14px;border-radius:10px;border:1.5px solid #c9d1de;background:#fff;color:#1d2433;cursor:pointer}#ikt .pri,#iktL .pri{background:#1f3a8a;color:#fff;border-color:#1f3a8a;font-weight:600}
+ .ikopt{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1.5px solid #d5dbe6;border-radius:10px;margin:6px 0;cursor:pointer;background:#fff;user-select:none}.ikopt.on{border-color:#1f3a8a;background:#e8eefc}
+ .ikmk{flex:none;width:22px;height:22px;border:2px solid #777;display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#1f3a8a}.ikopt .ikmk.r{border-radius:50%}
+ .ikdots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.ikdots span{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;border:1.5px solid #c9d1de;background:#fff;cursor:pointer}.ikdots .a{background:#dfe8fb;border-color:#1f3a8a}.ikdots .c{outline:3px solid #f2c200}
+ #ikt input[type=text]{font:inherit;font-size:20px;padding:8px 10px;border:1.5px solid #999;border-radius:8px;width:11em}#ikt select{font:inherit;font-size:18px;padding:5px 8px;border-radius:8px}
+ #ikt table{border-collapse:collapse}#ikt td,#ikt th{padding:6px 8px;border-bottom:1px solid #e3e7ee;text-align:left}
+ #iktL table.r{border-collapse:collapse;width:100%;font-size:14px}#iktL table.r td,#iktL table.r th{border:1px solid #d5dbe6;padding:4px 6px;text-align:center}#iktL table.r th{background:#eef2fa}#iktL label{font-size:14px}#iktL select,#iktL input{font:inherit;font-size:14px;padding:4px 6px}
+ .ikamp{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px}`;document.head.appendChild(css);
+ const AMP=p=>`<span class="ikamp" style="background:${p>=80?'#2e9e4f':p>=50?'#f2c200':'#d93030'}"></span>`;
+ /* ================= Kinder-Ansicht ================= */
+ let K=null,TM=null;const LSK=c=>'vk_ikt_'+c.k+'_'+c.s;
+ function kSave(){try{localStorage.setItem(LSK(K.c),JSON.stringify({ans:K.ans,t0:K.t0,done:K.done,cur:K.cur}));}catch(_){}}
+ function kidOpen(c,preview){const T=makeTest(c);K={c,T,ans:{},cur:0,t0:0,done:false,preview:!!preview,sent:''};
+  if(!preview){try{const o=JSON.parse(localStorage.getItem(LSK(c))||'null');if(o){K.ans=o.ans||{};K.t0=o.t0||0;K.done=!!o.done;K.cur=o.cur||0;}}catch(_){}}
+  let o=document.getElementById('ikt');if(!o){o=document.createElement('div');o.id='ikt';document.body.appendChild(o);}kDraw();}
+ const left=()=>K.c.tl?Math.max(0,K.c.tl*60-Math.floor((Date.now()-K.t0)/1000)):null;
+ function kDraw(){const o=document.getElementById('ikt');if(!o||!K)return;const c=K.c,who=c.s?'Schüler '+c.s:'Probeansicht';
+  const bar=`<div class="ikbar"><b>📝 Kompetenztest</b><span>${esc(who)}${c.b?' · '+esc(c.b):''}</span><span style="flex:1"></span><span id="iktm"></span>${K.preview?'<button data-k="x" style="padding:4px 10px">✕ Schließen</button>':''}</div>`;
+  if(K.done){o.innerHTML=bar+`<div class="w"><div class="ikc" style="text-align:center"><div style="font-size:48px">${K.sent==='err'?'⚠️':'✅'}</div><h2>${K.sent==='err'?'Die Abgabe hat nicht geklappt.':K.sent==='busy'?'Wird abgegeben …':'Abgegeben – danke!'}</h2><p>${K.sent==='err'?'Prüfe das WLAN und tippe noch einmal auf „Abgeben“.':K.preview?'Das war die Probeansicht. In der Probeansicht wird nichts gesendet.':'Deine Lehrerin bzw. dein Lehrer bekommt dein Ergebnis automatisch.'}</p>${K.sent==='err'?'<button class="pri" data-k="send">Abgeben</button>':''}${K.preview?'<p><button data-k="x">Schließen</button></p>':''}</div></div>`;return;}
+  if(!K.t0){o.innerHTML=bar+`<div class="w"><div class="ikc"><h2 style="margin-top:0">Hallo ${esc(who)}!</h2><p>Du bekommst <b>${K.T.length} Aufgaben</b>${c.tl?` und hast <b>${c.tl} Minuten</b> Zeit`:''}.</p><ul style="line-height:1.6"><li>Lies jede Aufgabe genau.</li><li>Rechnungen darfst du auf einem Zettel machen.</li><li>Mit <b>Weiter</b> und <b>Zurück</b> kannst du zwischen den Aufgaben wechseln.</li><li>Am Ende tippst du auf <b>Abgeben</b>.</li></ul><p style="color:#555;font-size:15px">Der Test ist keine Note. Er zeigt, was du schon gut kannst.</p><button class="pri" data-k="go">Los geht's</button></div></div>`;return;}
+  const k=K.cur,x=K.T[k],d=x.d,a=K.ans[k];
+  const dots=K.T.map((_,j)=>`<span data-k="j" data-j="${j}" class="${K.ans[j]!=null&&K.ans[j]!==''?'a':''} ${j===k?'c':''}">${j+1}</span>`).join('');
+  o.innerHTML=bar+`<div class="w"><div class="ikdots">${dots}</div><div class="ikc"><div style="font-weight:700;color:#1f3a8a;margin-bottom:6px">Aufgabe ${k+1} von ${K.T.length}</div><div style="font-size:16px">${d.st||''}</div><div style="border-top:1.5px solid #b5c96a;margin:10px 0 8px;max-width:420px"></div><div style="font-weight:700;margin-bottom:8px">${d.q||''}</div>${kAns(d,a)}</div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap">${k>0?'<button data-k="prev">◀ Zurück</button>':''}<span style="flex:1"></span>${k<K.T.length-1?'<button class="pri" data-k="next">Weiter ▶</button>':'<button class="pri" data-k="end">Fertig – abgeben</button>'}</div><div id="iktc"></div></div>`;
+  tick();}
+ function kAns(d,a){const AB='ABCDEF';
+  if(d.ty==='sc')return d.opts.map((t,i)=>`<div class="ikopt ${String(a)===String(i)?'on':''}" data-k="sc" data-i="${i}"><span class="ikmk r">${String(a)===String(i)?'●':''}</span><span>${t}</span></div>`).join('');
+  if(d.ty==='mc2'){const s=String(a||'');return '<div style="font-size:14px;color:#555">Wähle genau zwei aus.</div>'+d.opts.map((t,i)=>`<div class="ikopt ${s.includes(i)?'on':''}" data-k="mc2" data-i="${i}"><span class="ikmk">${s.includes(i)?'✕':''}</span><span>${t}</span></div>`).join('');}
+  if(d.ty==='lt'){const s=String(a||'--');const col=(L,n)=>`<div style="flex:1;min-width:220px"><div style="font-weight:700;border-bottom:1.5px solid #b5c96a;margin-bottom:4px">(${n})</div>${L.map((t,i)=>`<div class="ikopt ${s[n-1]===String(i)?'on':''}" data-k="lt" data-n="${n}" data-i="${i}"><span class="ikmk">${s[n-1]===String(i)?'✕':''}</span><span>${t}</span></div>`).join('')}</div>`;
+   return `<div style="line-height:1.8;margin-bottom:8px">${d.sat.replace('①','<u>&nbsp;(1)&nbsp;</u>').replace('②','<u>&nbsp;(2)&nbsp;</u>')}</div><div style="display:flex;gap:14px;flex-wrap:wrap">${col(d.l1,1)}${col(d.l2,2)}</div>`;}
+  if(d.ty==='zo'){const s=String(a||'----');return `<table>${d.left.map((t,i)=>`<tr><td>${t}</td><td><select data-k="zo" data-i="${i}"><option value="-">–</option>${AB.split('').map((L,j)=>`<option value="${j}"${s[i]===String(j)?' selected':''}>${L}</option>`).join('')}</select></td></tr>`).join('')}</table><table style="margin-top:10px">${d.right.map((t,i)=>`<tr><td><b>${AB[i]}</b></td><td>${t}</td></tr>`).join('')}</table>`;}
+  if(d.ty==='rf'){const L=d.lab||['Richtig','Falsch'],s=String(a||'').padEnd(d.opts.length,'-');return `<table><tr><th></th><th>${L[0]}</th><th>${L[1]}</th></tr>${d.opts.map((t,i)=>`<tr><td>${t}</td>${['1','0'].map(v=>`<td><span class="ikopt ${s[i]===v?'on':''}" data-k="rf" data-i="${i}" data-v="${v}" style="margin:0;padding:6px;justify-content:center"><span class="ikmk r">${s[i]===v?'●':''}</span></span></td>`).join('')}</tr>`).join('')}</table>`;}
+  return `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${d.pre||''}<input type="text" data-k="inp" inputmode="decimal" autocomplete="off" value="${esc(a||'')}">${d.unit?' '+d.unit:''}</div>`;}
+ function tick(){clearInterval(TM);if(!K||!K.c.tl||K.done||!K.t0)return;const f=()=>{const e=document.getElementById('iktm');const l=left();if(e)e.textContent='⏱️ '+Math.floor(l/60)+':'+String(l%60).padStart(2,'0');if(l<=0){clearInterval(TM);send();}};f();TM=setInterval(f,1000);}
+ function send(){K.done=true;clearInterval(TM);if(K.preview){K.sent='ok';kDraw();return;}K.sent='busy';kSave();kDraw();
+  const code='IKM1;'+K.c.s+';'+K.T.map((_,j)=>encodeURIComponent(K.ans[j]==null?'':String(K.ans[j])).replace(/;/g,'%3B').replace(/\|/g,'%7C')).join('|')+';'+(K.t0?Math.round((Date.now()-K.t0)/1000):0);
+  rpc('scn_submit',{p_kid:K.c.k,p_slot:String(K.c.s),p_code:code}).then(ok=>{K.sent=ok?'ok':'err';kSave();kDraw();}).catch(()=>{K.sent='err';kSave();kDraw();});}
+ document.addEventListener('click',e=>{const b=e.target.closest('#ikt [data-k]');if(!b||!K)return;const k=b.dataset.k,c=K.cur,d=K.T[c]&&K.T[c].d;
+  if(k==='x'){clearInterval(TM);const o=document.getElementById('ikt');o&&o.remove();K=null;if(/^#ikmt-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search);return;}
+  if(k==='go'){K.t0=Date.now();kSave();kDraw();return;}if(k==='send'){send();return;}
+  if(k==='j'){K.cur=+b.dataset.j;kSave();kDraw();return;}if(k==='prev'){K.cur=Math.max(0,c-1);kSave();kDraw();return;}if(k==='next'){K.cur=Math.min(K.T.length-1,c+1);kSave();kDraw();return;}
+  if(k==='end'){const off=K.T.map((_,j)=>j).filter(j=>K.ans[j]==null||K.ans[j]===''||/-/.test(String(K.ans[j]))&&K.T[j].d.ty!=='inp');const box=document.getElementById('iktc');box.innerHTML=`<div class="ikc" style="margin-top:12px;border:2px solid #f2c200">${off.length?`<b>Noch nicht beantwortet:</b> Aufgabe ${off.map(j=>j+1).join(', ')}<br>`:''}Willst du den Test jetzt abgeben? Danach kannst du nichts mehr ändern.<div style="margin-top:10px;display:flex;gap:8px"><button class="pri" data-k="send">Ja, abgeben</button><button data-k="j" data-j="${off.length?off[0]:c}">Noch einmal ansehen</button></div></div>`;return;}
+  const i=+b.dataset.i;
+  if(k==='sc')K.ans[c]=i;
+  else if(k==='mc2'){let s=String(K.ans[c]||'');if(s.includes(i))s=s.replace(String(i),'');else if(s.length<2)s+=i;else s=s[1]+i;K.ans[c]=s;}
+  else if(k==='lt'){const s=String(K.ans[c]||'--').split('');s[+b.dataset.n-1]=String(i);K.ans[c]=s.join('');}
+  else if(k==='rf'){const s=String(K.ans[c]||'').padEnd(d.opts.length,'-').split('');s[i]=b.dataset.v;K.ans[c]=s.join('');}
+  else return;kSave();kDraw();});
+ document.addEventListener('change',e=>{const b=e.target.closest('#ikt select[data-k="zo"]');if(!b||!K)return;const c=K.cur,s=String(K.ans[c]||'----').split('');s[+b.dataset.i]=b.value;K.ans[c]=s.join('');kSave();const dd=document.querySelectorAll('.ikdots span')[c];if(dd)dd.classList.add('a');});
+ document.addEventListener('input',e=>{const b=e.target.closest('#ikt input[data-k="inp"]');if(!b||!K)return;K.ans[K.cur]=b.value;kSave();const dd=document.querySelectorAll('.ikdots span')[K.cur];if(dd)dd.classList.toggle('a',!!b.value);});
+ const route=()=>{const m=/^#ikmt-([A-Za-z0-9_-]+)$/.exec(location.hash);if(!m)return;try{const c=dec(m[1]);setTimeout(()=>kidOpen(c,false),300);}catch(err){console.error(err);}};route();window.addEventListener('hashchange',route);
+ /* ================= Lehrkraft ================= */
+ const KLS='vk_ikt_kls';const KLL=v=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(KLS)||'[]')||[];localStorage.setItem(KLS,JSON.stringify(v));}catch(_){return [];}};
+ let L={sel:null,rows:[],msg:''};
+ const cfg=()=>{try{return Object.assign({n:10,sw:'lm',ib:['I1','I2','I3','I4'],tl:0,kn:25,b:''},JSON.parse(localStorage.getItem('vk_ikt_cfg')||'{}'));}catch(_){return {n:10,sw:'lm',ib:['I1','I2','I3','I4'],tl:0,kn:25,b:''};}};
+ const kidUrl=(z,s)=>base()+'#ikmt-'+enc({k:z.kid,s,seed:z.seed,n:z.n,sw:z.sw,ib:z.ib,tl:z.tl,b:z.b});
+ const cur=()=>KLL().find(z=>z.kid===L.sel)||null;
+ function lOpen(){let o=document.getElementById('iktL');if(!o){o=document.createElement('div');o.id='iktL';document.body.appendChild(o);}const ls=KLL();if(!L.sel&&ls.length)L.sel=ls[ls.length-1].kid;lDraw();}
+ function lDraw(){const o=document.getElementById('iktL');if(!o)return;const C=cfg(),ls=KLL(),z=cur();
+  const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${a}"${String(a)===String(v)?' selected':''}>${b}</option>`).join('')}</select>`;
+  let h=`<div class="ikbar"><b>📱 Kompetenztest mit QR-Karten</b><span style="flex:1"></span><button data-l="x" style="padding:4px 10px">✕ Schließen</button></div><div class="w">
+  <div class="ikc"><h3 style="margin-top:0">1 · Neue Testreihe</h3><p style="font-size:14px;margin-top:0">Jedes Kind bekommt eine Nummer mit eigenem QR-Code und löst den Test am iPad. Die Ergebnisse kommen automatisch bei dir an – ohne Namen. Alle Kinder einer Testreihe bekommen dieselben Aufgaben (gut vergleichbar).</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label>Aufgaben ${sel('ikn',[[6,6],[8,8],[10,10],[12,12],[15,15]],C.n)}</label><label>Schwierigkeit ${sel('iksw',[['lm','leicht und mittel'],['alle','alle'],['leicht','leicht'],['mittel','mittel']],C.sw)}</label><label>Zeit ${sel('iktl',[[0,'kein Limit'],[20,'20 min'],[30,'30 min'],[40,'40 min'],[50,'50 min']],C.tl)}</label></div>
+  <div style="margin:8px 0;display:flex;gap:12px;flex-wrap:wrap">${[['I1','Zahlen und Maße'],['I2','Variable, funktionale Abhängigkeiten'],['I3','Geometrische Figuren und Körper'],['I4','Statistische Darstellungen']].map(([k,t])=>`<label><input type="checkbox" class="ikib" value="${k}"${C.ib.includes(k)?' checked':''}> ${k} ${t}</label>`).join('')}</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><label>Anzahl Kinder <input id="ikkn" type="number" min="1" max="40" value="${C.kn}" style="width:60px"></label><label><b>Klasse</b> <input id="ikkb" maxlength="12" placeholder="z. B. 1a" value="" style="width:80px"></label><button class="pri" data-l="new">Testreihe erstellen</button><button data-l="try">👀 Probeansicht</button></div>${L.msg?`<p style="color:#b00020;font-size:14px">${L.msg}</p>`:''}</div>`;
+  if(ls.length){h+=`<div class="ikc"><h3 style="margin-top:0">2 · Testreihe</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><b>📂</b><select id="iksel">${ls.slice().reverse().map(q=>`<option value="${q.kid}"${q.kid===L.sel?' selected':''}>${esc((q.b||'ohne Klasse')+' · '+new Date(q.d).toLocaleDateString('de-AT')+' · '+q.n+' Aufgaben')}</option>`).join('')}</select></div>`;
+   if(z)h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button data-l="cards">🖨️ QR-Karten für die Kinder</button><button data-l="list">📄 Namensliste (Word)</button><button data-l="paper">📝 Test als Arbeitsblatt</button><button class="pri" data-l="fetch">📥 Ergebnisse abrufen</button></div><div style="font-size:13px;color:#555;margin-top:6px">${z.kn} Kinder · ${z.tl?z.tl+' Minuten':'kein Zeitlimit'} · Bereiche ${z.ib.join(', ')} · Klassen-Schlüssel: <code>${esc(z.kid+'.'+z.rk)}</code></div><details style="margin-top:6px"><summary style="font-size:13px;color:#555;cursor:pointer">Testreihe entfernen</summary><button data-l="del" style="margin-top:6px">🗑️ Aus der Liste entfernen</button></details>`;
+   h+='</div>';}
+  if(z&&L.rows.length)h+=resHtml(z);
+  h+='</div>';o.innerHTML=h;}
+ function grade(z,rows){const T=makeTest(z);return {T,R:rows.map(r=>{const p=String(r.code).split(';');const ans=(p[2]||'').split('|').map(s=>{try{return decodeURIComponent(s);}catch(_){return s;}});const ok=T.map((x,j)=>correct(x.d,ans[j]));return {s:+p[1]||+r.slot,ans,ok,dur:+p[3]||0};}).sort((a,b)=>a.s-b.s)};}
+ const pct=(ok,idx)=>idx.length?Math.round(idx.filter(j=>ok[j]).length/idx.length*100):null;
+ function resHtml(z){const {T,R}=grade(z,L.rows);const HS=['H1','H2','H3','H4'],IS=['I1','I2','I3','I4'],ix=k=>T.map((x,j)=>j).filter(j=>A[T[j].i].H===k||A[T[j].i].I===k);
+  const cell=p=>p==null?'<td style="color:#aaa">–</td>':`<td>${AMP(p)} ${p}%</td>`;
+  let h=`<div class="ikc"><h3 style="margin-top:0">3 · Auswertung (${R.length} abgegeben)</h3><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button data-l="xlsx">📊 Excel-Liste mit Namensspalte</button><button data-l="fetch">🔄 Neu abrufen</button></div><div style="overflow-x:auto"><table class="r"><tr><th>Nummer</th><th>gesamt</th>${HS.concat(IS).map(k=>`<th>${k}</th>`).join('')}${T.map((_,j)=>`<th title="${esc(A[T[j].i].t)}">${j+1}</th>`).join('')}</tr>`;
+  R.forEach(r=>{h+=`<tr><td><b>Schüler ${r.s}</b></td>${cell(pct(r.ok,T.map((_,j)=>j)))}${HS.concat(IS).map(k=>cell(pct(r.ok,ix(k)))).join('')}${r.ok.map(v=>`<td style="color:${v?'#1b8a3a':'#c62828'}">${v?'✓':'✗'}</td>`).join('')}</tr>`;});
+  const cls=k=>{const I=ix(k);if(!I.length||!R.length)return null;let a=0,n=0;R.forEach(r=>I.forEach(j=>{n++;if(r.ok[j])a++;}));return Math.round(a/n*100);};
+  h+=`<tr style="background:#f6f8fc"><td><b>Klasse</b></td>${cell((()=>{let a=0,n=0;R.forEach(r=>r.ok.forEach(v=>{n++;if(v)a++;}));return n?Math.round(a/n*100):null;})())}${HS.concat(IS).map(k=>cell(cls(k))).join('')}${T.map((_,j)=>{const p=R.length?Math.round(R.filter(r=>r.ok[j]).length/R.length*100):null;return cell(p);}).join('')}</tr></table></div>`;
+  const hard=T.map((x,j)=>({j,p:R.length?Math.round(R.filter(r=>r.ok[j]).length/R.length*100):0})).sort((a,b)=>a.p-b.p).slice(0,3);
+  h+=`<h4>Schwierigste Aufgaben</h4><ul style="font-size:14px">${hard.map(q=>`<li>Aufgabe ${q.j+1} (${A[T[q.j].i].H} · ${A[T[q.j].i].I}, ${esc(A[T[q.j].i].t)}): ${q.p} % richtig</li>`).join('')}</ul><div style="font-size:12px;color:#666">H1 Darstellen, Modellbilden · H2 Rechnen, Operieren · H3 Interpretieren · H4 Argumentieren, Begründen · I1 Zahlen und Maße · I2 Variable, funktionale Abhängigkeiten · I3 Geometrische Figuren und Körper · I4 Statistische Darstellungen · 🟢 ab 80 % · 🟡 50–79 % · 🔴 unter 50 %</div></div>`;return h;}
+ function printWin(title,body){const w=window.open('','_blank');if(!w){toast&&toast('Bitte Pop-ups erlauben, um zu drucken.');return;}w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4;margin:10mm}body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;margin:0;color:#111}.g{display:grid;grid-template-columns:repeat(4,1fr)}.c{border:1px dashed #999;height:38.5mm;box-sizing:border-box;display:flex;align-items:center;gap:2mm;padding:1.5mm 2mm;break-inside:avoid}.c svg{width:31mm;height:31mm;flex:none}.c b{font-size:14pt;display:block}.c small{font-size:8pt;color:#444}</style></head><body>${body}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close();}
+ document.addEventListener('change',e=>{if(!e.target.closest('#iktL'))return;if(e.target.id==='iksel'){L.sel=e.target.value;L.rows=[];lDraw();return;}
+  const C=cfg();const g=id=>document.getElementById(id);C.n=+g('ikn').value;C.sw=g('iksw').value;C.tl=+g('iktl').value;C.ib=[...document.querySelectorAll('#iktL .ikib:checked')].map(x=>x.value);C.kn=+g('ikkn').value||25;try{localStorage.setItem('vk_ikt_cfg',JSON.stringify(C));}catch(_){}});
+ document.addEventListener('click',e=>{const b=e.target.closest('#iktL [data-l]');if(!b)return;const a=b.dataset.l,z=cur(),C=cfg();
+  if(a==='x'){document.getElementById('iktL').remove();return;}
+  if(a==='try'){const c={k:'',s:0,seed:Date.now()%100000,n:C.n,sw:C.sw,ib:C.ib.length?C.ib:['I1'],tl:C.tl,b:'Probe'};kidOpen(c,true);return;}
+  if(a==='new'){if(!C.ib.length){L.msg='Bitte mindestens einen Inhaltsbereich wählen.';lDraw();return;}const q={kid:rid(12),rk:rid(20),seed:1+Math.floor(Math.random()*999999),n:C.n,sw:C.sw,ib:C.ib,tl:C.tl,kn:Math.max(1,Math.min(40,C.kn)),b:(document.getElementById('ikkb').value||'').trim().slice(0,12),d:new Date().toISOString()};
+   if(makeTest(q).length<q.n){L.msg='Für diese Auswahl gibt es nur '+makeTest(q).length+' passende Aufgaben. Bitte weniger Aufgaben oder mehr Bereiche wählen.';lDraw();return;}
+   b.disabled=true;b.textContent='Wird erstellt …';rpc('scn_new',{p_kid:q.kid,p_rkey:q.rk}).then(ok=>{if(!ok)throw new Error('nicht angelegt');const l=KLL();l.push(q);KLL(l);L.sel=q.kid;L.rows=[];L.msg='';toast&&toast('Testreihe erstellt');lDraw();}).catch(err=>{L.msg='Die Online-Abgabe ist hier nicht erreichbar ('+esc(String(err.message||err)).slice(0,80)+'). Bitte die GitHub-Version des Generators verwenden.';lDraw();});return;}
+  if(!z)return;
+  if(a==='del'){KLL(KLL().filter(q=>q.kid!==z.kid));L.sel=null;L.rows=[];lDraw();return;}
+  if(a==='cards'){let c='';for(let s=1;s<=z.kn;s++)c+=`<div class="c">${window.__qrSvg?__qrSvg(kidUrl(z,s),118):''}<div><b>Schüler ${s}</b><small>${z.b?esc(z.b)+' · ':''}Kompetenztest<br>Mit dem iPad scannen</small></div></div>`;printWin('QR-Karten Kompetenztest',`<div class="g">${c}</div>`);return;}
+  if(a==='list'){const OX=window.__OX;if(!OX)return;const rows=[];for(let s=1;s<=z.kn;s++)rows.push(['Schüler '+s,'','']);OX.dl(OX.docx('Kompetenztest – Klassenliste'+(z.b?' '+z.b:'')+' – '+new Date(z.d).toLocaleDateString('de-AT'),['Nummer','Name','abgegeben'],rows,[1900,5600,2400],'Klassen-Schlüssel (geheim halten): '+z.kid+'.'+z.rk+' · Diese Liste bleibt bei der Lehrkraft.'),'Kompetenztest_Klassenliste'+(z.b?'_'+z.b.replace(/[^\wäöüÄÖÜß-]+/g,'_'):'')+'.docx');return;}
+  if(a==='paper'){const T=makeTest(z);document.getElementById('iktL').remove();try{rec();}catch(_){}add('ikm');const it=items[items.length-1];it.n=T.length;it.d={L:T.map(x=>({i:x.i,d:x.d}))};it.kz=true;render();toast&&toast('Der Test ist als Arbeitsblatt am Blatt (gleiche Aufgaben wie online).');return;}
+  if(a==='fetch'){b.disabled=true;b.textContent='Wird abgerufen …';rpc('scn_fetch',{p_kid:z.kid,p_rkey:z.rk}).then(r=>{const last={};(r||[]).forEach(x=>{if(/^IKM1;/.test(x.code))last[x.slot]=x;});L.rows=Object.values(last);if(!L.rows.length)toast&&toast('Noch keine Ergebnisse da.');lDraw();}).catch(err=>{L.msg='Abrufen ging nicht ('+esc(String(err.message||err)).slice(0,80)+'). Bitte die GitHub-Version verwenden.';lDraw();});return;}
+  if(a==='xlsx'){const OX=window.__OX;if(!OX)return;const {T,R}=grade(z,L.rows),K8=['H1','H2','H3','H4','I1','I2','I3','I4'],ix=k=>T.map((x,j)=>j).filter(j=>A[T[j].i].H===k||A[T[j].i].I===k);
+   const head=['Nummer','Name','gesamt %','richtig',...K8.map(k=>k+' %'),...T.map((_,j)=>'A'+(j+1)),'Zeit (min)'];
+   const rows=R.map(r=>['Schüler '+r.s,'',pct(r.ok,T.map((_,j)=>j)),r.ok.filter(Boolean).length,...K8.map(k=>{const p=pct(r.ok,ix(k));return p==null?'':p;}),...r.ok.map(v=>v?1:0),r.dur?Math.round(r.dur/6)/10:'']);
+   const dt=z.d.slice(0,10),dd=dt.split('-').reverse().join('.');const pc=new Set([2,...K8.map((_,i)=>4+i)]);
+   OX.dl(OX.xlsx((z.b?z.b+' ':'')+dd,'Kompetenztest'+(z.b?' – '+z.b:'')+' – '+dd+' (1 = richtig, 0 = falsch)',head,rows,[12,24,10,8,...K8.map(()=>8),...T.map(()=>5),10],pc),'Kompetenztest_'+(z.b?z.b.replace(/[^\wäöüÄÖÜß-]+/g,'_')+'_':'')+dt+'.xlsx');return;}
+ });
+ window.__ikmTest={lOpen,kidOpen,makeTest,correct,grade,enc,dec,kidUrl};
+ /* Kachel bei den Kompetenzaufgaben */
+ const Pn=document.querySelector('#left .catp[data-c="bist"]');if(Pn){const d=document.createElement('div');d.className='pal';d.style.cssText='margin-bottom:8px;cursor:pointer';d.title='Wie beim Screening: QR-Karten, Abgabe am iPad, Auswertung nach H und I';d.innerHTML=`<svg viewBox="0 0 100 40"><rect x="8" y="4" width="26" height="32" rx="4" fill="#fff" stroke="#1f3a8a" stroke-width="2"/><path d="M14 12h14M14 18h14M14 24h9" stroke="#9aa6c4" stroke-width="2"/><rect x="44" y="8" width="22" height="22" fill="#fff" stroke="#333"/><path d="M47 11h6v6h-6zM57 11h6v6h-6zM47 21h6v6h-6z" fill="#333"/><text x="70" y="26" font-size="12">📊</text></svg><span>📱 Kompetenztest mit QR-Karten (Abgabe und Auswertung wie beim Screening)</span>`;d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();lOpen();},true);d.addEventListener('pointerdown',e=>e.stopPropagation(),true);Pn.insertBefore(d,Pn.querySelector('.pal[data-t="ikm"]')||null);}
 }catch(e){console.error(e);}})();
 
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
