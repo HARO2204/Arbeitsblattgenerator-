@@ -24874,6 +24874,8 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  draw();window.__favDraw=draw;
 }catch(e){console.error(e);}})();
 
+/* Alte Felder „Angabe einfügen“ und „Nummerierung der Angabe“ in der linken Leiste ausgeblendet (V729) */
+(function(){try{document.querySelectorAll('#left label.pre').forEach(l=>{l.style.display='none';const n=l.nextElementSibling;if(n&&n.tagName==='LABEL'&&/Nummerierung der Angabe/.test(n.textContent||''))n.style.display='none';});document.querySelectorAll('#left label').forEach(l=>{if(/^Nummerierung der Angabe/.test((l.textContent||'').trim()))l.style.display='none';});}catch(e){}})();
 /* Wunschblatt und Assistent ohne Farbhinterlegung (V724) */
 (function(){try{const ref=document.getElementById('qadd');['wzb','asst'].forEach(id=>{const b=document.getElementById(id);if(!b)return;b.className=ref?ref.className:'';b.removeAttribute('style');b.style.background='';});const s=document.createElement('style');s.textContent='#spTab{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}#spTab:hover{background:#1d4ed8!important}#wzb,#asst{background:var(--card,#fff)!important;color:var(--ink,#1f2937)!important;border:1px solid var(--line,#d0d5dd)!important;box-shadow:none!important;font-weight:500!important}';document.head.appendChild(s);}catch(e){}})();
 /* ===== Reiter „Text & Nummern“ oben (V723) ===== */
