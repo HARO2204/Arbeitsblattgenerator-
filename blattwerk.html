@@ -24861,7 +24861,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
 }catch(e){console.error(e);}})();
 
 /* Wunschblatt und Assistent ohne Farbhinterlegung (V724) */
-(function(){try{const ref=document.getElementById('qadd');['wzb','asst'].forEach(id=>{const b=document.getElementById(id);if(!b)return;b.className=ref?ref.className:'';b.removeAttribute('style');b.style.background='';});const s=document.createElement('style');s.textContent='#wzb,#asst{background:var(--card,#fff)!important;color:var(--ink,#1f2937)!important;border:1px solid var(--line,#d0d5dd)!important;box-shadow:none!important;font-weight:500!important}';document.head.appendChild(s);}catch(e){}})();
+(function(){try{const ref=document.getElementById('qadd');['wzb','asst'].forEach(id=>{const b=document.getElementById(id);if(!b)return;b.className=ref?ref.className:'';b.removeAttribute('style');b.style.background='';});const s=document.createElement('style');s.textContent='#spTab{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}#spTab:hover{background:#1d4ed8!important}#wzb,#asst{background:var(--card,#fff)!important;color:var(--ink,#1f2937)!important;border:1px solid var(--line,#d0d5dd)!important;box-shadow:none!important;font-weight:500!important}';document.head.appendChild(s);}catch(e){}})();
 /* ===== Reiter „Text & Nummern“ oben (V723) ===== */
 (function(){try{
  if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))return;
