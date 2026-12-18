@@ -18641,7 +18641,7 @@ const OX=(()=>{const T=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++)
   return zip([['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
    ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
    ['word/document.xml',H+`<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="900" w:right="1000" w:bottom="900" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`]],'application/vnd.openxmlformats-officedocument.wordprocessingml.document');}
- return{docx,docB,xlsx,dl};})();
+ return{docx,docB,xlsx,dl};})();window.__OX=OX;
 
 function drawT(){const o=ov('scnL');const rows=T.rows;
  let h=`<div class="scn-top"><b>📋 ${GL(T.g)} – Lehrkraft</b><span style="flex:1"></span><button data-t="ckp" title="Eine A4-Seite: Beschreibung des Screenings und Checkliste vorher – am Testtag – danach">📝 Checkliste & Beschreibung</button><button data-t="ckw" title="Checkliste als Word-Datei">📄 Word</button><button data-t="x">✕ Schließen</button></div><div class="scn-main" style="max-width:1100px">
@@ -24696,6 +24696,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
   await sleep(80);const na=document.getElementById('numall');if(na&&o.num!==false){na.click();await sleep(80);}
   let pages=1;try{const mk=new Set();list.filter(x=>x.merk).forEach(x=>{});const bot=Math.max(...items.filter(i=>!(i.type==='bq'||/k$/.test(i.type)&&list.some(x=>x.merk&&x.e.t===i.type))).map(i=>{const e=elOf(i.id);return i.y+(e?e.offsetHeight:0);}));pages=Math.max(1,Math.ceil(bot/PH));}catch(_){}
   const nT=items.filter(i=>!ids0.has(i.id)&&i.type!=='num'&&!i.head&&!list.some(x=>x.merk&&x.e.t===i.type)).length;return{n:nT||tasks.length,m:merks.length,pages,fitNote};}
+ window.__wish={parse:r=>{ALL=null;return parse(r);},plan,build};
  /* ---------- Oberfläche ---------- */
  const css=document.createElement('style');css.textContent=`#wzb{font-weight:600;background:#fff4d6;border-color:#e0b43c;color:#6b4b00}
  #wzm{position:fixed;inset:0;background:rgba(20,30,50,.35);z-index:100000;display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto}
@@ -25038,6 +25039,95 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
  let pend=null;const el=P.querySelector('.pal[data-rkth]');
  const arm=()=>{pend={th:el.dataset.rkth,ids:new Set(items.map(i=>i.id))};let n=0;const tick=()=>{if(!pend)return;const it=items.find(i=>i.type==='rk'&&!pend.ids.has(i.id));if(it){it.list=RTH[pend.th];it.mn=12;pend=null;try{raRegen(it);render();if(sel===it.id&&typeof renderProps==='function')renderProps();}catch(_){}return;}if(++n<40)setTimeout(tick,150);else pend=null;};setTimeout(tick,60);};
  el.addEventListener('pointerdown',arm);el.addEventListener('dragstart',arm);
+}catch(e){console.error(e);}})();
+
+/* ===== Stundenbild auf Knopfdruck (V741): Übungsblatt mit Merktext, Hausübung, Ablaufplan für die Lehrkraft ===== */
+(function(){try{
+ const W=()=>window.__wish,esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+ const EX=['Brüche kürzen und erweitern','Dezimalzahlen runden','Winkel messen und Winkelarten','Strecke, Strahl, Gerade','Schriftlich multiplizieren','Teilbarkeitsregeln','Umfang und Fläche von Rechteck und Quadrat','Gleichungen lösen','Prozentrechnung','Terme zusammenfassen'];
+ const vids=()=>{try{const v=JSON.parse(localStorage.getItem('vqVideos')||'null');if(Array.isArray(v))return v;}catch(e){}return [];};
+ let LAST=null;
+ /* ---------- Ablaufplan ---------- */
+ function phases(S){const f=S.dauer/50,m=x=>Math.max(2,Math.round(x*f));const v=!!S.video;
+  const P=[
+   ['Einstieg',m(5),`Begrüßen. Kurze Wiederholung: 3–4 Kopfrechenaufgaben oder Mathe-Fit. Stundenziel an die Tafel schreiben: „Heute: ${S.ziel}“.`,'Tafel'],
+   ['Erarbeitung',m(10),(v?'Erklärvideo gemeinsam ansehen (Beamer, QR-Code unten). Danach das Thema':'Das Thema')+' an der Tafel mit dem Merktext erklären (siehe unten). Ein Beispiel vorrechnen und ein zweites gemeinsam mit der Klasse lösen. Nachfragen: Wer kann es mit eigenen Worten erklären?',(v?'Beamer, ':'')+'Tafel'],
+   ['Merktext ins Heft',m(8),'Die Kinder schreiben den Merktext genau so ab, wie er auf dem Blatt steht (Überschrift unterstreichen). Kontrolle im Umhergehen.','Übungsblatt S. 1, Heft'],
+   ['Übungsphase',m(17),'Die Kinder lösen das Übungsblatt allein oder zu zweit. Wer fertig ist: Ergebnisse mit dem Lösungsblatt vergleichen oder der Partnerin/dem Partner helfen. Die Lehrkraft geht herum und hilft gezielt.','Übungsblatt S. 1, Lösungsblatt'],
+   ['Sicherung',m(6),'Zwei, drei Aufgaben gemeinsam besprechen. Häufige Fehler klären. Kurzer Lernziel-Check: Daumen hoch / Mitte / runter zu „'+S.ziel+'“.','Tafel / Beamer'],
+  ];
+  if(S.hue)P.push(['Hausübung',m(4),'Hausübung (Seite 2) austeilen und kurz erklären, was zu tun ist'+(v?'. Das Video ist als QR-Code für zu Hause auf dem Blatt.':'.'),'Hausübung S. 2']);
+  const sum=P.reduce((a,p)=>a+p[1],0);P[3][1]+=S.dauer-sum;return P;}
+ function planHtml(S){const P=phases(S),C='border:1px solid #999;padding:1.1mm 1.8mm;vertical-align:top;text-align:left';
+  return `<style>body{font-size:10pt;line-height:1.28}h1{font-size:17pt;color:#1f3a8a;margin:0 0 1mm;border-bottom:2px solid #1f3a8a;padding-bottom:1.5mm}.s{font-size:9.5pt;color:#444;margin-bottom:3mm}h2{font-size:11pt;color:#1f3a8a;margin:3mm 0 1mm}table{border-collapse:collapse;width:100%}th{background:#e8eefb;-webkit-print-color-adjust:exact;print-color-adjust:exact}.mk{border:1.5px solid #1f3a8a;border-radius:2mm;padding:1.5mm 3mm;white-space:pre-wrap;font-size:9.5pt;columns:2;column-gap:6mm}.ln{display:inline-block;border-bottom:1px solid #333;width:40mm;height:4mm}ul{margin:1mm 0;padding-left:6mm}</style>
+  <h1>Stundenbild: ${esc(S.titel)}</h1><div class="s">${S.kl?S.kl+'. Klasse · ':''}${S.dauer} Minuten · Klasse: <span class="ln"></span> · Datum: <span class="ln"></span></div>
+  <div><b>Lernziel:</b> ${esc(S.ziel)}</div>
+  <h2>Ablauf</h2><table><tr><th style="${C};width:24mm">Phase</th><th style="${C};width:12mm">Zeit</th><th style="${C}">Was passiert</th><th style="${C};width:34mm">Material</th></tr>${P.map(p=>`<tr><td style="${C}"><b>${p[0]}</b></td><td style="${C}">${p[1]}′</td><td style="${C}">${esc(p[2])}</td><td style="${C}">${esc(p[3])}</td></tr>`).join('')}</table>
+  ${S.merk?`<h2>Tafelbild / Merktext</h2><div class="mk">${esc(S.merk)}</div><div style="font-size:9pt;color:#555;margin-top:1mm">Beispiele und Skizzen: siehe Merkkasten oben auf dem Übungsblatt.</div>`:''}
+  ${S.video?`<h2>Erklärvideo</h2><div style="display:flex;gap:4mm;align-items:center">${window.__qrSvg?'<div style="width:20mm">'+__qrSvg(S.video,76)+'</div>':''}<div style="word-break:break-all">${esc(S.video)}</div></div>`:''}
+  <h2>Material vorbereiten</h2><ul><li>Übungsblatt${S.hue?' mit Hausübung (2 Seiten)':''} kopieren${S.loes?', Lösungsblatt 2–3× kopieren oder am Beamer zeigen':''}</li><li>Das Blatt liegt im Generator; neue Zahlen für eine Parallelklasse: 🎲 Alles neu würfeln</li>${S.loes?'<li>Lösungsblatt: Reiter ✅ Lösung & Heft → „Lösungsblatt im PDF“ ist schon angehakt</li>':''}</ul>
+  <h2>Notizen nach der Stunde</h2><div style="border-bottom:1px solid #999;height:7mm"></div><div style="border-bottom:1px solid #999;height:7mm"></div>`;}
+ function planPrint(S){const w=window.open('','_blank');if(!w){toast&&toast('Bitte Pop-ups erlauben, um zu drucken.');return;}w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Stundenbild</title><style>@page{size:A4;margin:12mm}body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;margin:0;color:#111}</style></head><body>${planHtml(S)}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close();}
+ function planWord(S){const OX=window.__OX;if(!OX){toast&&toast('Word-Export nicht verfügbar.');return;}const P=phases(S),B=[{h:'Stundenbild: '+S.titel},{p:(S.kl?S.kl+'. Klasse · ':'')+S.dauer+' Minuten · Klasse: ____________ · Datum: ____________',sz:20},{p:'Lernziel: '+S.ziel,b:1},{h2:'Ablauf'},{tbl:{head:['Phase','Zeit','Was passiert','Material'],rows:P.map(p=>[p[0],p[1]+' min',p[2],p[3]]),w:[1500,800,5500,2100],b0:1}}];
+  if(S.merk)B.push({h2:'Tafelbild / Merktext'},{p:S.merk});if(S.video)B.push({h2:'Erklärvideo'},{p:S.video});
+  B.push({h2:'Material vorbereiten'},{p:'☐  Übungsblatt'+(S.hue?' mit Hausübung (2 Seiten)':'')+' kopieren'},S.loes?{p:'☐  Lösungsblatt kopieren oder am Beamer zeigen'}:{p:' '},{h2:'Notizen nach der Stunde'},{p:'______________________________________________________________________________'},{p:'______________________________________________________________________________'});
+  OX.dl(OX.docB(B),'Stundenbild_'+String(S.titel).replace(/[^\wäöüÄÖÜß-]+/g,'_').slice(0,40)+'.docx');}
+ /* ---------- Blatt bauen ---------- */
+ async function make(S,msg){const w=W();if(!w)throw new Error('Wunschblatt nicht gefunden');
+  const raw=S.thema+(S.kl&&!/klasse/i.test(S.thema)?', '+S.kl+'. Klasse':'');
+  const o=w.parse(raw+', mit Merkkasten');o.merk=true;o.merkTop=true;o.clear=true;o.pgSel=1;o.loes=!!S.loes;o.title=true;
+  const P=w.plan(o);if(!P.picked.filter(x=>x.on&&!x.merk).length)return {err:'Zu „'+S.thema+'“ habe ich keine passenden Aufgaben gefunden. Probiere ein anderes Stichwort, z. B. „Brüche kürzen“.'};
+  S.titel=S.titel||P.title||S.thema;P.title=S.titel;if(!S.ziel)S.ziel=S.titel;
+  msg('Übungsblatt mit Merktext wird erstellt …');const r1=await w.build(o,P);
+  const mt=new Set(P.picked.filter(x=>x.merk).map(x=>x.e.t));const mi=items.find(i=>mt.has(i.type))||items.find(i=>{const e=elOf(i.id);return e&&(e.querySelector('.mkb')||/^\s*(📌|💡)?\s*Merke/.test(e.textContent||''));});
+  S.merk='';if(mi){const e=elOf(mi.id);if(e)S.merk=(e.innerText||'').split('\n').map(l=>l.trim()).filter(l=>/[A-Za-zÄÖÜäöüß]{3,}/.test(l)).filter((l,i,a)=>a.indexOf(l)===i).join('\n').slice(0,1400);}
+  if(S.hue){msg('Hausübung wird erstellt …');await sleep(80);
+   const HH=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;},bot=Math.max(0,...items.filter(i=>i.type!=='num').map(i=>i.y+HH(i))),pg=Math.max(1,Math.ceil((bot-20)/PH));
+   add('head');const h=items[items.length-1];if(h){h.text='Hausübung: '+S.titel;h.y=pg*PH+40;render();}await sleep(60);
+   if(S.video&&typeof dkNew==='function'&&typeof addX==='function'){add('text',40,0);const cap=items[items.length-1];cap.text='📺 Video zum Wiederholen: QR-Code mit dem iPad scannen\n'+S.video;cap.w=560;cap.fs=13;const dk=dkNew('qr|'+S.video);dk.w=80;addX(dk,40,0);const q=items[items.length-1];q.x=40;q.y=pg*PH+124;cap.x=136;cap.y=pg*PH+136;render();await sleep(40);}
+   const o2=w.parse(raw);o2.merk=false;o2.clear=false;o2.n=4;o2.pgSel=-1;o2.title=false;o2.loes=!!S.loes;const P2=w.plan(o2);
+   await w.build(o2,P2);}
+  try{sel=null;render();if(typeof sync==='function')sync();}catch(_){}
+  return {ok:true,r1};}
+ /* ---------- Dialog ---------- */
+ const css=document.createElement('style');css.textContent=`#sbm{position:fixed;inset:0;background:rgba(20,30,50,.35);z-index:100000;display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto}
+ #sbm .b{background:var(--panel,#fff);color:var(--ink,#222);width:min(600px,100%);border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:18px}
+ #sbm h2{margin:0 0 4px;font-size:19px}#sbm .sub{font-size:13px;color:var(--mut,#666);margin-bottom:10px}#sbm label{display:block;font-size:13px;margin:8px 0 2px}
+ #sbm input[type=text],#sbm select{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:7px 9px;border:1px solid var(--line,#c9d1de);border-radius:8px;background:var(--panel,#fff);color:inherit}
+ #sbm .row{display:flex;gap:10px;flex-wrap:wrap}#sbm .row>*{flex:1;min-width:140px}#sbm .ck{display:flex;gap:6px;align-items:center;font-size:14px;margin:6px 0}
+ #sbm .ex{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}#sbm .ex button{font:inherit;font-size:12px;padding:3px 8px;border:1px solid var(--line,#d5dbe6);border-radius:12px;background:var(--bg,#f4f6fa);color:inherit;cursor:pointer}
+ #sbm .f{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:14px;flex-wrap:wrap}#sbm .f button{font:inherit;padding:7px 14px;border-radius:8px;border:1px solid var(--line,#c9d1de);background:var(--panel,#fff);color:inherit;cursor:pointer}#sbm .go{background:#1f3b73!important;color:#fff!important;border-color:#1f3b73!important;font-weight:600}
+ #sbm .msg{font-size:13px;color:#1f3b73;margin-right:auto}#sbm .done{background:#eef7ee;border:1px solid #b9dcb9;border-radius:8px;padding:10px;margin-top:10px;font-size:14px}`;
+ document.head.appendChild(css);
+ function open(){if(document.getElementById('sbm'))return;const V=vids(),m=document.createElement('div');m.id='sbm';
+  m.innerHTML=`<div class="b" role="dialog" aria-label="Stundenbild"><h2>🧑‍🏫 Stundenbild</h2><div class="sub">Eine fertige Mathe-Stunde: Übungsblatt mit Merktext, Hausübung und ein Ablaufplan für die Lehrkraft – auch für fachfremde Kolleginnen und Kollegen.</div>
+  <label>Thema der Stunde</label><input type="text" id="sbt" placeholder="z. B. Brüche kürzen und erweitern"><div class="ex">${EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+  <div class="row"><div><label>Klasse</label><select id="sbk"><option value="0">egal</option><option value="1" selected>1. Klasse</option><option value="2">2. Klasse</option><option value="3">3. Klasse</option><option value="4">4. Klasse</option></select></div><div><label>Dauer</label><select id="sbd"><option value="50" selected>50 Minuten</option><option value="45">45 Minuten</option></select></div></div>
+  <label>Lernziel (optional)</label><input type="text" id="sbz" placeholder="wird sonst aus dem Thema gebildet: „Ich kann …“">
+  <label>Erklärvideo (optional)</label><select id="sbvs"><option value="">– kein Video –</option>${V.map((v,i)=>`<option value="${i}">${esc(v.t||v.u)}</option>`).join('')}<option value="neu">anderer Link …</option></select><input type="text" id="sbv" placeholder="https://youtu.be/…" style="display:none;margin-top:6px">
+  <div class="ck"><input type="checkbox" id="sbh" checked><span>Hausübung auf Seite 2</span></div><div class="ck"><input type="checkbox" id="sbl" checked><span>Lösungsblatt im PDF</span></div>
+  <div id="sbdone"></div>
+  <div class="f"><span class="msg" id="sbmsg">Das aktuelle Blatt wird ersetzt.</span><button type="button" data-a="x">Schließen</button><button type="button" class="go" data-a="go">Stunde erstellen</button></div></div>`;
+  document.body.appendChild(m);const $=s=>m.querySelector(s);$('#sbt').focus();
+  m.addEventListener('click',e=>{const ex=e.target.closest('[data-ex]');if(ex){$('#sbt').value=ex.dataset.ex;return;}if(e.target===m||e.target.closest('[data-a="x"]')){m.remove();return;}
+   const pa=e.target.closest('[data-pl]');if(pa&&LAST){if(pa.dataset.pl==='p')planPrint(LAST);else planWord(LAST);return;}
+   if(e.target.closest('[data-a="go"]'))go();});
+  $('#sbvs').onchange=()=>{$('#sbv').style.display=$('#sbvs').value==='neu'?'':'none';};
+  $('#sbt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
+  async function go(){const th=$('#sbt').value.trim();if(!th){$('#sbmsg').textContent='Bitte ein Thema eingeben.';return;}
+   const vs=$('#sbvs').value,video=vs==='neu'?$('#sbv').value.trim():vs!==''?(V[+vs]||{}).u||'':'';
+   const S={thema:th,kl:+$('#sbk').value,dauer:+$('#sbd').value,ziel:$('#sbz').value.trim(),video:/^https?:\/\//.test(video)?video:'',hue:$('#sbh').checked,loes:$('#sbl').checked,titel:''};
+   const gb=$('[data-a="go"]');gb.disabled=true;gb.textContent='Wird erstellt …';const msg=t=>{$('#sbmsg').textContent=t;};
+   let r;try{try{rec();}catch(_){}r=await make(S,msg);}catch(err){console.error(err);r={err:'Das hat nicht geklappt. Bitte noch einmal versuchen.'};}
+   gb.disabled=false;gb.textContent='Stunde erstellen';
+   if(r.err){msg(r.err);return;}LAST=S;msg('Fertig!');
+   $('#sbdone').innerHTML=`<div class="done"><b>✅ Stunde „${esc(S.titel)}“ ist fertig.</b><br>Am Blatt: Seite 1 Übungsblatt mit Merktext${S.hue?', Seite 2 Hausübung':''}${S.loes?', Lösungsblatt im PDF':''}.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-pl="p" style="font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #1f3b73;background:#fff;color:#1f3b73;cursor:pointer">🖨️ Ablaufplan für die Lehrkraft drucken</button><button type="button" data-pl="w" style="font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #1f3b73;background:#fff;color:#1f3b73;cursor:pointer">📄 Ablaufplan als Word</button></div></div>`;}
+ }
+ window.__stunde={open,phases,planHtml,make,last:()=>LAST};
+ setTimeout(()=>{try{const b=document.createElement('button');b.id='sbb';b.type='button';b.textContent='🧑‍🏫 Stundenbild';b.title='Eine fertige Stunde: Übungsblatt mit Merktext, Hausübung und Ablaufplan für die Lehrkraft';b.onclick=open;
+  const w=document.getElementById('wzb');if(w)w.after(b);else{const bar=document.querySelector('.bar');bar&&bar.appendChild(b);}
+  if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))b.style.cssText+='';}catch(e){console.error(e);}},0);
 }catch(e){console.error(e);}})();
 
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
