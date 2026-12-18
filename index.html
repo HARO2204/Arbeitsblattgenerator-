@@ -1259,9 +1259,27 @@ TAUSENDER = Stelle vor den Hundertern
 EINER = Letzte Stelle einer ganzen Zahl
 DEZIMALZAHL = Zahl mit Komma
 KOMMA = Trennt Ganze und Teile
-STELLENWERT = Wert einer Ziffer in einer Zahl`
+STELLENWERT = Wert einer Ziffer in einer Zahl`,
+dreiecke:`DREIECK = Figur mit drei Ecken und drei Seiten
+HYPOTENUSE = Längste Seite im rechtwinkeligen Dreieck
+KATHETE = Seite, die am rechten Winkel anliegt
+BASIS = Dritte Seite im gleichschenkeligen Dreieck
+SCHENKEL = Die beiden gleich langen Seiten im gleichschenkeligen Dreieck
+GLEICHSEITIG = Dreieck mit drei gleich langen Seiten
+SPITZWINKELIG = Dreieck mit drei spitzen Winkeln
+STUMPFWINKELIG = Dreieck mit einem stumpfen Winkel
+RECHTWINKELIG = Dreieck mit einem 90°-Winkel
+WINKELSUMME = Beträgt im Dreieck immer 180°
+HÖHE = Normalabstand eines Eckpunkts von der gegenüberliegenden Seite
+SCHWERPUNKT = Schnittpunkt der Schwerlinien
+UMKREIS = Kreis durch alle drei Eckpunkte
+INKREIS = Kreis, der alle drei Seiten berührt
+THALESKREIS = Halbkreis über der Hypotenuse
+SYMMETRALE = Gerade, die eine Strecke in der Mitte normal halbiert
+KONGRUENT = Anderes Wort für deckungsgleich
+EULERGERADE = Gerade durch H, S und U`
 };
-const RTHN={geometrie:'Geometrie und Vierecke',koerper:'Körper',brueche:'Brüche',rechnen:'Grundrechnen',koordinaten:'Koordinatensystem',zahlen:'Zahlen und Runden'};
+const RTHN={dreiecke:'Dreiecke',geometrie:'Geometrie und Vierecke',koerper:'Körper',brueche:'Brüche',rechnen:'Grundrechnen',koordinaten:'Koordinatensystem',zahlen:'Zahlen und Runden'};
 function parseWords(txt){const seen=new Set();return String(txt||'').split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.search(/[=:]/),w0=i>=0?l.slice(0,i):l,c=i>=0?l.slice(i+1).trim():'';
  return{w:w0.trim().toUpperCase().replace(/[^A-ZÄÖÜ]/g,''),c};}).filter(x=>x.w.length>=2&&!seen.has(x.w)&&seen.add(x.w));}
 function layoutCw(order){const g=new Map(),dm=new Map(),placed=[],un=[],K=(x,y)=>x+','+y;
@@ -25012,6 +25030,14 @@ const P=document.querySelector('#left .catp[data-c="jkr"]');if(!P)return;
 const I={wcd:'<rect x="6" y="8" width="40" height="24" rx="3" fill="#fff" stroke="#000"/><text x="10" y="24" font-size="9">7·8=</text><rect x="54" y="12" width="12" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.4"/><text x="57" y="23" font-size="10" fill="#c0392b">L</text><rect x="70" y="12" width="12" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.4"/><text x="73" y="23" font-size="10" fill="#c0392b">E</text>',
  wbm:'<polygon points="50,3 80,37 20,37" fill="#e3f3e6" stroke="#2e7d32"/><rect x="40" y="12" width="20" height="8" fill="#fff" stroke="#000"/><rect x="30" y="20" width="20" height="8" fill="#fff" stroke="#000"/><rect x="50" y="20" width="20" height="8" fill="#fff" stroke="#000"/><rect x="20" y="28" width="20" height="8" fill="#fff" stroke="#000"/><rect x="40" y="28" width="20" height="8" fill="#fff" stroke="#000"/><rect x="60" y="28" width="20" height="8" fill="#fff" stroke="#000"/>'};
 P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-size:13px;margin:10px 0 6px;padding:3px 2px;border-bottom:1.5px solid #c9d1de">🎄 Weihnachten: rechnen und rätseln</div>`+XT.map(t=>`<div class="pal" draggable="true" data-t="${t}" style="margin-bottom:8px"><svg viewBox="0 0 100 40">${I[t]}</svg><span>${TLN[t]}</span></div>`).join(''));
+}catch(e){console.error(e);}})();
+
+/* ===== Kreuzworträtsel Dreiecke als eigene Kachel (V740) ===== */
+(function(){try{const P=document.querySelector('#left .catp[data-c="dr"]');if(!P||!RTH.dreiecke)return;
+ P.insertAdjacentHTML('beforeend',`<div class="pal" draggable="true" data-t="rk" data-rkth="dreiecke" style="margin-bottom:8px"><svg viewBox="0 0 100 40"><path d="M10 4h20v10H10zM30 4h10v10H30zM40 4h10v10H40zM40 14h10v10H40zM40 24h10v10H40z" fill="#fff" stroke="#000" stroke-width="1.2"/><text x="13" y="12" font-size="8" fill="#c0392b">H</text><path d="M62 34L92 34L74 8Z" fill="none" stroke="#000" stroke-width="1.5"/></svg><span>Kreuzworträtsel Dreiecke (Fachbegriffe)</span></div>`);
+ let pend=null;const el=P.querySelector('.pal[data-rkth]');
+ const arm=()=>{pend={th:el.dataset.rkth,ids:new Set(items.map(i=>i.id))};let n=0;const tick=()=>{if(!pend)return;const it=items.find(i=>i.type==='rk'&&!pend.ids.has(i.id));if(it){it.list=RTH[pend.th];it.mn=12;pend=null;try{raRegen(it);render();if(sel===it.id&&typeof renderProps==='function')renderProps();}catch(_){}return;}if(++n<40)setTimeout(tick,150);else pend=null;};setTimeout(tick,60);};
+ el.addEventListener('pointerdown',arm);el.addEventListener('dragstart',arm);
 }catch(e){console.error(e);}})();
 
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
