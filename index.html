@@ -24816,13 +24816,19 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
 (function(){try{
  const P=document.querySelector('#left .catp[data-c="mfit"]');if(!P)return;
  const mk=(c,label,after)=>{after.insertAdjacentHTML('afterend',`<button class="cat" data-c="${c}">${label}</button><div class="catp" data-c="${c}" style="display:none"></div>`);const B=document.querySelector('#left .cat[data-c="'+c+'"]');B.onclick=()=>{cat=(cat===c&&!sel)?null:c;select(null);};return document.querySelector('#left .catp[data-c="'+c+'"]');};
- const UF=mk('ubf','🎲 Übungsformate',P),JK=mk('jkr','🎄 Jahreskreis',P);
+ const FB=mk('fbr','✉️ Formulare und Briefe',P),UF=mk('ubf','🎲 Übungsformate',P),JK=mk('jkr','🎄 Jahreskreis',P);
  /* Advent → Jahreskreis */
  [...P.children].forEach(e=>{const tx=(e.textContent||'');if(e.dataset.t==='adk'||/Adventkalender/.test(tx)&&!e.dataset.t)JK.appendChild(e);});
  JK.insertAdjacentHTML('afterbegin','<div style="font-size:12px;color:var(--mut);margin:2px 0 8px">Material passend zur Jahreszeit und zu Festen.</div>');
  /* Bewegung, Reise, Rallye, Partnersuche → Übungsformate */
  const mv=['rse','rsz','srl','psk'];let hdr=[...P.children].find(e=>!e.dataset.t&&/Übungsstunde mit Bewegung/.test(e.textContent||''));if(hdr)UF.appendChild(hdr);
  mv.forEach(t=>{const e=P.querySelector('.pal[data-t="'+t+'"]');if(e)UF.appendChild(e);});
+ /* Elternsprechtag, Elternbriefe → Formulare und Briefe */
+ {FB.insertAdjacentHTML('afterbegin','<div style="font-size:12px;color:var(--mut);margin:2px 0 8px">Elterngespräche, Elternsprechtag und Elternbriefe.</div>');
+  const LK=document.querySelector('#left .catp[data-c="lk"]');if(LK)[...LK.children].forEach(e=>{if(/Elterngespräche und Elternsprechtag/.test(e.textContent||''))FB.appendChild(e);});
+  const ref=(t,lb)=>{const o=document.querySelector('#left .catp .pal[data-t="'+t+'"]');if(!o)return;const c=o.cloneNode(true);c.querySelectorAll('.fvS').forEach(x=>x.remove());c.dataset.t=t;c.ondragstart=e=>e.dataTransfer.setData('text/plain',t);c.onclick=()=>o.click();if(lb){const s=c.querySelector('span');if(s)s.textContent=lb;}FB.appendChild(c);};
+  FB.insertAdjacentHTML('beforeend','<div style="font-weight:700;font-size:13px;margin:10px 0 6px">✉️ Elternbriefe</div>');ref('fel','Elternblatt: Förderung zu Hause');ref('sbr','Elternbrief: Ergebnis des Screenings');
+  const FM=document.querySelector('#left .catp[data-c="fm"]');if(FM)[...FM.children].forEach(e=>{if(!e.dataset.t&&/Elternsprechtag findest du jetzt unter/.test(e.textContent||''))e.innerHTML='📋 Gesprächsprotokolle, Elternsprechtag und Elternbriefe findest du unter ➕ Weitere → ✉️ Formulare und Briefe.';});}
  /* Partnerrätsel → Übungsformate */
  {const pt=document.querySelector('#left .catp[data-c="lk"] .pal[data-t="ptr"]');if(pt){const nx=pt.nextElementSibling,pv=pt.previousElementSibling;UF.appendChild(pt);if(nx&&!nx.dataset.t&&/Zwei Blätter für zwei Kinder/.test(nx.textContent||''))UF.appendChild(nx);else if(pv&&!pv.dataset.t&&/Zwei Blätter für zwei Kinder/.test(pv.textContent||''))pt.before(pv);}}
  /* Selbstkontrolle (QR-Code) → oben bei Extras */
@@ -24973,7 +24979,7 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  setTab(LSG('top')||'start');
  /* ---------- Linke Spalte: Reiter ---------- */
  const L=document.getElementById('left');if(!L)return;
- const LT=[['themen','Themen',null],['pruefen','Prüfen',['sarb','ckup','bist','scrn','lb']],['ueben','Üben',['mfit','ubf','jkr','kr','fm','gsp','ra','sm']],['gestalten','Gestalten',['tx','dk','kf','lk']]];
+ const LT=[['themen','Themen',null],['pruefen','Prüfen',['sarb','ckup','bist','scrn','lb']],['ueben','Üben',['mfit','ubf','jkr','kr','fm','gsp','ra','sm']],['gestalten','Gestalten',['tx','dk','kf','lk','fbr']]];
  const inOther=new Set(LT.filter(t=>t[2]).flatMap(t=>t[2]).filter(c=>c!=='kr'));
  const bx=document.createElement('div');bx.className='rbl';bx.innerHTML=LT.map(([k,n])=>`<button type="button" data-lt="${k}">${n}</button>`).join('');
  const anchor=L.querySelector('.lsw')||L.firstElementChild;anchor.parentNode.insertBefore(bx,anchor);
