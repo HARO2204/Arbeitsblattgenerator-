@@ -24809,7 +24809,55 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
 #left .klg.col .klh{opacity:.85}
 #left .klg:not(.col)>.klb{border-left:3px solid var(--kc,#1f3a8a);padding-left:7px;margin-left:2px}`;document.head.appendChild(st);
  const C=['#1f3a8a','#0f766e','#7c3aed','#c2410c','#15803d','#b91c1c','#0369a1','#a16207','#be185d','#475569'];
- const paint=()=>document.querySelectorAll('#left .klg').forEach((g,i)=>g.style.setProperty('--kc',C[i%C.length]));paint();setTimeout(paint,1500);
+ const paint=()=>[...document.querySelectorAll('#left .klg')].filter(g=>g.id!=='fvG').forEach((g,i)=>g.style.setProperty('--kc',C[i%C.length]));paint();setTimeout(paint,1500);
+}catch(e){console.error(e);}})();
+
+/* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
+(function(){try{
+ const classic=!(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search));
+ const bar=document.querySelector('.bar');
+ if(classic&&bar){
+  const kids=[...bar.children],byId=id=>document.getElementById(id),lab=re=>kids.find(e=>e.tagName==='LABEL'&&re.test((e.textContent||'').replace(/\s+/g,' ').trim()));
+  const PST='flex-basis:100%;display:none;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--panel,#fff)';
+  const TST='background:#fff;color:#1f3a8a;border:1px solid #1f3a8a;font-weight:600';
+  const mkTab=(id,lb,title,els,key)=>{els=els.filter(Boolean);if(!els.length)return null;const tb=document.createElement('button');tb.type='button';tb.id=id+'Tab';tb.title=title;tb.style.cssText=TST;const pan=document.createElement('div');pan.id=id+'Pan';pan.style.cssText=PST;
+   pan.innerHTML=`<span style="font-size:11px;color:var(--mut,#666);text-transform:uppercase;letter-spacing:.04em;margin-right:4px">${lb.replace(/^\S+\s/,'')}</span>`;els.forEach(e=>pan.appendChild(e));
+   const set=v=>{pan.style.display=v?'flex':'none';tb.textContent=lb+(v?' ▴':' ▾');tb.style.background=v?'#fbbf24':'#fff';try{localStorage.setItem(key,v?'1':'0');}catch(_){}};let o=false;try{o=localStorage.getItem(key)==='1';}catch(_){}set(o);tb.onclick=()=>set(pan.style.display==='none');return{tb,pan};};
+  const sp=mkTab('sp','💾 Speichern & Drucken','Vorschau, PDF, Word, Drucken',['pv','pdfb','dxb','dxe','prn'].map(byId),'vk_sp_open');
+  const lh=mkTab('lh','✅ Lösung & Heft','Lösungsblatt, Rechenzeilen, Heft-Modus',[lab(/^Lösungsblatt im PDF/),byId('solart'),lab(/^Rechen-\/Antwortzeilen/),lab(/^Heft-Modus/),byId('heftsp')],'vk_lh_open');
+  /* Reiter-Reihe: Formatierung, Automatisch formatieren, Extras, Lösung & Heft, Speichern & Drucken */
+  let last=byId('extTab')||byId('afmt')||byId('fmtTab');const lastPan=()=>[...bar.querySelectorAll('#fmtPan,#extPan,#lhPan,#spPan')].pop();
+  [lh,sp].forEach(t=>{if(!t)return;(last||bar.querySelector('strong')).after(t.tb);last=t.tb;});
+  [lh,sp].forEach(t=>{if(!t)return;const lp=lastPan()||last;lp.after(t.pan);});
+  /* alle Reiter-Felder nach den Reiter-Knöpfen ordnen */
+  const pans=['fmtPan','extPan','lhPan','spPan'].map(byId).filter(Boolean);let tl=last;pans.forEach(p=>{tl.after(p);tl=p;});
+  /* nur ein Reiter gleichzeitig offen */
+  const TP=[['fmtTab','fmtPan'],['extTab','extPan'],['lhTab','lhPan'],['spTab','spPan']].filter(([a,b])=>byId(a)&&byId(b));
+  TP.forEach(([a,b])=>byId(a).addEventListener('click',()=>setTimeout(()=>{if(getComputedStyle(byId(b)).display==='none')return;TP.forEach(([c,d])=>{if(c!==a&&getComputedStyle(byId(d)).display!=='none')byId(c).click();});},0)));
+  /* Wichtiges vorne: Wunschblatt, Assistent, Aufgabe anfügen */
+  const ttl=bar.querySelector('strong');const front=['wzb','asst','qadd'].map(byId).filter(Boolean);let f0=ttl;front.forEach(e=>{f0.after(e);f0=e;});
+  /* kleine Symbol-Knöpfe rechts: ↶ ↷ ❓ */
+  const ic=[['undo','↶','Rückgängig (Cmd+Z)'],['redo','↷','Wiederholen'],['hlpb','❓','Hilfe']];[...bar.children].forEach(e=>{if(e.tagName==='SPAN'&&!e.children.length&&!(e.textContent||'').trim())e.style.display='none';});const spacer=document.createElement('span');spacer.id='barSp';spacer.style.cssText='flex:1 1 0;min-width:4px';
+  const after=byId('pvx');ic.forEach(([id,t,ti],i)=>{const b=byId(id);if(!b)return;b.textContent=t;b.title=ti;b.setAttribute('aria-label',ti);b.style.minWidth='38px';b.style.fontSize='16px';b.style.padding='4px 8px';if(i===0){after?after.before(spacer):bar.appendChild(spacer);}spacer.after(b);});
+  {const u=byId('undo'),r=byId('redo'),h=byId('hlpb');if(u&&r)u.after(r);if(r&&h)r.after(h);}
+ }
+ /* ---------- Favoriten links ---------- */
+ const left=document.getElementById('left');if(!left)return;
+ const st=document.createElement('style');st.textContent=`.pal{position:relative}.pal .fvS{position:absolute;top:2px;right:4px;font-size:15px;line-height:1;color:#b8c0cc;cursor:pointer;padding:2px;z-index:2;opacity:.55}.pal:hover .fvS{opacity:1}.pal .fvS.on{color:#f59e0b;opacity:1}
+ #fvG .klb{display:flex;flex-direction:column;gap:6px}#fvG .fvE{font-size:12px;color:var(--mut,#666);padding:4px 2px;line-height:1.35}`;document.head.appendChild(st);
+ const get=()=>{try{return JSON.parse(localStorage.getItem('vk_favs')||'[]');}catch(_){return[];}},put=a=>{try{localStorage.setItem('vk_favs',JSON.stringify(a));}catch(_){}};
+ const orig=t=>[...document.querySelectorAll('#left .catp .pal[data-t="'+t+'"], .catp .pal[data-t="'+t+'"]')].find(x=>!x.closest('#fvG'));
+ const g=document.createElement('div');g.className='klg';g.id='fvG';g.style.setProperty('--kc','#d97706');g.innerHTML='<button type="button" class="klh">▾ ⭐ Meine Favoriten</button><div class="klb"></div>';
+ const firstG=left.querySelector('.klg');if(firstG)firstG.before(g);else left.appendChild(g);
+ g.querySelector('.klh').onclick=()=>g.classList.toggle('col');
+ function draw(){const F=get(),b=g.querySelector('.klb');b.innerHTML='';
+  if(!F.length){b.innerHTML='<div class="fvE">Tipp: Klicke bei einer Aufgabenart auf den ☆, dann erscheint sie hier.</div>';}
+  F.forEach(t=>{const o=orig(t);if(!o)return;const c=o.cloneNode(true);c.querySelectorAll('.fvS').forEach(x=>x.remove());c.draggable=true;c.ondragstart=e=>e.dataTransfer.setData('text/plain',t);c.onclick=e=>{if(e.target.closest('.fvS'))return;o.click();};
+   const s=document.createElement('span');s.className='fvS on';s.textContent='★';s.title='Aus den Favoriten entfernen';s.onclick=e=>{e.stopPropagation();toggle(t);};c.appendChild(s);b.appendChild(c);});
+  document.querySelectorAll('.catp .pal[data-t]').forEach(p=>{if(p.closest('#fvG'))return;const s=p.querySelector('.fvS');if(s){const on=F.includes(p.dataset.t);s.classList.toggle('on',on);s.textContent=on?'★':'☆';}});}
+ function toggle(t){const F=get(),i=F.indexOf(t);if(i>=0)F.splice(i,1);else F.push(t);put(F);draw();}
+ document.querySelectorAll('.catp .pal[data-t]').forEach(p=>{if(p.querySelector('.fvS'))return;const s=document.createElement('span');s.className='fvS';s.textContent='☆';s.title='Zu den Favoriten';s.onclick=e=>{e.stopPropagation();e.preventDefault();toggle(p.dataset.t);};p.appendChild(s);});
+ draw();window.__favDraw=draw;
 }catch(e){console.error(e);}})();
 
 /* ===== Neue Oberfläche mit Reitern (Vorschau: vorschau.html) ===== */
