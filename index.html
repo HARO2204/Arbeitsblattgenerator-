@@ -24860,6 +24860,30 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  draw();window.__favDraw=draw;
 }catch(e){console.error(e);}})();
 
+/* ===== Reiter „Text & Nummern“ oben (V723) ===== */
+(function(){try{
+ if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))return;
+ const bar=document.querySelector('.bar'),P=document.querySelector('.catp[data-c="tx"]');if(!bar||!P)return;
+ const SL={text:'Aa Textfeld',head:'🅷 Überschrift',n:'1. 2. 3. Nummer',a:'a) b) c) Nummer',tb:'▦ Tabelle',cutl:'✂ Schnittlinie (halbe Seite)',lqr:'✔️ Lösungs-QR-Code',iab:'📱 iPad-QR',ftb:'🕵️ Fehler-Tagebuch'};
+ const tb=document.createElement('button');tb.type='button';tb.id='txTab';tb.style.cssText='background:#fff;color:#1f3a8a;border:1px solid #1f3a8a;font-weight:600';tb.title='Textfeld, Überschrift, Nummern, Tabelle, Symbole …';
+ const pan=document.createElement('div');pan.id='txPan';pan.style.cssText='flex-basis:100%;display:none;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line,#ccd);border-radius:10px;background:var(--panel,#fff)';
+ pan.innerHTML='<span style="font-size:11px;color:var(--mut,#666);text-transform:uppercase;letter-spacing:.04em;margin-right:4px">Text &amp; Nummern</span>';
+ [...P.querySelectorAll('.pal[data-t]')].forEach(o=>{const t=o.dataset.t,b=document.createElement('button');b.type='button';b.draggable=true;b.dataset.tt=t;b.textContent=SL[t]||(o.textContent||'').replace('☆','').trim();b.title='Klicken zum Einfügen oder aufs Blatt ziehen';b.ondragstart=e=>e.dataTransfer.setData('text/plain',t);b.onclick=()=>o.click();pan.appendChild(b);});
+ const sy=document.getElementById('symb');if(sy)pan.appendChild(sy);
+ const ft=document.getElementById('fmtTab');(ft?ft.before(tb):bar.querySelector('strong').after(tb));
+ const fp=document.getElementById('fmtPan');(fp?fp.before(pan):tb.after(pan));
+ /* Reiter-Felder hinter alle Reiter-Knöpfe */
+ const tabs=['txTab','fmtTab','afmt','extTab','lhTab','spTab'].map(i=>document.getElementById(i)).filter(Boolean),lastT=tabs[tabs.length-1];let tl=lastT;['txPan','fmtPan','extPan','lhPan','spPan'].map(i=>document.getElementById(i)).filter(Boolean).forEach(p=>{tl.after(p);tl=p;});
+ const set=v=>{pan.style.display=v?'flex':'none';tb.textContent=v?'🔤 Text & Nummern ▴':'🔤 Text & Nummern ▾';tb.style.background=v?'#fbbf24':'#fff';try{localStorage.setItem('vk_tx_open',v?'1':'0');}catch(_){}};
+ let o=false;try{o=localStorage.getItem('vk_tx_open')==='1';}catch(_){}set(o);tb.onclick=()=>set(pan.style.display==='none');
+ /* nur ein Reiter offen */
+ const TP=[['txTab','txPan'],['fmtTab','fmtPan'],['extTab','extPan'],['lhTab','lhPan'],['spTab','spPan']].filter(([a,b])=>document.getElementById(a)&&document.getElementById(b)),$i=i=>document.getElementById(i);
+ tb.addEventListener('click',()=>setTimeout(()=>{if(pan.style.display==='none')return;TP.forEach(([c,d])=>{if(c!=='txTab'&&getComputedStyle($i(d)).display!=='none')$i(c).click();});},0));
+ TP.filter(([a])=>a!=='txTab').forEach(([a,b])=>$i(a).addEventListener('click',()=>setTimeout(()=>{if(getComputedStyle($i(b)).display!=='none'&&pan.style.display!=='none')tb.click();},0)));
+ /* links die Kategorie „Text und Nummern“ ausblenden (bleibt intern erhalten) */
+ const c=document.querySelector('#left .cat[data-c="tx"]');if(c)c.style.display='none';
+}catch(e){console.error(e);}})();
+
 /* ===== Neue Oberfläche mit Reitern (Vorschau: vorschau.html) ===== */
 (function(){try{
  const ON=/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search);
