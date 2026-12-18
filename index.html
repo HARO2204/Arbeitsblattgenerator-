@@ -24800,6 +24800,18 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  let o=false;try{o=localStorage.getItem('vk_ext_open')==='1';}catch(_){}set(o);tb.onclick=()=>set(pan.style.display==='none');
 }catch(e){console.error(e);}})();
 
+/* ===== Linke Leiste: Gruppenüberschriften deutlich sichtbar (V721) ===== */
+(function(){try{const st=document.createElement('style');st.textContent=`
+#left .klh{display:flex;align-items:center;gap:6px;width:100%;font:800 12.5px system-ui,-apple-system,Segoe UI,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:left;color:#fff;background:var(--kc,#1f3a8a);border:0;border-radius:8px;padding:8px 10px;margin:16px 0 4px;box-shadow:0 1px 3px rgba(0,0,0,.18);cursor:pointer;line-height:1.25}
+#left .klh:hover{filter:brightness(1.08)}
+#left .klg:first-of-type .klh{margin-top:6px}
+#left .klg{padding-bottom:4px}
+#left .klg.col .klh{opacity:.85}
+#left .klg:not(.col)>.klb{border-left:3px solid var(--kc,#1f3a8a);padding-left:7px;margin-left:2px}`;document.head.appendChild(st);
+ const C=['#1f3a8a','#0f766e','#7c3aed','#c2410c','#15803d','#b91c1c','#0369a1','#a16207','#be185d','#475569'];
+ const paint=()=>document.querySelectorAll('#left .klg').forEach((g,i)=>g.style.setProperty('--kc',C[i%C.length]));paint();setTimeout(paint,1500);
+}catch(e){console.error(e);}})();
+
 /* ===== Neue Oberfläche mit Reitern (Vorschau: vorschau.html) ===== */
 (function(){try{
  const ON=/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search);
