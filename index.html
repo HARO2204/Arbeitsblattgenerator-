@@ -24783,6 +24783,8 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  const ft=document.getElementById('fmtTab');if(ft)ft.after(b);else{const s=bar.querySelector('strong');if(s)s.after(b);else bar.prepend(b);}
 }catch(e){console.error(e);}})();
 
+/* Knopf „Löschen“ ausgeblendet (V719); Entf-Taste und 🗑️ an der Aufgabe bleiben */
+(function(){const b=document.getElementById('del');if(b)b.style.display='none';})();
 /* ===== Reiter „Extras“ in der normalen Ansicht (V718) ===== */
 (function(){try{
  if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))return;
