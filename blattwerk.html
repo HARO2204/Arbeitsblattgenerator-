@@ -24933,6 +24933,87 @@ const st=document.createElement('style');st.textContent='.kved{outline:none;bord
  {const sk=document.querySelector('#left .catp[data-c="lk"] .pal[data-t="skq"]'),ep=document.getElementById('extPan');if(sk&&ep){const b=document.createElement('button');b.type='button';b.id='skqBtn';b.textContent='🔳 Selbstkontrolle (QR-Code)';b.title='Klicken zum Einfügen oder aufs Blatt ziehen';b.draggable=true;b.ondragstart=e=>e.dataTransfer.setData('text/plain','skq');b.onclick=()=>sk.click();ep.appendChild(b);sk.style.display='none';const nx=sk.nextElementSibling;if(nx&&!nx.dataset.t&&!nx.classList.contains('pal')&&/QR|scann/i.test(nx.textContent||'')&&(nx.textContent||'').length<200)nx.style.display='none';}}
 }catch(e){console.error(e);}})();
 
+/* ===== Weihnachten (V739): Code-Knacker mit Lösungswort, Christbaum-Rechenpyramide ===== */
+(function(){try{
+const XT=['wcd','wbm'];POT.push(...XT);TLT.push(...XT);RQT.push(...XT);
+const XW=['LEBKUCHEN','SCHNEEMANN','CHRISTBAUM','GESCHENKE','ADVENTKRANZ','WEIHNACHTEN','RENTIER','SCHLITTEN','ZIMTSTERN','PUNSCH','SCHNEEFLOCKE','NIKOLAUS','CHRISTKIND','LICHTERKETTE','SCHNEEBALL','WINTERFERIEN','KEKSE','KERZE','ENGEL','KRIPPE'];
+Object.assign(TLN,{wcd:'Weihnachts-Code-Knacker: rechnen und Lösungswort finden',wbm:'Christbaum-Rechenpyramide'});
+Object.assign(TLD,{wcd:{w:714,md:'kr',op:'mix',wo:'z',co:3},wbm:{w:714,md:'k',ro:4,lv:1,n:2}});
+RQP.wcd=[['md','sel',[['kr','Kopfrechnen bis 100 (Einmaleins)'],['kh','Kopfrechnen bis 1 000'],['sr','Schriftlich rechnen (große Zahlen)'],['dz','Dezimalzahlen']],'Zahlen'],['op','sel',[['mix','gemischt'],['add','Addition'],['sub','Subtraktion'],['mul','Multiplikation'],['div','Division']],'Rechenart'],['wo','sel',[['z','zufällig']].concat(XW.map(w=>[w,w.charAt(0)+w.slice(1).toLowerCase()])),'Lösungswort'],['co','sel',[[2,2],[3,3],[4,4]],'Spalten']];
+RQP.wbm=[['md','sel',[['k','kleine Zahlen (unten bis 20)'],['m','unten bis 100'],['g','unten bis 1 000'],['d','Dezimalzahlen']],'Zahlen'],['ro','sel',[[3,'3 Reihen'],[4,'4 Reihen'],[5,'5 Reihen']],'Höhe'],['lv','sel',[[1,'leicht: unterste Reihe gegeben'],[2,'mittel: ein Stein unten fehlt'],[3,'schwer: Spitze gegeben, unten fehlt einer']],'Schwierigkeit'],['n','sel',[[1,'1 Baum'],[2,'2 Bäume'],[3,'3 Bäume']],'Anzahl']];
+/* Zahlen schreiben: Komma, Leerzeichen ab 1 000 */
+const XF=v=>{const neg=v<0;v=Math.abs(Math.round(v*1000)/1000);let [a,b]=String(v).split('.');a=a.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');return (neg?'−':'')+a+(b?','+b:'');};
+const K=v=>Math.round(v*100);
+/* eine Aufgabe zum Ergebnis r (oder neues r), Rechenart op */
+function xTask(md,op,r){const R=(a,b)=>kri(a,b),dz1=()=>R(11,99)/10,dz2=()=>R(101,999)/100;
+ if(md==='kr'){
+  if(op==='add'){r=r??R(20,100);if(r<4)return null;const a=R(2,r-2);return{q:`${a} + ${r-a}`,r};}
+  if(op==='sub'){r=r??R(5,90);if(r>98)return null;const b=R(2,Math.min(60,100-r));return{q:`${r+b} − ${b}`,r};}
+  if(op==='mul'){if(r==null){const a=R(2,10),b=R(2,10);return{q:`${a} · ${b}`,r:a*b};}const P=[];for(let a=2;a<=10;a++)if(r%a===0&&r/a>=2&&r/a<=10)P.push(a);if(!P.length)return null;const a=tpick(P);return{q:`${a} · ${r/a}`,r};}
+  if(op==='div'){r=r??R(2,20);const B=[];for(let b=2;b<=10;b++)if(r*b<=100)B.push(b);if(!B.length)return null;const b=tpick(B);return{q:`${r*b} : ${b}`,r};}}
+ if(md==='kh'){
+  if(op==='add'){r=r??R(10,100)*10;if(r<40)return null;const a=R(1,r/10-1)*10;return{q:`${XF(a)} + ${XF(r-a)}`,r};}
+  if(op==='sub'){r=r??R(3,90)*10;if(r>980||r%10)return null;const b=R(1,Math.min(60,(1000-r)/10))*10;return{q:`${XF(r+b)} − ${XF(b)}`,r};}
+  if(op==='mul'){if(r==null){const a=R(2,9),b=R(2,9)*tpick([10,10,100]);if(a*b>1000)return xTask(md,op);return{q:`${a} · ${XF(b)}`,r:a*b};}const P=[];for(let a=2;a<=9;a++)if(r%a===0&&r/a>=10&&(r/a)%10===0)P.push(a);if(!P.length)return null;const a=tpick(P);return{q:`${a} · ${XF(r/a)}`,r};}
+  if(op==='div'){r=r??R(2,9)*tpick([10,10,100]);const B=[];for(let b=2;b<=9;b++)if(r*b<=1000)B.push(b);if(!B.length||r>500)return null;const b=tpick(B);return{q:`${XF(r*b)} : ${b}`,r};}}
+ if(md==='sr'){
+  if(op==='add'){r=r??R(5000,99999);if(r<2500)return null;const a=R(1000,r-1000);return{q:`${XF(a)} + ${XF(r-a)}`,r};}
+  if(op==='sub'){r=r??R(1000,60000);const b=R(1000,30000);return{q:`${XF(r+b)} − ${XF(b)}`,r};}
+  if(op==='mul'){if(r==null){const a=R(120,9999),b=R(3,9);return{q:`${XF(a)} · ${b}`,r:a*b};}const P=[];for(let b=3;b<=9;b++)if(r%b===0&&r/b>=100)P.push(b);if(!P.length)return null;const b=tpick(P);return{q:`${XF(r/b)} · ${b}`,r};}
+  if(op==='div'){r=r??R(100,9999);const b=R(3,9);return{q:`${XF(r*b)} : ${b}`,r};}}
+ if(md==='dz'){
+  if(op==='add'){r=r??R(300,9999)/100;const c=Math.round(r*100);if(c<201)return null;const a=R(100,c-100)/100,b=(c-Math.round(a*100))/100;return{q:`${XF(a)} + ${XF(b)}`,r};}
+  if(op==='sub'){r=r??R(50,5000)/100;const b=R(50,3000)/100;return{q:`${XF(Math.round((r+b)*100)/100)} − ${XF(b)}`,r};}
+  if(op==='mul'){if(r==null){const a=tpick([dz1(),dz2()]),b=tpick([2,3,4,5,6,7,8,9,10,100]);return{q:`${XF(a)} · ${b}`,r:Math.round(a*b*100)/100};}const P=[2,3,4,5,10].filter(b=>Math.abs(Math.round(r*100/b)-r*100/b)<1e-9&&r/b>=0.1);if(!P.length)return null;const b=tpick(P);return{q:`${XF(Math.round(r/b*100)/100)} · ${b}`,r};}
+  if(op==='div'){r=r??R(11,99)/10;const b=R(2,9);return{q:`${XF(Math.round(r*b*100)/100)} : ${b}`,r};}}
+ return null;}
+const OPS=it=>it.op==='mix'?['add','sub','mul','div']:[it.op||'add'];
+function wcdGen(it){const md=it.md||'kr',ops=OPS(it),w=(it.wo&&it.wo!=='z'?it.wo:tpick(XW)).toUpperCase(),L=[...new Set(w)],used=new Set(),val={},T=[];
+ const fresh=()=>{for(let g=0;g<200;g++){const t=xTask(md,tpick(ops));if(t&&t.r>0&&!used.has(K(t.r))){used.add(K(t.r));return t;}}return null;};
+ L.forEach(c=>{const t=fresh();val[c]=t?t.r:0;});
+ const qs=new Set(),opsU=tshuf(ops);
+ [...w].forEach((c,i)=>{let t=null;for(let g=0;g<40&&!t;g++){const x=xTask(md,opsU[(i+g)%opsU.length],val[c]);if(x&&!qs.has(x.q))t=x;}if(!t)t=xTask(md,'add',val[c])||xTask(md,'sub',val[c])||{q:XF(val[c])+' + 0',r:val[c]};qs.add(t.q);T.push({q:t.q,r:val[c],c});});
+ const AZ=[...'ABDEFGHIKLMNOPRSTUZ'].filter(c=>!L.includes(c)),ex=tshuf(AZ).slice(0,Math.max(3,Math.min(5,12-L.length))).map(c=>{const t=fresh();return t?{c,r:t.r}:null;}).filter(Boolean);
+ const key=L.map(c=>({c,r:val[c]})).concat(ex).sort((a,b)=>a.r-b.r);
+ it.d={w,T,key};}
+const XBOX='display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border:1.5px solid #000;border-radius:3px;font-weight:700;vertical-align:middle';
+function wcdBlk(it){const D=it.d;if(!D||!D.T)return '';const sh=tlS(it),co=+it.co||3;
+ let h=wnH1('Rechne. Suche dein Ergebnis in der Code-Tabelle und schreibe den Buchstaben ins Kästchen. Wie heißt das Lösungswort?');
+ h+=`<div style="display:grid;grid-template-columns:repeat(${co},minmax(0,1fr));gap:.45em 1.4em;margin-bottom:.8em">${D.T.map((t,i)=>`<div style="display:flex;align-items:center;gap:.35em;white-space:nowrap"><b style="min-width:1.4em">${i+1}</b><span>${t.q} =</span><span class="tlln" style="flex:1;min-width:2.6em">${tlSv(it,XF(t.r))}</span><span style="${XBOX}">${sh?`<span class="sv">${t.c}</span>`:''}</span></div>`).join('')}</div>`;
+ const C='border:1.4px solid #000;padding:.25em .35em;text-align:center;white-space:nowrap';
+ h+=`<div style="font-weight:700;margin:.2em 0 .25em">❄ Code-Tabelle</div><div style="overflow-x:auto"><table style="border-collapse:collapse;margin-bottom:.8em"><tr><td style="${C};background:#eaf2f8;font-weight:700">Ergebnis</td>${D.key.map(k=>`<td style="${C}">${XF(k.r)}</td>`).join('')}</tr><tr><td style="${C};background:#eaf2f8;font-weight:700">Buchstabe</td>${D.key.map(k=>`<td style="${C};font-weight:700">${k.c}</td>`).join('')}</tr></table></div>`;
+ h+=`<div style="font-weight:700;margin:.2em 0 .3em">🎄 Lösungswort</div><div style="display:flex;flex-wrap:wrap;gap:.3em">${D.T.map((t,i)=>`<div style="text-align:center"><span style="${XBOX};width:1.9em;height:1.9em;font-size:1.1em">${sh?`<span class="sv">${t.c}</span>`:''}</span><div style="font-size:.75em">${i+1}</div></div>`).join('')}</div>`;
+ return h;}
+function wcdSol(it){const D=it.d;if(!D||!D.T)return [];return D.T.map((t,i)=>`${i+1}) ${XF(t.r)} → ${t.c}`).concat(['Lösungswort: '+D.w]);}
+/* ---------- Christbaum-Rechenpyramide ---------- */
+function wbmOne(it){const ro=Math.max(3,Math.min(5,+it.ro||4)),md=it.md||'k',lv=+it.lv||1;
+ const b=Array.from({length:ro},()=>md==='k'?kri(1,20):md==='m'?kri(5,100):md==='g'?kri(20,1000):kri(5,200)/10);
+ const R=[b];for(let r=1;r<ro;r++){const p=R[r-1];R.push(p.slice(1).map((x,i)=>Math.round((x+p[i])*100)/100));}
+ /* R[0] unten … R[ro-1] Spitze; giv[r][i] */
+ const giv=R.map((row,r)=>row.map(()=>r===0));
+ if(lv>=2){const j=kri(0,ro-1);giv[0][j]=false;if(lv===2){const i=j<ro-1?j:j-1;giv[1][i]=true;}else giv[ro-1][0]=true;}
+ return{R,giv};}
+function wbmGen(it){const n=Math.max(1,Math.min(3,+it.n||2));it.d=Array.from({length:n},()=>wbmOne(it));}
+function wbmSvg(t,sh,sw){const ro=t.R.length,bw=sw,bh=Math.min(.95,sw*.6),W=ro*bw+.8,top=1.1,H=top+ro*bh+.9,cx=W/2;
+ const pts=`${cx},${top-.55} ${W-.08},${top+ro*bh+.05} .08,${top+ro*bh+.05}`;
+ let s=`<svg viewBox="0 0 ${W.toFixed(2)} ${H.toFixed(2)}" style="width:${W.toFixed(2)}cm;height:${H.toFixed(2)}cm;max-width:100%;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg" font-family="inherit"><polygon points="${pts}" fill="#e3f3e6" stroke="#2e7d32" stroke-width=".04" stroke-linejoin="round"/>`;
+ s+=`<rect x="${(cx-.35).toFixed(2)}" y="${(top+ro*bh+.05).toFixed(2)}" width=".7" height=".7" fill="#f3e3d3" stroke="#795548" stroke-width=".04"/>`;
+ const st=(x,y,r)=>{let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;p+=`${(x+rr*Math.cos(a)).toFixed(3)},${(y+rr*Math.sin(a)).toFixed(3)} `;}return `<polygon points="${p}" fill="#fff6c2" stroke="#b8860b" stroke-width=".04"/>`;};
+ s+=st(cx,top-.62,.5);
+ const ml=Math.max(...t.R.flat().map(v=>XF(v).length)),fz=Math.min(.42,bw/(ml*.62+.6)).toFixed(3);for(let r=ro-1;r>=0;r--){const row=t.R[r],n=row.length,y=top+(ro-1-r)*bh,x0=cx-n*bw/2;row.forEach((v,i)=>{const x=x0+i*bw,g=t.giv[r][i],txt=g?XF(v):sh?XF(v):'';s+=`<rect x="${(x+.04).toFixed(3)}" y="${(y+.04).toFixed(3)}" width="${(bw-.08).toFixed(3)}" height="${(bh-.08).toFixed(3)}" rx=".08" fill="#fff" stroke="#000" stroke-width=".035"/>`;if(txt)s+=`<text x="${(x+bw/2).toFixed(3)}" y="${(y+bh/2).toFixed(3)}" text-anchor="middle" dominant-baseline="central" font-size="${fz}" ${g?'font-weight="700"':'fill="#c0392b" class="sv"'}>${txt}</text>`;});}
+ return s+'</svg>';}
+function wbmBlk(it){const d=it.d||[];if(!d.length)return '';const sh=tlS(it),n=d.length,ro=d[0].R.length,sw=Math.min(1.75,(18/n-1)/ro);
+ return wnH1('Christbaum-Rechenpyramide: Jeder Stein ist die Summe der beiden Steine darunter. Ergänze die fehlenden Zahlen!')+`<div style="display:grid;grid-template-columns:repeat(${n},minmax(0,1fr));gap:.6em;align-items:end">${d.map((t,i)=>`<div>${n>1?`<b>${poL(i)}</b>`:''}${wbmSvg(t,sh,sw)}</div>`).join('')}</div>`;}
+function wbmSol(it){return (it.d||[]).map((t,i)=>{const m=[];t.R.forEach((row,r)=>row.forEach((v,j)=>{if(!t.giv[r][j])m.push(XF(v));}));return (it.d.length>1?poL(i)+' ':'')+'Spitze '+XF(t.R[t.R.length-1][0])+' · fehlende Steine: '+m.join(', ');});}
+const XG={wcd:wcdGen,wbm:wbmGen},XB={wcd:wcdBlk,wbm:wbmBlk},XS={wcd:wcdSol,wbm:wbmSol};
+{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(XG[it.type]){XG[it.type](it);return;}return _g(it);};rqBlk=function(it){return XB[it.type]?XB[it.type](it):_b(it);};rqSol=function(it){return XS[it.type]?XS[it.type](it):_s(it);};}
+window.XMAS_TEST={xTask,wcdGen,wbmGen,XW};
+const P=document.querySelector('#left .catp[data-c="jkr"]');if(!P)return;
+const I={wcd:'<rect x="6" y="8" width="40" height="24" rx="3" fill="#fff" stroke="#000"/><text x="10" y="24" font-size="9">7·8=</text><rect x="54" y="12" width="12" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.4"/><text x="57" y="23" font-size="10" fill="#c0392b">L</text><rect x="70" y="12" width="12" height="14" fill="#fff" stroke="#c0392b" stroke-width="1.4"/><text x="73" y="23" font-size="10" fill="#c0392b">E</text>',
+ wbm:'<polygon points="50,3 80,37 20,37" fill="#e3f3e6" stroke="#2e7d32"/><rect x="40" y="12" width="20" height="8" fill="#fff" stroke="#000"/><rect x="30" y="20" width="20" height="8" fill="#fff" stroke="#000"/><rect x="50" y="20" width="20" height="8" fill="#fff" stroke="#000"/><rect x="20" y="28" width="20" height="8" fill="#fff" stroke="#000"/><rect x="40" y="28" width="20" height="8" fill="#fff" stroke="#000"/><rect x="60" y="28" width="20" height="8" fill="#fff" stroke="#000"/>'};
+P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-size:13px;margin:10px 0 6px;padding:3px 2px;border-bottom:1.5px solid #c9d1de">🎄 Weihnachten: rechnen und rätseln</div>`+XT.map(t=>`<div class="pal" draggable="true" data-t="${t}" style="margin-bottom:8px"><svg viewBox="0 0 100 40">${I[t]}</svg><span>${TLN[t]}</span></div>`).join(''));
+}catch(e){console.error(e);}})();
+
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
 (function(){try{
  const classic=!(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search));
