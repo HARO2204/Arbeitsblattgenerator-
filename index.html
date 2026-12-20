@@ -25731,6 +25731,92 @@ let tr=0;const ins=()=>{const Lf=document.getElementById('left');if(!Lf)return;i
 window.VKV_TEST={vieGen,kvsGen,vikGen,kvsOne};
 }catch(e){console.error(e);}})();
 
+/* ===== Malen nach Koordinaten + Vierfeldertafel (V751) ===== */
+(function(){try{
+const XT=['kmb','vft'];POT.push(...XT);TLT.push(...XT);RQT.push(...XT);
+Object.assign(TLN,{kmb:'Malen nach Koordinaten (Bild entsteht)',vft:'Vierfeldertafel und Kreuztabelle'});
+Object.assign(TLD,{kmb:{w:714,bi:'zuf',md:'mal',ks:'q1',n:1},vft:{w:714,md:'erg',n:4,ctx:'zuf',mk:true}});
+const PICS={stern:['Stern',[[[6,13],[7,9],[11,9],[8,6],[9,2],[6,4],[3,2],[4,6],[1,9],[5,9],[6,13]]]],
+ baum:['Christbaum',[[[6,13],[9,10],[8,10],[10,7],[8,7],[11,4],[7,4],[7,1],[5,1],[5,4],[1,4],[4,7],[2,7],[4,10],[3,10],[6,13]]]],
+ schneemann:['Schneemann',[[[4,1],[8,1],[10,3],[10,5],[8,7],[4,7],[2,5],[2,3],[4,1]],[[5,7],[7,7],[8,8],[8,10],[7,11],[5,11],[4,10],[4,8],[5,7]],[[3,11],[9,11]],[[5,11],[5,13],[7,13],[7,11]]]],
+ geschenk:['Geschenk',[[[2,1],[10,1],[10,7],[2,7],[2,1]],[[1,7],[11,7],[11,9],[1,9],[1,7]],[[6,1],[6,9]],[[6,9],[4,11],[3,10],[6,9],[8,11],[9,10],[6,9]]]],
+ kerze:['Kerze',[[[4,1],[8,1],[8,9],[4,9],[4,1]],[[6,9],[5,11],[6,13],[7,11],[6,9]],[[2,1],[4,1]],[[8,1],[10,1]]]],
+ haus:['Haus',[[[2,1],[10,1],[10,7],[6,11],[2,7],[2,1]],[[2,7],[10,7]],[[5,1],[5,4],[7,4],[7,1]],[[8,9],[8,11],[9,11],[9,8]]]],
+ fisch:['Fisch',[[[1,7],[3,9],[7,10],[10,8],[12,10],[12,4],[10,6],[7,4],[3,5],[1,7]],[[5,7],[6,8],[6,6],[5,7]]]]};
+RQP.kmb=[['bi','sel',[['zuf','zufällig'],...Object.entries(PICS).map(([k,v])=>[k,v[0]])],'Bild'],['md','sel',[['mal','Punkte eintragen und verbinden'],['ab','Koordinaten ablesen']],'Aufgabe'],['ks','sel',[['q1','rechtwinkelig (nur positive Zahlen)'],['q4','kartesisch (auch negative Zahlen)']],'Koordinatensystem'],['n','sel',[[1,'1 (groß)'],[2,'2 (kleiner)']],'Anzahl Bilder']];
+const RED='#d0312d',LB='ABCDEFGHIJKLMNOPQRSTUVW';
+const MKB=(h,L)=>`<div class="mkb" style="border:2.5px solid #1f3a8a;border-radius:10px;padding:8px 14px;background:#f3f6ff;break-inside:avoid;margin-top:.8em"><div style="font-weight:700;font-size:1.15em;color:#1f3a8a;border-bottom:2px solid #1f3a8a;padding-bottom:3px;margin-bottom:5px">📌 Merke: ${h}</div>${L.map(l=>`<div style="margin:4px 0">${l}</div>`).join('')}</div>`;
+const N=v=>String(v).replace('-','−'),C=([x,y])=>`(${N(x)}&nbsp;|&nbsp;${N(y)})`;
+function kmbGen(it){const n=+it.n||1;let ks=Object.keys(PICS);ks=it.bi&&it.bi!=='zuf'?[it.bi,...tshuf(ks.filter(k=>k!==it.bi))]:tshuf(ks);it.d=ks.slice(0,n);}
+function ks(q4,u,lines,show,marks){const R=q4?{x0:-6,x1:6,y0:-6,y1:7}:{x0:0,x1:12,y0:0,y1:13},pad=20,W=(R.x1-R.x0)*u+pad*2,H=(R.y1-R.y0)*u+pad*2,X=x=>pad+(x-R.x0)*u,Y=y=>pad+(R.y1-y)*u;let g='';
+ for(let x=R.x0;x<=R.x1;x++)g+=`<line x1="${X(x)}" y1="${Y(R.y0)}" x2="${X(x)}" y2="${Y(R.y1)}" stroke="#cfd8e3" stroke-width=".8"/>`;
+ for(let y=R.y0;y<=R.y1;y++)g+=`<line x1="${X(R.x0)}" y1="${Y(y)}" x2="${X(R.x1)}" y2="${Y(y)}" stroke="#cfd8e3" stroke-width=".8"/>`;
+ const ax=q4?0:R.x0,ay=q4?0:R.y0,fs=u>22?9:8;
+ g+=`<path d="M${X(R.x0)-4} ${Y(ay)}H${X(R.x1)+12}m-6 -3l6 3l-6 3M${X(ax)} ${Y(R.y0)+4}V${Y(R.y1)-12}m-3 6l3 -6l3 6" stroke="#000" stroke-width="1.3" fill="none"/><text x="${X(R.x1)+8}" y="${Y(ay)+14}" font-size="11" font-style="italic">x</text><text x="${X(ax)-12}" y="${Y(R.y1)-6}" font-size="11" font-style="italic">y</text>`;
+ for(let x=R.x0;x<=R.x1;x++)if(x!==ax||!q4)g+=`<text x="${X(x)}" y="${Y(ay)+12}" font-size="${fs}" text-anchor="middle">${N(x)}</text>`;
+ for(let y=R.y0;y<=R.y1;y++)if(y!==ay)g+=`<text x="${X(ax)-4}" y="${Y(y)+3}" font-size="${fs}" text-anchor="end">${N(y)}</text>`;
+ if(show)g+=lines.map(L=>`<polyline points="${L.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="${show==='sol'?RED:'#1d5e3a'}" stroke-width="2.2" stroke-linejoin="round"/>`).join('');
+ if(marks)g+=marks.map((p,i)=>`<path d="M${X(p[0])-4} ${Y(p[1])-4}l8 8m0-8l-8 8" stroke="#000" stroke-width="1.5"/><text x="${X(p[0])+5}" y="${Y(p[1])-5}" font-size="11" font-weight="700" fill="#1f3a8a">${LB[i]}</text>`).join('');
+ return `<svg viewBox="0 0 ${W+8} ${H}" style="width:${W+8}px;max-width:100%;display:block">${g}</svg>`;}
+function kmbBlk(it){const sh=tlS(it),q4=it.ks==='q4',md=it.md||'mal',two=it.d.length>1,u=two?20:26;
+ const rows=it.d.map((k,i)=>{const [nm,L0]=PICS[k],L=q4?L0.map(l=>l.map(([x,y])=>[x-6,y-6])):L0;let right;
+  if(md==='mal'){right=`<div style="font-size:${two?'.9':'.98'}em;line-height:1.55">`+L.map((l,j)=>`<div style="margin-bottom:.45em"><b>${j?'✏ Neu ansetzen:':'✏ Beginne bei'}</b> ${l.map(C).join(' → ')}</div>`).join('')+`</div><div style="margin-top:.6em">Das Bild zeigt: <span style="display:inline-block;min-width:8em;border-bottom:1px solid #555;text-align:center">${tlSv(it,nm)}</span></div>`;
+   return `<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2em;align-items:start;break-inside:avoid;margin-bottom:.6em">${ks(q4,u,L,sh?'sol':false,null)}<div>${two?`<b>${poL(i)}</b> `:''}${right}</div></div>`;}
+  const P=L[0].slice(0,-1).slice(0,12);
+  right=`<div style="line-height:2.1">${P.map((p,j)=>`${LB[j]} ${sh?`<span class="sv">${C(p)}</span>`:'( ____ | ____ )'}`).join('<br>')}</div>`;
+  return `<div style="display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2em;align-items:start;break-inside:avoid;margin-bottom:.6em">${ks(q4,u,L,'pic',P)}${right}</div>`;}).join('');
+ const head=md==='mal'?'Trage die Punkte ins Koordinatensystem ein und verbinde sie der Reihe nach mit dem Lineal. Was entsteht?':'Lies die Koordinaten der markierten Punkte ab.';
+ return wnH1(head)+rows+(md==='mal'?`<div style="font-size:.85em;color:#555">Tipp: Erst nach rechts (x), dann nach oben${q4?' oder unten':''} (y). Bei „Neu ansetzen“ hebst du den Stift ab.</div>`:'');}
+/* ---------- Vierfeldertafel ---------- */
+const CTX={tier:{t:'Haustiere',rN:['Mädchen','Buben'],cH:['Haustier','kein Haustier'],cQ:['haben ein Haustier','haben kein Haustier']},
+ bus:{t:'Schulweg',rN:['Kinder der 1a','Kinder der 1b'],rH:['1a','1b'],cH:['Bus','kein Bus'],cQ:['fahren mit dem Bus','fahren nicht mit dem Bus']},
+ sport:{t:'Sportverein',rN:['Mädchen','Buben'],cH:['im Sportverein','nicht im Verein'],cQ:['sind im Sportverein','sind in keinem Sportverein']},
+ musik:{t:'Musik',rN:['Kinder mit Instrument','Kinder ohne Instrument'],rH:['spielt ein Instrument','spielt kein Instrument'],cH:['singt im Chor','singt nicht im Chor'],cQ:['singen im Chor','singen nicht im Chor']},
+ brille:{t:'Brillen',rN:['Mädchen','Buben'],cH:['Brille','keine Brille'],cQ:['tragen eine Brille','tragen keine Brille']},
+ essen:{t:'Lieblingsessen',rN:['Mädchen','Buben'],cH:['Pizza','Nudeln'],cQ:['mögen Pizza lieber','mögen Nudeln lieber']}};
+RQP.vft=[['md','sel',[['erg','Tafel ergänzen'],['tx','Tafel aus einem Text erstellen'],['fr','Fragen zur Tafel beantworten'],['ul','Umfrageliste auszählen (Kreuztabelle)'],['mix','gemischt']],'Aufgabe'],['ctx','sel',[['zuf','verschiedene Themen'],...Object.entries(CTX).map(([k,v])=>[k,v.t])],'Thema'],['n','sel',[[1,1],[2,2],[3,3],[4,4]],'Anzahl'],['mk','ck','Merkkasten']];
+const GN=['Lena','Mia','Anna','Sophie','Emma','Laura','Hannah','Lea','Marie','Sarah','Julia','Nina','Valentina','Elena','Lisa','Klara'],BN=['Tim','Lukas','Jonas','David','Paul','Felix','Elias','Noah','Leon','Max','Simon','Jakob','Fabian','Moritz','Ben','Florian'],NAMES=GN.concat(BN);
+function solve(g){g=g.slice();let ch=true;const T=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];while(ch){ch=false;for(const [a,b,c] of T){const k=[g[a],g[b],g[c]].filter(v=>v==null).length;if(k!==1)continue;if(g[a]==null)g[a]=g[c]-g[b];else if(g[b]==null)g[b]=g[c]-g[a];else g[c]=g[a]+g[b];ch=true;}}return g.every(v=>v!=null);}
+function vftOne(m,cx){const hi=m==='ul'?6:8,a=kri(2,hi),b=kri(2,hi),c=kri(2,hi),d=kri(2,hi);if(new Set([a,b,c,d]).size<3)return vftOne(m,cx);const V=[a,b,a+b,c,d,c+d,a+c,b+d,a+b+c+d];
+ const o={m,cx,V};
+ if(m==='erg'){for(let t=0;t<200;t++){const G=new Set(tshuf([0,1,2,3,4,5,6,7,8]).slice(0,4));if([0,1,3,4].filter(i=>G.has(i)).length<1)continue;if(solve(V.map((v,i)=>G.has(i)?v:null))){o.G=[...G];break;}}}
+ if(m==='fr'){const X=CTX[cx];const Q=[];const i=kri(0,1),j=kri(0,1);Q.push([`Wie viele ${X.rN[i]} ${X.cQ[j]}?`,V[i*3+j]]);Q.push([`Wie viele Kinder ${X.cQ[1-j]} insgesamt?`,V[6+1-j]]);Q.push([`Wie viele ${X.rN[1-i]} wurden befragt?`,V[(1-i)*3+2]]);
+  if(a!==c)Q.push([`${X.cQ[0][0].toUpperCase()+X.cQ[0].slice(1)} mehr ${X.rN[0]} oder mehr ${X.rN[1]}?`,a>c?X.rN[0]:X.rN[1]]);else Q.push([`Wie viele Kinder wurden insgesamt befragt?`,V[8]]);o.Q=Q;}
+ if(m==='ul'){const L=[];const fem=X=>X.rN[0]==='Mädchen';const g=tshuf(GN),bo=tshuf(BN),un=tshuf(NAMES);let k=0,kg=0,kb=0;
+  for(const [r,cc,n] of [[0,0,a],[0,1,b],[1,0,c],[1,1,d]])for(let s=0;s<n;s++)L.push({n:fem(CTX[cx])?(r?bo[kb++]:g[kg++]):un[k++],r,c:cc});o.L=tshuf(L);}
+ return o;}
+function vftGen(it){const n=+it.n||4,md=it.md||'erg';let cs=Object.keys(CTX);cs=it.ctx&&it.ctx!=='zuf'?Array(8).fill(it.ctx):tshuf(cs).concat(tshuf(cs));
+ const ms=md==='mix'?['erg','tx','fr','erg']:Array(n).fill(md);let N2=md==='ul'?Math.min(n,1):md==='mix'?Math.min(n,4):n;
+ it.d=[...Array(N2)].map((_,i)=>{let cx=cs[i];if(ms[i]==='ul'&&CTX[cx].rN[0]!=='Mädchen')cx='tier';return vftOne(ms[i],cx);});
+ if(md==='ul'){const o=it.d[0];if(o.L.length>24){it.d=[vftOne('ul',it.d[0].cx)];}}}
+function tafel(o,sh,show){const X=CTX[o.cx],rH=X.rH||X.rN,cl=(i)=>{const v=o.V[i];const given=show==='all'||(show==='G'&&o.G.includes(i));return given?`<b>${v}</b>`:(sh?`<span class="sv">${v}</span>`:'');};
+ const td=(i,s)=>`<td style="border:1px solid #555;width:4.2em;height:2em;text-align:center;font-size:1.05em;${s||''}">${cl(i)}</td>`,th=s=>`<th style="border:1px solid #555;padding:3px 6px;background:#e8f3ea;font-size:.9em;font-weight:700">${s}</th>`,S='background:#f6f6f6';
+ return `<table style="border-collapse:collapse;margin:.3em 0"><tr>${th('')}${th(X.cH[0])}${th(X.cH[1])}${th('gesamt')}</tr><tr>${th(rH[0])}${td(0)}${td(1)}${td(2,S)}</tr><tr>${th(rH[1])}${td(3)}${td(4)}${td(5,S)}</tr><tr>${th('gesamt')}${td(6,S)}${td(7,S)}${td(8,S+';border-width:2px')}</tr></table>`;}
+function vftBlk(it){const sh=tlS(it),md=it.md||'erg';
+ const cells=it.d.map((o,i)=>{const X=CTX[o.cx],V=o.V;let h=`<div style="break-inside:avoid;margin-bottom:.8em"><b>${poL(i)}</b> <span style="color:#1d5e3a;font-weight:700">${X.t}</span>`;
+  if(o.m==='erg')h+=`<div style="font-size:.92em">Ergänze die fehlenden Zahlen.</div>`+tafel(o,sh,'G');
+  if(o.m==='tx')h+=`<div style="font-size:.95em;line-height:1.45;margin:.2em 0">Es wurden <b>${V[8]}</b> Kinder befragt. <b>${V[2]}</b> davon sind ${X.rN[0]}. <b>${V[0]}</b> ${X.rN[0]} und <b>${V[3]}</b> ${X.rN[1]} ${X.cQ[0]}. Trage alles in die Vierfeldertafel ein und ergänze.</div>`+tafel(o,sh,'none');
+  if(o.m==='fr')h+=tafel(o,sh,'all')+`<div style="line-height:1.9;font-size:.95em">`+o.Q.map(([q,a])=>`${q} <span style="display:inline-block;min-width:4em;border-bottom:1px solid #555;text-align:center">${tlSv(it,a)}</span>`).join('<br>')+`</div>`;
+  if(o.m==='ul'){const L=o.L,half=Math.ceil(L.length/2),rH=X.rH||X.rN,tb=arr=>`<table style="border-collapse:collapse;font-size:.92em"><tr><th style="border:1px solid #888;padding:2px 6px;background:#e8f3ea">Name</th><th style="border:1px solid #888;padding:2px 6px;background:#e8f3ea"></th><th style="border:1px solid #888;padding:2px 6px;background:#e8f3ea">${X.cH[0]}?</th></tr>${arr.map(p=>`<tr><td style="border:1px solid #888;padding:2px 8px">${p.n}</td><td style="border:1px solid #888;padding:2px 6px">${(X.rH||X.rN)[p.r]==='Buben'?'Bub':(X.rH||X.rN)[p.r]}</td><td style="border:1px solid #888;text-align:center">${p.c?'✘':'✔'}</td></tr>`).join('')}</table>`;
+   h+=`<div style="font-size:.95em;margin:.2em 0">Eine Klasse wurde befragt. Zähle aus und trage die Zahlen in die Vierfeldertafel ein. </div><div style="display:flex;gap:1.2em;align-items:flex-start;flex-wrap:wrap">${tb(L.slice(0,half))}${tb(L.slice(half))}<div>${tafel(o,sh,'none')}<div style="font-size:.85em;color:#555;max-width:16em">Tipp: Hake jeden Namen ab, wenn du ihn gezählt hast.</div></div></div>`;}
+  return h+'</div>';}).join('');
+ const two=md!=='ul'&&it.d.length>1;
+ return wnH1(md==='ul'?'Kreuztabelle: Werte eine Umfrage aus.':'Vierfeldertafel')+(two?`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4em 1.4em">${cells}</div>`:cells)+
+  (it.mk!==false?MKB('Vierfeldertafel',['In einer <b>Vierfeldertafel</b> werden <b>zwei Merkmale</b> gleichzeitig ausgezählt (z. B. Mädchen/Buben und Haustier ja/nein).','Rechts steht die <b>Summe jeder Zeile</b>, unten die <b>Summe jeder Spalte</b>.','Rechts unten steht die <b>Gesamtzahl</b>. Kontrolle: Beide Zeilensummen zusammen = beide Spaltensummen zusammen = Gesamtzahl.']):'');}
+{const _g=rqGen,_b=rqBlk,_s=rqSol;
+ rqGen=function(it){if(it.type==='kmb')return kmbGen(it);if(it.type==='vft')return vftGen(it);return _g(it);};
+ rqBlk=function(it){if((it.type==='kmb'||it.type==='vft')&&!it.d)rqGen(it);if(it.type==='kmb')return kmbBlk(it);if(it.type==='vft')return vftBlk(it);return _b(it);};
+ rqSol=function(it){if(it.type==='kmb')return it.d.map((k,i)=>(it.d.length>1?poL(i)+' ':'')+PICS[k][0]);if(it.type==='vft')return it.d.map((o,i)=>poL(i)+' '+CTX[o.cx].t+': '+o.V[0]+' | '+o.V[1]+' | '+o.V[2]+' / '+o.V[3]+' | '+o.V[4]+' | '+o.V[5]+' / '+o.V[6]+' | '+o.V[7]+' | '+o.V[8]);return _s(it);};}
+const IC={kmb:'<path d="M6 36H62M8 38V3" stroke="#000" stroke-width="1.2"/><polyline points="35,5 38,15 48,15 40,22 43,33 35,26 27,33 30,22 22,15 32,15 35,5" fill="none" stroke="#d0312d" stroke-width="1.5"/><text x="66" y="16" font-size="8">(6|13)</text><text x="66" y="28" font-size="8">→ (7|9)</text>',
+ vft:'<rect x="8" y="5" width="84" height="30" fill="#fff" stroke="#555"/><path d="M8 15H92M8 25H92M29 5V35M50 5V35M71 5V35" stroke="#555"/><rect x="71" y="25" width="21" height="10" fill="#e8f3ea" stroke="#555"/><text x="39" y="22" font-size="8" text-anchor="middle">7</text><text x="60" y="32" font-size="8" text-anchor="middle">12</text><text x="81" y="33" font-size="8" text-anchor="middle">25</text>'};
+const tile=t=>{const el=document.createElement('div');el.className='pal';el.draggable=true;el.dataset.t=t;el.style.marginBottom='8px';el.innerHTML=`<svg viewBox="0 0 100 40">${IC[t]}</svg><span>${TLN[t]}</span>`;return el;};
+let tr=0;const ins=()=>{const Lf=document.getElementById('left');if(!Lf)return;if(++tr<30)setTimeout(ins,400);
+ const kd=Lf.querySelector('.catp[data-c="kd"]');if(kd&&!kd.querySelector('.pal[data-t="kmb"]'))kd.append(tile('kmb'));
+ const ss=Lf.querySelector('.catp[data-c="ss"]');if(ss&&!ss.querySelector('.pal[data-t="vft"]'))ss.append(tile('vft'));
+ const jk=Lf.querySelector('.catp[data-c="jkr"]');if(jk&&!jk.querySelector('.pal[data-t="kmb"]')){const e=tile('kmb');e.querySelector('span').textContent='Malen nach Koordinaten (Stern, Christbaum, Schneemann …)';jk.append(e);}};setTimeout(ins,0);
+window.KMV_TEST={kmbGen,vftGen,solve,PICS};
+}catch(e){console.error(e);}})();
+
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
 (function(){try{
  const classic=!(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search));
