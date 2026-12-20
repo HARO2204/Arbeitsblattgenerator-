@@ -25612,6 +25612,125 @@ let tr=0;const ins=()=>{const P=document.querySelector('#left .catp[data-c="jkr"
  const arm=()=>{pend={ids:new Set(items.map(i=>i.id))};let n=0;const tick=()=>{if(!pend)return;const it=items.find(i=>i.type==='gsu'&&!pend.ids.has(i.id));if(it){it.gr='rm';pend=null;try{rqGen(it);render();if(typeof renderProps==='function'&&sel===it.id)renderProps();}catch(_){}return;}if(++n<40)setTimeout(tick,150);else pend=null;};setTimeout(tick,60);};
  el.addEventListener('pointerdown',arm);el.addEventListener('dragstart',arm);}catch(e){console.error(e);}})();
 
+/* ===== Vielecke + Verschiebung im Koordinatensystem (V750) ===== */
+(function(){try{
+const XT=['vie','vik','kvz'];POT.push(...XT);TLT.push(...XT);RQT.push(...XT);
+Object.assign(TLN,{vie:'Vielecke: benennen, Diagonalen, Umfang',vik:'Regelmäßige Vielecke konstruieren',kvz:'Verschiebung im Koordinatensystem'});
+Object.assign(TLD,{vie:{w:714,md:'name',n:8,co:4,mk:true,rz:2},vik:{w:714,fg:'mix',n:2,r:3,mk:true},kvz:{w:714,md:'zei',ks:'q1',pf:'txt',n:2,co:2,mk:true}});
+const RZ=['rz','sel',[[0,'keine (ins Heft)'],[1,'1'],[2,'2'],[3,'3'],[4,'4']],'Rechenzeilen'];
+RQP.vie=[['md','sel',[['name','Vielecke benennen (Ecken, Seiten)'],['dia','Diagonalen einzeichnen und zählen'],['umf','Umfang berechnen'],['tab','Forscheraufgabe: Wie viele Diagonalen?'],['mix','gemischt']],'Aufgabe'],['n','sel',[[4,4],[6,6],[8,8],[12,12]],'Anzahl'],['co','sel',[[2,2],[3,3],[4,4]],'Spalten'],['mk','ck','Merkkasten'],RZ];
+RQP.vik=[['fg','sel',[['mix','gemischt'],[6,'Sechseck (nur Zirkel)'],[3,'gleichseitiges Dreieck (aus dem Sechseck)'],[12,'Zwölfeck (aus dem Sechseck)'],[4,'Quadrat (90°)'],[5,'Fünfeck (72°)'],[8,'Achteck (45°)'],[10,'Zehneck (36°)']],'Vieleck'],['n','sel',[[1,1],[2,2]],'Anzahl'],['r','sel',[[3,'r = 3 cm'],[4,'r = 4 cm']],'Radius'],['mk','ck','Merkkasten']];
+RQP.kvz=[['md','sel',[['zei','Figur verschieben (zeichnen)'],['ab','Verschiebung ablesen'],['koo','nur Koordinaten rechnen'],['mix','gemischt (zeichnen und ablesen)']],'Aufgabe'],['ks','sel',[['q1','rechtwinkelig (nur positive Zahlen)'],['q4','kartesisch (auch negative Zahlen)']],'Koordinatensystem'],['pf','sel',[['txt','in Worten (3 nach rechts …)'],['pf','als Pfeil']],'Verschiebung angeben'],['n','sel',[[1,1],[2,2],[3,3],[4,4],[6,6]],'Anzahl'],['co','sel',[[1,1],[2,2]],'Spalten'],['mk','ck','Merkkasten']];
+const RED='#d0312d',L4='ABCDEF';
+const MKB=(h,L)=>`<div class="mkb" style="border:2.5px solid #1f3a8a;border-radius:10px;padding:8px 14px;background:#f3f6ff;break-inside:avoid;margin-top:.8em"><div style="font-weight:700;font-size:1.15em;color:#1f3a8a;border-bottom:2px solid #1f3a8a;padding-bottom:3px;margin-bottom:5px">📌 Merke: ${h}</div>${L.map(l=>`<div style="margin:4px 0">${l}</div>`).join('')}</div>`;
+const Z=(it,n)=>{n=it.rz==null?n:+it.rz;return n?`<div style="height:${n*1.6}em;background-image:linear-gradient(#bfd0e6 1px,transparent 1px);background-size:100% 1.6em;margin:.2em 0 .3em"></div>`:'';};
+const COLS=(co,h)=>`<div style="display:grid;grid-template-columns:repeat(${co},minmax(0,1fr));gap:.6em 1.2em">${h}</div>`;
+const LN=(w,s)=>`<span style="display:inline-block;min-width:${w}em;border-bottom:1px solid #555;text-align:center">${s||'&nbsp;'}</span>`;
+const NM={3:'Dreieck',4:'Viereck',5:'Fünfeck',6:'Sechseck',7:'Siebeneck',8:'Achteck',9:'Neuneck',10:'Zehneck',12:'Zwölfeck'};
+const F=x=>String(Math.round(x*100)/100).replace('.',',');
+/* ---------- Vielecke ---------- */
+function poly(n,kind){const a0=Math.random()*Math.PI*2;let ang=[...Array(n)].map((_,i)=>a0+i*2*Math.PI/n),rad=ang.map(()=>1);
+ if(kind!=='reg'){const g=2*Math.PI/n;ang=ang.map(a=>a+(Math.random()-.5)*g*.55);rad=rad.map(()=>.72+Math.random()*.28);}
+ if(kind==='konk'){rad[kri(0,n-1)]=.38;}
+ return ang.map((a,i)=>[rad[i]*Math.cos(a),rad[i]*Math.sin(a)]);}
+function pSvg(P,sz,sol,dia,lab){const s=sz/(lab?2.6:2.3),c=sz/2,Q=P.map(([x,y])=>[c+x*s,c+y*s]);let g='';
+ if(dia&&sol){for(let i=0;i<Q.length;i++)for(let j=i+2;j<Q.length;j++){if(i===0&&j===Q.length-1)continue;g+=`<line x1="${Q[i][0].toFixed(1)}" y1="${Q[i][1].toFixed(1)}" x2="${Q[j][0].toFixed(1)}" y2="${Q[j][1].toFixed(1)}" stroke="${RED}" stroke-width="1.1"/>`;}}
+ g=`<polygon points="${Q.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="#eef5ee" stroke="#1d5e3a" stroke-width="1.8" stroke-linejoin="round"/>`+g+Q.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2" fill="#000"/>`).join('');
+ if(lab)g+=lab(Q,c);
+ return `<svg viewBox="0 0 ${sz} ${sz}" style="width:${sz}px;max-width:100%;display:block;margin:0 auto">${g}</svg>`;}
+function vieGen(it){const n=+it.n||8,md=it.md||'name';
+ if(md==='tab'){it.d=[{m:'tab'}];return;}
+ const ns=tshuf([3,4,5,6,7,8,5,6,4,7,8,3,6,5]).slice(0,n);
+ it.d=ns.map((k,i)=>{let m=md==='mix'?(i%2?'dia':'name'):md;
+  if(m==='name'){const kind=tpick(['reg','unr','unr','konk']);return {m,k,P:poly(k,k===3&&kind==='konk'?'unr':kind),kind};}
+  if(m==='dia'){if(k===3)k=tpick([5,6,7]);return {m,k,P:poly(k,tpick(['reg','unr']))};}
+  /* umf */const t=tpick(['reg','reg','unr','inv']);
+  if(t==='unr'){const s=[...Array(k)].map(()=>kri(15,60)/10);return {m,k,t,P:poly(k,'unr'),s,u:s.reduce((a,b)=>a+b,0)};}
+  const a=kri(12,60)/10;return {m,k,t,P:poly(k,'reg'),a,u:k*a};});}
+function vieBlk(it){const sh=tlS(it),md=it.md||'name',co=+it.co||4;
+ if(md==='tab'){const rows=[3,4,5,6,7,8];const sm=[3,4,5,6].map(k=>`<div style="text-align:center">${pSvg(poly(k,'reg'),110,sh,true)}<div style="font-size:.9em">${NM[k]}</div></div>`).join('');
+  return wnH1('Forscheraufgabe: Wie viele Diagonalen hat ein Vieleck?')+`<div style="margin-bottom:.4em">Eine <b>Diagonale</b> verbindet zwei Ecken, die <b>nicht</b> nebeneinander liegen. Zeichne in den Vielecken alle Diagonalen ein und fülle die Tabelle aus.</div>`+COLS(4,sm)+
+   `<table style="border-collapse:collapse;margin:.8em 0;width:100%"><tr>${['Vieleck','Ecken','Diagonalen von <b>einer</b> Ecke aus','Diagonalen <b>insgesamt</b>'].map(h=>`<th style="border:1px solid #777;padding:4px 6px;background:#e8f3ea;font-size:.92em">${h}</th>`).join('')}</tr>`+
+   rows.map(k=>`<tr><td style="border:1px solid #777;padding:5px 8px">${NM[k]}</td><td style="border:1px solid #777;text-align:center">${k}</td><td style="border:1px solid #777;text-align:center">${tlSv(it,k-3)}</td><td style="border:1px solid #777;text-align:center">${k<7||sh?tlSv(it,k*(k-3)/2):''}</td></tr>`).join('')+`</table>`+
+   `<div style="line-height:2">Welche Regel entdeckst du? Wie viele Diagonalen hat ein <b>Zehneck</b>? ${LN(4,tlSv(it,35))}<br><span style="font-size:.92em">Tipp: Von jeder Ecke gehen gleich viele Diagonalen aus. Aber jede Diagonale hat zwei Enden!</span></div>`+
+   (it.mk!==false?MKB('Diagonalen im Vieleck',['Von jeder Ecke eines n-Ecks gehen <b>n − 3</b> Diagonalen aus.','Ein n-Eck hat insgesamt <b>n · (n − 3) : 2</b> Diagonalen.','Beispiel Sechseck: 6 · 3 : 2 = 9 Diagonalen']):'');}
+ const head={name:'Wie heißen die Vielecke? Zähle Ecken und Seiten.',dia:'Zeichne alle Diagonalen ein und zähle sie.',umf:'Berechne den Umfang der Vielecke.',mix:'Benenne die Vielecke und zeichne die Diagonalen ein.'}[md];
+ const cells=it.d.map((d,i)=>{let lab=null,q='';
+  if(d.m==='name')q=`Name: ${LN(5.5,tlSv(it,NM[d.k]))}<br><span style="white-space:nowrap">Ecken: ${LN(1.6,tlSv(it,d.k))} Seiten: ${LN(1.6,tlSv(it,d.k))}</span>`;
+  if(d.m==='dia')q=`${NM[d.k]}<br>Diagonalen: ${LN(2.5,tlSv(it,d.k*(d.k-3)/2))}`;
+  if(d.m==='umf'){if(d.t==='unr'){lab=(Q,c)=>Q.map((p,j)=>{const r=Q[(j+1)%Q.length],mx=(p[0]+r[0])/2,my=(p[1]+r[1])/2,dx=mx-c,dy=my-c,l=Math.hypot(dx,dy)||1;return `<text x="${(mx+dx/l*11).toFixed(1)}" y="${(my+dy/l*11+3).toFixed(1)}" font-size="10.5" text-anchor="middle">${F(d.s[j])}</text>`;}).join('');q=`Maße in cm<br>u = ${LN(5,tlSv(it,F(d.u)+' cm'))}`;}
+   else if(d.t==='reg')q=`regelmäßiges ${NM[d.k]}<br>a = ${F(d.a)} cm<br>u = ${LN(5,tlSv(it,d.k+' · '+F(d.a)+' = '+F(d.u)+' cm'))}`;
+   else q=`regelmäßiges ${NM[d.k]}<br>u = ${F(d.u)} cm<br>a = ${LN(5,tlSv(it,F(d.u)+' : '+d.k+' = '+F(d.a)+' cm'))}`;}
+  return `<div style="break-inside:avoid;line-height:1.9;font-size:.95em"><b>${poL(i)}</b>${pSvg(d.P,d.m==='umf'&&d.t==='unr'?150:d.m==='dia'?(co>3?140:165):120,sh,d.m==='dia',lab)}${q}${d.m==='umf'?Z(it,2):''}</div>`;}).join('');
+ const mk=it.mk!==false?MKB('Vielecke',['Ein <b>Vieleck</b> (n-Eck) hat gleich viele <b>Ecken</b> wie <b>Seiten</b>.','Ein Vieleck ist <b>regelmäßig</b>, wenn alle Seiten gleich lang und alle Winkel gleich groß sind.','Eine <b>Diagonale</b> verbindet zwei Ecken, die nicht nebeneinander liegen.','Umfang: alle Seiten addieren. Regelmäßiges n-Eck: <b>u = n · a</b>']):'';
+ return wnH1(head)+COLS(co,cells)+mk;}
+/* ---------- Konstruktion ---------- */
+const CM=37.8;
+function vikGen(it){const n=+it.n||2,fg=it.fg||'mix';const pool=tshuf([6,5,8,3,4,10,12]);it.d=[...Array(n)].map((_,i)=>fg==='mix'?pool[i]:+fg);}
+function steps(k,r){const W=360/k;
+ if(k===6)return [`Zeichne einen Kreis mit r = ${r} cm um M.`,`Stich auf der Kreislinie ein (gleiche Zirkelöffnung!) und markiere den nächsten Punkt auf dem Kreis.`,`Stich im neuen Punkt ein und markiere wieder. So erhältst du 6 Punkte.`,`Verbinde die Punkte der Reihe nach mit dem Lineal.`];
+ if(k===3)return [`Konstruiere zuerst ein Sechseck (Kreis r = ${r} cm, Radius 6-mal abtragen).`,`Verbinde nur <b>jeden zweiten</b> Punkt.`,`Es entsteht ein gleichseitiges Dreieck.`];
+ if(k===12)return [`Konstruiere zuerst die 6 Punkte des Sechsecks (Kreis r = ${r} cm).`,`Halbiere jeden Mittelpunktswinkel (60° : 2 = 30°) mit dem Geodreieck und markiere die neuen Punkte auf dem Kreis.`,`Verbinde alle 12 Punkte der Reihe nach.`];
+ return [`Zeichne einen Kreis mit r = ${r} cm um M.`,`Berechne den Mittelpunktswinkel: 360° : ${k} = ${'<span class="vkw"></span>'}`,`Zeichne einen Radius. Trage mit dem Geodreieck immer wieder ${'<span class="vkw2"></span>'} ab und markiere die Punkte auf dem Kreis.`,`Verbinde die ${k} Punkte der Reihe nach.`];}
+function vikDraw(k,r,sh){const R=r*CM,S=R*2+30,c=S/2;let g=`<circle cx="${c}" cy="${c}" r="2.5"/><text x="${c+5}" y="${c-5}" font-size="11">M</text>`;
+ if(sh){const P=[...Array(k)].map((_,i)=>[c+R*Math.sin(i*2*Math.PI/k),c-R*Math.cos(i*2*Math.PI/k)]);
+  g=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#999" stroke-width="1"/>`+P.map(p=>`<line x1="${c}" y1="${c}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}" stroke="#bbb" stroke-dasharray="3 3"/>`).join('')+`<polygon points="${P.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${RED}" stroke-width="2"/>`+P.map(p=>`<path d="M${p[0]-3} ${p[1]-3}l6 6m0-6l-6 6" stroke="#000"/>`).join('')+g;}
+ return `<svg viewBox="0 0 ${S} ${S}" style="width:${S}px;height:${S}px;max-width:100%;display:block;margin:.3em auto">${g}</svg>`;}
+function vikBlk(it){const sh=tlS(it),r=+it.r||3,two=it.d.length>1&&r<4;
+ const cells=it.d.map((k,i)=>{const W=360/k;let st=steps(k,r).map(s=>s.replace('<span class="vkw"></span>',LN(3,tlSv(it,W+'°'))).replace('<span class="vkw2"></span>',sh?`<span class="sv">${W}°</span>`:'den Winkel'));
+  return `<div style="break-inside:avoid"><div style="font-weight:700;color:#1d5e3a">${poL(i)} Regelmäßiges ${NM[k]}</div><ol style="margin:.2em 0;padding-left:1.3em;line-height:1.45;font-size:.95em">${st.map(s=>`<li>${s}</li>`).join('')}</ol>${vikDraw(k,r,sh)}</div>`;}).join('');
+ return wnH1('Konstruiere die regelmäßigen Vielecke.')+(two?COLS(2,cells):cells)+(it.mk!==false?MKB('Regelmäßige Vielecke konstruieren',['Alle Ecken liegen auf einem <b>Kreis</b> um den Mittelpunkt M.','<b>Mittelpunktswinkel = 360° : Anzahl der Ecken</b>','Beim Sechseck ist die Seite genau so lang wie der Radius. Darum geht es nur mit dem Zirkel.']):'');}
+/* ---------- Verschiebung ---------- */
+const SHP={3:[[[0,0],[3,0],[1,2]],[[0,0],[2,0],[2,3]],[[0,0],[4,1],[1,3]],[[0,1],[3,0],[2,3]]],4:[[[0,0],[3,0],[3,2],[0,2]],[[0,0],[3,0],[4,2],[1,2]],[[0,0],[4,0],[3,2],[1,2]],[[1,0],[2,2],[1,3],[0,2]],[[0,0],[2,0],[2,2],[0,2]]]};
+function rng(ks){return ks==='q4'?{x0:-6,x1:6,y0:-5,y1:5}:{x0:0,x1:12,y0:0,y1:10};}
+function kvsOne(ks,m){const R=rng(ks);for(let t=0;t<500;t++){const nk=tpick([3,4,4]),S=tpick(SHP[nk]);const w=Math.max(...S.map(p=>p[0])),h=Math.max(...S.map(p=>p[1]));
+  const ox=kri(R.x0,R.x1-w),oy=kri(R.y0,R.y1-h),dx=kri(-7,7),dy=kri(-6,6);if(Math.abs(dx)+Math.abs(dy)<4||(ks==='q4'&&ks)&&false)continue;
+  const P=S.map(([x,y])=>[x+ox,y+oy]),Q=P.map(([x,y])=>[x+dx,y+dy]);if(Q.some(([x,y])=>x<R.x0||x>R.x1||y<R.y0||y>R.y1))continue;
+  if(Math.abs(dx)<=w&&Math.abs(dy)<=h)continue;
+  if(ks==='q4'&&!P.concat(Q).some(([x,y])=>x<0||y<0))continue;
+  return {m,P,Q,dx,dy};}return null;}
+function kvsGen(it){const n=+it.n||2,md=it.md||'zei',ks=it.ks||'q1';it.d=[...Array(n)].map((_,i)=>kvsOne(ks,md==='mix'?(i%2?'ab':'zei'):md)).filter(Boolean);}
+const C=([x,y])=>`(${String(x).replace('-','−')} | ${String(y).replace('-','−')})`;
+const VT=(dx,dy)=>[dx?`${Math.abs(dx)} nach ${dx>0?'rechts':'links'}`:'',dy?`${Math.abs(dy)} nach ${dy>0?'oben':'unten'}`:''].filter(Boolean).join(' und ');
+function ksSvg(ks,d,sh,pf){const R=rng(ks),u=19,pad=18,W=(R.x1-R.x0)*u+pad*2,H=(R.y1-R.y0)*u+pad*2,X=x=>pad+(x-R.x0)*u,Y=y=>pad+(R.y1-y)*u;let g='';
+ for(let x=R.x0;x<=R.x1;x++)g+=`<line x1="${X(x)}" y1="${Y(R.y0)}" x2="${X(x)}" y2="${Y(R.y1)}" stroke="#cfd8e3" stroke-width=".8"/>`;
+ for(let y=R.y0;y<=R.y1;y++)g+=`<line x1="${X(R.x0)}" y1="${Y(y)}" x2="${X(R.x1)}" y2="${Y(y)}" stroke="#cfd8e3" stroke-width=".8"/>`;
+ const ax=ks==='q4'?0:R.x0,ay=ks==='q4'?0:R.y0;
+ g+=`<path d="M${X(R.x0)-4} ${Y(ay)}H${X(R.x1)+10}m-6 -3l6 3l-6 3M${X(ax)} ${Y(R.y0)+4}V${Y(R.y1)-10}m-3 6l3 -6l3 6" stroke="#000" stroke-width="1.3" fill="none"/><text x="${X(R.x1)+6}" y="${Y(ay)+13}" font-size="10" font-style="italic">x</text><text x="${X(ax)-11}" y="${Y(R.y1)-4}" font-size="10" font-style="italic">y</text>`;
+ for(let x=R.x0;x<=R.x1;x++)if(x!==ax||ks!=='q4')g+=`<text x="${X(x)}" y="${Y(ay)+11}" font-size="7.5" text-anchor="middle">${String(x).replace('-','−')}</text>`;
+ for(let y=R.y0;y<=R.y1;y++)if(y!==ay)g+=`<text x="${X(ax)-4}" y="${Y(y)+3}" font-size="7.5" text-anchor="end">${String(y).replace('-','−')}</text>`;
+ const fig=(P,col,dash,pr)=>`<polygon points="${P.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${col}22" stroke="${col}" stroke-width="1.8"${dash?' stroke-dasharray="4 3"':''}/>`+P.map((p,i)=>`<path d="M${X(p[0])-3.5} ${Y(p[1])-3.5}l7 7m0-7l-7 7" stroke="${col}" stroke-width="1.5"/><text x="${X(p[0])+(p[0]<=(P.reduce((s,q)=>s+q[0],0)/P.length)?-8:8)}" y="${Y(p[1])+(p[1]<=(P.reduce((s,q)=>s+q[1],0)/P.length)?10:-4)}" font-size="10" font-weight="700" fill="${col}" text-anchor="middle">${L4[i]}${pr}</text>`).join('');
+ g+=fig(d.P,'#1d5e3a',false,'');
+ if(d.m==='ab'||sh)g+=fig(d.Q,d.m==='ab'?'#2a5d9f':RED,d.m!=='ab','\u2032');
+ if(sh||(pf==='pf'&&d.m==='zei')){const p=d.P[0],q=[p[0]+d.dx,p[1]+d.dy];g+=`<defs><marker id="kva${Math.round(p[0]*7+d.dx*3+d.dy)}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b8860b"/></marker></defs><line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(q[0])}" y2="${Y(q[1])}" stroke="#b8860b" stroke-width="2" marker-end="url(#kva${Math.round(p[0]*7+d.dx*3+d.dy)})"/>`;}
+ return `<svg viewBox="0 0 ${W+8} ${H}" style="width:${W+8}px;max-width:100%;display:block;margin:0 auto">${g}</svg>`;}
+function kvsBlk(it){const sh=tlS(it),md=it.md||'zei',ks=it.ks||'q1',pf=it.pf||'txt',co=+it.co||2;
+ const mk=it.mk!==false?MKB('Verschiebung',['Bei einer <b>Verschiebung</b> wird <b>jeder Punkt gleich weit in die gleiche Richtung</b> verschoben. Die Figur bleibt gleich groß und gleich ausgerichtet.','Den verschobenen Punkt von A nennt man <b>A′</b> (sprich: A Strich).','nach rechts: x wird größer &nbsp;|&nbsp; nach links: x wird kleiner<br>nach oben: y wird größer &nbsp;|&nbsp; nach unten: y wird kleiner','Beispiel: A (2 | 3), 4 nach rechts und 1 nach unten → A′ (6 | 2)']):'';
+ if(md==='koo'){const rows=it.d.map((d,i)=>`<div style="break-inside:avoid;line-height:2"><b>${poL(i)}</b> ${d.P.map((p,j)=>`${L4[j]} ${C(p)}`).join(', ')}<br>Verschiebung: <b>${VT(d.dx,d.dy)}</b><br>${d.Q.map((q,j)=>`${L4[j]}′ ${sh?`<span class="sv">${C(q)}</span>`:'( ___ | ___ )'}`).join(' &nbsp; ')}</div>`).join('');
+  return wnH1('Berechne die Koordinaten der verschobenen Punkte (ohne Zeichnung).')+COLS(Math.min(co,2),rows)+mk;}
+ const head={zei:pf==='pf'?'Verschiebe die Figur so, wie es der Pfeil zeigt. Zeichne die neue Figur und schreib die Koordinaten auf.':'Verschiebe die Figur. Zeichne die neue Figur und schreib die Koordinaten auf.',ab:'Die grüne Figur wurde verschoben (blau). Wie wurde verschoben?',mix:'Verschiebe die Figuren bzw. lies die Verschiebung ab.'}[md];
+ const cells=it.d.map((d,i)=>{let q;
+  if(d.m==='zei')q=(pf==='pf'?'':`Verschiebung: <b>${VT(d.dx,d.dy)}</b><br>`)+d.Q.map((p,j)=>`${L4[j]}′ ${sh?`<span class="sv">${C(p)}</span>`:'( ___ | ___ )'}`).join(' &nbsp; ')+(pf==='pf'?`<br>Der Pfeil bedeutet: ${LN(10,tlSv(it,VT(d.dx,d.dy)))}`:'');
+  else q=`Verschiebung: ${LN(12,tlSv(it,VT(d.dx,d.dy)))}<br>${d.P.map((p,j)=>`${L4[j]} ${C(p)} → ${L4[j]}′ ${sh?`<span class="sv">${C(d.Q[j])}</span>`:'( ___ | ___ )'}`).join('<br>')}`;
+  return `<div style="break-inside:avoid;line-height:1.85;font-size:.95em"><b>${poL(i)}</b>${ksSvg(ks,d,sh,pf)}${q}</div>`;}).join('');
+ return wnH1(head)+COLS(Math.min(co,ks==='q4'&&co>1?2:co),cells)+mk;}
+{const _g=rqGen,_b=rqBlk,_s=rqSol;
+ rqGen=function(it){if(it.type==='vie')return vieGen(it);if(it.type==='vik')return vikGen(it);if(it.type==='kvz')return kvsGen(it);return _g(it);};
+ rqBlk=function(it){if(!it.d)rqGen(it);if(it.type==='vie')return vieBlk(it);if(it.type==='vik')return vikBlk(it);if(it.type==='kvz')return kvsBlk(it);return _b(it);};
+ rqSol=function(it){if(it.type==='vie'){if(it.md==='tab')return['3-Eck 0, 4-Eck 2, 5-Eck 5, 6-Eck 9, 7-Eck 14, 8-Eck 20; Zehneck: 35'];return it.d.map((d,i)=>poL(i)+' '+(d.m==='name'?NM[d.k]+', '+d.k+' Ecken/Seiten':d.m==='dia'?NM[d.k]+': '+d.k*(d.k-3)/2+' Diagonalen':d.t==='inv'?'a = '+F(d.a)+' cm':'u = '+F(d.u)+' cm'));}
+  if(it.type==='vik')return it.d.map((k,i)=>poL(i)+' '+NM[k]+': Mittelpunktswinkel '+360/k+'°');
+  if(it.type==='kvz')return it.d.map((d,i)=>poL(i)+' '+VT(d.dx,d.dy)+': '+d.Q.map((q,j)=>L4[j]+'′ '+C(q)).join(', '));return _s(it);};}
+/* ---------- Kacheln ---------- */
+const IC={vie:'<polygon points="12,30 18,10 34,6 44,22 34,36" fill="#eef5ee" stroke="#1d5e3a" stroke-width="1.6"/><polygon points="58,20 66,6 82,6 90,20 82,34 66,34" fill="#eef5ee" stroke="#1d5e3a" stroke-width="1.6"/><path d="M58 20H90M66 6L82 34M82 6L66 34" stroke="#d0312d" stroke-width=".9"/>',
+ vik:'<circle cx="30" cy="20" r="15" fill="none" stroke="#999"/><polygon points="30,5 43,12.5 43,27.5 30,35 17,27.5 17,12.5" fill="none" stroke="#d0312d" stroke-width="1.6"/><path d="M58 30l20-20l6 6" stroke="#555" fill="none"/><circle cx="58" cy="30" r="2"/><text x="66" y="36" font-size="9">360° : n</text>',
+ kvz:'<path d="M6 36H94M8 38V3" stroke="#000" stroke-width="1.2"/><polygon points="14,32 28,32 20,20" fill="#1d5e3a33" stroke="#1d5e3a" stroke-width="1.5"/><polygon points="58,22 72,22 64,10" fill="none" stroke="#d0312d" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M14 32L56 23" stroke="#b8860b" stroke-width="1.6"/><path d="M50 21l6 2l-5 4" fill="none" stroke="#b8860b" stroke-width="1.6"/>'};
+const tile=t=>{const el=document.createElement('div');el.className='pal';el.draggable=true;el.dataset.t=t;el.style.marginBottom='8px';el.innerHTML=`<svg viewBox="0 0 100 40">${IC[t]}</svg><span>${TLN[t]}</span>`;return el;};
+let tr=0;const ins=()=>{const Lf=document.getElementById('left');if(!Lf)return;if(++tr<30)setTimeout(ins,400);
+ if(!Lf.querySelector('.cat[data-c="ve"]')){const vk=Lf.querySelector('.catp[data-c="vk"]');if(vk){CATS.ve='Vielecke';const btn=document.createElement('button');btn.className='cat';btn.dataset.c='ve';btn.textContent='⬡ Vielecke';const P0=document.createElement('div');P0.className='catp';P0.dataset.c='ve';vk.after(btn);btn.after(P0);btn.onclick=()=>{const c='ve';cat=(cat===c&&!sel)?null:c;select(null);};P0.append(tile('vie'),tile('vik'));}}
+ const kd=Lf.querySelector('.catp[data-c="kd"]');if(kd&&!kd.querySelector('.pal[data-t="kvz"]'))kd.append(tile('kvz'));};setTimeout(ins,0);
+window.VKV_TEST={vieGen,kvsGen,vikGen,kvsOne};
+}catch(e){console.error(e);}})();
+
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
 (function(){try{
  const classic=!(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search));
