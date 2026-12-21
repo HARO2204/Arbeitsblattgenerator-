@@ -25290,9 +25290,43 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
  const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const EX=['Brüche kürzen und erweitern','Dezimalzahlen runden','Winkel messen und Winkelarten','Strecke, Strahl, Gerade','Schriftlich multiplizieren','Teilbarkeitsregeln','Umfang und Fläche von Rechteck und Quadrat','Gleichungen lösen','Prozentrechnung','Terme zusammenfassen'];
  const vids=()=>{try{const v=JSON.parse(localStorage.getItem('vqVideos')||'null');if(Array.isArray(v))return v;}catch(e){}return [];};
+const BRU=[
+ {k:'b1',t:'Brüche 1: Was ist ein Bruch?',th:'Was ist ein Bruch',mk:'gb',z:'Ich kann erklären, was Zähler, Nenner und Bruchstrich bedeuten, und einfache Bruchteile benennen.',mat:['Papierstreifen (3 je Kind) oder Bruchstreifen-Kopie (Generator → Brüche → Bruchstreifen)','eine Tafel Schokolade oder ein Blatt Papier zum Vorzeigen'],ph:[
+  ['Einstieg',7,'Eine Tafel Schokolade (oder ein Blatt Papier) soll gerecht geteilt werden: zuerst für 2 Kinder, dann für 4 Kinder. Frage: Wie viel bekommt jedes Kind? Begriffe sammeln: Hälfte, Viertel. Wichtig herausarbeiten: Gerecht heißt, alle Teile sind gleich groß.','Schokolade oder Papier'],
+  ['Erarbeitung',12,'Jedes Kind faltet einen Papierstreifen in 2, einen in 4 und einen in 8 gleich große Teile und beschriftet einen Teil mit ½, ¼, ⅛. An der Tafel: Bruchstrich, Zähler (wie viele Teile genommen werden), Nenner (in wie viele gleich große Teile das Ganze geteilt ist). Sprechweise üben: „drei Viertel“.','Papierstreifen, Tafel'],
+  ['Merktext ins Heft',8,'Die Kinder schreiben den Merktext genau so ab, wie er auf dem Blatt steht.','Übungsblatt S. 1, Heft'],
+  ['Übungsphase',15,'Übungsblatt allein oder zu zweit. Wer fertig ist, vergleicht mit dem Lösungsblatt oder hilft der Partnerin/dem Partner.','Übungsblatt S. 1, Lösungsblatt'],
+  ['Sicherung',5,'Daumenprobe: Die Lehrkraft zeichnet Figuren an die Tafel, auch ungleich geteilte. Ist das ein Viertel? Daumen hoch oder runter, kurz begründen lassen.','Tafel']]},
+ {k:'b2',t:'Brüche 2: Bruchteile darstellen',th:'Bruchteile färben',mk:'gb',z:'Ich kann Bruchteile in Figuren färben und gefärbte Bruchteile ablesen.',mat:['Bruchkreise oder Bruchstreifen (Generator → Brüche → Material), je Paar ein Satz','Bruch-Memory „Bild – Bruch“, je Vierergruppe ein Satz'],ph:[
+  ['Einstieg',6,'Bruchkreise bzw. Bruchstreifen austeilen. Die Kinder legen ¾, ⅔ und ⅝ und zeigen es dem Sitznachbarn. Gemeinsam vergleichen: Haben alle gleich gelegt?','Bruchkreise/-streifen'],
+  ['Erarbeitung',9,'An der Tafel: Wie färbe ich ¾ eines Rechtecks? Zuerst in 4 gleich große Teile teilen (Nenner), dann 3 Teile färben (Zähler). Umgekehrt: Welcher Bruchteil ist gefärbt? Teile zählen, nicht Linien!','Tafel'],
+  ['Merktext ins Heft',6,'Merktext genau so abschreiben, wie er auf dem Blatt steht.','Übungsblatt S. 1, Heft'],
+  ['Übungsphase',14,'Übungsblatt allein oder zu zweit.','Übungsblatt S. 1, Lösungsblatt'],
+  ['Spiel',10,'Bruch-Memory „Bild – Bruch“ in Vierergruppen. Wer ein Paar aufdeckt, sagt den Bruch laut („zwei Drittel“).','Bruch-Memory'],
+  ['Sicherung',3,'Kurz fragen: Was zeigt der Nenner, was der Zähler?','–']]},
+ {k:'b3',t:'Brüche 3: Bruchteile von Mengen und Größen',th:'Bruchteile von Mengen',z:'Ich kann Bruchteile von Mengen und Größen berechnen (z. B. ¾ von 20).',mat:['12 Gegenstände je Paar (Muggelsteine, Büroklammern, Bausteine)'],ph:[
+  ['Einstieg',7,'Jedes Paar bekommt 12 Gegenstände. Auftrag: Legt ⅓ davon heraus. Wie viele sind das? Dann ⅔ und ¾. Ergebnisse an der Tafel sammeln.','12 Gegenstände je Paar'],
+  ['Erarbeitung',11,'Rechenweg an der Tafel: ⅓ von 12 = 12 : 3 = 4; ⅔ von 12 = 4 · 2 = 8. Merksatz: „Durch den Nenner dividieren, mit dem Zähler multiplizieren.“ Größen: ¼ h = 15 min, ¾ m = 75 cm, ½ kg = 500 g.','Tafel'],
+  ['Merktext ins Heft',7,'Merktext genau so abschreiben, wie er auf dem Blatt steht.','Übungsblatt S. 1, Heft'],
+  ['Übungsphase',18,'Übungsblatt allein oder zu zweit; schnelle Kinder erfinden eigene Aufgaben für den Partner.','Übungsblatt S. 1, Lösungsblatt'],
+  ['Sicherung',5,'Blitzrunde: ½ von 30, ¼ von 40, ⅔ von 9, ¾ h in Minuten.','–']]},
+ {k:'b4',t:'Brüche 4: Brüche vergleichen',th:'Brüche vergleichen',z:'Ich kann Brüche vergleichen und mit <, > oder = ordnen.',mat:['Bruchmauer als Kopie oder am Beamer (Generator → Brüche → Bruchstreifen/Bruchmauer)','Bruch-Domino, je Paar ein Satz'],ph:[
+  ['Einstieg',6,'Bruchmauer am Beamer. Frage: Was ist mehr, ⅓ oder ¼ einer Pizza? Erst schätzen lassen, dann an der Bruchmauer prüfen.','Beamer, Bruchmauer'],
+  ['Erarbeitung',10,'Gleicher Nenner: Der größere Zähler ist mehr (⅗ > ⅖). Gleicher Zähler: Der kleinere Nenner ist mehr, denn je mehr Teile, desto kleiner ist jeder Teil (⅓ > ¼). An der Bruchmauer gleich große Brüche suchen: ½ = 2/4 = 4/8.','Tafel, Bruchmauer'],
+  ['Merktext ins Heft',6,'Merktext genau so abschreiben, wie er auf dem Blatt steht.','Übungsblatt S. 1, Heft'],
+  ['Übungsphase',15,'Übungsblatt allein oder zu zweit.','Übungsblatt S. 1, Lösungsblatt'],
+  ['Spiel',10,'Bruch-Domino zu zweit: Karten so anlegen, dass Bild und Bruch zusammenpassen.','Bruch-Domino'],
+  ['Sicherung',3,'Zwei Kinder ordnen an der Tafel ⅛, ½, ¼ der Größe nach.','Tafel']]},
+ {k:'b5',t:'Brüche 5: Erweitern und Kürzen',th:'Brüche kürzen und erweitern',z:'Ich kann Brüche erweitern und kürzen und weiß, dass sich der Wert dabei nicht ändert.',mat:['Bruchstreifen (1, ½, ¼, ⅛), je Kind ein Satz'],ph:[
+  ['Einstieg',6,'Mit den Bruchstreifen legen: ½ = 2/4 = 4/8. Frage: Was ist gleich geblieben, was hat sich geändert? (Gleich viel, nur anders geteilt.)','Bruchstreifen'],
+  ['Erarbeitung',11,'Erweitern: Zähler und Nenner mit derselben Zahl multiplizieren (½ = 3/6). Kürzen: Zähler und Nenner durch dieselbe Zahl dividieren (6/8 = ¾). Der Wert des Bruchs bleibt gleich. Hilfe beim Kürzen: Einmaleins-Reihen, Teilbarkeitsregeln.','Tafel'],
+  ['Merktext ins Heft',7,'Merktext genau so abschreiben, wie er auf dem Blatt steht.','Übungsblatt S. 1, Heft'],
+  ['Übungsphase',20,'Übungsblatt allein oder zu zweit.','Übungsblatt S. 1, Lösungsblatt'],
+  ['Sicherung',6,'Fehlersuche an der Tafel: 6/9 = 2/3 ✓, 4/6 = 3/5 ✗. Warum ist das falsch? Lernziel-Check mit Daumen.','Tafel']]}];
  let LAST=null;
  /* ---------- Ablaufplan ---------- */
  function phases(S){const f=S.dauer/50,m=x=>Math.max(2,Math.round(x*f));const v=!!S.video;
+  if(S.ph){const P=S.ph.map(p=>[p[0],m(p[1]),p[2],p[3]]);if(S.hue)P.push(['Hausübung',m(3),'Hausübung (Seite 2) austeilen und kurz erklären'+(v?'. Das Video ist als QR-Code für zu Hause auf dem Blatt.':'.'),'Hausübung S. 2']);const sum=P.reduce((a,p)=>a+p[1],0),ui=P.findIndex(p=>/Übung/.test(p[0]));P[ui<0?0:ui][1]+=S.dauer-sum;return P;}
   const P=[
    ['Einstieg',m(5),`Begrüßen. Kurze Wiederholung: 3–4 Kopfrechenaufgaben oder Mathe-Fit. Stundenziel an die Tafel schreiben: „Heute: ${S.ziel}“.`,'Tafel'],
    ['Erarbeitung',m(10),(v?'Erklärvideo gemeinsam ansehen (Beamer, QR-Code unten). Danach das Thema':'Das Thema')+' an der Tafel mit dem Merktext erklären (siehe unten). Ein Beispiel vorrechnen und ein zweites gemeinsam mit der Klasse lösen. Nachfragen: Wer kann es mit eigenen Worten erklären?',(v?'Beamer, ':'')+'Tafel'],
@@ -25309,12 +25343,12 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
   <h2>Ablauf</h2><table><tr><th style="${C};width:24mm">Phase</th><th style="${C};width:12mm">Zeit</th><th style="${C}">Was passiert</th><th style="${C};width:34mm">Material</th></tr>${P.map(p=>`<tr><td style="${C}"><b>${p[0]}</b></td><td style="${C}">${p[1]}′</td><td style="${C}">${esc(p[2])}</td><td style="${C}">${esc(p[3])}</td></tr>`).join('')}</table>
   ${S.merk?`<h2>Tafelbild / Merktext</h2><div class="mk">${esc(S.merk)}</div><div style="font-size:9pt;color:#555;margin-top:1mm">Beispiele und Skizzen: siehe Merkkasten oben auf dem Übungsblatt.</div>`:''}
   ${S.video?`<h2>Erklärvideo</h2><div style="display:flex;gap:4mm;align-items:center">${window.__qrSvg?'<div style="width:20mm">'+__qrSvg(S.video,76)+'</div>':''}<div style="word-break:break-all">${esc(S.video)}</div></div>`:''}
-  <h2>Material vorbereiten</h2><ul><li>Übungsblatt${S.hue?' mit Hausübung (2 Seiten)':''} kopieren${S.loes?', Lösungsblatt 2–3× kopieren oder am Beamer zeigen':''}</li><li>Das Blatt liegt im Generator; neue Zahlen für eine Parallelklasse: 🎲 Alles neu würfeln</li>${S.loes?'<li>Lösungsblatt: Reiter ✅ Lösung & Heft → „Lösungsblatt im PDF“ ist schon angehakt</li>':''}</ul>
+  <h2>Material vorbereiten</h2><ul>${(S.mat||[]).map(x=>'<li>'+esc(x)+'</li>').join('')}<li>Übungsblatt${S.hue?' mit Hausübung (2 Seiten)':''} kopieren${S.loes?', Lösungsblatt 2–3× kopieren oder am Beamer zeigen':''}</li><li>Das Blatt liegt im Generator; neue Zahlen für eine Parallelklasse: 🎲 Alles neu würfeln</li>${S.loes?'<li>Lösungsblatt: Reiter ✅ Lösung & Heft → „Lösungsblatt im PDF“ ist schon angehakt</li>':''}</ul>
   <h2>Notizen nach der Stunde</h2><div style="border-bottom:1px solid #999;height:7mm"></div><div style="border-bottom:1px solid #999;height:7mm"></div>`;}
  function planPrint(S){const w=window.open('','_blank');if(!w){toast&&toast('Bitte Pop-ups erlauben, um zu drucken.');return;}w.document.write(`<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Stundenbild</title><style>@page{size:A4;margin:12mm}body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;margin:0;color:#111}</style></head><body>${planHtml(S)}<script>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close();}
  function planWord(S){const OX=window.__OX;if(!OX){toast&&toast('Word-Export nicht verfügbar.');return;}const P=phases(S),B=[{h:'Stundenbild: '+S.titel},{p:(S.kl?S.kl+'. Klasse · ':'')+S.dauer+' Minuten · Klasse: ____________ · Datum: ____________',sz:20},{p:'Lernziel: '+S.ziel,b:1},{h2:'Ablauf'},{tbl:{head:['Phase','Zeit','Was passiert','Material'],rows:P.map(p=>[p[0],p[1]+' min',p[2],p[3]]),w:[1500,800,5500,2100],b0:1}}];
   if(S.merk)B.push({h2:'Tafelbild / Merktext'},{p:S.merk});if(S.video)B.push({h2:'Erklärvideo'},{p:S.video});
-  B.push({h2:'Material vorbereiten'},{p:'☐  Übungsblatt'+(S.hue?' mit Hausübung (2 Seiten)':'')+' kopieren'},S.loes?{p:'☐  Lösungsblatt kopieren oder am Beamer zeigen'}:{p:' '},{h2:'Notizen nach der Stunde'},{p:'______________________________________________________________________________'},{p:'______________________________________________________________________________'});
+  B.push({h2:'Material vorbereiten'},...(S.mat||[]).map(x=>({p:'☐  '+x})),{p:'☐  Übungsblatt'+(S.hue?' mit Hausübung (2 Seiten)':'')+' kopieren'},S.loes?{p:'☐  Lösungsblatt kopieren oder am Beamer zeigen'}:{p:' '},{h2:'Notizen nach der Stunde'},{p:'______________________________________________________________________________'},{p:'______________________________________________________________________________'});
   OX.dl(OX.docB(B),'Stundenbild_'+String(S.titel).replace(/[^\wäöüÄÖÜß-]+/g,'_').slice(0,40)+'.docx');}
  /* ---------- Blatt bauen ---------- */
  async function make(S,msg){const w=W();if(!w)throw new Error('Wunschblatt nicht gefunden');
@@ -25323,14 +25357,17 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
   const P=w.plan(o);if(!P.picked.filter(x=>x.on&&!x.merk).length)return {err:'Zu „'+S.thema+'“ habe ich keine passenden Aufgaben gefunden. Probiere ein anderes Stichwort, z. B. „Brüche kürzen“.'};
   S.titel=S.titel||P.title||S.thema;P.title=S.titel;if(!S.ziel)S.ziel=S.titel;
   msg('Übungsblatt mit Merktext wird erstellt …');const r1=await w.build(o,P);
+  if(S.mk){const q=items.find(i=>i.type==='b1k');if(q&&q.md!==S.mk){const HQ=i=>{const e=elOf(i.id);return e?e.offsetHeight:0;};const P1=items.filter(i=>i.y<PH&&i.type!=='num').sort((x,y)=>x.y-y.y),NUM=items.filter(i=>i.y<PH&&i.type==='num').map(n=>{let g=null,bd=60;P1.forEach(i=>{const d=Math.abs(i.y-n.y);if(d<bd){bd=d;g=i;}});return {n,g,off:g?n.y-g.y:0};});
+   q.md=S.mk;render();await sleep(100);let y=null;for(const i of P1){if(i===q){y=q.y+HQ(q)+16;continue;}if(y!=null&&i.y>q.y){i.y=y;y=i.y+HQ(i)+16;}}NUM.forEach(o=>{if(o.g)o.n.y=o.g.y+o.off;});render();await sleep(60);
+   for(let g=0;g<4;g++){const last=items.filter(i=>i.y<PH&&i.type!=='num').sort((x,y)=>y.y-x.y)[0];if(!last||last===q||last.y+HQ(last)<=PH-45)break;items.splice(items.indexOf(last),1);NUM.filter(o=>o.g===last).forEach(o=>{const k=items.indexOf(o.n);if(k>=0)items.splice(k,1);});render();await sleep(40);}}}
   const mt=new Set(P.picked.filter(x=>x.merk).map(x=>x.e.t));const mi=items.find(i=>mt.has(i.type))||items.find(i=>{const e=elOf(i.id);return e&&(e.querySelector('.mkb')||/^\s*(📌|💡)?\s*Merke/.test(e.textContent||''));});
   S.merk='';if(mi){const e=elOf(mi.id);if(e)S.merk=(e.innerText||'').split('\n').map(l=>l.trim()).filter(l=>/[A-Za-zÄÖÜäöüß]{3,}/.test(l)).filter((l,i,a)=>a.indexOf(l)===i).join('\n').slice(0,1400);}
   if(S.hue){msg('Hausübung wird erstellt …');await sleep(80);
    const HH=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;},bot=Math.max(0,...items.filter(i=>i.type!=='num').map(i=>i.y+HH(i))),pg=Math.max(1,Math.ceil((bot-20)/PH));
    add('head');const h=items[items.length-1];if(h){h.text='Hausübung: '+S.titel;h.y=pg*PH+40;render();}await sleep(60);
    if(S.video&&typeof dkNew==='function'&&typeof addX==='function'){add('text',40,0);const cap=items[items.length-1];cap.text='📺 Video zum Wiederholen: QR-Code mit dem iPad scannen\n'+S.video;cap.w=560;cap.fs=13;const dk=dkNew('qr|'+S.video);dk.w=80;addX(dk,40,0);const q=items[items.length-1];q.x=40;q.y=pg*PH+124;cap.x=136;cap.y=pg*PH+136;render();await sleep(40);}
-   const o2=w.parse(raw);o2.merk=false;o2.clear=false;o2.n=4;o2.pgSel=-1;o2.title=false;o2.loes=!!S.loes;const P2=w.plan(o2);
-   await w.build(o2,P2);}
+   const o2=w.parse(raw);o2.merk=false;o2.clear=false;o2.n=S.ph?3:4;o2.pgSel=-1;o2.title=false;o2.loes=!!S.loes;const P2=w.plan(o2);
+   await w.build(o2,P2);await sleep(80);{const lim=(pg+1)*PH-30,HH2=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;};const drop=items.filter(i=>i.y>=pg*PH&&(i.y>=lim||i.y+HH2(i)>lim+20));if(drop.length){drop.forEach(i=>{const k=items.indexOf(i);if(k>=0)items.splice(k,1);});render();}}}
   try{sel=null;render();if(typeof sync==='function')sync();}catch(_){}
   return {ok:true,r1};}
  /* ---------- Dialog ---------- */
@@ -25345,7 +25382,7 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
  document.head.appendChild(css);
  function open(){if(document.getElementById('sbm'))return;const V=vids(),m=document.createElement('div');m.id='sbm';
   m.innerHTML=`<div class="b" role="dialog" aria-label="Stundenbild"><h2>🧑‍🏫 Stundenbild</h2><div class="sub">Eine fertige Mathe-Stunde: Übungsblatt mit Merktext, Hausübung und ein Ablaufplan für die Lehrkraft – auch für fachfremde Kolleginnen und Kollegen.</div>
-  <label>Thema der Stunde</label><input type="text" id="sbt" placeholder="z. B. Brüche kürzen und erweitern"><div class="ex">${EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+  <div style="background:#fff6e5;border:1px solid #f0c27a;border-radius:10px;padding:8px 10px;margin:4px 0 10px"><b style="font-size:13px">📚 Fertige Einheit: Brüche (1. Klasse)</b><div class="ex" style="margin-top:4px">${BRU.map(b=>`<button type="button" data-pre="${b.k}" style="background:#fff">${esc(b.t.replace(/^Brüche /,''))}</button>`).join('')}</div><div style="font-size:12px;color:#666">mit eigenem Ablauf: Einstieg mit Material, Erarbeitung, Spiel und Sicherung</div></div><label>Thema der Stunde</label><input type="text" id="sbt" placeholder="z. B. Brüche kürzen und erweitern"><div class="ex">${EX.map(e=>`<button type="button" data-ex="${esc(e)}">${esc(e)}</button>`).join('')}</div>
   <div class="row"><div><label>Klasse</label><select id="sbk"><option value="0">egal</option><option value="1" selected>1. Klasse</option><option value="2">2. Klasse</option><option value="3">3. Klasse</option><option value="4">4. Klasse</option></select></div><div><label>Dauer</label><select id="sbd"><option value="50" selected>50 Minuten</option><option value="45">45 Minuten</option></select></div></div>
   <label>Lernziel (optional)</label><input type="text" id="sbz" placeholder="wird sonst aus dem Thema gebildet: „Ich kann …“">
   <label>Erklärvideo (optional)</label><select id="sbvs"><option value="">– kein Video –</option>${V.map((v,i)=>`<option value="${i}">${esc(v.t||v.u)}</option>`).join('')}<option value="neu">anderer Link …</option></select><input type="text" id="sbv" placeholder="https://youtu.be/…" style="display:none;margin-top:6px">
@@ -25353,21 +25390,21 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
   <div id="sbdone"></div>
   <div class="f"><span class="msg" id="sbmsg">Das aktuelle Blatt wird ersetzt.</span><button type="button" data-a="x">Schließen</button><button type="button" class="go" data-a="go">Stunde erstellen</button></div></div>`;
   document.body.appendChild(m);const $=s=>m.querySelector(s);$('#sbt').focus();
-  m.addEventListener('click',e=>{const ex=e.target.closest('[data-ex]');if(ex){$('#sbt').value=ex.dataset.ex;return;}if(e.target===m||e.target.closest('[data-a="x"]')){m.remove();return;}
+  let PRE=null;m.addEventListener('click',e=>{const pr=e.target.closest('[data-pre]');if(pr){PRE=BRU.find(b=>b.k===pr.dataset.pre);$('#sbt').value=PRE.t;$('#sbz').value=PRE.z;$('#sbk').value='1';m.querySelectorAll('[data-pre]').forEach(x=>x.style.background=x===pr?'#ffe0a8':'#fff');$('#sbmsg').textContent='Vorlage „'+PRE.t+'“ gewählt.';return;}const ex=e.target.closest('[data-ex]');if(ex){PRE=null;$('#sbt').value=ex.dataset.ex;return;}if(e.target===m||e.target.closest('[data-a="x"]')){m.remove();return;}
    const pa=e.target.closest('[data-pl]');if(pa&&LAST){if(pa.dataset.pl==='p')planPrint(LAST);else planWord(LAST);return;}
    if(e.target.closest('[data-a="go"]'))go();});
   $('#sbvs').onchange=()=>{$('#sbv').style.display=$('#sbvs').value==='neu'?'':'none';};
   $('#sbt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go();}});
   async function go(){const th=$('#sbt').value.trim();if(!th){$('#sbmsg').textContent='Bitte ein Thema eingeben.';return;}
    const vs=$('#sbvs').value,video=vs==='neu'?$('#sbv').value.trim():vs!==''?(V[+vs]||{}).u||'':'';
-   const S={thema:th,kl:+$('#sbk').value,dauer:+$('#sbd').value,ziel:$('#sbz').value.trim(),video:/^https?:\/\//.test(video)?video:'',hue:$('#sbh').checked,loes:$('#sbl').checked,titel:''};
+   const S={thema:th,kl:+$('#sbk').value,dauer:+$('#sbd').value,ziel:$('#sbz').value.trim(),video:/^https?:\/\//.test(video)?video:'',hue:$('#sbh').checked,loes:$('#sbl').checked,titel:''};if(PRE&&th===PRE.t){S.thema=PRE.th;S.titel=PRE.t;S.ph=PRE.ph;S.mat=PRE.mat;S.mk=PRE.mk;}
    const gb=$('[data-a="go"]');gb.disabled=true;gb.textContent='Wird erstellt …';const msg=t=>{$('#sbmsg').textContent=t;};
    let r;try{try{rec();}catch(_){}r=await make(S,msg);}catch(err){console.error(err);r={err:'Das hat nicht geklappt. Bitte noch einmal versuchen.'};}
    gb.disabled=false;gb.textContent='Stunde erstellen';
    if(r.err){msg(r.err);return;}LAST=S;msg('Fertig!');
    $('#sbdone').innerHTML=`<div class="done"><b>✅ Stunde „${esc(S.titel)}“ ist fertig.</b><br>Am Blatt: Seite 1 Übungsblatt mit Merktext${S.hue?', Seite 2 Hausübung':''}${S.loes?', Lösungsblatt im PDF':''}.<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" data-pl="p" style="font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #1f3b73;background:#fff;color:#1f3b73;cursor:pointer">🖨️ Ablaufplan für die Lehrkraft drucken</button><button type="button" data-pl="w" style="font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #1f3b73;background:#fff;color:#1f3b73;cursor:pointer">📄 Ablaufplan als Word</button></div></div>`;}
  }
- window.__stunde={open,phases,planHtml,make,last:()=>LAST};
+ window.__stunde={open,phases,planHtml,make,last:()=>LAST,BRU};
  setTimeout(()=>{try{const b=document.createElement('button');b.id='sbb';b.type='button';b.textContent='🧑‍🏫 Stundenbild';b.title='Eine fertige Stunde: Übungsblatt mit Merktext, Hausübung und Ablaufplan für die Lehrkraft';b.onclick=open;
   const w=document.getElementById('wzb');if(w)w.after(b);else{const bar=document.querySelector('.bar');bar&&bar.appendChild(b);}
   if(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search))b.style.cssText+='';}catch(e){console.error(e);}},0);
@@ -25901,6 +25938,59 @@ let tr=0;const ins=()=>{const Lf=document.getElementById('left');if(!Lf)return;i
  const ss=Lf.querySelector('.catp[data-c="ss"]');if(ss&&!ss.querySelector('.pal[data-t="vft"]'))ss.append(tile('vft'));
  const jk=Lf.querySelector('.catp[data-c="jkr"]');if(jk&&!jk.querySelector('.pal[data-t="kmb"]')){const e=tile('kmb');e.querySelector('span').textContent='Malen nach Koordinaten (Stern, Christbaum, Schneemann …)';jk.append(e);}};setTimeout(ins,0);
 window.KMV_TEST={kmbGen,vftGen,solve,PICS};
+}catch(e){console.error(e);}})();
+
+/* ===== Brüche: Material zum Ausschneiden (V764) ===== */
+(function(){try{
+const XT=['bfs','bkr','bmy'];POT.push(...XT);TLT.push(...XT);RQT.push(...XT);
+Object.assign(TLN,{bfs:'Bruchstreifen / Bruchmauer (Material)',bkr:'Bruchkreise zum Ausschneiden',bmy:'Bruch-Memory und Bruch-Domino'});
+Object.assign(TLD,{bfs:{w:714,st:'10',lb:'b',fb:true,gp:false},bkr:{w:714,st:'a',lb:true,fb:true},bmy:{w:714,md:'mem',pt:'bb',n:12,nn:'8'}});
+RQP.bfs=[['st','sel',[['10','1 bis 1/10'],['12','1 bis 1/12'],['248','1, 1/2, 1/4, 1/8'],['36','1, 1/3, 1/6, 1/12'],['510','1, 1/2, 1/5, 1/10']],'Streifen'],['lb','sel',[['b','mit Bruch beschriftet'],['w','mit Namen (Halbe, Drittel …)'],['n','leer (selbst beschriften)']],'Beschriftung'],['fb','ck','farbig'],['gp','ck','Abstand zum Ausschneiden']];
+RQP.bkr=[['st','sel',[['a','2, 3, 4, 5, 6, 8'],['b','2, 4, 8, 3, 6, 12'],['c','4, 5, 6, 8, 10, 12'],['g','6 gleiche Kreise (Achtel)']],'Kreise'],['lb','ck','mit Bruch beschriftet'],['fb','ck','farbig']];
+RQP.bmy=[['md','sel',[['mem','Memory (Paare)'],['dom','Domino (Kette)']],'Spiel'],['pt','sel',[['bb','Bild – Bruch'],['bw','Bruch – Wort'],['iw','Bild – Wort'],['mx','gemischt']],'Paare'],['n','sel',[[8,'8 Paare'],[10,'10 Paare'],[12,'12 Paare']],'Anzahl'],['nn','sel',[['4','Nenner bis 4'],['8','Nenner bis 8'],['12','Nenner bis 12']],'Brüche']];
+const COL={1:'#e9e3f7',2:'#fde2e0',3:'#fff1c9',4:'#dff2df',5:'#dbeefc',6:'#fbe3f1',7:'#e8f5d0',8:'#ffe6cc',9:'#e2f4f1',10:'#e6e8fb',11:'#f3ecd9',12:'#f1e4fd'};
+const NW={2:'Halbe',3:'Drittel',4:'Viertel',5:'Fünftel',6:'Sechstel',7:'Siebentel',8:'Achtel',9:'Neuntel',10:'Zehntel',11:'Elftel',12:'Zwölftel'};
+const ZW=['','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf'];
+const wrd=(z,n)=>n===2&&z===1?'ein Halb':ZW[z]+' '+NW[n];
+const sfr=(x,y,z,n,fs,col)=>`<text x="${x}" y="${y-fs*.22}" font-size="${fs}" text-anchor="middle" fill="${col||'#000'}" font-family="Arial">${z}</text><line x1="${x-fs*.45-(String(n).length-1)*fs*.25}" y1="${y}" x2="${x+fs*.45+(String(n).length-1)*fs*.25}" y2="${y}" stroke="${col||'#000'}" stroke-width="${fs/13}"/><text x="${x}" y="${y+fs*.9}" font-size="${fs}" text-anchor="middle" fill="${col||'#000'}" font-family="Arial">${n}</text>`;
+const hfr=(z,n,fs)=>`<span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.05;font-size:${fs||22}px"><span style="border-bottom:.08em solid currentColor;padding:0 .15em">${z}</span><span>${n}</span></span>`;
+/* --- Bruchstreifen --- */
+function bfsBlk(it){const S={'10':[1,2,3,4,5,6,7,8,9,10],'12':[1,2,3,4,5,6,8,10,12],'248':[1,2,4,8],'36':[1,3,6,12],'510':[1,2,5,10]}[it.st||'10'],W=680,x0=10,gp=!!it.gp,h=gp?40:Math.min(54,Math.floor(880/S.length)),dy=gp?h+22:h,fb=it.fb!==false,lb=it.lb||'b';let g='';
+ S.forEach((n,r)=>{const y=6+r*dy,w=W/n;for(let i=0;i<n;i++){const x=x0+i*w;g+=`<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h}" fill="${fb?COL[n]:'#fff'}" stroke="#000" stroke-width="1.4"/>`;
+   if(lb==='b')g+=n===1?`<text x="${x0+W/2}" y="${y+h/2+7}" font-size="20" text-anchor="middle" font-family="Arial" font-weight="700">1 Ganzes</text>`:sfr(x+w/2,y+h/2+1,1,n,Math.min(17,h*.36));
+   else if(lb==='w')g+=`<text x="${(x+w/2).toFixed(1)}" y="${y+h/2+5}" font-size="${n>8?10:n>5?12:15}" text-anchor="middle" font-family="Arial">${n===1?'1 Ganzes':(n===2?'1 Halbes':'1 '+NW[n])}</text>`;}
+  if(gp)g+=`<line x1="0" y1="${y+h+11}" x2="${W+20}" y2="${y+h+11}" stroke="#888" stroke-dasharray="6 4"/>`+(r===0?'':'');});
+ const H=6+S.length*dy+(gp?0:6);
+ return wnH1(gp?'Schneide die Streifen aus. Lege damit Brüche und vergleiche sie.':'Bruchmauer: Vergleiche die Brüche. Welche Brüche sind gleich groß?')+`<svg viewBox="0 0 ${W+20} ${H}" style="width:100%;display:block">${g}</svg>`+(gp?'<div style="font-size:.85em;color:#555;margin-top:.3em">✂ Entlang der Strichlinien schneiden. Die einzelnen Teile kannst du zusätzlich auseinanderschneiden.</div>':'');}
+/* --- Bruchkreise --- */
+function pie(n,r,fb,lb,fill){let g='';const c=r+4;for(let i=0;i<n;i++){const a0=-Math.PI/2+i*2*Math.PI/n,a1=a0+2*Math.PI/n,lg=n===1?0:(a1-a0>Math.PI?1:0),x0=c+r*Math.cos(a0),y0=c+r*Math.sin(a0),x1=c+r*Math.cos(a1),y1=c+r*Math.sin(a1);
+  const col=fill?(i<fill?'#f6b26b':'#fff'):(fb?COL[n]:'#fff');g+=n===1?`<circle cx="${c}" cy="${c}" r="${r}" fill="${col}" stroke="#000" stroke-width="1.5"/>`:`<path d="M${c} ${c}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${lg} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${col}" stroke="#000" stroke-width="1.5"/>`;
+  if(lb){const am=(a0+a1)/2,rr=n<=2?r*.45:r*.64;g+=sfr(c+rr*Math.cos(am),c+rr*Math.sin(am)+1,1,n,n>8?11:n>5?13:16);}}return {g,s:2*c};}
+function bkrBlk(it){const S={a:[2,3,4,5,6,8],b:[2,4,8,3,6,12],c:[4,5,6,8,10,12],g:[8,8,8,8,8,8]}[it.st||'a'],r=104;
+ const cells=S.map(n=>{const p=pie(n,r,it.fb!==false,it.lb!==false);return `<div style="text-align:center;break-inside:avoid"><svg viewBox="0 0 ${p.s} ${p.s}" style="width:${p.s}px;max-width:100%">${p.g}</svg><div style="font-size:.9em">${NW[n]}</div></div>`;}).join('');
+ return wnH1('Bruchkreise: Schneide die Kreise aus und dann die einzelnen Teile. Lege damit Brüche.')+`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em .4em">${cells}</div>`;}
+/* --- Memory / Domino --- */
+function pool(nn){const L=[];const N={'4':[2,3,4],'8':[2,3,4,5,6,8],'12':[2,3,4,5,6,8,10,12]}[nn||'8'];N.forEach(n=>{for(let z=1;z<n;z++)L.push([z,n]);});return L;}
+function pic(z,n,s){if(Math.random()<.5||n>8){const p=pie(n,s/2-6,false,false,z);return `<svg viewBox="0 0 ${p.s} ${p.s}" style="width:${s}px;height:${s}px">${p.g}</svg>`;}
+ const W=s*1.3,h=s*.42,w=W/n;let g='';for(let i=0;i<n;i++)g+=`<rect x="${(2+i*w).toFixed(1)}" y="2" width="${w.toFixed(1)}" height="${h}" fill="${i<z?'#f6b26b':'#fff'}" stroke="#000" stroke-width="1.4"/>`;return `<svg viewBox="0 0 ${W+4} ${h+4}" style="width:${Math.min(W+4,s*1.35)}px">${g}</svg>`;}
+function face(k,z,n,s){return k==='b'?hfr(z,n,26):k==='w'?`<span style="font-size:17px;font-weight:700">${wrd(z,n)}</span>`:pic(z,n,s);}
+function bmyGen(it){const seen=new Set(),P=tshuf(pool(it.nn)).filter(([z,n])=>{const v=Math.round(z/n*1e6);if(seen.has(v))return false;seen.add(v);return true;}).slice(0,+it.n||12);const kinds={bb:['i','b'],bw:['b','w'],iw:['i','w']};it.d={P:P.map((f,i)=>{const pt=it.pt==='mx'?['bb','bw','iw'][i%3]:(it.pt||'bb');return {f,k:kinds[pt]};}),seed:Math.random()};}
+function bmyBlk(it){const D=it.d;if(!D)return '';const md=it.md||'mem';
+ if(md==='dom'){const P=D.P,n=P.length;const card=(a,b)=>`<div style="display:grid;grid-template-columns:1fr 1fr;border:2px solid #333;border-radius:8px;height:118px;break-inside:avoid;overflow:hidden"><div style="display:flex;align-items:center;justify-content:center;border-right:2px dashed #999;padding:4px">${a}</div><div style="display:flex;align-items:center;justify-content:center;padding:4px;background:#f7f9ff">${b}</div></div>`;
+  const C=P.map((p,i)=>{const q=P[(i+n-1)%n];return card(face(q.k[1],q.f[0],q.f[1],84),face(p.k[0],p.f[0],p.f[1],84));});
+  const ord=tshuf(C.map((_,i)=>i));return wnH1('Bruch-Domino: Schneide die Karten aus. Lege sie so aneinander, dass immer zwei passende Hälften nebeneinander liegen. Am Ende schließt sich der Kreis.')+`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px">${ord.map(i=>C[i]).join('')}</div>`;}
+ const cards=[];D.P.forEach(p=>{cards.push(face(p.k[0],p.f[0],p.f[1],78));cards.push(face(p.k[1],p.f[0],p.f[1],78));});const ord=tshuf(cards.map((_,i)=>i));
+ return wnH1('Bruch-Memory: Schneide die Karten aus. Zu jedem Bruch gehört eine passende Karte. Wer findet die meisten Paare?')+`<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0">${ord.map(i=>`<div style="height:${D.P.length>10?150:162}px;border:1.5px dashed #888;display:flex;align-items:center;justify-content:center;padding:4px;text-align:center">${cards[i]}</div>`).join('')}</div>`;}
+{const _g=rqGen,_b=rqBlk,_s=rqSol;
+ rqGen=function(it){if(it.type==='bmy')return bmyGen(it);if(it.type==='bfs'||it.type==='bkr'){it.d=[1];return;}return _g(it);};
+ rqBlk=function(it){if(it.type==='bmy'){if(!it.d)bmyGen(it);return bmyBlk(it);}if(it.type==='bfs')return bfsBlk(it);if(it.type==='bkr')return bkrBlk(it);return _b(it);};
+ rqSol=function(it){if(it.type==='bmy'){if(!it.d)return[];return ['Paare: '+it.d.P.map(p=>p.f[0]+'/'+p.f[1]+' = '+wrd(p.f[0],p.f[1])).join(' · ')];}if(it.type==='bfs'||it.type==='bkr')return ['(Material – keine Lösung nötig)'];return _s(it);};}
+const IC={bfs:'<rect x="6" y="4" width="88" height="9" fill="#e9e3f7" stroke="#000"/><rect x="6" y="15" width="44" height="9" fill="#fde2e0" stroke="#000"/><rect x="50" y="15" width="44" height="9" fill="#fde2e0" stroke="#000"/><rect x="6" y="26" width="22" height="9" fill="#dff2df" stroke="#000"/><rect x="28" y="26" width="22" height="9" fill="#dff2df" stroke="#000"/><rect x="50" y="26" width="22" height="9" fill="#dff2df" stroke="#000"/><rect x="72" y="26" width="22" height="9" fill="#dff2df" stroke="#000"/>',
+ bkr:'<circle cx="22" cy="20" r="15" fill="#fff1c9" stroke="#000"/><path d="M22 20V5M22 20L35 27.5M22 20L9 27.5" stroke="#000"/><circle cx="62" cy="20" r="15" fill="#dff2df" stroke="#000"/><path d="M62 5V35M47 20H77" stroke="#000"/><text x="82" y="24" font-size="12">✂</text>',
+ bmy:'<rect x="6" y="5" width="26" height="30" rx="3" fill="#fff" stroke="#555" stroke-dasharray="3 2"/><path d="M19 20V10A10 10 0 0 1 29 20Z" fill="#f6b26b" stroke="#000"/><circle cx="19" cy="20" r="10" fill="none" stroke="#000"/><rect x="38" y="5" width="26" height="30" rx="3" fill="#fff" stroke="#555" stroke-dasharray="3 2"/><text x="51" y="18" font-size="10" text-anchor="middle">1</text><line x1="46" y1="21" x2="56" y2="21" stroke="#000"/><text x="51" y="31" font-size="10" text-anchor="middle">4</text><rect x="70" y="5" width="26" height="30" rx="3" fill="#fff" stroke="#555" stroke-dasharray="3 2"/><text x="83" y="23" font-size="7" text-anchor="middle">ein Viertel</text>'};
+const tile=t=>{const el=document.createElement('div');el.className='pal';el.draggable=true;el.dataset.t=t;el.style.marginBottom='8px';el.innerHTML=`<svg viewBox="0 0 100 40">${IC[t]}</svg><span>${TLN[t]}</span>`;return el;};
+let tr=0;const ins=()=>{const P=document.querySelector('#left .catp[data-c="br"]');if(++tr<30)setTimeout(ins,400);if(!P||P.querySelector('.pal[data-t="bfs"]'))return;const h=document.createElement('div');h.style.cssText='font-weight:700;font-size:12px;margin:10px 0 6px;color:#555';h.textContent='✂ Material zum Begreifen';P.append(h,tile('bfs'),tile('bkr'),tile('bmy'));};setTimeout(ins,0);
+window.BMAT_TEST={pool,bmyGen,wrd};
 }catch(e){console.error(e);}})();
 
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
