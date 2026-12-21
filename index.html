@@ -18567,9 +18567,8 @@ const DIAG={nl:['Stellenwert: leere Stelle (Null) vergessen','Zahlen mit Plättc
 const DGS=x=>(x.dg||[]).map(c=>DIAG[c]).filter(Boolean),cnt=(x,ch)=>[...x.bits].filter(c=>c===ch).length;
 /* ---------- Bewertung ---------- */
 const num=s=>{let x=String(s).replace(/[−–]/g,'-').replace(/[a-zäöüß°€%]+[²³]?(?:[23](?!\d))?/gi,' ').replace(/[²³]/g,'').trim().replace(/[\s ]/g,'');if(!x.includes(',')&&/^-?\d+\.(\d{1,2}|\d{4,})$/.test(x))return parseFloat(x);return parseFloat(x.replace(/\./g,'').replace(',','.'));};
-const UNW=/^(mm|cm|dm|m|km|mm²|cm²|dm²|m²|km²|mm2|cm2|dm2|m2|km2|mm³|cm³|dm³|m³|a|ar|ha|g|dag|kg|t|ml|cl|dl|l|hl|€|euro|cent|ct|°|grad|s|sek|min|h|std|stunden?|minuten?|sekunden?|tage?|jahre?|stück|stk|kinder|personen|mal)$/i;
-const pureNum=v=>{const w=String(v).replace(/[−–]/g,'-').trim().replace(/[.!]$/,'').split(/(?<=\d)(?=[^\d\s.,])|\s+/).filter(Boolean),words=w.filter(x=>/[a-zäöüß°€]/i.test(x));if(!words.every(x=>UNW.test(x.replace(/[.,!]+$/,''))))return false;const rest=w.filter(x=>!words.includes(x)).join(' ');return /^-?\d{1,3}(?:[ .]\d{3})*(?:,\d+)?$|^-?\d+(?:[.,]\d+)?$/.test(rest.trim());};
-const isOk=(it,v)=>v==null||v===''?false:it.ty==='sc'?+v===it.ok:pureNum(v)&&Math.abs(num(v)-num(it.sol))<1e-9;
+const oneNum=v=>{const x=String(v).replace(/[−–]/g,'-').replace(/[a-zäöüß°€%]+[²³]?(?:[23](?!\d))?/gi,' ').replace(/[²³]/g,' ');const M=x.match(/-?\d{1,3}(?:[ .]\d{3})+(?:,\d+)?(?!\d)|-?\d+(?:[.,]\d+)?/g)||[];const V=[...new Set(M.map(s=>num(s)))].filter(n=>!isNaN(n));return V.length===1?V[0]:NaN;};
+const isOk=(it,v)=>v==null||v===''?false:it.ty==='sc'?+v===it.ok:Math.abs(oneNum(v)-num(it.sol))<1e-9;
 window.__scnTest=(seed,areas,ver,nq)=>({L:buildN(seed,areas,ver,nq),isOk,AK:Object.keys(AREAS)});
 const amp=p=>p>=80?'🟢':p>=50?'🟡':'🔴';
 /* ---------- Schüleransicht ---------- */
