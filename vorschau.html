@@ -25993,6 +25993,40 @@ let tr=0;const ins=()=>{const P=document.querySelector('#left .catp[data-c="br"]
 window.BMAT_TEST={pool,bmyGen,wrd};
 }catch(e){console.error(e);}})();
 
+/* ===== Einmaleins nach Reihen: Übungsblatt (V765) ===== */
+(function(){try{
+POT.push('ewr');TLT.push('ewr');RQT.push('ewr');
+TLN.ewr='Einmaleins nach Reihen (mal, geteilt, Lücken)';
+TLD.ewr={w:714,rh:'2,5,10',md:'mal',n:54,f1:true,zt:true,x2:false};
+RQP.ewr=[['rh','sel',[['2,5,10','2er, 5er, 10er'],['2,4,8','2er, 4er, 8er'],['3,6,9','3er, 6er, 9er'],['3,4','3er, 4er'],['6,7','6er, 7er'],['7,8,9','7er, 8er, 9er'],['6,7,8,9','6er bis 9er'],['2,3,4,5,6,7,8,9,10','alle Reihen 2 bis 10'],['2','nur 2er'],['3','nur 3er'],['4','nur 4er'],['5','nur 5er'],['6','nur 6er'],['7','nur 7er'],['8','nur 8er'],['9','nur 9er'],['10','nur 10er']],'Reihen'],
+ ['md','sel',[['mal','Malaufgaben'],['div','Geteiltaufgaben'],['lue','Lückenaufgaben (4 · __ = 20)'],['mix','gemischt: mal, geteilt, Lücken']],'Aufgaben'],
+ ['n','sel',[[54,'54 Aufgaben (ganze Seite)'],[36,'36 Aufgaben'],[27,'27 Aufgaben']],'Anzahl'],['f1','ck','auch · 1 und · 10 (z. B. 10 · 10)'],['zt','ck','Zeile „Zeit / Richtig“'],['x2','ck','2× auf dem Blatt (halbe Seite, 27 Aufgaben)']];
+const NM=rh=>{const a=rh.split(',');return a.length>5?'allen Reihen':a.length===1?'der '+a[0]+'er-Reihe':'den Reihen '+a.slice(0,-1).join(', ')+' und '+a[a.length-1];};
+function gen(it){const R=String(it.rh||'2,5,10').split(',').map(Number),md=it.md||'mal',n=it.x2?27:(+it.n||54),lo=it.f1!==false?1:2,hi=it.f1!==false?10:9,L=[],seen=new Set();let guard=0;
+ const kinds=md==='mix'?['mal','div','lue']:[md];
+ while(L.length<n&&guard++<5000){const r=R[L.length%R.length],k=R.length>1?R[Math.floor(Math.random()*R.length)]:r,f=lo+Math.floor(Math.random()*(hi-lo+1)),kd=kinds[Math.floor(Math.random()*kinds.length)],sw=Math.random()<.5;let q,a;
+  if(kd==='mal'){q=sw?[f,'·',k]:[f,'·',k];a=f*k;}else if(kd==='div'){q=[f*k,':',k];a=f;}else{const v=Math.floor(Math.random()*3);q=v===0?[f,'·','_',k*f]:v===1?['_','·',k,k*f]:[k*f,':','_',f];a=v===0?k:v===1?f:k;}
+  const key=q.join(' ');if(seen.has(key)&&guard<4000)continue;if(L.length&&L[L.length-1].key===key)continue;seen.add(key);L.push({q,a,key});}
+ it.d=L;}
+function blk(it){const sh=tlS(it),L=it.d||[],rows=Math.ceil(L.length/3),x2=!!it.x2,fs=x2?16:21,md=it.md||'mal';
+ const ln=v=>`<span style="display:inline-block;min-width:2.6em;border-bottom:1.5px solid #333;text-align:center;font-family:inherit;line-height:1.1">${sh?`<span class="sv">${v}</span>`:'&nbsp;'}</span>`;
+ const cell=o=>{const q=o.q;let s;if(q.length===3)s=`${q[0]} ${q[1]} ${q[2]} = ${ln(o.a)}`;else s=`${q[0]==='_'?ln(o.a):q[0]} ${q[1]} ${q[2]==='_'?ln(o.a):q[2]} = ${q[3]}`;return `<div style="white-space:nowrap;text-align:right;padding-right:1.6em">${s}</div>`;};
+ const cols=[0,1,2].map(c=>L.slice(c*rows,(c+1)*rows));
+ const title=(md==='div'?'Geteiltaufgaben':md==='lue'?'Lückenaufgaben':md==='mix'?'Mal- und Geteiltaufgaben':'Malaufgaben')+' zu '+NM(String(it.rh||'2,5,10'));
+ const one=`<div style="border:2px solid #333;border-radius:4px;padding:0">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #333;padding:4px 12px;font-size:${fs-2}px"><b>${title}</b><span style="font-size:.8em;white-space:nowrap">Name: ____________</span></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);font-size:${fs}px;line-height:${x2?'28px':Math.min(70,Math.floor(880/Math.max(1,rows)))+'px'};padding:6px 4px">${cols.map(C=>`<div>${C.map(cell).join('')}</div>`).join('')}</div>
+  ${it.zt!==false?`<div style="border-top:2px solid #333;padding:4px 12px;font-size:${fs-4}px;display:flex;gap:2.5em"><span>Zeit: ______ min</span><span>Richtig: ______ von ${L.length}</span><span>Datum: __________</span></div>`:''}</div>`;
+ return x2?one+`<div style="border-top:2px dashed #888;margin:14px 0 12px;position:relative"><span style="position:absolute;left:0;top:-.75em;background:#fff;padding-right:.3em">✂</span></div>`+one:one;}
+{const _g=rqGen,_b=rqBlk,_s=rqSol;
+ rqGen=function(it){if(it.type==='ewr')return gen(it);return _g(it);};
+ rqBlk=function(it){if(it.type==='ewr'){if(!it.d)gen(it);return blk(it);}return _b(it);};
+ rqSol=function(it){if(it.type==='ewr')return [(it.d||[]).map(o=>(o.q.length===3?o.q.join(' ')+' = '+o.a:o.q.slice(0,3).join(' ').replace('_',o.a)+' = '+o.q[3])).join(' · ')];return _s(it);};}
+const tile=()=>{const el=document.createElement('div');el.className='pal';el.draggable=true;el.dataset.t='ewr';el.style.marginBottom='8px';el.innerHTML=`<svg viewBox="0 0 100 40"><rect x="3" y="3" width="94" height="34" fill="#fff" stroke="#333"/><text x="8" y="15" font-size="8">4 · 10 = __</text><text x="8" y="27" font-size="8">9 · 5 = __</text><text x="52" y="15" font-size="8">18 : 2 = __</text><text x="52" y="27" font-size="8">7 · 2 = __</text></svg><span>${TLN.ewr}</span>`;return el;};
+let tr=0;const ins=()=>{if(++tr<30)setTimeout(ins,400);['kr','md'].forEach(c=>{const P=document.querySelector('#left .catp[data-c="'+c+'"]');if(P&&!P.querySelector('.pal[data-t="ewr"]'))P.prepend(tile());});};setTimeout(ins,0);
+window.EWR_TEST={gen};
+}catch(e){console.error(e);}})();
+
 /* ===== Übersichtlichere Leiste (V722): Reiter Speichern & Drucken, Lösung & Heft, Wichtiges vorne, Favoriten links ===== */
 (function(){try{
  const classic=!(/vorschau\.html$/i.test(location.pathname)||/[?&]neu\b/.test(location.search));
