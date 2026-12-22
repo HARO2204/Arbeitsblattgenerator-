@@ -19307,6 +19307,63 @@ L.bke={ti:'Brüche kürzen und erweitern',lz:'Ich kann Brüche kürzen und erwei
  else{const [z,n]=r.p([[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,2],[3,20],[7,25],[9,50],[7,20],[3,25]]);const k=100/n;
   C=`${st('Erweitere')} ${fr(z,n)} so, dass der Nenner ${st('100')} ist. Schreibe den Bruch dann als ${st('Dezimalzahl')} an. Erkläre, wie du vorgehst.<div style="margin:8px 0 0 14px;font-size:18px">${fr(z,n)} = ${S?fr(z*k,100,1):bl(50)} = ${bl(80,Dz(z/n,2))}</div>`+lines(2,`Zähler und Nenner mit ${k} multiplizieren: ${z*k}/100 = ${Dz(z/n,2)}`);}
  return[A,B,C];}};
+/* --- Brüche-Einheit: zusätzliche Lernziele (V772) --- */
+const BNM=r=>r.p(['Max','Lena','Tobias','Anna','Jonas','Sophie','Emil','Mia']),BSIE=n=>/a$|e$/.test(n)?'sie':'er';
+const frU=(z,n)=>({'1/2':'½','1/3':'⅓','1/4':'¼','3/4':'¾','2/3':'⅔'})[z+'/'+n]||null;
+const BRW=['','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun'],BRN={2:'Halbe',3:'Drittel',4:'Viertel',5:'Fünftel',6:'Sechstel',7:'Siebentel',8:'Achtel',9:'Neuntel',10:'Zehntel',12:'Zwölftel'};
+L.bbeg={ti:'Was ist ein Bruch? Bruchteile darstellen',lz:'Ich kann erklären, was Zähler und Nenner bedeuten, und Bruchteile darstellen.',g(r){
+ const ns=r.sh([2,3,4,5,6,8,10,12]).slice(0,4);const W=ns.map(n=>{const z=n===2?1:r.i(1,Math.min(9,n-1));return [z,n];});
+ const A=`${st('Schreibe als Bruch!')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin:8px 0 0 14px">${W.map(([z,n])=>`<span>${z===1&&n===2?'ein Halb':(z===1?'ein':BRW[z])+' '+BRN[n]} = ${S?fr(z,n,1):bl(46)}</span>`).join('')}</div>`;
+ const T=r.sh([['rect',r.p([6,8,10,12])],['circ',r.p([4,5,6,8])],['bar',r.p([3,5,7,8])]]);
+ const B=`${st('Färbe den angegebenen Bruchteil!')}<div style="display:flex;gap:34px;margin:6px 0 0 14px;flex-wrap:wrap">${T.map(([t,n])=>{const k=r.i(1,n-1);return `<div style="text-align:center">${shapes(r,t,n,S?k:0)[0]}<div style="font-size:18px">${fr(k,n)}</div></div>`;}).join('')}</div>`;
+ const P=[['Bei '+fr(3,4)+' ist das Ganze in 4 gleich große Teile geteilt.',1],['Der Zähler steht unter dem Bruchstrich.',0],[fr(5,5)+' ist ein Ganzes.',1],['Bei '+fr(1,3)+' sind die Teile größer als bei '+fr(1,5)+'.',1],['Teilt man ein Ganzes in 4 beliebige Teile, ist jeder Teil ein Viertel.',0],['Der Nenner gibt an, wie viele Teile genommen werden.',0],['Der Nenner gibt an, in wie viele gleich große Teile das Ganze geteilt ist.',1],[fr(7,4)+' ist größer als ein Ganzes.',1],['Zwei Hälften ergeben ein Ganzes.',1],[fr(2,3)+' bedeutet: 3 Teile von 2 Teilen.',0]];
+ const C=`${st('Kreuze alle richtigen Aussagen an!')}`+ckList(pickTF(r,P,5));
+ const [k,n]=r.p([[1,3],[1,4],[2,3],[2,5],[3,4],[1,2]]),m=r.i(2,3),sh=k*m,tot=n*m,cw=26;
+ let s='';for(let i=0;i<sh;i++)s+=`<rect x="${2+i*cw}" y="2" width="${cw}" height="${cw}" fill="#8d5524" stroke="#3e2310" stroke-width="1.2"/>`;
+ const D=`Diese ${sh} Stückchen sind ${fr(k,n)} einer Tafel Schokolade.<div style="margin:6px 0 0 14px"><svg width="${sh*cw+4}" height="${cw+4}" style="-webkit-print-color-adjust:exact;print-color-adjust:exact">${s}</svg></div>${st('Wie viele Stückchen hat die ganze Tafel? Erkläre, wie du es herausgefunden hast.')}`+lines(3,`${k>1?`${sh} : ${k} = ${m} Stückchen sind 1/${n}; `:''}${m} · ${n} = ${tot} Stückchen`);
+ return[A,B,C,D];}};
+L.bteil={ti:'Bruchteile von Mengen und Größen',lz:'Ich kann Bruchteile von Mengen und Größen berechnen.',g(r){
+ const U=r.sh(['€','kg','m','min','l','cm','g','km']);const it=[];
+ for(let i=0;i<4;i++){const n=r.p([2,3,4,5,6,8,10]);let z;do z=r.i(1,n-1);while(gcd(z,n)>1);const g=n*r.i(2,9);it.push(`${fr(z,n)} von ${g} ${U[i]} = ${bl(56,g/n*z)} ${U[i]}`);}
+ const A=`${st('Berechne!')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin:8px 0 0 14px">${it.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ const E=r.sh([[1,2,'h',60,'min'],[1,4,'h',60,'min'],[3,4,'h',60,'min'],[1,3,'h',60,'min'],[1,2,'kg',1000,'g'],[1,4,'kg',1000,'g'],[3,4,'kg',1000,'g'],[1,2,'m',100,'cm'],[3,4,'m',100,'cm'],[2,5,'m',100,'cm'],[1,5,'km',1000,'m'],[1,10,'km',1000,'m'],[1,2,'l',1000,'ml'],[1,4,'€',100,'c']]).slice(0,4);
+ const B=`${st('Schreibe in der kleineren Einheit!')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin:8px 0 0 14px">${E.map(([z,n,u,f,v])=>`<span>${fr(z,n)} ${u} = ${bl(56,f/n*z)} ${v}</span>`).join('')}</div>`;
+ const kk=r.p([20,24,25,28,30]),nn=r.p([4,5,6,8,10].filter(x=>kk%x===0)),zz=r.p([...Array(nn-1).keys()].map(i=>i+1).filter(i=>gcd(i,nn)===1)),bus=kk/nn*zz,wo=r.p(['fahren mit dem Bus zur Schule','haben ein Haustier','spielen in einem Verein','kommen zu Fuß zur Schule']);
+ const C=`In einer Klasse sind ${kk} Kinder. ${fr(zz,nn)} davon ${wo}. ${st('Wie viele Kinder sind das? Wie viele Kinder sind es nicht?')}`+work(80,`${kk} : ${nn} = ${kk/nn}; ${kk/nn} · ${zz} = ${bus} Kinder; ${kk} − ${bus} = ${kk-bus} Kinder nicht`);
+ let D;if(r.i(0,1)){const n=r.p([3,4,5]);let z;do z=r.i(2,n-1);while(gcd(z,n)>1);const t=z*r.i(2,6);D=`${fr(z,n)} eines Weges sind ${t} km. ${st('Wie lang ist der ganze Weg? Erkläre deinen Rechenweg.')}`+lines(3,`${t} : ${z} = ${t/z} km sind 1/${n}; ${t/z} · ${n} = ${t/z*n} km`);}
+ else{let a,b,c,d,A1,A2;do{b=r.p([3,4,5]);do a=r.i(1,b-1);while(gcd(a,b)>1);d=r.p([3,4,5,6].filter(x=>x!==b));do c=r.i(1,d-1);while(gcd(c,d)>1);const g1=b*r.i(3,8),g2=d*r.i(3,8);A1=[g1,g1/b*a];A2=[g2,g2/d*c];}while(A1[1]===A2[1]);
+  D=`${BNM(r)} überlegt: Was ist mehr – ${fr(a,b)} von ${A1[0]} € oder ${fr(c,d)} von ${A2[0]} €? ${st('Rechne und begründe deine Antwort.')}`+lines(3,`${a}/${b} von ${A1[0]} € = ${A1[1]} €; ${c}/${d} von ${A2[0]} € = ${A2[1]} €; mehr ist ${A1[1]>A2[1]?a+'/'+b+' von '+A1[0]+' €':c+'/'+d+' von '+A2[0]+' €'}`);}
+ return[A,B,C,D];}};
+L.bvgl={ti:'Brüche vergleichen und ordnen',lz:'Ich kann Brüche vergleichen, ordnen und am Zahlenstrahl darstellen.',g(r){
+ const cmp=(a,b,c,d)=>{const x=a*d,y=c*b;return x<y?'&lt;':x>y?'&gt;':'=';};const pr=[];
+ {const n=r.i(5,12);let a=r.i(1,n-1),c;do c=r.i(1,n-1);while(c===a);pr.push([a,n,c,n]);}
+ {const z=r.i(1,4);let b=r.i(z+1,10),d;do d=r.i(z+1,10);while(d===b);pr.push([z,b,z,d]);}
+ {const [z,n]=r.p([[1,2],[1,3],[2,3],[3,4],[2,5]]),k=r.i(2,4);pr.push(r.i(0,1)?[z,n,z*k,n*k]:[z*k,n*k,z,n]);}
+ {const n=r.i(3,8),z=r.p([n-1,n+1,n+2]);pr.push(r.i(0,1)?[z,n,1,1]:[1,1,z,n]);}
+ {const n=r.i(3,9);let a=r.i(1,n-1),c;do c=r.i(1,n-1);while(c===a);pr.push([a,n,c,n]);}
+ {const [a,b,c,d]=r.p([[1,2,3,8],[3,4,5,8],[1,2,2,5],[2,3,1,2],[1,4,3,10],[3,5,1,2]]);pr.push(r.i(0,1)?[a,b,c,d]:[c,d,a,b]);}
+ const one=(a,b)=>b===1?'1':fr(a,b);
+ const A=`${st('Setze <, > oder = ein!')}<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px 26px;margin:8px 0 0 14px;font-size:18px">${r.sh(pr).map(([a,b,c,d])=>`<span style="white-space:nowrap">${one(a,b)} ${S?red(cmp(a,b,c,d)):'<span style="display:inline-block;width:26px;height:26px;border:1.4px solid #000;vertical-align:middle"></span>'} ${one(c,d)}</span>`).join('')}</div>`;
+ let fs;if(r.i(0,1)){const n=r.p([5,6,7,8,9,10]);fs=r.sh([...Array(n-1).keys()].map(i=>i+1)).slice(0,4).map(z=>[z,n]);}else{const z=r.i(1,3);fs=r.sh([2,3,4,5,6,7,8,9,10].filter(x=>x>z)).slice(0,4).map(n=>[z,n]);}
+ const so=fs.slice().sort((p,q)=>p[0]/p[1]-q[0]/q[1]);
+ const B=`${st('Ordne der Größe nach! Beginne mit dem kleinsten Bruch.')}<div style="margin:8px 0 0 14px;font-size:18px">${fs.map(([z,n])=>fr(z,n)).join(' ; &nbsp;')}</div><div style="margin:10px 0 0 14px;font-size:18px">${S?so.map(([z,n])=>fr(z,n,1)).join(red(' &lt; ')):[0,1,2,3].map(()=>bl(42)).join(' &lt; ')}</div>`;
+ const N=r.p([6,8,10,12]),cand=[];for(let k=1;k<N;k++){const g=gcd(k,N);cand.push([k,k/g,N/g]);}
+ const pk=[];const red2=r.sh(cand.filter(c=>c[2]<N));if(red2.length)pk.push(red2[0]);r.sh(cand.filter(c=>c[2]===N)).slice(0,3-pk.length).forEach(c=>pk.push(c));pk.sort((a,b)=>a[0]-b[0]);
+ const C=`${st('Markiere die Brüche am Zahlenstrahl durch ein Kreuz und beschrifte sie mit dem Buchstaben!')}<div style="margin:6px 0 0 14px;font-size:17px">${pk.map((c,i)=>String.fromCharCode(65+i)+' = '+fr(c[1],c[2])).join(' &nbsp; ')}</div>${strahl({n:N,sp:Math.floor(480/N),big:[0,N],lab:[[0,0],[N,1]],mk:pk.map((c,i)=>[c[0],String.fromCharCode(65+i)]),h:70})}`;
+ const [p,q,ans,why]=r.p([[[1,3],[1,2],'z. B. 5/12','auf den Nenner 12 erweitern: 4/12 und 6/12 → dazwischen liegt 5/12'],[[2,5],[3,5],'z. B. 1/2','auf Zehntel erweitern: 4/10 und 6/10 → dazwischen liegt 5/10 = 1/2'],[[1,2],[3,4],'z. B. 5/8','auf Achtel erweitern: 4/8 und 6/8 → dazwischen liegt 5/8'],[[1,4],[1,2],'z. B. 3/8','auf Achtel erweitern: 2/8 und 4/8 → dazwischen liegt 3/8'],[[2,3],[1,1],'z. B. 5/6','auf Sechstel erweitern: 4/6 und 6/6 → dazwischen liegt 5/6']]);
+ const D=`${st('Finde einen Bruch, der zwischen')} ${fr(p[0],p[1])} ${st('und')} ${q[1]===1?'1':fr(q[0],q[1])} ${st('liegt. Erkläre, wie du ihn gefunden hast.')}`+lines(3,`${ans} – ${why}`);
+ return[A,B,C,D];}};
+L.bsach={ti:'Sachaufgaben mit Brüchen',lz:'Ich kann Brüche in Sachsituationen verwenden.',g(r){
+ const tot=r.p([16,24,32,40]),F0=[[1,2],[1,4],[1,8],[1,8]],lab=r.sh(['Fußball','Schwimmen','Tanzen','Radfahren','Reiten','Basketball']).slice(0,4),col=['#7fb3e0','#f2b27a','#9fd49a','#e6a3c6'];
+ let s='',a0=-Math.PI/2;const cx=70,cy=70,R=60;F0.forEach(([z,n],i)=>{const a1=a0+2*Math.PI*z/n,lg=z/n>.5?1:0;s+=`<path d="M${cx} ${cy}L${(cx+R*Math.cos(a0)).toFixed(1)} ${(cy+R*Math.sin(a0)).toFixed(1)}A${R} ${R} 0 ${lg} 1 ${(cx+R*Math.cos(a1)).toFixed(1)} ${(cy+R*Math.sin(a1)).toFixed(1)}Z" fill="${col[i]}" stroke="#000" stroke-width="1.2"/>`;a0=a1;});
+ const A=`${tot} Kinder wurden nach ihrem Lieblingssport gefragt. ${st('Gib an, welcher Bruchteil es jeweils ist und wie viele Kinder das sind!')}<div style="display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin:6px 0 0 14px"><svg width="140" height="140" style="-webkit-print-color-adjust:exact;print-color-adjust:exact">${s}</svg><div style="line-height:2.3">${lab.map((t,i)=>`<div><span style="display:inline-block;width:14px;height:14px;background:${col[i]};border:1px solid #000;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact"></span> ${t}: ${S?fr(F0[i][0],F0[i][1],1):bl(36)} &nbsp;→ ${bl(40,tot/F0[i][1]*F0[i][0])} Kinder</div>`).join('')}</div></div>`;
+ const g=r.p([20,24,30,40,60]),n1=r.p([2,4,5,10].filter(x=>g%x===0)),n2=r.p([3,4,5,6,10].filter(x=>g%x===0&&x!==n1)),k1=g/n1,k2=g/n2,nm=BNM(r);
+ const B=`${nm} bekommt ${g} € Taschengeld. ${fr(1,n1)} davon spart ${BSIE(nm)}, ${fr(1,n2)} gibt ${BSIE(nm)} für ein Buch aus. ${st('Wie viel Geld bleibt übrig?')}`+work(80,`${fr(1,n1,1)} von ${g} € = ${k1} €; ${fr(1,n2,1)} von ${g} € = ${k2} €; ${g} − ${k1} − ${k2} = ${g-k1-k2} €`);
+ const [fz,fn,mins]=r.p([[2,3,90],[3,4,120],[1,2,90],[2,3,120],[3,5,100],[1,4,80]]),ges=mins/fn*fz;
+ const C=`Ein Film dauert ${mins} Minuten. Du hast schon ${fr(fz,fn)} davon gesehen. ${st('Wie viele Minuten fehlen noch?')}`+work(70,`${fr(fz,fn,1)} von ${mins} min = ${ges} min; ${mins} − ${ges} = ${mins-ges} min`);
+ const [z,n]=r.p([[3,4],[2,3],[3,5],[5,6],[3,8]]),gg=n*r.i(2,4);
+ const D=`${st('Erfinde eine Rechengeschichte zu')} ${fr(z,n)} ${st('von')} ${gg} ${st('und löse sie.')}`+lines(3,`z. B.: In einer Schachtel sind ${gg} Kekse, ${z}/${n} davon sind Schokokekse. ${gg} : ${n} · ${z} = ${gg/n*z} Schokokekse.`);
+ return[A,B,C,D];}};
 /* --- 4. SA --- */
 L.lm={ti:'Längenmaße, Maßstab',lz:'Ich kann Längenmaße umwandeln. Ich kann Maßstäbe anwenden.',g(r){
  const C1=[()=>{const x=r.i(11,99)/10;return[`${Dz(x,1)} m`,'cm',Dt(x*100)];},()=>{const x=r.i(101,999)/100;return[`${Dz(x,2)} km`,'m',F(Math.round(x*1000))];},()=>{const x=r.i(11,99);return[`${x} mm`,'cm',Dt(x/10)];},()=>{const x=r.i(101,999)/10;return[`${Dz(x,1)} dm`,'m',Dt(x/10)];},()=>{const x=r.i(21,99)*10;return[`${x} cm`,'m',Dt(x/100)];},()=>{const x=r.i(1201,8999);return[`${F(x)} m`,'km',Dt(x/1000)];}];
@@ -19592,8 +19649,8 @@ Object.keys(ALT).forEach(k=>{if(!L[k])return;const g0=L[k].g;let dep=0;L[k].g=fu
   NVS[j]=tot;AVS[j]=v;});return out;};});
 }
 
-const CKS={'c1':['stw2','zs1','rnd2'],'c2':['rnd2','as','sach2'],'c3':['geo2'],'c4':['muldiv','verb','br','krc'],'c4a':['mul','div'],'c4b':['mul','div','verb'],'c4c':['mul','div','verb','br'],'c5':['dza','wi','dzm','bke'],'c6':['lm','rqk','ruf'],'c7':['stc1','stc2','stc3']};
-const CKN={'c1':'Natürliche Zahlen','c2':'Runden, Addieren, Subtrahieren','c3':'Strecke, Strahl, Gerade, Parallele, Normale','c4':'Multiplikation, Division, Brüche, Kreis','c4a':'Multiplikation und Division','c4b':'Multiplikation, Division, Verbindung','c4c':'Multiplikation, Division, Verbindung, Brüche','c5':'Dezimalzahlen, Winkel, Brüche kürzen','c6':'Längenmaße, Maßstab, Rechteck und Quadrat','c7':'Statistik'};
+const CKS={'c1':['stw2','zs1','rnd2'],'c2':['rnd2','as','sach2'],'c3':['geo2'],'c4':['muldiv','verb','br','krc'],'c4a':['mul','div'],'c4b':['mul','div','verb'],'c4c':['mul','div','verb','br'],'c5':['dza','wi','dzm','bke'],'c6':['lm','rqk','ruf'],'c7':['stc1','stc2','stc3'],'cB1':['bbeg','bteil'],'cB2':['bvgl','bke'],'cB':['bbeg','bteil','bvgl','bke']};
+const CKN={'c1':'Natürliche Zahlen','c2':'Runden, Addieren, Subtrahieren','c3':'Strecke, Strahl, Gerade, Parallele, Normale','c4':'Multiplikation, Division, Brüche, Kreis','c4a':'Multiplikation und Division','c4b':'Multiplikation, Division, Verbindung','c4c':'Multiplikation, Division, Verbindung, Brüche','c5':'Dezimalzahlen, Winkel, Brüche kürzen','c6':'Längenmaße, Maßstab, Rechteck und Quadrat','c7':'Statistik','cB1':'Brüche 1: Was ist ein Bruch? Bruchteile','cB2':'Brüche 2: Vergleichen, Kürzen und Erweitern','cB':'Brüche (alle Lernziele)'};
 
 /* ================= 4. Klasse (Standard + AHS) ================= */
 const PI=Math.PI;
@@ -21871,13 +21928,13 @@ SAX('rqk',1,[r=>{const a=r.i(3,7),q=r.i(0,5);return `(1) Ein Quadrat hat den ${s
 SAX('ru',0,[r=>{const a=r.i(12,45)/10,bm=r.i(15,95);return `${st('Berechne den Umfang des Rechtecks.')} Achte auf die Einheiten!<div style="margin:6px 0 0 14px;line-height:1.8">a = ${Dz(a,1)} dm<br>b = ${bm} mm</div>`+work(80,`a = ${F(Math.round(a*100))} mm; u = 2 · ${F(Math.round(a*100))} + 2 · ${bm} = ${F(2*Math.round(a*100)+2*bm)} mm = ${Dz((2*a*100+2*bm)/10,1)} cm`);}]);
 SAX('rf',0,[r=>{const a=r.i(11,19)/10,b=r.i(4,9)*10;return `${st('Berechne den Flächeninhalt')} des Rechtecks mit a = ${Dz(a,1)} m und b = ${b} cm. Gib das Ergebnis in cm² und in dm² an.`+work(80,`a = ${Math.round(a*100)} cm; A = ${Math.round(a*100)} · ${b} = ${F(Math.round(a*100)*b)} cm² = ${Dt(Math.round(a*100)*b/100)} dm²`);}]);
 
-const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt'],'3':['dz','dzr','dza','wi','dzm','bke'],'4':['lm','rqk','ru','rf','st1','st2']};
+const SAS={'1':['as','sach','rund','stw','geo','pn'],'2':['mul','div','verb','br','kr','kt'],'3':['dz','dzr','dza','wi','dzm','bke'],'4':['lm','rqk','ru','rf','st1','st2'],'b':['bbeg','br','bteil','bvgl','bke','bsach']};
 Object.assign(SAS,SAS4,SAS3,SAS2);
 const KLS=k=>K4.has(k)?'4':K3.has(k)?'3':K2.has(k)?'2':'1';
-const LBL=k=>{const n=Object.keys(SAS).find(n=>SAS[n].includes(k));if(K2.has(k))return n?`2. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'2. Kl. Zusatz';if(K3.has(k))return n?`3. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'3. Kl. Zusatz';if(K4.has(k))return n?`4. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'4. Kl. Zusatz';return n?n+'. SA':'Check-up';};
+const LBL=k=>{const n=Object.keys(SAS).find(n=>SAS[n].includes(k));if(K2.has(k))return n?`2. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'2. Kl. Zusatz';if(K3.has(k))return n?`3. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'3. Kl. Zusatz';if(K4.has(k))return n?`4. Kl. ${n[2]}. SA ${n[1]==='a'?'AHS':'Standard'}`:'4. Kl. Zusatz';return n==='b'?'Brüche':n?n+'. SA':'Check-up';};
 const saKey=it=>it.ck?it.sn:(it.kls==='4'||it.kls==='3'||it.kls==='2'?it.kls+(it.niv==='a'?'a':'s')+it.sn:it.sn);
 const SAT=['sarb','ckup'];
-const SAN={'1':'1. Schularbeit','2':'2. Schularbeit','3':'3. Schularbeit','4':'4. Schularbeit'};
+const SAN={'1':'1. Schularbeit','2':'2. Schularbeit','3':'3. Schularbeit','4':'4. Schularbeit','b':'Schularbeit: Brüche'};
 /* ================= Aufbau ================= */
 const TBO='<table style="width:100%;border-collapse:collapse;border:1.5px solid #000;font:15px/1.45 Arial,Helvetica,sans-serif;color:#000;table-layout:fixed"><colgroup><col style="width:42px"><col><col style="width:70px"></colgroup>';
 const LBC=out=>out.reduce((a,x)=>a+(x==null?0:x&&x.two?(x.one?1:2):1),0);
@@ -21987,7 +22044,7 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[da
  rqBlk=function(it){return SAT.includes(it.type)?saBlk(it):_b(it);};rqSol=function(it){return SAT.includes(it.type)?[]:_s(it);};}
 {const _h=hasSol;hasSol=function(){const keep=items;items=keep.filter(i=>!SAT.includes(i.type));try{return _h.apply(this,arguments);}finally{items=keep;}};}
 const LZC=k=>(it)=>{const ks=SAS[it.sn]||SAS['1'];return true;};
-RQP.sarb=[['sn','sel',[['1','1. Schularbeit (1. Klasse): + und −, Runden, Stellenwert, Strecke/Strahl/Gerade, Parallele/Normale'],['2','2. Schularbeit (1. Klasse): · und :, Rechenregeln, Brüche, Kreis, Kreisteile'],['3','3. Schularbeit (1. Klasse): Dezimalzahlen, Winkel, Brüche kürzen/erweitern'],['4','4. Schularbeit (1. Klasse): Längenmaße/Maßstab, Rechteck/Quadrat, Statistik']],'Schularbeit'],
+RQP.sarb=[['sn','sel',[['1','1. Schularbeit (1. Klasse): + und −, Runden, Stellenwert, Strecke/Strahl/Gerade, Parallele/Normale'],['2','2. Schularbeit (1. Klasse): · und :, Rechenregeln, Brüche, Kreis, Kreisteile'],['3','3. Schularbeit (1. Klasse): Dezimalzahlen, Winkel, Brüche kürzen/erweitern'],['4','4. Schularbeit (1. Klasse): Längenmaße/Maßstab, Rechteck/Quadrat, Statistik'],['b','Schularbeit Brüche (1. Klasse): 6 Lernziele nur zu Brüchen']],'Schularbeit'],
  ['gr','sel',[['A','eine Gruppe (ohne Gruppenangabe)'],['B','nur Gruppe B'],['AB','Gruppe A und Gruppe B']],'Gruppen'],
  ['rp','sel',[['k','Karofeld zum Rechnen'],['l','leerer Platz zum Rechnen'],['n','kein Platz (Rechnen auf Beiblatt / im Heft)']],'Platz zum Rechnen'],
  ...[1,2,3,4,5,6].map(i=>['z'+i,'sel',[['','– kein Lernziel –'],['__f','✏️ eigenes Lernziel (Aufgaben selbst hineinziehen)'],...Object.keys(L).map(k=>[k,LBL(k)+' · '+L[k].ti])],'Lernziel '+i]),['ra','ck','Beurteilungsraster und Note am Ende'],['mo','sel',MOO(),'Motivationsbild am Ende',it=>it.ra!==false]];
