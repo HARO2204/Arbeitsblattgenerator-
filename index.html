@@ -16685,6 +16685,23 @@ if(RQP.mft)RQP.mft.forEach(e=>{if(e[0]==='th')e[2]=[['plan','Wochenplan (Thema j
 window.__MFK=Object.keys(G).filter(k=>/^kn/.test(k));
 }catch(e){console.error(e);}})();
 
+/* ===== Mathe-Fit: Brüche 1. Klasse (passend zur Brüche-Einheit, V774) ===== */
+(function(){try{const T=window.SCR_TEST;if(!T)return;const {G,TH}=T,{R,P,SH,FR,Q}=T.H;const gcd=(a,b)=>b?gcd(b,a%b):a;
+const WZ=['','ein','zwei','drei','vier','fünf','sechs','sieben','acht','neun'],WN={2:'Halbe',3:'Drittel',4:'Viertel',5:'Fünftel',6:'Sechstel',8:'Achtel',10:'Zehntel',12:'Zwölftel'};
+G.b1Wort=()=>{const n=P([3,4,5,6,8,10,12]),z=R(1,Math.min(9,n-1));return Q(`${z===1?'ein':WZ[z]} ${WN[n]} =`,FR(z,n));};
+G.b1Bild=()=>{const n=P([3,4,5,6,8]),k=R(1,n-1);let s='';if(Math.random()<.5){const w=64/n;for(let i=0;i<n;i++)s+=`<rect x="${1+i*w}" y="1" width="${w}" height="16" fill="${i<k?'#7fb3e0':'#fff'}" stroke="currentColor" stroke-width="1"/>`;s=`<svg width="66" height="18" style="display:inline-block;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact">${s}</svg>`;}
+ else{const c=13,r=12;for(let i=0;i<n;i++){const a1=-Math.PI/2+i*2*Math.PI/n,a2=a1+2*Math.PI/n;s+=`<path d="M${c} ${c}L${(c+r*Math.cos(a1)).toFixed(1)} ${(c+r*Math.sin(a1)).toFixed(1)}A${r} ${r} 0 0 1 ${(c+r*Math.cos(a2)).toFixed(1)} ${(c+r*Math.sin(a2)).toFixed(1)}Z" fill="${i<k?'#f2b27a':'#fff'}" stroke="currentColor" stroke-width="1"/>`;}s=`<svg width="26" height="26" style="display:inline-block;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact">${s}</svg>`;}
+ return Q(`<span style="white-space:nowrap;display:inline-block">Gefärbt: ${s}</span>`,FR(k,n));};
+G.b1Ganz=()=>{const n=P([2,3,4,5,6,8,10]);return P([0,1])?Q(`Wie viele ${WN[n]} sind ein Ganzes?`,n):Q(`${FR(n,n)} =`,1);};
+G.b1Vgl=()=>{let a,b,c,d;if(P([0,1])){b=d=R(4,12);a=R(1,b-1);do c=R(1,b-1);while(c===a);}else{a=c=R(1,4);b=R(a+1,10);do d=R(a+1,10);while(d===b);}return Q(`Setze &lt; oder &gt;: ${FR(a,b)} ☐ ${FR(c,d)}`,a*d<c*b?'&lt;':'&gt;');};
+G.b1Gem=()=>{const n=P([2,3,4,5,6,8]),w=R(1,3),z=R(1,n-1);return P([0,1])?Q(`${w} ${FR(z,n)} = (unechter Bruch)`,FR(w*n+z,n)):Q(`${FR(w*n+z,n)} = (gemischte Zahl)`,`${w} ${FR(z,n)}`);};
+G.b1Ganzes=()=>{const n=P([2,3,4,5,6]),z=P([1,1,2,3].filter(x=>x<n&&gcd(x,n)===1)),k=R(2,8),it=P(['Stück','€','Kinder','min']);return Q(`${FR(z,n)} sind ${z*k} ${it}. Das Ganze:`,`${n*k} ${it}`,{nl:1});};
+G.b1Teil=()=>{const n=P([2,3,4,5,10]),z=P([...Array(n-1).keys()].map(i=>i+1).filter(i=>gcd(i,n)===1)),k=R(2,9);return Q(`${FR(z,n)} von ${n*k} =`,z*k);};
+const add={br1:['Brüche (1. Klasse, passend zur Brüche-Einheit)',[['b1Wort','b1Bild','b1Ganz','brHalb','b1Teil'],['b1Bild','b1Teil','brVon','b1Vgl','brErw','brKurz'],['brVon','b1Ganzes','b1Vgl','brKurz','b1Gem','brVgl']]]};
+const s=TH.sach;delete TH.sach;const keep={};Object.keys(TH).forEach(k=>{keep[k]=TH[k];delete TH[k];});Object.keys(keep).forEach(k=>{TH[k]=keep[k];if(k==='brg')Object.assign(TH,add);});if(!TH.br1)Object.assign(TH,add);if(s)TH.sach=s;
+const THO=()=>Object.entries(TH).map(([k,v])=>[k,v[0]]);
+if(RQP.mft)RQP.mft.forEach(e=>{if(e[0]==='th')e[2]=[['plan','Wochenplan (Thema je nach Tag)'],...THO()];if(e[0]==='th2')e[2]=[['-','kein 2. Thema'],...THO().filter(x=>x[0]!=='sach')];});
+}catch(e){console.error(e);}})();
 /* ===== Mathe-Fit groß: ganze A4-Seite mit ca. 20 gemischten Aufgaben in Kästen ===== */
 (function(){try{const T=window.SCR_TEST;if(!T)return;const {G,SA}=T,{R,P,SH,F,M,dc,FR,eu,gcd}=T.H;
 POT.push('mfg');TLT.push('mfg');RQT.push('mfg');TLN.mfg='Mathe-Fit groß: ganze A4-Seite (ca. 20 Aufgaben)';
