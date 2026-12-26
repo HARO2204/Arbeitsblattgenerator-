@@ -10927,7 +10927,7 @@ Object.entries(PRE).forEach(([c,list])=>{const box=document.querySelector('#left
  const pack=()=>{const ck={};CKS.forEach(k=>{const e=document.getElementById(k);if(e)ck[k]=e.checked;});return{v:1,t:Date.now(),items:JSON.parse(JSON.stringify(items)),uid,ck,npg:($('#npg')||{}).value||'1',ft:($('#ft')||{}).value||'0',hf:JSON.parse(JSON.stringify(HF)),rc:($('#rahmc')||{}).value||'#000000',rs:($('#rst')||{}).value||'l',np:($('#hnp')||{}).value||'l',sol:SOL};};
  const unpack=d=>{rec();items=JSON.parse(JSON.stringify(d.items||[]));uid=Math.max(d.uid||1,...items.map(i=>i.id+1),1);
   CKS.forEach(k=>{const e=document.getElementById(k);if(e&&d.ck&&k in d.ck&&e.checked!==d.ck[k]){e.checked=d.ck[k];e.dispatchEvent(new Event('change'));}});
-  {const rc=$('#rahmc');if(rc)rc.value=d.rc||'#000000';{const r2=$('#rst');if(r2)r2.value=d.rs||'l';const r3=$('#hnp');if(r3){r3.value=d.np||'l';hdUpd();}}const f=$('#ft');if(f){f.value=d.ft||'0';}if(d.hf){HF.h=(d.hf.h||['','','']).slice();HF.f=(d.hf.f||['','','']).slice();}else{HF.h=['','',''];HF.f=['','',''];}fitPages();}
+  {const rc=$('#rahmc');if(rc)rc.value=d.rc||'#000000';{const r2=$('#rst');if(r2)r2.value=d.rs||'l';const r3=$('#hnp');if(r3){r3.value=d.np||'l';hdUpd();}}const f=$('#ft');if(f){f.value=d.ft||'0';}if(d.hf){HF.h=(d.hf.h||['','','']).slice();HF.f=(d.hf.f||['','','']).slice();if(d.hf.sty)HF.sty=JSON.parse(JSON.stringify(d.hf.sty));else delete HF.sty;}else{HF.h=['','',''];HF.f=['','',''];delete HF.sty;}fitPages();}
   const np=$('#npg');if(np&&d.npg){np.value=d.npg;np.dispatchEvent(new Event('change'));}
   sel=null;render();try{sync();renderProps();}catch(e){}};
  const m=document.createElement('div');m.id='svm';m.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:none;align-items:center;justify-content:center';
@@ -27624,6 +27624,74 @@ let tr=0;const ins=()=>{const P=document.querySelector('#left .catp[data-c="fm"]
  const d=document.createElement('div');d.className='pal';d.id='fmpAll';d.style.cssText='margin-bottom:8px;cursor:pointer;background:#eaf7ef';d.innerHTML=`<svg viewBox="0 0 100 40"><text x="4" y="28" font-size="20">📚🪜</text><text x="52" y="18" font-size="9">Stufe 1–3</text><text x="52" y="31" font-size="9">+ Kontrolle</text></svg><span>📚 Förder-Mappe erstellen (Stellenwert, Zehnerübergang, schriftlich, Textaufgaben, Zahlenstrahl, Einmaleins)</span>`;d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();dlg();},true);d.addEventListener('pointerdown',e=>e.stopPropagation(),true);
  const t=document.createElement('div');t.className='pal';t.draggable=true;t.dataset.t='fmp';t.style.marginBottom='8px';t.innerHTML=`<svg viewBox="0 0 100 40"><text x="4" y="28" font-size="20">🪜</text><text x="34" y="26" font-size="10">eine Seite</text></svg><span>Förder-Mappe: einzelne Seite</span>`;
  P.insertBefore(t,P.firstChild);P.insertBefore(d,P.firstChild);};setTimeout(ins,0);
+}catch(e){console.error(e);}})();
+/* ===== Stile für Arbeitsblätter (V789): optional, ändert nur das Aussehen ===== */
+(function(){try{
+ const DEF={st:'klassisch',nr:'std',ue:'std',ft:'std',sw:false,stern:false,smile:false,sai:'auto',fav:['karte','heft','minimal','abenteuer','saison']};
+ const get=()=>Object.assign({},DEF,HF.sty||{});
+ const STY={klassisch:['📄 Klassisch','so wie bisher',{nr:'std',ue:'std'}],karte:['🗂️ Karteikarten','jede Aufgabe in einer Karte mit Farbstreifen',{nr:'quadrat',ue:'banner'}],heft:['📓 Heft-Look','Karomuster, Nummern im Kreis',{nr:'kreis',ue:'linie'}],minimal:['◻️ Minimal','viel Weißraum, feine Linien, spart Toner',{nr:'std',ue:'mitte'}],abenteuer:['🗺️ Abenteuer','Fähnchen-Nummern, Schatzkarten-Rahmen, Eule',{nr:'fahne',ue:'banner'}],saison:['🍂 Saisonal','dezente Verzierung je Jahreszeit',{nr:'kreis',ue:'kasten'}]};
+ const COL=['#2b6cb0','#2e8b57','#c77d17','#8e44ad','#c0392b','#16838a'];
+ const FNT={std:['Standard',''],andika:['Andika (gut lesbar)',"Andika,'Comic Sans MS',sans-serif"],lexend:['Lexend (sehr gut lesbar)',"Lexend,Arial,sans-serif"],nunito:['Nunito (rund)',"Nunito,Arial,sans-serif"]};
+ const loadFont=f=>{const fam={andika:'Andika:wght@400;700',lexend:'Lexend:wght@400;700',nunito:'Nunito:wght@400;700'}[f];if(!fam||document.getElementById('stf-'+f))return;const l=document.createElement('link');l.id='stf-'+f;l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+fam+'&display=swap';document.head.appendChild(l);};
+ const css=document.createElement('style');css.textContent=`
+ #sheet.sty-karte .item.stytask::before{content:'';position:absolute;left:-6px;right:-8px;top:-13px;bottom:-8px;border:1.6px solid var(--sc,#2b6cb0);border-top:5px solid var(--sc,#2b6cb0);border-radius:12px;pointer-events:none}
+ #sheet.sty-heft{background-image:linear-gradient(#e3ebf5 1px,transparent 1px),linear-gradient(90deg,#e3ebf5 1px,transparent 1px);background-size:18.9px 18.9px}
+ #sheet.sty-heft .item.stytask .zbg,#sheet.sty-heft .item.stytask{background:transparent}
+ #sheet.sty-minimal .item.stytask::before{content:'';position:absolute;left:-8px;top:-6px;bottom:-6px;border-left:1.2px solid #bbb;pointer-events:none}
+ #sheet.sty-abenteuer .item.stytask::before{content:'';position:absolute;left:-6px;right:-8px;top:-8px;bottom:-8px;border:2px dashed #b08d57;border-radius:12px;pointer-events:none}
+ #sheet .item.num.stynr>div{display:inline-block}
+ #sheet.nr-kreis .item.num.stynr>div{border:2px solid var(--nc,#2b6cb0);border-radius:50%;min-width:1.6em;height:1.6em;line-height:1.6em;text-align:center;padding:0!important;font-weight:700!important}
+ #sheet.nr-quadrat .item.num.stynr>div{background:var(--nc,#2b6cb0);color:#fff!important;border-radius:5px;min-width:1.5em;text-align:center;padding:0 5px!important;font-weight:700!important}
+ #sheet.nr-fahne .item.num.stynr>div{background:var(--nc,#b45309);color:#fff!important;padding:1px 12px 1px 6px!important;font-weight:700!important;clip-path:polygon(0 0,100% 0,85% 50%,100% 100%,0 100%)}
+ #sheet.ue-banner .item.txt.styhead .tb{background:var(--hc,#2b6cb0);color:#fff!important;border-radius:10px;padding:6px 10px}
+ #sheet.ue-kasten .item.txt.styhead .tb{border:2.5px solid var(--hc,#2b6cb0);border-radius:10px;padding:4px 10px}
+ #sheet.ue-linie .item.txt.styhead .tb{border-bottom:3px solid var(--hc,#2b6cb0);padding-bottom:3px;text-align:left!important}
+ #sheet.ue-mitte .item.txt.styhead .tb{font-weight:400!important;letter-spacing:.04em;border-bottom:1px solid #999;padding-bottom:4px}
+ #sheet.sty-sw{--sc:#555!important;--nc:#333!important;--hc:#333!important}
+ #sheet .stydeco{position:absolute;pointer-events:none;z-index:0}
+ #sheet .stystar{display:block;margin-top:2px;font-size:.62em;line-height:1;color:#d4a017;white-space:nowrap;text-align:center}
+ #sheet.sty-sw .stystar{color:#444}`;
+ document.head.appendChild(css);
+ const season=s=>{if(s.sai!=='auto')return s.sai;const m=new Date().getMonth()+1;return m>=9&&m<=11?'herbst':m===12||m<=2?'winter':m<=5?'fruehling':'sommer';};
+ const ORN={herbst:['🍂','🍁','🌰'],winter:['❄️','⛄','❄️'],fruehling:['🌷','🌼','🐝'],sommer:['☀️','🌻','🍉']};
+ /* Elemente markieren */
+ const _mk=mk;mk=function(it){const r=_mk.apply(this,arguments);try{const s=get();if(s.st==='klassisch'&&s.nr==='std'&&s.ue==='std'&&!s.stern)return r;const e=sheet.querySelector('.item[data-id="'+it.id+'"]');if(!e)return r;
+  if(it.type==='num'){e.classList.add('stynr');const L=items.filter(i=>i.type==='num'&&i.kind===it.kind),k=L.indexOf(it);e.style.setProperty('--nc',s.sw?'#333':COL[k%COL.length]);const d=e.firstElementChild;
+   if(s.nr==='fahne'&&it.kind==='n'&&d)d.textContent=String(k+1);if(s.stern&&it.kind==='n'&&d){const n=L.length,lv=n<3?k+1:k<n/3?1:k<2*n/3?2:3;d.insertAdjacentHTML('beforeend','<span class="stystar">'+'★'.repeat(Math.min(3,lv))+'</span>');}}
+  else if(it.type==='text'){if(it.head)e.classList.add('styhead');}
+  else if(!['img','deko','frm','lb','head'].includes(it.type)){e.classList.add('stytask');const T=items.filter(i=>!['text','num','img','deko','frm','lb','head'].includes(i.type));e.style.setProperty('--sc',s.sw?'#666':COL[T.indexOf(it)%COL.length]);}}catch(err){}return r;};
+ /* Blattweite Klassen und Verzierungen */
+ function deco(){const s=get();const cl=sheet.classList;[...cl].filter(c=>/^(sty-|nr-|ue-)/.test(c)).forEach(c=>cl.remove(c));sheet.querySelectorAll('.stydeco').forEach(e=>e.remove());
+  if(s.st!=='klassisch')cl.add('sty-'+s.st);if(s.nr!=='std')cl.add('nr-'+s.nr);if(s.ue!=='std')cl.add('ue-'+s.ue);if(s.sw)cl.add('sty-sw');
+  sheet.style.setProperty('--hc',s.sw?'#333':s.st==='abenteuer'?'#8a5a1c':s.st==='saison'?({herbst:'#b4531c',winter:'#2b6cb0',fruehling:'#2e8b57',sommer:'#c77d17'})[season(s)]:'#2b6cb0');
+  if(s.ft!=='std'&&FNT[s.ft]){loadFont(s.ft);sheet.querySelectorAll('.item').forEach(e=>{e.style.fontFamily=FNT[s.ft][1];});}
+  const n=Math.max(1,Math.round(sheet.offsetHeight/PH));const add=(css,html)=>{const d=document.createElement('div');d.className='stydeco';d.style.cssText=css;d.innerHTML=html;sheet.appendChild(d);};
+  if(s.st==='saison'){const O=ORN[season(s)];for(let p=0;p<n;p++){const y=p*PH;add(`left:14px;top:${y+10}px;font-size:26px;opacity:${s.sw?.35:.75}`,O[0]+'<span style="font-size:17px">'+O[1]+'</span>');add(`right:14px;top:${y+10}px;font-size:26px;opacity:${s.sw?.35:.75}`,'<span style="font-size:17px">'+O[2]+'</span>'+O[0]);add(`left:14px;top:${y+PH-46}px;font-size:20px;opacity:${s.sw?.3:.6}`,O[1]);add(`right:14px;top:${y+PH-46}px;font-size:20px;opacity:${s.sw?.3:.6}`,O[2]);}}
+  if(s.st==='abenteuer'){add(`right:22px;top:14px;font-size:34px`,'🦉');}
+  if(s.smile){let mb=0;sheet.querySelectorAll('.item').forEach(e=>{mb=Math.max(mb,e.offsetTop+e.offsetHeight);});const pg=Math.max(0,Math.ceil(mb/PH)-1),lim=(pg+1)*PH-96;if(mb<lim)add(`left:60px;right:60px;top:${lim+4}px;border:1.5px dashed #999;border-radius:10px;padding:6px 12px;font:15px Arial,sans-serif;display:flex;justify-content:space-between;align-items:center;background:#fff`,'<b>So gut konnte ich das:</b><span style="font-size:22px">😀 ☐ &nbsp; 🙂 ☐ &nbsp; 😐 ☐</span>');else if(!deco.warned){deco.warned=1;toast&&toast('Für die Selbsteinschätzung ist unten auf der letzten Seite kein Platz.');}}}
+ const _r=render;render=function(){const r=_r.apply(this,arguments);try{deco();}catch(e){console.error(e);}return r;};
+ function set(o){HF.sty=Object.assign(get(),o);deco.warned=0;render();pdraw();}
+ /* Fenster */
+ const pop=document.createElement('div');pop.id='styPop';pop.style.cssText='position:fixed;z-index:10060;display:none;right:20px;top:70px;background:var(--panel,#fff);color:var(--ink,#111);border:1px solid var(--line,#ccd);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:12px 14px;font:14px system-ui,sans-serif;width:min(380px,94vw);max-height:84vh;overflow:auto';document.body.appendChild(pop);
+ function pdraw(){if(pop.style.display==='none')return;const s=get();const opt=(k,L)=>L.map(([v,t])=>`<button type="button" data-sk="${k}" data-sv="${v}" style="font:inherit;font-size:13px;padding:4px 9px;border-radius:8px;border:1.5px solid ${String(s[k])===String(v)?'#2b6cb0':'#ccd'};background:${String(s[k])===String(v)?'#e3eefc':'#fff'};cursor:pointer">${t}</button>`).join(' ');
+  pop.innerHTML=`<div style="display:flex;align-items:center;margin-bottom:8px"><b style="flex:1;font-size:15px">🎨 Stil des Arbeitsblatts</b><button type="button" data-sx style="border:0;background:none;font-size:18px;cursor:pointer">✕</button></div>
+  <div style="font-size:12.5px;color:#555;margin-bottom:8px">Ändert nur das Aussehen. Die Aufgaben bleiben gleich. „Klassisch“ ist wie bisher.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${Object.entries(STY).map(([k,[t,d]])=>`<button type="button" data-sst="${k}" style="text-align:left;font:inherit;padding:7px 8px;border-radius:10px;border:2px solid ${s.st===k?'#2b6cb0':'#dde'};background:${s.st===k?'#eef5ff':'#fff'};cursor:pointer"><b>${t}</b><br><span style="font-size:12px;color:#555">${d}</span><br><label style="font-size:11.5px;color:#777" data-nostop><input type="checkbox" data-fav="${k}" ${s.fav.includes(k)?'checked':''}> beim Würfeln</label></button>`).join('')}</div>
+  <div style="margin-top:10px"><b style="font-size:13px">Nummern</b><div style="margin-top:4px">${opt('nr',[['std','1.'],['kreis','①'],['quadrat','■ 1'],['fahne','🚩 Fähnchen']])}</div></div>
+  <div style="margin-top:8px"><b style="font-size:13px">Überschrift</b><div style="margin-top:4px">${opt('ue',[['std','normal'],['banner','Banner'],['kasten','Kasten'],['linie','unterstrichen'],['mitte','fein']])}</div></div>
+  <div style="margin-top:8px"><b style="font-size:13px">Schrift</b><div style="margin-top:4px">${opt('ft',Object.entries(FNT).map(([k,v])=>[k,v[0]]))}</div></div>
+  ${s.st==='saison'?`<div style="margin-top:8px"><b style="font-size:13px">Jahreszeit</b><div style="margin-top:4px">${opt('sai',[['auto','automatisch'],['herbst','🍂 Herbst'],['winter','❄️ Winter'],['fruehling','🌷 Frühling'],['sommer','☀️ Sommer']])}</div></div>`:''}
+  <div style="margin-top:10px;display:grid;gap:4px"><label><input type="checkbox" data-sc="sw" ${s.sw?'checked':''}> Schwarz-Weiß (für Kopierer ohne Farbe)</label><label><input type="checkbox" data-sc="stern" ${s.stern?'checked':''}> Niveau-Sterne bei den Nummern (★ bis ★★★)</label><label><input type="checkbox" data-sc="smile" ${s.smile?'checked':''}> Selbsteinschätzung mit Smileys am Ende</label></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button type="button" data-sr style="flex:1;font:inherit;padding:7px;border-radius:8px;border:1.5px solid #2b6cb0;background:#2b6cb0;color:#fff;font-weight:600;cursor:pointer">🎲 Stil würfeln</button><button type="button" data-s0 style="font:inherit;padding:7px 10px;border-radius:8px;border:1px solid #ccd;background:#fff;cursor:pointer">Zurück zu Klassisch</button></div>`;}
+ pop.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-sx]')){pop.style.display='none';return;}if(t.matches('input[data-fav]')){const s=get();const k=t.dataset.fav;s.fav=t.checked?[...new Set(s.fav.concat(k))]:s.fav.filter(x=>x!==k);HF.sty=s;e.stopPropagation();return;}if(t.closest('[data-nostop]'))return;
+  const st=t.closest('[data-sst]');if(st){const k=st.dataset.sst;set(Object.assign({st:k},STY[k][2]));return;}
+  const o=t.closest('[data-sk]');if(o){set({[o.dataset.sk]:o.dataset.sv});return;}
+  if(t.matches('input[data-sc]')){set({[t.dataset.sc]:t.checked});return;}
+  if(t.closest('[data-sr]')){const s=get();const L=(s.fav.length?s.fav:Object.keys(STY)).filter(k=>k!==s.st);const k=L[Math.floor(Math.random()*L.length)]||'karte';set(Object.assign({st:k},STY[k][2]));toast&&toast('Stil: '+STY[k][0]);return;}
+  if(t.closest('[data-s0]')){set({st:'klassisch',nr:'std',ue:'std',ft:'std',sw:false,stern:false,smile:false});return;}});
+ const btn=document.createElement('button');btn.type='button';btn.id='styB';btn.textContent='🎨 Stil';btn.title='Aussehen des Blatts: Karteikarten, Heft-Look, Minimal, Abenteuer, Saisonal …';btn.onclick=e=>{e.stopPropagation();pop.style.display=pop.style.display==='none'?'block':'none';pdraw();};
+ let tr=0;const ins=()=>{const a=document.getElementById('afmt');if(a&&!document.getElementById('styB')){a.after(btn);return;}if(++tr<30)setTimeout(ins,400);else if(!document.getElementById('styB')){const bar=document.querySelector('.bar');bar&&bar.appendChild(btn);}};setTimeout(ins,600);
+ window.__STY={set,get,deco,STY};
 }catch(e){console.error(e);}})();
 /* ===== Üben daheim (V781): Kinder üben zuhause, nichts wird übertragen ===== */
 (function(){try{
