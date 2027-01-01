@@ -16559,11 +16559,11 @@ const o=RQP.mws&&RQP.mws.find(x=>x[0]==='md');if(o)o[2].push(['49','⭐ 4.0-Aufg
 (function(){try{
 /* Knopf „Seite füllen“: so viele Kopien, wie auf die Seite passen */
 function panel(){const old=document.getElementById('g-mff');if(old)old.remove();const it=items.find(i=>i.id===sel);if(!it||it.type!=='mft'||it.tag==='woche'||it.tag==='serie')return;const s=document.querySelector('#rp select[data-rq="kp"]');if(!s)return;
- const b=document.createElement('button');b.type='button';b.id='g-mff';b.textContent='📄 Seite füllen (so oft wie möglich)';b.style.cssText='width:100%;margin:4px 0 6px';(s.closest('label')||s).after(b);}
+ const b=document.createElement('button');b.type='button';b.id='g-mff';b.textContent='📄 Seite füllen (so oft wie möglich)';b.style.cssText='width:100%;margin:4px 0 6px;background:#fde2ec;border:1px solid #e89ab5;border-radius:8px;padding:6px 8px;font-weight:600;cursor:pointer';(s.closest('label')||s).after(b);}
 const _rp=renderProps;renderProps=function(){const r=_rp.apply(this,arguments);try{panel();}catch(e){console.error(e);}return r;};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#g-mff');if(!b)return;const it=items.find(i=>i.id===sel);if(!it)return;rec();
- const keepKn=it.kn;it.kp=1;if(it.d&&it.d[0])it.d=[it.d[0]];render();const el=document.querySelector(`.item[data-id="${it.id}"]`),blk=el&&el.querySelector('.mfb');if(!el||!blk){toast&&toast('Bitte zuerst einen Wochentag wählen.');return;}
- const h=blk.offsetHeight,gap=14,top=it.y-Math.floor(it.y/PH)*PH,free=PH-top-(typeof TOPM!=='undefined'?TOPM:40)-20,k=Math.max(1,Math.min(12,Math.floor((free+gap)/(h+gap))));
+ const keepKn=it.kn;if(it.ab==null||it.ab==='1')it.ab='2';it.kp=1;if(it.d&&it.d[0])it.d=[it.d[0]];render();const el=document.querySelector(`.item[data-id="${it.id}"]`),blk=el&&el.querySelector('.mfb');if(!el||!blk){toast&&toast('Bitte zuerst einen Wochentag wählen.');return;}
+ const h=blk.offsetHeight,gap=it.ab==='3'?30:it.ab==='2'?20:it.ab==='0'?6:13,top=it.y-Math.floor(it.y/PH)*PH,free=PH-top-(typeof TOPM!=='undefined'?TOPM:40)-20,k=Math.max(1,Math.min(12,Math.floor((free+gap)/(h+gap))));
  it.kp=k;if(keepKn==='neu'){window.__GQF=1;rqGen(it);}else it.d=Array.from({length:k},()=>it.d[0]);render();renderProps();toast&&toast(`${k}× auf der Seite – zum Ausschneiden.`);});
 /* Sammelpass und Gutschein */
 POT.push('mfp');TLT.push('mfp');RQT.push('mfp');TLN.mfp='Mathe-Fit: Sammelpass (100 Aufgaben) und Hausübungsgutschein';TLD.mfp={w:714,md:'pass',ziel:100,nm:'Hausübungsgutschein'};
