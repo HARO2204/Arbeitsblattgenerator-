@@ -28623,6 +28623,8 @@ let PZC=0;
 function blob(cx,cy,r,R,amp,n){let p='';for(let k=0;k<=n;k++){const a=k/n*2*Math.PI,rr=r*(1+(R()-0.5)*amp);const x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a);p+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return p+'Z';}
 function smooth(cx,cy,r,R,amp,n){const P=[];for(let k=0;k<n;k++){const a=k/n*2*Math.PI,rr=r*(1+(R()-0.5)*amp);P.push([cx+rr*Math.cos(a),cy+rr*Math.sin(a)]);}let d=`M${((P[0][0]+P[n-1][0])/2).toFixed(1)} ${((P[0][1]+P[n-1][1])/2).toFixed(1)}`;for(let k=0;k<n;k++){const a=P[k],b=P[(k+1)%n];d+=` Q${a[0].toFixed(1)} ${a[1].toFixed(1)} ${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}`;}return d+'Z';}
 function pizza(D,kind,seed,n){const r=D/2,R=sr(seed*97+13),id='pz'+(++PZC);
+ {const PIMG={sal:'pz_salami.webp',sch:'pz_schinken.webp',thu:'pz_thunfisch.webp'}[kind];if(PIMG&&typeof BIMG==='function'){const rot=Math.round(sr(seed*31+7)()*360);/* V809: echte Pizza-Bilder */
+  return `<image href="${BIMG(PIMG)}" x="0" y="0" width="${D}" height="${D}" transform="rotate(${rot} ${r} ${r})"/>`+guides(D,n,true,'#fff').replace(/stroke-width="1.6" stroke-dasharray="6 4"/g,'stroke-width="3.8" stroke-linecap="round"')+guides(D,n,true,'#222');}}
  let s=`<defs><radialGradient id="${id}c" cx="50%" cy="45%" r="55%"><stop offset="78%" stop-color="#e9b566"/><stop offset="92%" stop-color="#d6913f"/><stop offset="100%" stop-color="#b8732c"/></radialGradient>
  <radialGradient id="${id}k" cx="45%" cy="40%" r="65%"><stop offset="0%" stop-color="#fff0b8"/><stop offset="60%" stop-color="#f9d97a"/><stop offset="100%" stop-color="#eab94e"/></radialGradient>
  <radialGradient id="${id}s" cx="40%" cy="35%" r="70%"><stop offset="0%" stop-color="#d0473a"/><stop offset="100%" stop-color="#8f1f1f"/></radialGradient>
