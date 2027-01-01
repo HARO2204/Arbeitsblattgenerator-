@@ -24102,7 +24102,7 @@ window.__Z40C=()=>{const bad=[];let n=0;['dk','bp','sy','vx'].forEach(t=>zrTH[t]
  const P=document.querySelector('.catp[data-c="tx"]');if(P)P.insertAdjacentHTML('beforeend',`<div class="pal" draggable="true" data-t="cutl" style="margin-bottom:8px"><svg viewBox="0 0 100 40"><path d="M6 20H94" stroke="#888" stroke-width="1.6" stroke-dasharray="5 4"/><text x="12" y="25" font-size="15" text-anchor="middle" fill="#555">✂</text></svg><span>${TLN.cutl}</span></div>`);
  /* Nummern beginnen unter jeder Schnittlinie wieder bei 1 */
  const AB='abcdefghijklmnopqrstuvwxyz';
- const _mk=mk;mk=function(it){const ret=_mk.apply(this,arguments);try{if(it.type==='num'){const e=ret&&ret.nodeType?ret:sheet.querySelector('.item[data-id="'+it.id+'"]');const cuts=items.filter(i=>i.type==='cutl').map(i=>i.y);if(cuts.length){const sec=y=>cuts.filter(c=>c<y+4).length;const same=items.filter(i=>i.type==='num'&&i.kind===it.kind&&sec(i.y)===sec(it.y)).sort((a,b)=>a.y-b.y||a.x-b.x),k=same.indexOf(it),dv=e&&e.querySelector('div');if(e&&dv&&k>=0)dv.textContent=it.kind==='n'?(k+1)+'.':AB[k%26]+')';}}}catch(_){}return ret;};
+ const _mk=mk;mk=function(it){const ret=_mk.apply(this,arguments);try{if(it.type==='num'){const e=ret&&ret.nodeType?ret:sheet.querySelector('.item[data-id="'+it.id+'"]');const cuts=items.filter(i=>i.type==='cutl'||(i.head&&i.nrs)).map(i=>i.y);if(cuts.length){const sec=y=>cuts.filter(c=>c<y+4).length;const same=items.filter(i=>i.type==='num'&&i.kind===it.kind&&sec(i.y)===sec(it.y)).sort((a,b)=>a.y-b.y||a.x-b.x),k=same.indexOf(it),dv=e&&e.querySelector('div');if(e&&dv&&k>=0)dv.textContent=it.kind==='n'?(k+1)+'.':AB[k%26]+')';}}}catch(_){}return ret;};
  const H=i=>{const e=elOf(i.id);return e?e.offsetHeight:0;};
  const curPage=()=>{const s=items.find(i=>i.id===sel);if(s)return Math.floor(s.y/PH);const c=items.filter(i=>i.type==='cutl');return c.length?Math.floor(c[c.length-1].y/PH):0;};
  window.halfCut=function(){const p=curPage(),y=Math.round(p*PH+PH/2-8);if(items.some(i=>i.type==='cutl'&&Math.abs(i.y-y)<30)){toast('Auf dieser Seite gibt es schon eine Schnittlinie.');return;}
@@ -26162,7 +26162,7 @@ const TEI=[
    /* 3) immer noch viel Platz: eine weitere passende Aufgabe anhängen (mit Nummer); V808: auch andere Aufgabenarten der Stunde, Anzahl wird notfalls verkleinert */
    const step3=(onlyMiss)=>{for(let g=0;g<2;g++){const L=P();if(!L.length)break;const bot=Math.max(...L.map(i=>i.y+HT(i)));if(goal-bot<(p===0?150:200))break;
     const onT=L.filter(i=>!SKIP.has(i.type)&&!isMerk(i));const last=onT.slice(-1)[0];if(!last)break;
-    const types=[];(p===0?(window.__tidyOnly||[]):[]).forEach(t=>{const tt=t==='ke4'?'ke':t==='kz4'?'kz':t;if(!onT.some(i=>i.type===tt)&&!types.includes(t))types.push(t);});if(!onlyMiss)onT.slice().reverse().forEach(i=>{if(!types.includes(i.type))types.push(i.type);});if(!types.length)break;
+    const types=[];(p===0?(window.__tidyOnly||[]):[]).forEach(t=>{const tt=t==='ke4'?'ke':t==='kz4'?'kz':t;if(!onT.some(i=>i.type===tt)&&!types.includes(t))types.push(t);});if(!onlyMiss)onT.slice().reverse().forEach(i=>{if(!types.includes(i.type))types.push(i.type);});if(!onlyMiss&&p===0)(window.__tidyExtra||[]).forEach(t=>{const tt=t==='ke4'?'ke':t==='kz4'?'kz':t;if(!onT.some(i=>i.type===tt)&&!types.includes(t))types.push(t);});if(!types.length)break;
     const offp=items.filter(x=>x.y<top||x.y>=top+PH).map(x=>[x,x.y]);const fix=()=>{render();offp.forEach(([x,y])=>{x.y=y;});render();offp.forEach(([x,y])=>{x.y=y;});};
     let ok=false;
     for(const t of types){const src=onT.filter(i=>i.type===t||(t==='ke4'&&i.type==='ke')||(t==='kz4'&&i.type==='kz')).slice(-1)[0]||null;const ny=bot+16,before=items.length;
@@ -26175,9 +26175,10 @@ const TEI=[
      try{fix();}catch(_){}
      let hb=nw.y+HT(nw);const key=ck(nw);
      if(hb>lim&&typeof nw[key]==='number'){const co=Math.max(1,+nw.co||colsOf(nw)||1);for(let n=nw[key]-co;n>=co;n-=co){nw[key]=n;try{rgn(nw);fix();}catch(_){break;}hb=nw.y+HT(nw);if(hb<=lim)break;}}
-     if(hb>lim||HT(nw)<20){items.splice(items.indexOf(nw),1);if(nn)items.splice(items.indexOf(nn),1);try{fix();}catch(_){}continue;}
+     let dup=false;try{const LN=x=>{const e=elOf(x.id);return e?(e.innerText||'').split('\n').map(l=>l.trim()).filter(l=>l.length>14):[];};const mine=new Set(LN(nw));if(mine.size){const oth=items.filter(x=>x!==nw&&x.type===nw.type);let same=0;oth.forEach(x=>LN(x).forEach(l=>{if(mine.has(l))same++;}));dup=same>=2;}}catch(_){}
+     if(dup||hb>lim||HT(nw)<20){items.splice(items.indexOf(nw),1);if(nn)items.splice(items.indexOf(nn),1);try{fix();}catch(_){}continue;}
      ok=true;break;}
-    if(!ok&&!onlyMiss&&p===0&&goal-bot>=150){/* Fallback: 4.0-Aufgabe (Denkaufgaben) zum Thema der Seite */
+    if(!ok&&!onlyMiss&&p===0&&goal-bot>=150&&!window.__tidyNo40){/* Fallback: 4.0-Aufgabe (Denkaufgaben) zum Thema der Seite */
      const thOf=t=>{let r='';try{r=zrTheme(t)||'';}catch(_){}if(r)return r;return /^(wng|wb|wl|wk|ws|wal|wua|wst|wmw)/.test(t)?'wi,wr':/^(dq|dz|dh|ffd)/.test(t)?'dq':/^smt$/.test(t)?'bp,sy':/^(sps|spa|kgr)$/.test(t)?'sy':/^zg/.test(t)?'gz':/^mb/.test(t)?'mb':/^gs/.test(t)?'mu':/^(ss|sd|sb)/.test(t)?'ss':/^(qw|vko|vsa|vra|k4)/.test(t)?'vq':/^(gel|gep|gqw|gez|ges|ttx|twt)$/.test(t)?'te':/^(b[0-9a-z]*|pzw)$/.test(t)?'br':/^(rom|cmp|nb|ugk)$/.test(t)?'nb':/^(vp|vl|vt|vs|mgb|mm|mv|ffm|vk|vsz|v4)$/.test(t)?'re':/^pn/.test(t)?'pn':/^(ke|kz)$/.test(t)?'kd,kk':/^(anm|wba)$/.test(t)?'ko':'';};
      let th='';for(const i of onT.slice().reverse()){th=thOf(i.type);if(th)break;}
      if(th){const ny=bot+16,before=items.length;try{add('zr',last.x||40,ny);}catch(_){}
@@ -26204,8 +26205,8 @@ const TEI=[
   render();}
  async function make(S,msg){const w=W();if(!w)throw new Error('Wunschblatt nicht gefunden');
   const raw=S.thema+(S.kl&&!/klasse/i.test(S.thema)?', '+S.kl+'. Klasse':'');
-  const o=w.parse(raw+', mit Merkkasten');o.merk=true;o.merkTop=true;o.clear=true;o.pgSel=1;o.loes=!!S.loes;o.title=true;
-  const P=w.plan(o);if(S.only)forceP(w,P,S.only,S.mkT);if(!P.picked.filter(x=>x.on&&!x.merk).length)return {err:'Zu „'+S.thema+'“ habe ich keine passenden Aufgaben gefunden. Probiere ein anderes Stichwort, z. B. „Brüche kürzen“.'};
+  const o=w.parse(raw+(S.noMerk?'':', mit Merkkasten'));o.merk=!S.noMerk;o.merkTop=!S.noMerk;o.clear=true;o.pgSel=1;o.loes=!!S.loes;o.title=true;
+  const P=w.plan(o);if(S.noMerk)P.picked.forEach(x=>{if(x.merk)x.on=false;});if(S.only)forceP(w,P,S.only,S.noMerk?null:S.mkT);if(S.noMerk)P.picked.forEach(x=>{if(x.merk)x.on=false;});if(!P.picked.filter(x=>x.on&&!x.merk).length)return {err:'Zu „'+S.thema+'“ habe ich keine passenden Aufgaben gefunden. Probiere ein anderes Stichwort, z. B. „Brüche kürzen“.'};
   S.titel=S.titel||P.title||S.thema;P.title=S.titel;if(!S.ziel)S.ziel=S.titel;
   msg('Übungsblatt mit Merktext wird erstellt …');const r1=await w.build(o,P);
   if(S.mk||S.set){let chg=false;if(S.set){items.filter(i=>S.set[i.type]).forEach(i=>{Object.assign(i,S.set[i.type]);try{if(i.type==='bz'&&typeof bzGen==='function')i.rows=bzGen(i);else if(i.type==='be'&&typeof beGen==='function')i.rows=beGen(i);else if(RQT.includes(i.type))rqGen(i);else tlGen(i);}catch(_){}chg=true;});}const q=S.mk?items.find(i=>i.type===(S.mkT||'b1k')):null;if(q&&q.md!==S.mk)chg=true;if(chg){const HQ=i=>{const e=elOf(i.id);return e?e.offsetHeight:0;};const P1=items.filter(i=>i.y<PH&&i.type!=='num').sort((x,y)=>x.y-y.y),NUM=items.filter(i=>i.y<PH&&i.type==='num').map(n=>{let g=null,bd=60;P1.forEach(i=>{const d=Math.abs(i.y-n.y);if(d<bd){bd=d;g=i;}});return {n,g,off:g?n.y-g.y:0};});
@@ -26220,7 +26221,7 @@ const TEI=[
    {const NN=items.filter(i=>i.type!=='num');for(let k=items.length-1;k>=0;k--){const n=items[k];if(n.type==='num'&&!NN.some(i=>Math.abs(i.y-n.y)<60))items.splice(k,1);}}const o2=w.parse(raw);o2.merk=false;o2.clear=false;o2.n=S.ph?3:4;o2.pgSel=-1;o2.title=false;o2.loes=!!S.loes;const P2=w.plan(o2);if(S.hu)forceP(w,P2,S.hu,null);
    await w.build(o2,P2);await sleep(80);if(S.set){const HH3=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;};const pi=items.filter(i=>i.y>=pg*PH&&i.type!=='num').sort((a,b)=>a.y-b.y);let ch=null;const NM=items.filter(i=>i.y>=pg*PH&&i.type==='num').map(n=>{let g=null,bd=60;pi.forEach(i=>{const d=Math.abs(i.y-n.y);if(d<bd){bd=d;g=i;}});return {n,g,off:g?n.y-g.y:0};});pi.forEach(i=>{if(S.set[i.type]){Object.assign(i,S.set[i.type]);try{if(i.type==='bz'&&typeof bzGen==='function')i.rows=bzGen(i);else if(i.type==='be'&&typeof beGen==='function')i.rows=beGen(i);else if(RQT.includes(i.type))rqGen(i);else tlGen(i);}catch(_){}if(ch==null)ch=i.y;}});if(ch!=null){render();await sleep(80);let y=null;for(const i of pi){if(i.y<ch)continue;if(y==null){y=i.y+HH3(i)+16;continue;}i.y=y;y=i.y+HH3(i)+16;}NM.forEach(o=>{if(o.g)o.n.y=o.g.y+o.off;});render();await sleep(40);}}{const lim=(pg+1)*PH-30,HH2=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;};const drop=items.filter(i=>i.y>=pg*PH&&(i.y>=lim||i.y+HH2(i)>lim+20));if(drop.length){drop.forEach(i=>{const k=items.indexOf(i);if(k>=0)items.splice(k,1);});render();}}}
   /* V798: Arbeitsblätter sinnvoll füllen – unvollständige Reihen ergänzen, freien Platz mit weiteren Aufgaben nutzen */
-  window.__tidyOnly=S.only||[];window.__tidySet=S.set||null;try{await tidyPages();}catch(e){console.warn('tidy',e);}window.__tidyOnly=null;window.__tidySet=null;
+  window.__tidyOnly=S.only||[];window.__tidySet=S.set||null;window.__tidyNo40=!!S.no40;window.__tidyExtra=S.extra||null;try{await tidyPages();}catch(e){console.warn('tidy',e);}window.__tidyOnly=null;window.__tidySet=null;window.__tidyNo40=false;window.__tidyExtra=null;
   /* V805: Einstiegsmaterial (z. B. Pizza-Werkstatt) als eigene Seiten anhängen */
   /* V814: Einstiegsmaterial steht jetzt VOR dem Übungsblatt (ganz oben) */
   if(S.ext&&S.ext.v&&S.ext.v.length){try{msg('Einstiegsmaterial wird erstellt …');const k=S.ext.v.length;items.forEach(i=>{i.y+=k*PH;});const KEEP=items.map(i=>[i,i.y,i.x]);const NEW=[];
@@ -29419,6 +29420,62 @@ let tries=0;const go=()=>{const U=window.__stunde;if(!U||!U.NAT){if(++tries<40)s
   const opt=(h,s)=>({k:P.k+s,l:'🤔 Aufhänger: '+h[0],ph0:['Einstieg',5,'Aufhänger „'+h[0].replace(/\s*\S+$/,'')+'“ (an die Tafel schreiben, projizieren oder vorlesen): '+h[1].replace(/&nbsp;/g,' ')+' – Lösung: '+h[2].replace(/\.$/,'')+'. Besprechen: '+h[3],orig[3]||''],ext:null,
    card:{t:'esk',k:'kp',v:[P.k+s]},mat:[],matCard:['Aufhänger-Kärtchen „'+h[0].replace(/\s*\S+$/,'')+'“ (erste Seite dieser Stunde, 3 Kärtchen pro Blatt zum Zerschneiden)']});
   P.ein={o:[{k:'kein',l:'💬 wie bisher: '+orig[2].slice(0,60)+'…',ph0:orig,ext:null,mat:[]},opt(H[0],'a'),opt(H[1],'b')]};});};setTimeout(go,0);
+}catch(e){console.error(e);}})();
+/* ===== Übungsblätter zur Schularbeit-Vorbereitung (V827) ===== */
+(function(){try{
+const UN={1:[['NAT','Natürliche Zahlen'],['RNZ','Rechnen mit natürlichen Zahlen'],['GEO','Grundlagen der Geometrie'],['WIN','Winkel'],['BRU','Brüche'],['DEZ','Dezimalzahlen'],['RDZ','Rechnen mit Dezimalzahlen'],['MAS','Größen'],['STA','Statistik'],['VAR','Variablen'],['RQ','Rechteck, Quadrat, Quader, Würfel']],
+ 2:[['TEI','Teilbarkeit'],['GZ2','Ganze Zahlen'],['GS2','Lage und Symmetrie'],['BR2','Bruchrechnen']]};
+const SV={1:[['1','1. Schularbeit: Stellenwert, Runden, + und −, Textaufgaben, Strecke/Strahl/Gerade, Parallele/Normale',['n3','n5','z1','z2','e1','e3']],
+  ['2','2. Schularbeit: · und :, Rechenregeln, Brüche, Kreis',['z3','z4','z5','b2','b3','e5']],
+  ['3','3. Schularbeit: Dezimalzahlen, Winkel, Brüche kürzen/erweitern',['d1','d3','d4','y1','w3','b5']],
+  ['4','4. Schularbeit: Längenmaße/Maßstab, Rechteck/Quadrat, Statistik',['g1','g6','r2','r3','s1','s2']]],
+ 2:[['1','1. Schularbeit: Teilbarkeit, ggT/kgV, Ganze Zahlen, Koordinatensystem, Symmetrie',['t2','t5','h2','h3','i1','i2']],
+  ['2','Bruchrechnen: darstellen, kürzen, vergleichen, Bruchteile, rechnen',['c1','c2','c4','c5','c6','c7']]]};
+const short=t=>String(t).replace(/^[^:]*\d+:\s*/,'');
+const tname=t=>{const m=/^(.*?)\s*\d+:\s*(.*)$/.exec(String(t));if(!m)return String(t);const x=m[2];return /^(Addieren|Subtrahieren|Multiplizieren|Dividieren|Vergleichen|Mal |Durch |Verbindung|Am Zahlenstrahl|Zusammenhänge|Eigenschaften|Erweitern|Oberfläche)/.test(x)?m[1]+': '+x:x;};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function copyCss(){if(document.getElementById('sxmcss'))return;const src=[...document.querySelectorAll('style')].find(s=>s.textContent.includes('#sbm .f{'));if(!src)return;const st=document.createElement('style');st.id='sxmcss';st.textContent=src.textContent.replace(/#sbm/g,'#sxm')+'#sxm .svu{margin:6px 0 2px;font-weight:700;font-size:13px}#sxm .svl{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 4px 4px}#sxm .svl label{display:flex;gap:5px;align-items:center;font-size:13px;font-weight:400;margin:0}#sxm .svbox{max-height:38vh;overflow:auto;border:1px solid var(--line,#d5dbe6);border-radius:8px;padding:4px 10px;margin:4px 0 8px}';document.head.appendChild(st);}
+function open(){if(document.getElementById('sxm'))return;const U=window.__stunde;if(!U)return;copyCss();
+ let K=1;try{K=+JSON.parse(localStorage.getItem('vk_klasse_v1')||'0')||1;}catch(_){}if(K!==2)K=1;
+ const m=document.createElement('div');m.id='sxm';
+ m.innerHTML=`<div class="b" role="dialog" aria-label="Übungsblätter zur Schularbeit"><h2>📝 Übungsblätter zur Schularbeit-Vorbereitung</h2>
+ <div class="sub">Für jedes Thema ein eigenes Übungsblatt (eine A4-Seite) mit neuen Aufgaben – im Stil der normalen Übungsblätter, ohne Bewertung und ohne 4.0-Aufgaben. Die Themen sind vorausgewählt und lassen sich frei ändern.</div>
+ <div class="row"><div><label>Klasse</label><select id="sxk"><option value="1">1. Klasse</option><option value="2">2. Klasse</option></select></div>
+ <div style="flex:2"><label>Schularbeit</label><select id="sxs"></select></div></div>
+ <label style="margin-top:8px">Themen (je Thema ein Blatt)</label><div class="svbox" id="sxt"></div>
+ <label class="ck"><input type="checkbox" id="sxmk"> Merktext oben auf jedes Blatt (zum Wiederholen, braucht Platz)</label>
+ <label class="ck"><input type="checkbox" id="sxl" checked> Lösungsblätter im PDF</label>
+ <div class="f"><span class="msg" id="sxmsg">Das aktuelle Blatt wird ersetzt.</span><button type="button" data-a="x">Schließen</button><button type="button" class="go" data-a="go">Übungsblätter erstellen</button></div><div id="sxdone"></div></div>`;
+ document.body.appendChild(m);const $=q=>m.querySelector(q);$('#sxk').value=String(K);
+ const fillS=()=>{const k=+$('#sxk').value;$('#sxs').innerHTML=SV[k].map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join('')+'<option value="">eigene Auswahl</option>';
+  $('#sxt').innerHTML=UN[k].map(([a,n])=>`<div class="svu">${esc(n)}</div><div class="svl">${(U[a]||[]).map(P=>`<label><input type="checkbox" value="${P.k}"> ${esc(short(P.t))}</label>`).join('')}</div>`).join('');fillT();};
+ const fillT=()=>{const k=+$('#sxk').value,v=$('#sxs').value,x=SV[k].find(y=>y[0]===v);if(!x)return;m.querySelectorAll('#sxt input').forEach(c=>{c.checked=x[2].includes(c.value);});};
+ $('#sxk').addEventListener('change',fillS);$('#sxs').addEventListener('change',fillT);
+ $('#sxt').addEventListener('change',()=>{$('#sxs').value='';});
+ fillS();
+ m.addEventListener('click',async e=>{if(e.target===m||e.target.closest('[data-a="x"]')){m.remove();return;}
+  const g=e.target.closest('[data-a="go"]');if(!g)return;
+  const k=+$('#sxk').value,keys=[...m.querySelectorAll('#sxt input:checked')].map(c=>c.value);if(!keys.length){$('#sxmsg').textContent='Bitte mindestens ein Thema auswählen.';return;}
+  const all=UN[k].reduce((a,[u])=>a.concat(U[u]||[]),[]),L=keys.map(q=>all.find(P=>P.k===q)).filter(Boolean);
+  const sx=$('#sxs').value,saN=sx?(SV[k].find(y=>y[0]===sx)||[])[1]:'';const saT=saN&&/^\d\. Schularbeit/.test(saN)?saN.slice(0,14):'Schularbeit';
+  const mk=$('#sxmk').checked,lo=$('#sxl').checked;g.disabled=true;g.textContent='Wird erstellt …';const msg=t=>{$('#sxmsg').textContent=t;};
+  const packs=[];let err='';try{rec();}catch(_){}
+  for(let i=0;i<L.length;i++){const P=L[i];msg(`Blatt ${i+1} von ${L.length}: ${short(P.t)} …`);
+   const S={thema:P.th,kl:P.kl||k,dauer:50,ziel:'',video:'',hue:false,loes:lo,titel:(saT==='Schularbeit'?'Übung':'Übung zur '+saT)+' – '+tname(P.t),only:P.only,set:P.set,mk:mk?P.mk:null,mkT:mk?P.mkT:null,noMerk:!mk,no40:true,extra:(()=>{const u=UN[k].map(x=>U[x[0]]||[]).find(a=>a.includes(P));if(!u)return [];const j=u.indexOf(P);return [].concat((u[j-1]||{}).only||[],(u[j+1]||{}).only||[]).filter(t=>!(P.only||[]).includes(t));})()};
+   let r={};try{r=await U.make(S,()=>{});}catch(x){console.error(x);r={err:'Das hat nicht geklappt.'};}
+   if(r.err){err=short(P.t)+': '+r.err;continue;}
+   const H=it=>{const e=elOf(it.id);return e?e.offsetHeight:0;};const keep=items.filter(it=>it.y<PH-10);/* nur die erste Seite (Übungsblatt) */
+   packs.push([short(P.t),JSON.parse(JSON.stringify(keep))]);}
+  const out=[];packs.forEach(([t,P2],pi)=>{P2.forEach(it=>{const c=JSON.parse(JSON.stringify(it));c.y+=pi*PH;c.id=uid++;out.push(c);});});
+  out.forEach(it=>{if(it.head&&it.y%PH<200)it.nrs=true;});items=out;sel=null;try{render();if(typeof sync==='function')sync();}catch(_){}
+  g.disabled=false;g.textContent='Übungsblätter erstellen';msg(err?'Nicht alles hat geklappt: '+err:'Fertig!');
+  $('#sxdone').innerHTML=packs.length?`<div class="done"><b>✅ ${packs.length} Übungsblätter sind fertig.</b><br>${packs.map((p,i)=>'Seite '+(i+1)+': '+esc(p[0])).join(' · ')}${lo?'<br>Die Lösungen kommen im PDF dazu.':''}<br><span style="font-size:12px;color:#555">Jedes Blatt ist eigenständig – du kannst einzelne Seiten drucken oder löschen. „Neu mischen“ bei einer Aufgabe gibt neue Zahlen.</span></div>`:'';});}
+window.__svOpen=open;
+/* Knopf im Stundenbild-Fenster */
+const addBtn=()=>{const sb=document.getElementById('sbm');if(!sb||sb.querySelector('#sxbtn'))return;const t=sb.querySelector('[data-jp]');const box=t?t.closest('div[style*="fff6e5"]'):null;if(!box)return;
+ box.insertAdjacentHTML('beforeend',`<div style="margin-top:8px"><button type="button" id="sxbtn" style="font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid #1f3b73;background:#eaf1fb;color:#1f3b73;cursor:pointer">📝 Übungsblätter zur Schularbeit-Vorbereitung</button></div>`);
+ sb.querySelector('#sxbtn').addEventListener('click',e=>{e.stopPropagation();sb.remove();open();});};
+new MutationObserver(addBtn).observe(document.body,{childList:true});
 }catch(e){console.error(e);}})();
 /* ===== Mathe-Fit: Partnerzahlen (V822) ===== */
 (function(){try{const T=window.SCR_TEST;if(!T)return;const {G,TH}=T,{R,P,Q}=T.H;const N=x=>x.toLocaleString('de-AT');
