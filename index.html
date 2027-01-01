@@ -29506,6 +29506,85 @@ let n=0;const upd=()=>{try{const R=RQP.mft;if(R){const o=R.find(e=>e[0]==='th');
  if(!R.some(e=>e[0]==='wb')){const opts=[['auto','automatisch (nach dem heutigen Datum)']].concat(U[1].map(u=>[u[0],'1. Kl.: bis '+u[2]]),U[2].map(u=>[u[0],'2. Kl.: bis '+u[2]]));const i=R.findIndex(e=>e[0]==='th2');R.splice(i>-1?i+1:R.length,0,['wb','sel',opts,'Wiederholung: bis zu welcher Einheit?',it=>it.th==='wdh']);}
  {const iw=R.findIndex(e=>e[0]==='wb'),i2=R.findIndex(e=>e[0]==='th2');if(iw>-1&&i2>-1&&iw!==i2+1){const [e]=R.splice(iw,1);R.splice(R.findIndex(x=>x[0]==='th2')+1,0,e);}}}}catch(_){}if(++n<30)setTimeout(upd,500);};upd();
 }catch(e){console.error(e);}})();
+/* ===== Mathe-Fit: 7 weitere Themen (V828) ===== */
+(function(){try{const T=window.SCR_TEST;if(!T)return;const {G,TH}=T,{R,P,Q,FR,gcd}=T.H;const N=x=>Number(x).toLocaleString('de-AT');
+const SV=(w,h,c)=>`<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="width:${w}px;height:${h}px;max-width:none;display:inline-block;vertical-align:middle;-webkit-print-color-adjust:exact;print-color-adjust:exact">${c}</svg>`;
+/* ---------- Römische Zahlen ---------- */
+const toR=n=>{const V=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [v,r] of V)while(n>=v){s+=r;n-=v;}return s;};
+const rm=(lo,hi)=>()=>{const n=R(lo,hi);return P([0,1])?Q(`${N(n)} = ___`,toR(n),{nl:1}):Q(`${toR(n)} = ___`,N(n),{nl:1});};
+G.rom1=rm(1,39);G.rom2=rm(40,400);G.rom3=rm(400,3999);
+G.romJ=()=>{const y=R(1500,2030);return Q(`Das Jahr ${y} römisch:`,toR(y),{w:'f'});};
+G.romF=()=>{const [w,n]=P([['IC',99],['IIX',8],['VV',10],['XM',990],['IL',49],['IIII',4],['VX',5],['LL',100]]);return Q(`Tim schreibt ${N(n)} als ${w}. Richtig?`,'nein, '+toR(n),{w:'f'});};
+TH.rom=['Römische Zahlen',[['rom1'],['rom1','rom2','rom2'],['rom2','rom3','romJ','romF']]];
+/* ---------- Geometrie-Grundbegriffe ---------- */
+const EP=[['Eine Strecke',2],['Ein Strahl',1],['Eine Gerade',0]];
+G.gbE=()=>{const [a,n]=P(EP);return Q(`${a} hat ___ Endpunkt${n===1?'':'e'}.`,n,{nl:1});};
+const BG=[['Zwei Geraden, die einander im rechten Winkel schneiden, stehen ___ aufeinander.','normal'],['Zwei Geraden, die einander nie schneiden, sind ___.','parallel'],['Die Strecke vom Mittelpunkt zur Kreislinie heißt ___.','Radius'],['Die längste Strecke durch den Mittelpunkt eines Kreises heißt ___.','Durchmesser'],['Der kürzeste Weg von einem Punkt zu einer Geraden heißt ___.','Abstand'],['Eine gerade Linie mit Anfangspunkt, aber ohne Endpunkt, heißt ___.','Strahl'],['Eine gerade Linie ohne Anfang und ohne Ende heißt ___.','Gerade'],['Eine Strecke zwischen zwei Punkten der Kreislinie heißt ___.','Sehne'],['Der Punkt, von dem alle Punkte der Kreislinie gleich weit entfernt sind, heißt ___.','Mittelpunkt']];
+G.gbB=()=>{const [q,a]=P(BG);return Q(q,a,{nl:1,w:'f'});};
+G.gbS=()=>{const [g,h]=P([['g','h'],['a','b'],['p','q'],['AB','CD']]);return P([0,1])?Q(`Kurz: ${g} ist parallel zu ${h}.`,`${g} ∥ ${h}`):Q(`Kurz: ${g} steht normal auf ${h}.`,`${g} ⊥ ${h}`);};
+G.gbRD=()=>{const r=R(2,12);return P([0,1])?Q(`r = ${r} cm → d = ___`,`${2*r} cm`,{nl:1}):Q(`d = ${2*r} cm → r = ___`,`${r} cm`,{nl:1});};
+G.gbRD3=()=>{const r=R(3,25)/2,d=r*2;return P([0,1])?Q(`r = ${N(r)} cm → d = ___`,`${N(d)} cm`,{nl:1}):Q(`d = ${N(d)} cm → r = ___`,`${N(r)} cm`,{nl:1});};
+TH.gbg=['Geometrie-Grundbegriffe (Strecke, Gerade, Kreis …)',[['gbE','gbB','gbRD'],['gbB','gbRD','gbS','gbE'],['gbB','gbRD3','gbS','gbB']]];
+/* ---------- Statistik: Strichliste und Diagramme ---------- */
+const tally=n=>{let s='',x=2;const g=Math.floor(n/5),r=n%5;for(let i=0;i<g;i++){for(let k=0;k<4;k++)s+=`<line x1="${x+k*5}" y1="2" x2="${x+k*5}" y2="18" stroke="currentColor" stroke-width="1.6"/>`;s+=`<line x1="${x-2}" y1="15" x2="${x+17}" y2="5" stroke="currentColor" stroke-width="1.6"/>`;x+=26;}for(let k=0;k<r;k++)s+=`<line x1="${x+k*5}" y1="2" x2="${x+k*5}" y2="18" stroke="currentColor" stroke-width="1.6"/>`;x+=r*5;return SV(Math.max(8,x+2),20,s);};
+G.stS=()=>{const n=R(4,23);return Q(`${tally(n)} = ___`,n,{nl:1,L:16});};
+G.stZ=()=>{const n=R(7,29);return Q(`${n} Striche = ___ · 5 + ___`,`${Math.floor(n/5)} · 5 + ${n%5}`,{nl:1});};
+const bars=(lv)=>{const st=lv===1?1:P([2,5]),mx=lv===1?6:5,L=['A','B','C','D'],V=L.map(()=>R(1,mx)*st),top=Math.max(...V);const H=50,W=118,ml=18,mb=12,ph=H-mb-3,yS=v=>H-mb-v/top*ph*0.95;let s='';
+ const ticks=lv===1?Array.from({length:top+1},(_,i)=>i):Array.from({length:Math.floor(top/st)+1},(_,i)=>i*st);ticks.forEach(t=>{const y=yS(t).toFixed(1);s+=`<line x1="${ml}" y1="${y}" x2="${W-2}" y2="${y}" stroke="#bbb" stroke-width=".6"/>`;if(t%(2*st)===0)s+=`<text x="${ml-3}" y="${(+y+3).toFixed(1)}" font-size="8" text-anchor="end" fill="currentColor">${t}</text>`;});
+ V.forEach((v,i)=>{const x=ml+5+i*24;s+=`<rect x="${x}" y="${yS(v).toFixed(1)}" width="14" height="${(H-mb-yS(v)).toFixed(1)}" fill="#7fb3e0" stroke="currentColor" stroke-width=".8"/><text x="${x+7}" y="${H-2}" font-size="9" text-anchor="middle" fill="currentColor">${L[i]}</text>`;});
+ s+=`<line x1="${ml}" y1="2" x2="${ml}" y2="${H-mb}" stroke="currentColor" stroke-width="1"/><line x1="${ml}" y1="${H-mb}" x2="${W-2}" y2="${H-mb}" stroke="currentColor" stroke-width="1"/>`;return {svg:SV(W,H,s),V,L};};
+G.stD=(lv)=>{const {svg,V,L}=bars(lv||2),i=R(0,3);let j=R(0,3);while(j===i)j=R(0,3);const v=P(lv===1?['w','w','m']:['w','m','s']);
+ if(v==='w'||V[i]===V[j])return Q(`${svg} ${L[i]} = ___`,V[i],{nl:1,L:22});if(v==='m'){const a=V[i]>=V[j]?i:j,b=a===i?j:i;return Q(`${svg} ${L[a]} mehr als ${L[b]}: ___`,V[a]-V[b],{nl:1,L:30});}return Q(`${svg} zusammen: ___`,V.reduce((x,y)=>x+y,0),{nl:1,L:30});};
+G.stSp=()=>{const L=Array.from({length:5},()=>R(3,40));return Q(`Spannweite: ${L.join('; ')}`,Math.max(...L)-Math.min(...L));};
+TH.sta1=['Statistik: Strichliste und Diagramme ablesen',[['stS','stD','stZ','stS'],['stS','stD','stZ','stSp'],['stD','stSp','stMw','stSp']]];
+/* ---------- Maßstab ---------- */
+const len=cm=>cm>=100000?N(cm/100000)+' km':cm>=100?N(cm/100)+' m':N(cm)+' cm';
+G.ms1=()=>{const M=P([10,20,50,100,200,500,1000]),d=R(2,9);return Q(`1 : ${N(M)} – Plan ${d} cm = ___ echt`,len(d*M),{nl:1,L:32});};
+G.ms2=()=>{const M=P([10000,25000,50000,100000,200000]),d=R(2,12);return Q(`1 : ${N(M)} – Karte ${d} cm = ___ echt`,len(d*M),{nl:1,L:33});};
+G.ms3=()=>{const M=P([100,1000,50000,100000]),d=R(2,9),e=d*M;return Q(`1 : ${N(M)} – echt ${len(e)} = ___ im Plan`,d+' cm',{nl:1,L:33});};
+G.msV=()=>{const k=P([2,5,10]),e=R(2,9);return Q(`${k} : 1 – Bild ${e*k} mm = ___ echt`,e+' mm',{nl:1});};
+TH.mst=['Maßstab',[['ms1','ms1','ms3'],['ms1','ms2','ms3'],['ms2','ms3','msV','ms2']]];
+/* ---------- Primzahlen ---------- */
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true;};
+G.prP=()=>{let n=R(2,99);if(P([0,1]))while(!isP(n))n++;else if(n%2===0&&n>2&&P([0,1]))n++;return Q(`Ist ${n} eine Primzahl?`,isP(n)?'ja':'nein');};
+G.prN=()=>{const n=R(10,90);let m=n+1;while(!isP(m))m++;return Q(`Nächste Primzahl nach ${n}:`,m);};
+G.prL=()=>{const a=P([10,20,30,40,50,60,70,80,90]),L=[];for(let i=a;i<=a+10;i++)if(isP(i))L.push(i);return Q(`Primzahlen von ${a} bis ${a+10}:`,L.join(', '));};
+const pfz=k=>{const Pr=[2,2,2,3,3,5,7];const f=Array.from({length:k},()=>P(Pr)).sort((a,b)=>a-b);return [f.reduce((a,b)=>a*b,1),f];};
+G.prZ=()=>{const [n,f]=pfz(P([2,3,3]));return Q(`${n} = ___ (Primfaktoren)`,f.join(' · '),{nl:1});};
+G.prZ3=()=>{const [n,f]=pfz(P([3,4,4]));return Q(`${N(n)} = ___ (Primfaktoren)`,f.join(' · '),{nl:1});};
+G.prGG=()=>{const g=P([2,3,4,5,6,7,8,9,12]);let a,b;do{a=R(2,7);b=R(2,7);}while(a===b||gcd(a,b)>1);return P([0,1])?Q(`ggT(${g*a}, ${g*b}) = ___`,g,{nl:1}):Q(`kgV(${g*a}, ${g*b}) = ___`,g*a*b,{nl:1});};
+TH.prim=['Primzahlen und Primfaktorzerlegung',[['prP','prN','prL'],['prP','prZ','prN','prL'],['prZ3','prGG','prP','prGG']]];
+/* ---------- Koordinatensystem ---------- */
+const kos=(lo,hi,pts)=>{const n=hi-lo,c=n>6?8:8,W=n*c+22,ml=12,X=v=>ml+(v-lo)*c,Y=v=>6+(hi-v)*c;let s='';for(let v=lo;v<=hi;v++){s+=`<line x1="${X(v)}" y1="${Y(hi)}" x2="${X(v)}" y2="${Y(lo)}" stroke="#ccc" stroke-width=".6"/><line x1="${X(lo)}" y1="${Y(v)}" x2="${X(hi)}" y2="${Y(v)}" stroke="#ccc" stroke-width=".6"/>`;}
+ const ax=lo<0?0:lo;s+=`<line x1="${X(lo)}" y1="${Y(ax)}" x2="${X(hi)+4}" y2="${Y(ax)}" stroke="currentColor" stroke-width="1.1"/><line x1="${X(ax)}" y1="${Y(lo)}" x2="${X(ax)}" y2="${Y(hi)-4}" stroke="currentColor" stroke-width="1.1"/>`;
+ Array.from({length:n+1},(_,i)=>lo+i).forEach(v=>{if(v===0||(lo<0&&v%2))return;s+=`<text x="${X(v)}" y="${Y(ax)+9}" font-size="7" text-anchor="middle" fill="currentColor">${v}</text><text x="${X(ax)-2}" y="${Y(v)+2.5}" font-size="7" text-anchor="end" fill="currentColor">${v}</text>`;});
+ s+=`<text x="${X(ax)-2}" y="${Y(ax)+8}" font-size="7" text-anchor="end" fill="currentColor">0</text>`;
+ pts.forEach(([x,y,l])=>{const a=X(x),b=Y(y);s+=`<path d="M${a-3} ${b-3}L${a+3} ${b+3}M${a+3} ${b-3}L${a-3} ${b+3}" stroke="#1a4fb5" stroke-width="1.5"/><text x="${x===hi?a-4:a+4}" y="${b<14?b+10:b-3}" text-anchor="${x===hi?'end':'start'}" font-size="8" font-weight="700" fill="#1a4fb5">${l}</text>`;});return SV(W,(hi-lo)*c+20,s);};
+const cs=v=>v<0?'−'+(-v):String(v);
+G.kos1=()=>{const x=R(1,6),y=R(1,6);return Q(`${kos(0,6,[[x,y,'A']])} A(___/___)`,`A(${x}/${y})`,{nl:1,L:22});};
+G.kos2=()=>{const x=R(0,8),y=R(1,8);let u=R(0,8),v=R(0,8);if(u===x&&v===y)u=(u+3)%9;return Q(`${kos(0,8,[[x,y,'A'],[u,v,'B']])} A(___/___) B(___/___)`,`A(${x}/${y}), B(${u}/${v})`,{nl:1,L:33});};
+G.kos3=()=>{let x,y;do{x=R(-4,4);y=R(-4,4);}while(x===0||y===0);return Q(`${kos(-4,4,[[x,y,'P']])} P(___/___)`,`P(${cs(x)}/${cs(y)})`,{nl:1,L:22});};
+G.kosX=()=>{const v=R(1,9);return P([0,1])?Q(`P liegt auf der x-Achse: P(${v}/___)`,0,{nl:1}):Q(`P liegt auf der y-Achse: P(___/${v})`,0,{nl:1});};
+G.kosA=()=>{const y=R(0,9),a=R(0,4),b=a+R(2,6);return P([0,1])?Q(`Abstand A(${a}/${y}) – B(${b}/${y}): ___`,b-a,{nl:1}):Q(`Abstand A(${y}/${a}) – B(${y}/${b}): ___`,b-a,{nl:1});};
+G.kosR=()=>{let a=R(1,8),b=R(1,8),c=R(1,8),d=R(1,8);while(a===c)c=R(1,8);const r=P([0,1]);return r?Q(`Weiter rechts? A(${a}/${b}), B(${c}/${d})`,a>c?'A':'B'):Q(`Weiter oben? A(${b}/${a}), B(${d}/${c})`,a>c?'A':'B');};
+G.kosQ=()=>{let x,y;do{x=R(-9,9);y=R(-9,9);}while(x===0||y===0);const q=x>0&&y>0?'I':x<0&&y>0?'II':x<0?'III':'IV';return Q(`P(${cs(x)}/${cs(y)}) liegt im ___ Quadranten.`,q+'.',{nl:1});};
+G.kosS=()=>{let x,y;do{x=R(-6,6);y=R(-6,6);}while(x===0||y===0);return P([0,1])?Q(`Spiegle P(${cs(x)}/${cs(y)}) an der x-Achse: P′ = ___`,`P′(${cs(x)}/${cs(-y)})`,{nl:1,w:'f'}):Q(`Spiegle P(${cs(x)}/${cs(y)}) an der y-Achse: P′ = ___`,`P′(${cs(-x)}/${cs(y)})`,{nl:1,w:'f'});};
+TH.kos=['Koordinatensystem',[['kos1','kosX','kosR','kosA'],['kos2','kos1','kosA','kosQ','kosR','kosX'],['kos3','kosQ','kosS','kosA','kosQ']]];
+/* ---------- Brüche multiplizieren und dividieren ---------- */
+const red=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);if(n>d)return FR(n,d)+' = '+Math.floor(n/d)+(n%d?FR(n%d,d):'');return FR(n,d);};
+const fr=()=>{let d,n;do{d=P([2,3,4,5,6,7,8,9,10]);n=R(1,d-1);}while(gcd(n,d)>1);return [n,d];};
+G.bdM=()=>{const [a,b]=fr(),[c,d]=fr();return Q(`${FR(a,b)} · ${FR(c,d)} =`,red(a*c,b*d));};
+G.bdD=()=>{const [a,b]=fr(),[c,d]=fr();return Q(`${FR(a,b)} : ${FR(c,d)} =`,red(a*d,b*c));};
+G.bdK=()=>{if(P([0,0,1])){const n=R(2,12);return Q(`Kehrwert von ${n}:`,FR(1,n));}const [a,b]=fr();return Q(`Kehrwert von ${FR(a,b)}:`,a===1?String(b):FR(b,a));};
+G.bdGZ=()=>{const g=R(1,3),[a,b]=fr(),[c,d]=fr(),n=g*b+a;return P([0,1])?Q(`${g}${FR(a,b)} · ${FR(c,d)} =`,red(n*c,b*d)):Q(`${g}${FR(a,b)} : ${FR(c,d)} =`,red(n*d,b*c));};
+TH.brd=['Brüche multiplizieren und dividieren',[['bdM','bdK','bdM'],['bdM','bdD','bdK','bdD'],['bdM','bdD','bdGZ','bdGZ']]];
+/* ---------- in die Auswahl einfügen ---------- */
+const ADD=[['rom','stw'],['gbg','wink',true],['sta1','st',true],['mst','grd'],['prim','teil'],['kos','gz'],['brd','brr']];
+let n=0;const upd=()=>{try{const R0=RQP.mft;if(R0){['th','th2'].forEach(f=>{const o=R0.find(e=>e[0]===f);if(!o)return;ADD.forEach(([k,after,before])=>{if(o[2].some(x=>x[0]===k))return;const i=o[2].findIndex(x=>x[0]===after);o[2].splice(i>-1?(before?i:i+1):o[2].length,0,[k,TH[k][0]]);});});}}catch(_){}if(++n<30)setTimeout(upd,500);};upd();
+/* Wiederholung nach Jahresplan: passende neue Themen zuordnen */
+const W=window.__WDH;if(W&&W.U){const A=(kl,u,add,rm)=>{const r=W.U[kl].find(x=>x[0]===u);if(!r)return;if(rm)r[3]=r[3].filter(t=>!rm.includes(t));add.forEach(t=>{if(!r[3].includes(t))r[3].push(t);});};
+ A(1,'NAT',['rom']);A(1,'WIN',['gbg']);A(1,'MAS',['mst']);A(1,'STA',['sta1'],['lg']);A(2,'TEI',['prim']);A(2,'GS2',['kos']);A(2,'BR2',['brd']);A(2,'ST2',['sta1']);}
+}catch(e){console.error(e);}})();
 /* ===== Mathe-Fit-Reiter: 5-Minuten-Mathe-Fit an erster Stelle (V818) ===== */
 (function(){let n=0;const go=()=>{try{const P=document.querySelector('#left .catp[data-c="mfit"]');if(P){const H=[...P.children].find(x=>!x.classList.contains('pal')&&/^⏱️\s*Tägliches Mathe-Fit/.test((x.textContent||'').trim()));const T=P.querySelector(':scope > .pal[data-t="mft"]'),S=P.querySelector(':scope > .pal[data-t="mfp"]');
  if(T&&P.firstElementChild!==(H||T)){const L=[H,T,S].filter(Boolean);P.prepend(...L);if(S)S.style.marginBottom=S.style.marginBottom||'10px';}}}catch(e){}if(++n<40)setTimeout(go,400);};setTimeout(go,0);})();
