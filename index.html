@@ -15552,7 +15552,7 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||!t.datase
 (function(){try{
 const SCT=['scr','sca','mft'];POT.push(...SCT);TLT.push(...SCT);RQT.push(...SCT);
 Object.assign(TLN,{scr:'Screeningbogen (1.–4. Klasse)',sca:'Screening: Auswerteraster mit Ampel',mft:'Mathe-Fit: 5 Minuten jeden Tag'});
-TLD.scr={w:714,kl:'1',ver:'A',rl:true};TLD.sca={w:714,kl:'1',n:25};TLD.mft={w:714,kl:'1',ab:'1',tag:'mo',lv:'2',co:2,th:'plan',th2:'-',n:0};
+TLD.scr={w:714,kl:'1',ver:'A',rl:true};TLD.sca={w:714,kl:'1',n:25};TLD.mft={w:714,kl:'1',ab:'1',tag:'mo',lv:'2',co:2,th:'e1x1',th2:'-',n:0};
 /* --- Zufall mit Startwert (Version A/B/C bleiben immer gleich) --- */
 const seeded=(seed,fn)=>{const r=Math.random;let s=seed>>>0;Math.random=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};window.__SEED=(window.__SEED||0)+1;try{return fn();}finally{Math.random=r;window.__SEED--;}};
 const R=(l,h,s)=>{s=s||1;return l+s*Math.floor(Math.random()*(Math.floor((h-l)/s)+1));},P=a=>a[Math.floor(Math.random()*a.length)],SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
@@ -29253,7 +29253,7 @@ let tries=0;const go=()=>{const U=window.__stunde;if(!U||!U.NAT){if(++tries<40)s
  if(T&&P.firstElementChild!==(H||T)){const L=[H,T,S].filter(Boolean);P.prepend(...L);if(S)S.style.marginBottom=S.style.marginBottom||'10px';}}}catch(e){}if(++n<40)setTimeout(go,400);};setTimeout(go,0);})();
 /* ===== Mathe-Fit: Thema direkt unter Klasse, hellblau hinterlegt (V820) ===== */
 (function(){let n=0;const go=()=>{try{const R=RQP.mft;if(R){const ix=k=>R.findIndex(e=>e[0]===k);const kl=ix('kl');['th2','th'].forEach(k=>{const i=ix(k);if(i>-1&&kl>-1&&i!==ix('kl')+1+(k==='th2'?1:0)){const [e]=R.splice(i,1);R.splice(ix('kl')+1+(k==='th2'?(ix('th')>-1&&ix('th')===ix('kl')+1?1:0):0),0,e);}});
- const a=ix('kl'),b=ix('th'),c=ix('th2');if(b!==a+1){const [e]=R.splice(b,1);R.splice(ix('kl')+1,0,e);}if(c>-1&&ix('th2')!==ix('th')+1){const [e]=R.splice(ix('th2'),1);R.splice(ix('th')+1,0,e);}}}catch(e){}if(++n<30)setTimeout(go,500);};setTimeout(go,0);
+ {const T=R.find(e=>e[0]==='th');if(T&&Array.isArray(T[2])){const L=T[2],i1=L.findIndex(o=>o[0]==='e1x1');if(i1>0){const [o]=L.splice(i1,1);L.unshift(o);}const ip=L.findIndex(o=>o[0]==='plan');if(ip>-1&&ip<L.length-1){const [o]=L.splice(ip,1);L.push(o);}}}const a=ix('kl'),b=ix('th'),c=ix('th2');if(b!==a+1){const [e]=R.splice(b,1);R.splice(ix('kl')+1,0,e);}if(c>-1&&ix('th2')!==ix('th')+1){const [e]=R.splice(ix('th2'),1);R.splice(ix('th')+1,0,e);}}}catch(e){}if(++n<30)setTimeout(go,500);};setTimeout(go,0);
  const st=document.createElement('style');st.textContent='#rp select[data-rq="th"]{background:#e8f3fc!important;border-color:#9cc3e6!important}';document.head.appendChild(st);})();
 /* ===== Üben daheim (V781): Kinder üben zuhause, nichts wird übertragen ===== */
 (function(){try{
