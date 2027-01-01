@@ -29261,6 +29261,22 @@ G.ptzK=()=>{const [a,b,c]=P([[4,25,100],[2,50,100],[5,20,100],[8,125,1000],[2,5,
 TH.ptz=['Partnerzahlen (Produkt 10, 100, 1 000, 200, 2 000 …)',[['ptz1'],['ptz2','ptz2','ptzW','ptz1'],['ptz3','ptzW','ptzK','ptzK']]];
 let n=0;const upd=()=>{try{const o=RQP.mft&&RQP.mft.find(e=>e[0]==='th');if(o&&!o[2].some(x=>x[0]==='ptz')){const i=o[2].findIndex(x=>x[0]==='kopf');o[2].splice(i>-1?i+1:o[2].length,0,['ptz',TH.ptz[0]]);}}catch(_){}if(++n<30)setTimeout(upd,500);};upd();
 }catch(e){console.error(e);}})();
+/* ===== Mathe-Fit: Wiederholung bis jetzt (nach Jahresplan) (V824) ===== */
+(function(){try{const T=window.SCR_TEST;if(!T)return;const {G,TH}=T,{P}=T.H;
+const U={1:[['NAT',0,'Natürliche Zahlen',['stw','zstr']],['RNZ',1,'Rechnen mit natürlichen Zahlen',['kopf','schr','vrg','e1x1','ptz']],['WIN',3,'Geometrie und Winkel',['wink']],['BRU',4,'Brüche',['br1']],['DEZ',5,'Dezimalzahlen',['dez']],['RDZ',6,'Rechnen mit Dezimalzahlen',['dez','grd']],['MAS',6,'Größen',['gr','grd']],['STA',7,'Statistik',['lg']],['VAR',8,'Variablen',['term','gl']],['RQ1',8,'Rechteck und Quadrat',['umf']],['RQ2',9,'Quader und Würfel',['flm']]],
+ 2:[['TEI',0,'Teiler und Vielfache',['teil']],['GZ2',1,'Ganze Zahlen',['gz']],['GS2',2,'Lage und Symmetrie',['wink']],['BR2',3,'Bruchrechnen',['brr','brg']],['DR2',5,'Dreiecke',['wink']],['VA2',5,'Variablen',['term','gl']],['PR2',6,'Proportionalität',['st']],['VK2',7,'Vierecke',['geo']],['FL2',7,'Flächeninhalte',['geo','form']],['PZ2',8,'Prozentrechnung',['pz']],['ST2',9,'Statistik',['st']]]};
+const monthIdx=()=>{const m=new Date().getMonth();return m>=8?m-8:(m<=5?m+4:99);};
+const allowed=(kl,wb)=>{const L=U[kl]||U[1];let upto;if(wb&&wb!=='auto'){const i=L.findIndex(u=>u[0]===wb);upto=i>-1?i:L.length-1;}else{const mi=monthIdx();upto=-1;L.forEach((u,i)=>{if(u[1]<=mi)upto=i;});if(upto<0)upto=0;}
+ const th=[...new Set(L.slice(0,upto+1).flatMap(u=>u[3]))].filter(t=>TH[t]&&TH[t][1]);return th.length?th:['kopf'];};
+let CTX={kl:'1',wb:'auto'};
+G.wdh=(lv)=>{const A=allowed(CTX.kl,CTX.wb);for(let g=0;g<20;g++){const th=P(A),L=TH[th][1][(lv||2)-1]||TH[th][1][0];const key=P(L);if(!G[key])continue;const x=G[key](lv);if(x&&!x.fig&&!x.sa)return x;}return G.e1x1?G[P(TH.e1x1[1][(lv||2)-1])](lv):{q:'?',a:''};};
+TH.wdh=['Wiederholung bis jetzt (nach Jahresplan)',[['wdh'],['wdh'],['wdh']]];
+{const _g=rqGen;rqGen=function(it){if(it&&it.type==='mft'){CTX={kl:String(it.kl||'1'),wb:it.wb||'auto'};}return _g.apply(this,arguments);};}
+window.__WDH={U,allowed,monthIdx};
+let n=0;const upd=()=>{try{const R=RQP.mft;if(R){const o=R.find(e=>e[0]==='th');if(o&&!o[2].some(x=>x[0]==='wdh')){const i=o[2].findIndex(x=>x[0]==='ptz');o[2].splice(i>-1?i+1:1,0,['wdh','🔁 '+TH.wdh[0]]);}
+ if(!R.some(e=>e[0]==='wb')){const opts=[['auto','automatisch (nach dem heutigen Datum)']].concat(U[1].map(u=>[u[0],'1. Kl.: bis '+u[2]]),U[2].map(u=>[u[0],'2. Kl.: bis '+u[2]]));const i=R.findIndex(e=>e[0]==='th2');R.splice(i>-1?i+1:R.length,0,['wb','sel',opts,'Wiederholung: bis zu welcher Einheit?',it=>it.th==='wdh']);}
+ {const iw=R.findIndex(e=>e[0]==='wb'),i2=R.findIndex(e=>e[0]==='th2');if(iw>-1&&i2>-1&&iw!==i2+1){const [e]=R.splice(iw,1);R.splice(R.findIndex(x=>x[0]==='th2')+1,0,e);}}}}catch(_){}if(++n<30)setTimeout(upd,500);};upd();
+}catch(e){console.error(e);}})();
 /* ===== Mathe-Fit-Reiter: 5-Minuten-Mathe-Fit an erster Stelle (V818) ===== */
 (function(){let n=0;const go=()=>{try{const P=document.querySelector('#left .catp[data-c="mfit"]');if(P){const H=[...P.children].find(x=>!x.classList.contains('pal')&&/^⏱️\s*Tägliches Mathe-Fit/.test((x.textContent||'').trim()));const T=P.querySelector(':scope > .pal[data-t="mft"]'),S=P.querySelector(':scope > .pal[data-t="mfp"]');
  if(T&&P.firstElementChild!==(H||T)){const L=[H,T,S].filter(Boolean);P.prepend(...L);if(S)S.style.marginBottom=S.style.marginBottom||'10px';}}}catch(e){}if(++n<40)setTimeout(go,400);};setTimeout(go,0);})();
