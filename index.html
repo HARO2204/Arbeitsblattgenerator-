@@ -25572,7 +25572,7 @@ P.insertAdjacentHTML('beforeend',`<div class="vkh" style="font-weight:700;font-s
  const EX=['Brüche kürzen und erweitern','Dezimalzahlen runden','Winkel messen und Winkelarten','Strecke, Strahl, Gerade','Schriftlich multiplizieren','Teilbarkeitsregeln','Umfang und Fläche von Rechteck und Quadrat','Gleichungen lösen','Prozentrechnung','Terme zusammenfassen'];
  const vids=()=>{try{const v=JSON.parse(localStorage.getItem('vqVideos')||'null');if(Array.isArray(v))return v;}catch(e){}return [];};
 const BRU=[
- {k:'b1',t:'Brüche 1: Was ist ein Bruch?',th:'Was ist ein Bruch',ext:{t:'pzw',k:'kp',v:['ab1','teller']},mk:'gb',z:'Ich kann erklären, was Zähler, Nenner und Bruchstrich bedeuten, und einfache Bruchteile benennen.',mat:['Pizza-Werkstatt pro Team (2–4 Kinder): Aufgabe mit Pizzas und Klebeblatt (die beiden letzten Seiten dieser Stunde), Scheren, Klebstoff','Papierstreifen (3 je Kind) oder Bruchstreifen-Kopie (Generator → Brüche → Bruchstreifen)'],ph:[
+ {k:'b1',t:'Brüche 1: Was ist ein Bruch?',th:'Was ist ein Bruch',mkT:'b1k',mk:'gb',ext:{t:'pzw',k:'kp',v:['ab1','teller']},mk:'gb',z:'Ich kann erklären, was Zähler, Nenner und Bruchstrich bedeuten, und einfache Bruchteile benennen.',mat:['Pizza-Werkstatt pro Team (2–4 Kinder): Aufgabe mit Pizzas und Klebeblatt (die beiden letzten Seiten dieser Stunde), Scheren, Klebstoff','Papierstreifen (3 je Kind) oder Bruchstreifen-Kopie (Generator → Brüche → Bruchstreifen)'],ph:[
   ['Einstieg',12,'Pizza-Werkstatt in Teams: 4 Kinder sollen sich 3 Pizzas gerecht und gleich verteilen. Die Teams falten zuerst, schneiden dann und kleben die Teile auf das Klebeblatt (10 Minuten). Kurz vorstellen: Wie habt ihr geteilt? Jedes Kind bekommt ¾ Pizza. Begriffe sammeln: Hälfte, Viertel, drei Viertel. Wichtig: Gerecht heißt, alle Teile sind gleich groß.','Pizza-Werkstatt (2 Blätter je Team), Scheren, Klebstoff'],
   ['Erarbeitung',7,'Jedes Kind faltet einen Papierstreifen in 2, einen in 4 und einen in 8 gleich große Teile und beschriftet einen Teil mit ½, ¼, ⅛. An der Tafel: Bruchstrich, Zähler (wie viele Teile genommen werden), Nenner (in wie viele gleich große Teile das Ganze geteilt ist). Sprechweise üben: „drei Viertel“.','Papierstreifen, Tafel'],
   ['Merktext ins Heft',8,'Die Kinder schreiben den Merktext genau so ab, wie er auf dem Blatt steht.','Übungsblatt S. 1, Heft'],
@@ -26151,7 +26151,8 @@ const TEI=[
    const tryN=(i,n,co)=>{const o=snap(i),onp=P(),all=items.map(x=>[x,x.y]),offp=all.filter(([x])=>!onp.includes(x)&&!NUM.some(q=>q.n===x));const l0=labs(i),n0=i[ck(i)];i[ck(i)]=n;if(co!=null)i.co=co;let okk=true,b=1e9;
     try{rgn(i);b=relay(onp);offp.forEach(([x,y])=>{x.y=y;});render();offp.forEach(([x,y])=>{x.y=y;});b=Math.max(top,...onp.map(x=>x.y+HT(x)));if(l0>0&&n>n0&&labs(i)<=l0)okk=false;}catch(e){okk=false;}
     if(!okk||b>lim){back(i,o);all.forEach(([x,y])=>{x.y=y;});try{render();}catch(_){}all.forEach(([x,y])=>{x.y=y;});return false;}return true;};
-   if(!tasks().length)continue;
+   {/* V808: große Lücken (z. B. nach kürzerem Merkkasten) schließen */const L=P();if(L.length>1){const G=[];L.forEach(i=>{const g=G[G.length-1];if(g&&Math.abs(i.y-g.y0)<20)g.m.push(i);else G.push({y0:i.y,m:[i]});});let big=false;for(let k=1;k<G.length;k++){const pb=Math.max(...G[k-1].m.map(i=>i.y+HT(i)));if(G[k].y0-pb>50)big=true;}if(big){const all=items.filter(x=>!L.includes(x)&&!NUM.some(q=>q.n===x)).map(x=>[x,x.y]);relay(L);all.forEach(([x,y])=>{x.y=y;});render();all.forEach(([x,y])=>{x.y=y;});}}}
+   if(!tasks().length&&p>0)continue;
    /* 1) Reihen vervollständigen */
    for(const i of tasks()){const co=+i.co||0;{const N=i[ck(i)];if(co>1&&N%co){const up=Math.ceil(N/co)*co;if(!tryN(i,up)){const dn=Math.floor(N/co)*co;if(dn>=co)tryN(i,dn);else tryN(i,N,N);}}}if(!(co>1)){const sh=shortOf(i);if(sh){const n0=Math.min(i[ck(i)],labs(i)||i[ck(i)]);if(!tryN(i,n0+(sh.c-sh.last))&&n0-sh.last>=sh.c)tryN(i,n0-sh.last);}}}
    /* 2) freien Platz füllen (eine Reihe nach der anderen, abwechselnd von unten) */
@@ -26164,15 +26165,35 @@ const TEI=[
    items.forEach(i=>{delete i.__nofill;});
    const finRows=()=>{for(const i of tasks()){const sh=shortOf(i);if(!sh)continue;const n0=Math.min(i[ck(i)],labs(i)||i[ck(i)]);const up=tryN(i,n0+(sh.c-sh.last));if(!up||shortOf(i)){if(n0-sh.last>=1)tryN(i,n0-sh.last);}}};
    finRows();
-   /* 3) immer noch viel Platz: eine weitere Aufgabe derselben Art anhängen (mit Nummer) */
-   for(let g=0;g<1;g++){const L=P(),l=L.slice(-1)[0];if(!l)break;const bot=Math.max(...L.map(i=>i.y+HT(i)));if(goal-bot<200)break;
-    const cand=L.filter(i=>!SKIP.has(i.type)&&!isMerk(i)).slice(-1)[0];if(!cand)break;const offp=items.filter(x=>x.y<top||x.y>=top+PH).map(x=>[x,x.y]);
-    const before=items.length,ny=bot+16;try{add(cand.type,cand.x||40,ny);}catch(e){break;}if(items.length===before)break;const nw=items[items.length-1];nw.x=cand.x;nw.y=ny;
-    for(const k of ['md','zr','co','w','sp','kl','lv','art','aufg']){if(cand[k]!==undefined)nw[k]=cand[k];}try{if(TLT.includes(nw.type)||RQT.includes(nw.type))rgn(nw);}catch(_){}
-    const tn=cand.gid!=null?items.find(x=>x.type==='num'&&x.gid===cand.gid):null;let nn=null;if(tn){const g=++uid;nw.gid=g;nn=Object.assign({},tn,{id:++uid,gid:g,y:ny+(tn.y-cand.y)});items.push(nn);}
-    {const mv=[nw,nn].filter(Boolean);mv.forEach(x=>items.splice(items.indexOf(x),1));let ix=-1;items.forEach((x,k)=>{if(x.y>=top&&x.y<top+PH)ix=k;});items.splice(ix+1,0,...mv);}
-    {const co=+nw.co||0;if(co>1&&typeof nw.n==='number'&&nw.n%co){nw.n=Math.max(co,Math.floor(nw.n/co)*co);try{rgn(nw);}catch(_){}}}
-    render();offp.forEach(([x,y])=>{x.y=y;});render();offp.forEach(([x,y])=>{x.y=y;});const hb=nw.y+HT(nw);if(hb>lim||HT(nw)<20){items.splice(items.indexOf(nw),1);if(nn)items.splice(items.indexOf(nn),1);render();offp.forEach(([x,y])=>{x.y=y;});render();break;}}
+   /* 3) immer noch viel Platz: eine weitere passende Aufgabe anhängen (mit Nummer); V808: auch andere Aufgabenarten der Stunde, Anzahl wird notfalls verkleinert */
+   for(let g=0;g<2;g++){const L=P();if(!L.length)break;const bot=Math.max(...L.map(i=>i.y+HT(i)));if(goal-bot<(p===0?150:200))break;
+    const onT=L.filter(i=>!SKIP.has(i.type)&&!isMerk(i));const last=onT.slice(-1)[0];if(!last)break;
+    const types=[];(p===0?(window.__tidyOnly||[]):[]).forEach(t=>{const tt=t==='ke4'?'ke':t==='kz4'?'kz':t;if(!onT.some(i=>i.type===tt)&&!types.includes(t))types.push(t);});onT.slice().reverse().forEach(i=>{if(!types.includes(i.type))types.push(i.type);});
+    const offp=items.filter(x=>x.y<top||x.y>=top+PH).map(x=>[x,x.y]);const fix=()=>{render();offp.forEach(([x,y])=>{x.y=y;});render();offp.forEach(([x,y])=>{x.y=y;});};
+    let ok=false;
+    for(const t of types){const src=onT.filter(i=>i.type===t||(t==='ke4'&&i.type==='ke')||(t==='kz4'&&i.type==='kz')).slice(-1)[0]||null;const ny=bot+16,before=items.length;
+     try{add(t,last.x||40,ny);}catch(e){continue;}if(items.length===before)continue;const nw=items[items.length-1];nw.x=(src||last).x;nw.y=ny;
+     if(src){for(const k of ['md','zr','co','w','sp','kl','lv','art','aufg','ax','zo','zn','ng','fg','dm','k']){if(src[k]!==undefined)nw[k]=src[k];}}else if(window.__tidySet&&window.__tidySet[nw.type])Object.assign(nw,window.__tidySet[nw.type]);
+     try{if(nw.type==='bz'&&typeof bzGen==='function')nw.rows=bzGen(nw);else if(TLT.includes(nw.type)||RQT.includes(nw.type))rgn(nw);}catch(_){}
+     const tn=items.find(x=>x.type==='num'&&x.gid===last.gid)||items.find(x=>x.type==='num'&&x.y>=top&&x.y<top+PH);let nn=null;if(tn&&last.gid!=null){const gg=++uid;nw.gid=gg;nn=Object.assign({},tn,{id:++uid,gid:gg,y:ny+(tn.y-last.y)});items.push(nn);}
+     {const mv=[nw,nn].filter(Boolean);mv.forEach(x=>items.splice(items.indexOf(x),1));let ix=-1;items.forEach((x,k)=>{if(x.y>=top&&x.y<top+PH&&!mv.includes(x))ix=k;});items.splice(ix+1,0,...mv);}
+     {const co=+nw.co||0;if(co>1&&typeof nw.n==='number'&&nw.n%co){nw.n=Math.max(co,Math.floor(nw.n/co)*co);try{rgn(nw);}catch(_){}}}
+     try{fix();}catch(_){}
+     let hb=nw.y+HT(nw);const key=ck(nw);
+     if(hb>lim&&typeof nw[key]==='number'){const co=Math.max(1,+nw.co||colsOf(nw)||1);for(let n=nw[key]-co;n>=co;n-=co){nw[key]=n;try{rgn(nw);fix();}catch(_){break;}hb=nw.y+HT(nw);if(hb<=lim)break;}}
+     if(hb>lim||HT(nw)<20){items.splice(items.indexOf(nw),1);if(nn)items.splice(items.indexOf(nn),1);try{fix();}catch(_){}continue;}
+     ok=true;break;}
+    if(!ok&&p===0&&goal-bot>=150){/* Fallback: 4.0-Aufgabe (Denkaufgaben) zum Thema der Seite */
+     const thOf=t=>{let r='';try{r=zrTheme(t)||'';}catch(_){}if(r)return r;return /^(wng|wb|wl|wk|ws|wal|wua|wst|wmw)/.test(t)?'wi,wr':/^(dq|dz|dh|ffd)/.test(t)?'dq':/^smt$/.test(t)?'bp,sy':/^(sps|spa|kgr)$/.test(t)?'sy':/^zg/.test(t)?'gz':/^mb/.test(t)?'mb':/^gs/.test(t)?'mu':/^(ss|sd|sb)/.test(t)?'ss':/^(qw|vko|vsa|vra|k4)/.test(t)?'vq':/^(gel|gep|gqw|gez|ges|ttx|twt)$/.test(t)?'te':/^(b[0-9a-z]*|pzw)$/.test(t)?'br':/^(rom|cmp|nb|ugk)$/.test(t)?'nb':/^(vp|vl|vt|vs|mgb|mm|mv|ffm|vk|vsz|v4)$/.test(t)?'re':/^pn/.test(t)?'pn':/^(ke|kz)$/.test(t)?'kd,kk':/^(anm|wba)$/.test(t)?'ko':'';};
+     let th='';for(const i of onT.slice().reverse()){th=thOf(i.type);if(th)break;}
+     if(th){const ny=bot+16,before=items.length;try{add('zr',last.x||40,ny);}catch(_){}
+      if(items.length>before){const nw=items[items.length-1];nw.x=last.x||40;nw.y=ny;nw.th=th;nw.oc=th.split(',')[0];let fitted=false;
+       const tn=items.find(x=>x.type==='num'&&x.gid===last.gid)||items.find(x=>x.type==='num'&&x.y>=top&&x.y<top+PH);let nn=null;if(tn&&last.gid!=null){const gg=++uid;nw.gid=gg;nn=Object.assign({},tn,{id:++uid,gid:gg,y:ny+(tn.y-last.y)});items.push(nn);}
+       {const mv=[nw,nn].filter(Boolean);mv.forEach(x=>items.splice(items.indexOf(x),1));let ix=-1;items.forEach((x,k)=>{if(x.y>=top&&x.y<top+PH&&!mv.includes(x))ix=k;});items.splice(ix+1,0,...mv);}
+       for(const n of [3,2,1]){nw.n=n;try{tlGen(nw);fix();}catch(_){continue;}const e=elOf(nw.id);if(e&&/Beispiele folgen/.test(e.textContent||''))break;if(nw.y+HT(nw)<=lim&&HT(nw)>=40){fitted=true;break;}}
+       if(!fitted){items.splice(items.indexOf(nw),1);if(nn)items.splice(items.indexOf(nn),1);try{fix();}catch(_){}}}}
+     break;}
+    if(!ok)break;}
    finRows();
   }
   render();}
@@ -26194,7 +26215,7 @@ const TEI=[
    {const NN=items.filter(i=>i.type!=='num');for(let k=items.length-1;k>=0;k--){const n=items[k];if(n.type==='num'&&!NN.some(i=>Math.abs(i.y-n.y)<60))items.splice(k,1);}}const o2=w.parse(raw);o2.merk=false;o2.clear=false;o2.n=S.ph?3:4;o2.pgSel=-1;o2.title=false;o2.loes=!!S.loes;const P2=w.plan(o2);if(S.hu)forceP(w,P2,S.hu,null);
    await w.build(o2,P2);await sleep(80);if(S.set){const HH3=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;};const pi=items.filter(i=>i.y>=pg*PH&&i.type!=='num').sort((a,b)=>a.y-b.y);let ch=null;const NM=items.filter(i=>i.y>=pg*PH&&i.type==='num').map(n=>{let g=null,bd=60;pi.forEach(i=>{const d=Math.abs(i.y-n.y);if(d<bd){bd=d;g=i;}});return {n,g,off:g?n.y-g.y:0};});pi.forEach(i=>{if(S.set[i.type]){Object.assign(i,S.set[i.type]);try{if(i.type==='bz'&&typeof bzGen==='function')i.rows=bzGen(i);else if(i.type==='be'&&typeof beGen==='function')i.rows=beGen(i);else if(RQT.includes(i.type))rqGen(i);else tlGen(i);}catch(_){}if(ch==null)ch=i.y;}});if(ch!=null){render();await sleep(80);let y=null;for(const i of pi){if(i.y<ch)continue;if(y==null){y=i.y+HH3(i)+16;continue;}i.y=y;y=i.y+HH3(i)+16;}NM.forEach(o=>{if(o.g)o.n.y=o.g.y+o.off;});render();await sleep(40);}}{const lim=(pg+1)*PH-30,HH2=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;};const drop=items.filter(i=>i.y>=pg*PH&&(i.y>=lim||i.y+HH2(i)>lim+20));if(drop.length){drop.forEach(i=>{const k=items.indexOf(i);if(k>=0)items.splice(k,1);});render();}}}
   /* V798: Arbeitsblätter sinnvoll füllen – unvollständige Reihen ergänzen, freien Platz mit weiteren Aufgaben nutzen */
-  try{await tidyPages();}catch(e){console.warn('tidy',e);}
+  window.__tidyOnly=S.only||[];window.__tidySet=S.set||null;try{await tidyPages();}catch(e){console.warn('tidy',e);}window.__tidyOnly=null;window.__tidySet=null;
   /* V805: Einstiegsmaterial (z. B. Pizza-Werkstatt) als eigene Seiten anhängen */
   if(S.ext&&S.ext.v&&S.ext.v.length){try{msg('Einstiegsmaterial wird erstellt …');const HX=i=>{const q=elOf(i.id);return q?q.offsetHeight:0;};const bot=Math.max(0,...items.map(i=>i.y+HX(i)));let pg=Math.max(1,Math.ceil((bot-20)/PH));
    for(const v of S.ext.v){add(S.ext.t);const it=items[items.length-1];Object.assign(it,S.ext.o||{});it[S.ext.k]=v;it.x=40;it.y=pg*PH+40;it.w=714-80;try{rqGen(it);}catch(_){}render();await sleep(40);pg++;}}catch(e){console.warn('ext',e);}}
@@ -28918,8 +28939,7 @@ RQP.spb=[['kp','sel',[['start','Start'],['s1','Station 1: Koordinatensystem'],['
 window.__G2M={g2mBlk,wngBlk,spbBlk};
 let tr=0;const ins=()=>{const P=document.querySelector('#left .catp[data-c="sy"]');if(++tr<30&&(!P||!P.querySelector('#spbAll')))setTimeout(ins,400);if(!P||P.querySelector('#spbAll'))return;
  const tile=(t,ic)=>`<div class="pal" draggable="true" data-t="${t}" style="margin-bottom:6px"><svg viewBox="0 0 100 40">${ic}</svg><span>${TLN[t]}</span></div>`;
- P.insertAdjacentHTML('afterbegin',tile('g2m','<rect x="6" y="6" width="88" height="28" rx="5" fill="#eaf2fb" stroke="#2b6cb0"/><text x="12" y="25" font-size="11">📘 (x|y) 🦋</text>'));
- P.insertAdjacentHTML('beforeend',tile('wng','<path d="M8 32L92 12M30 4L70 38" stroke="#000" stroke-width="1.5"/><text x="56" y="18" font-size="9" fill="#c0392b">α</text><text x="40" y="34" font-size="9" fill="#2b6cb0">γ</text>')+`<div style="font-weight:700;font-size:12px;margin:10px 0 6px;color:#555">🏰 Abenteuer (2. Klasse)</div><div class="pal" id="spbAll" style="margin-bottom:8px;cursor:pointer;background:${C[0]}"><svg viewBox="0 0 100 40"><text x="6" y="28" font-size="20">🏰🪞</text><text x="56" y="27" font-size="10">6 Blätter</text></svg><span>🏰 Das Geheimnis der Spiegelburg: ganzes Abenteuer</span></div>`+tile('spb','<text x="6" y="28" font-size="20">🏰</text><text x="34" y="27" font-size="10">1 Seite</text>'));
+ P.insertAdjacentHTML('beforeend',`<div style="font-weight:700;font-size:12px;margin:10px 0 6px;color:#555">🏰 2. Klasse: Merkkasten, Winkel und Abenteuer</div>`+tile('g2m','<rect x="6" y="6" width="88" height="28" rx="5" fill="#eaf2fb" stroke="#2b6cb0"/><text x="12" y="25" font-size="11">📘 (x/y) 🦋</text>')+tile('wng','<path d="M8 32L92 12M30 4L70 38" stroke="#000" stroke-width="1.5"/><text x="56" y="18" font-size="9" fill="#c0392b">α</text><text x="40" y="34" font-size="9" fill="#2b6cb0">γ</text>')+`<div class="pal" id="spbAll" style="margin-bottom:8px;cursor:pointer;background:${C[0]}"><svg viewBox="0 0 100 40"><text x="6" y="28" font-size="20">🏰🪞</text><text x="56" y="27" font-size="10">6 Blätter</text></svg><span>🏰 Das Geheimnis der Spiegelburg: ganzes Abenteuer</span></div>`+tile('spb','<text x="6" y="28" font-size="20">🏰</text><text x="34" y="27" font-size="10">1 Seite</text>'));
  P.querySelectorAll('.pal[data-t]').forEach(d=>{if(d.__w)return;d.__w=1;});
  const b=P.querySelector('#spbAll');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const H=window.__BDK_TEST&&window.__BDK_TEST.heft;if(H)H('spb','kp',['start','s1','s2','s3','s4','ziel']);},true);b.addEventListener('pointerdown',e=>e.stopPropagation(),true);};setTimeout(ins,0);
 }catch(e){console.error(e);}})();
@@ -29001,9 +29021,8 @@ RQP.trt=[['kp','sel',[['start','Start'],['s1','Station 1: Erweitern und Kürzen'
  rqSol=function(it){if(it.type==='b2m')return [];if(it.type==='trt')return ['Geheime Zutat: ZIMT'];return _s(it);};}
 let tr=0;const ins=()=>{const P=document.querySelector('#left .catp[data-c="br"]');if(++tr<30&&(!P||!P.querySelector('#trtAll')))setTimeout(ins,400);if(!P||P.querySelector('#trtAll'))return;
  const tile=(t,ic)=>`<div class="pal" draggable="true" data-t="${t}" style="margin-bottom:6px"><svg viewBox="0 0 100 40">${ic}</svg><span>${TLN[t]}</span></div>`;
- const k=P.querySelector('.pal[data-t="b1k"]');const mh=tile('b2m','<rect x="6" y="6" width="88" height="28" rx="5" fill="#eaf2fb" stroke="#2b6cb0"/><text x="12" y="25" font-size="11">📌 ¾ · ⅔ = ½</text>');
- if(k)k.insertAdjacentHTML('afterend',mh);else P.insertAdjacentHTML('afterbegin',mh);
- P.insertAdjacentHTML('beforeend',`<div style="font-weight:700;font-size:12px;margin:10px 0 6px;color:#555">🎂 Abenteuer (2. Klasse)</div><div class="pal" id="trtAll" style="margin-bottom:8px;cursor:pointer;background:${C[0]}"><svg viewBox="0 0 100 40"><text x="6" y="28" font-size="20">🎂🧁</text><text x="56" y="27" font-size="10">6 Blätter</text></svg><span>🎂 Die große Tortenmeisterschaft: ganzes Abenteuer</span></div>`+tile('trt','<text x="6" y="28" font-size="20">🎂</text><text x="34" y="27" font-size="10">1 Seite</text>'));
+ const mh=tile('b2m','<rect x="6" y="6" width="88" height="28" rx="5" fill="#eaf2fb" stroke="#2b6cb0"/><text x="12" y="25" font-size="11">📌 ¾ · ⅔ = ½</text>');
+ P.insertAdjacentHTML('beforeend',`<div style="font-weight:700;font-size:12px;margin:10px 0 6px;color:#555">🎂 2. Klasse: Merkkasten und Abenteuer</div>`+mh+`<div class="pal" id="trtAll" style="margin-bottom:8px;cursor:pointer;background:${C[0]}"><svg viewBox="0 0 100 40"><text x="6" y="28" font-size="20">🎂🧁</text><text x="56" y="27" font-size="10">6 Blätter</text></svg><span>🎂 Die große Tortenmeisterschaft: ganzes Abenteuer</span></div>`+tile('trt','<text x="6" y="28" font-size="20">🎂</text><text x="34" y="27" font-size="10">1 Seite</text>'));
  const b=P.querySelector('#trtAll');b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const H=window.__BDK_TEST&&window.__BDK_TEST.heft;if(H)H('trt','kp',['start','s1','s2','s3','s4','ziel']);},true);b.addEventListener('pointerdown',e=>e.stopPropagation(),true);};setTimeout(ins,0);
 }catch(e){console.error(e);}})();
 /* ===== Üben daheim (V781): Kinder üben zuhause, nichts wird übertragen ===== */
