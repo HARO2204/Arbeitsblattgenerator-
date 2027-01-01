@@ -29248,6 +29248,9 @@ let tries=0;const go=()=>{const U=window.__stunde;if(!U||!U.NAT){if(++tries<40)s
   const opt=k=>({k,l:'📝 '+HOOKS[k].t.replace(/^Einstieg: /,'')+' (Einstiegsblatt)',ph0:['Einstieg',9,TXT[k],'Einstiegsblatt (erste Seite dieser Stunde)'],ext:{t:'eis',k:'kp',v:[k]},mat:['Einstiegsblatt „'+HOOKS[k].t.replace(/^Einstieg: /,'').replace(/\s*\S+$/,'')+'“ (erste Seite dieser Stunde)']});
   P.ein={o:[opt(m[0]),opt(m[1]),{k:'kein',l:'💬 ohne Einstiegsblatt: '+orig[2].slice(0,60)+'…',ph0:orig,ext:null,mat:[]}]};P.ext={t:'eis',k:'kp',v:[m[0]]};});};setTimeout(go,0);
 }catch(e){console.error(e);}})();
+/* ===== Mathe-Fit-Reiter: 5-Minuten-Mathe-Fit an erster Stelle (V818) ===== */
+(function(){let n=0;const go=()=>{try{const P=document.querySelector('#left .catp[data-c="mfit"]');if(P){const H=[...P.children].find(x=>!x.classList.contains('pal')&&/^⏱️\s*Tägliches Mathe-Fit/.test((x.textContent||'').trim()));const T=P.querySelector(':scope > .pal[data-t="mft"]'),S=P.querySelector(':scope > .pal[data-t="mfp"]');
+ if(T&&P.firstElementChild!==(H||T)){const L=[H,T,S].filter(Boolean);P.prepend(...L);if(S)S.style.marginBottom=S.style.marginBottom||'10px';}}}catch(e){}if(++n<40)setTimeout(go,400);};setTimeout(go,0);})();
 /* ===== Üben daheim (V781): Kinder üben zuhause, nichts wird übertragen ===== */
 (function(){try{
  const T=window.__mfiTest,S0=window.SCR_TEST;if(!T||!S0)return;const {G,TH}=S0;
