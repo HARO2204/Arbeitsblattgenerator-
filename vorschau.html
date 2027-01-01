@@ -29248,6 +29248,19 @@ let tries=0;const go=()=>{const U=window.__stunde;if(!U||!U.NAT){if(++tries<40)s
   const opt=k=>({k,l:'📝 '+HOOKS[k].t.replace(/^Einstieg: /,'')+' (Einstiegsblatt)',ph0:['Einstieg',9,TXT[k],'Einstiegsblatt (erste Seite dieser Stunde)'],ext:{t:'eis',k:'kp',v:[k]},mat:['Einstiegsblatt „'+HOOKS[k].t.replace(/^Einstieg: /,'').replace(/\s*\S+$/,'')+'“ (erste Seite dieser Stunde)']});
   P.ein={o:[opt(m[0]),opt(m[1]),{k:'kein',l:'💬 ohne Einstiegsblatt: '+orig[2].slice(0,60)+'…',ph0:orig,ext:null,mat:[]}]};P.ext={t:'eis',k:'kp',v:[m[0]]};});};setTimeout(go,0);
 }catch(e){console.error(e);}})();
+/* ===== Mathe-Fit: Partnerzahlen (V822) ===== */
+(function(){try{const T=window.SCR_TEST;if(!T)return;const {G,TH}=T,{R,P,Q}=T.H;const N=x=>x.toLocaleString('de-AT');
+const S1=[[2,5],[4,25],[5,20],[2,50],[10,10],[20,5],[25,4],[50,2],[2,100],[3,100],[4,50],[10,20],[5,100],[10,50],[20,10]].map(([a,b])=>[a,b,a*b]);
+const S2=[[8,125],[4,250],[2,500],[5,200],[20,50],[25,40],[40,25],[125,8],[4,50],[8,25],[5,40],[2,100],[3,100],[6,50],[12,25],[15,20],[20,25],[4,125],[10,50],[4,500],[8,250],[40,50],[16,125],[50,40],[250,4]].map(([a,b])=>[a,b,a*b]);
+const S3=S2.concat([[8,500],[16,250],[32,125],[25,80],[50,60]].map(([a,b])=>[a,b,a*b]));
+const box='<span style="display:inline-block;width:1.6em;height:1.2em;border:1.3px solid currentColor;vertical-align:middle;margin:0 .1em"></span>';
+const mk=L=>()=>{const [a,b,c]=P(L);return P([0,1])?Q(`${N(a)} · ___ = ${N(c)}`,N(b),{nl:1}):Q(`___ · ${N(b)} = ${N(c)}`,N(a),{nl:1});};
+G.ptz1=mk(S1);G.ptz2=mk(S2);G.ptz3=mk(S3);
+G.ptzW=()=>{const [a,b,c]=P(S2);return Q(`Partner zu ${N(c)}: ${N(a)} und ___`,N(b),{nl:1});};
+G.ptzK=()=>{const [a,b,c]=P([[4,25,100],[2,50,100],[5,20,100],[8,125,1000],[2,5,10],[4,250,1000],[20,50,1000]]),x=R(3,19);const o=P([0,1,2]);const t=o===0?`${N(a)} · ${x} · ${N(b)} =`:o===1?`${N(x)} · ${N(a)} · ${N(b)} =`:`${N(a)} · ${N(x)} · ${N(b)} =`;return Q(t,N(x*c));};
+TH.ptz=['Partnerzahlen (Produkt 10, 100, 1 000, 200, 2 000 …)',[['ptz1'],['ptz2','ptz2','ptzW','ptz1'],['ptz3','ptzW','ptzK','ptzK']]];
+let n=0;const upd=()=>{try{const o=RQP.mft&&RQP.mft.find(e=>e[0]==='th');if(o&&!o[2].some(x=>x[0]==='ptz')){const i=o[2].findIndex(x=>x[0]==='kopf');o[2].splice(i>-1?i+1:o[2].length,0,['ptz',TH.ptz[0]]);}}catch(_){}if(++n<30)setTimeout(upd,500);};upd();
+}catch(e){console.error(e);}})();
 /* ===== Mathe-Fit-Reiter: 5-Minuten-Mathe-Fit an erster Stelle (V818) ===== */
 (function(){let n=0;const go=()=>{try{const P=document.querySelector('#left .catp[data-c="mfit"]');if(P){const H=[...P.children].find(x=>!x.classList.contains('pal')&&/^⏱️\s*Tägliches Mathe-Fit/.test((x.textContent||'').trim()));const T=P.querySelector(':scope > .pal[data-t="mft"]'),S=P.querySelector(':scope > .pal[data-t="mfp"]');
  if(T&&P.firstElementChild!==(H||T)){const L=[H,T,S].filter(Boolean);P.prepend(...L);if(S)S.style.marginBottom=S.style.marginBottom||'10px';}}}catch(e){}if(++n<40)setTimeout(go,400);};setTimeout(go,0);})();
