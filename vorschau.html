@@ -29251,6 +29251,10 @@ let tries=0;const go=()=>{const U=window.__stunde;if(!U||!U.NAT){if(++tries<40)s
 /* ===== Mathe-Fit-Reiter: 5-Minuten-Mathe-Fit an erster Stelle (V818) ===== */
 (function(){let n=0;const go=()=>{try{const P=document.querySelector('#left .catp[data-c="mfit"]');if(P){const H=[...P.children].find(x=>!x.classList.contains('pal')&&/^⏱️\s*Tägliches Mathe-Fit/.test((x.textContent||'').trim()));const T=P.querySelector(':scope > .pal[data-t="mft"]'),S=P.querySelector(':scope > .pal[data-t="mfp"]');
  if(T&&P.firstElementChild!==(H||T)){const L=[H,T,S].filter(Boolean);P.prepend(...L);if(S)S.style.marginBottom=S.style.marginBottom||'10px';}}}catch(e){}if(++n<40)setTimeout(go,400);};setTimeout(go,0);})();
+/* ===== Mathe-Fit: Thema direkt unter Klasse, hellblau hinterlegt (V820) ===== */
+(function(){let n=0;const go=()=>{try{const R=RQP.mft;if(R){const ix=k=>R.findIndex(e=>e[0]===k);const kl=ix('kl');['th2','th'].forEach(k=>{const i=ix(k);if(i>-1&&kl>-1&&i!==ix('kl')+1+(k==='th2'?1:0)){const [e]=R.splice(i,1);R.splice(ix('kl')+1+(k==='th2'?(ix('th')>-1&&ix('th')===ix('kl')+1?1:0):0),0,e);}});
+ const a=ix('kl'),b=ix('th'),c=ix('th2');if(b!==a+1){const [e]=R.splice(b,1);R.splice(ix('kl')+1,0,e);}if(c>-1&&ix('th2')!==ix('th')+1){const [e]=R.splice(ix('th2'),1);R.splice(ix('th')+1,0,e);}}}catch(e){}if(++n<30)setTimeout(go,500);};setTimeout(go,0);
+ const st=document.createElement('style');st.textContent='#rp select[data-rq="th"]{background:#e8f3fc!important;border-color:#9cc3e6!important}';document.head.appendChild(st);})();
 /* ===== Üben daheim (V781): Kinder üben zuhause, nichts wird übertragen ===== */
 (function(){try{
  const T=window.__mfiTest,S0=window.SCR_TEST;if(!T||!S0)return;const {G,TH}=S0;
