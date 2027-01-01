@@ -29588,6 +29588,44 @@ let n=0;const upd=()=>{try{const R0=RQP.mft;if(R0){['th','th2'].forEach(f=>{cons
 const W=window.__WDH;if(W&&W.U){const A=(kl,u,add,rm)=>{const r=W.U[kl].find(x=>x[0]===u);if(!r)return;if(rm)r[3]=r[3].filter(t=>!rm.includes(t));add.forEach(t=>{if(!r[3].includes(t))r[3].push(t);});};
  A(1,'NAT',['rom']);A(1,'WIN',['gbg']);A(1,'MAS',['mst']);A(1,'STA',['sta1'],['lg']);A(2,'TEI',['prim']);A(2,'GS2',['kos']);A(2,'BR2',['brd']);A(2,'ST2',['sta1']);}
 }catch(e){console.error(e);}})();
+/* ===== Aufgaben-Menü: Vorspeise, Hauptspeise (2 aus 3), Dessert (V830) ===== */
+(function(){try{const T=window.SCR_TEST;if(!T||!T.tRow)return;const {G,TH,tRow}=T,{P}=T.H;
+const SKIP=/^(plan|wdh|sach|kon\d)$/;
+const thList=()=>{const o=(RQP.mft||[]).find(e=>e[0]==='th');const L=o?o[2]:Object.keys(TH).map(k=>[k,TH[k][0]]);return L.filter(x=>TH[x[0]]&&TH[x[0]][1]&&!SKIP.test(x[0])).map(x=>[x[0],String(x[1]).replace(/^🔁\s*/,'')]);};
+const pick=(th,lv,seen,keys)=>{const L=(TH[th]&&TH[th][1]&&TH[th][1][lv-1])||[];for(let g=0;g<40;g++){const k=keys&&keys.length?P(keys):P(L);if(!G[k])continue;let x;try{x=G[k](lv);}catch(_){continue;}if(!x||x.fig||x.kn||x.sa||x.svg)continue;const sig=String(x.q);if(seen.has(sig))continue;seen.add(sig);x.k=k;return x;}return null;};
+function gen(it){const th=it.th||'e1x1',seen=new Set(),nv=+it.nv||6,ng=+it.ng||4;
+ const V=[];for(let i=0;i<nv;i++){const x=pick(th,1,seen);if(x)V.push(x);}
+ const L2=((TH[th]&&TH[th][1]&&TH[th][1][1])||[]).filter(k=>G[k]);const ks=[...new Set(L2)].sort(()=>Math.random()-.5);
+ const Gs=[0,1,2].map(j=>{const key=ks.length>=3?[ks[j]]:null;const A=[];for(let i=0;i<ng;i++){const x=pick(th,2,seen,key)||pick(th,2,seen)||pick(th,3,seen)||pick(th,1,seen);if(x)A.push(x);}return A;});
+ const D=[];const ds=it.ds||'th';if(ds!=='x'){for(let i=0;i<2;i++){const x=ds==='lg'?pick('lg',3,seen):pick(th,3,seen);if(x)D.push(x);}}
+ it.d={V,G:Gs,D};}
+const DN=[['🍝','Pasta'],['🍕','Pizza'],['🍛','Curry']];
+const sec=(ic,t,sub,col,bg,body)=>`<div style="border:1.6px solid ${col};border-radius:10px;padding:7px 11px 9px;margin-top:10px;background:${bg};-webkit-print-color-adjust:exact;print-color-adjust:exact"><div style="display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap;margin-bottom:5px"><span style="font-size:1.15em;font-weight:800;color:${col}">${ic} ${t}</span><span style="font-size:.88em;color:#444">${sub}</span></div>${body}</div>`;
+const grid=(it,A,co)=>{const sh=A.filter(t=>!(t.w==='f'||t.fr)),fu=A.filter(t=>t.w==='f'||t.fr);let k=0;return (sh.length?`<div style="display:grid;grid-template-columns:repeat(${co},1fr);gap:.35em 1.2em;align-items:center">${sh.map(t=>`<div>${tRow(it,t,k++)}</div>`).join('')}</div>`:'')+(fu.length?`<div style="margin-top:.3em">${fu.map(t=>tRow(it,t,k++,true)).join('')}</div>`:'');};
+const co=(it,A)=>{const pl=t=>t.L||String(t.q).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').length;const mx=A.filter(t=>!(t.w==='f'||t.fr)).reduce((m,t)=>Math.max(m,pl(t)),0);return Math.max(1,Math.min(2,Math.floor(80/(mx+7))));};
+function fit(it){const e=elOf(it.id);if(!e||!it.d)return;const lim=PH-((it.y||0)%PH)-36;const d=it.d,th=it.th||'e1x1';
+ if(e.offsetHeight<lim-150&&!it._fit&&(it._gr||0)<6&&it.auf!==false){it._gr=(it._gr||0)+1;const seen=new Set([].concat(d.V,...d.G,d.D).map(x=>String(x.q)));const gmx=Math.max(...d.G.map(a=>a.length));if(gmx<6){d.G.forEach(A=>{for(let i=0;i<2;i++){const x=pick(th,2,seen,A[0]&&A[0].k?[A[0].k]:null)||pick(th,2,seen);if(x)A.push(x);}});}else if(d.V.length<10){for(let i=0;i<2;i++){const x=pick(th,1,seen);if(x)d.V.push(x);}}else return;render();return;}
+ if(e.offsetHeight<=lim||(it._fit||0)>=8)return;it._fit=(it._fit||0)+1;const gm=Math.max(...d.G.map(a=>a.length)),cut=()=>d.G.forEach(a=>{if(a.length>2)a.splice(-2);});if(gm>4)cut();else if(d.V.length>4)d.V.splice(-2);else if(gm>2)cut();else if(d.D.length>1)d.D.pop();else if(d.V.length>2)d.V.splice(-2);else return;render();}
+function blk(it){if(!it.d||!it.d.V)gen(it);setTimeout(()=>{try{if(items.includes(it))fit(it);}catch(_){}},30);const d=it.d,thn=(thList().find(x=>x[0]===it.th)||[,TH[it.th]?TH[it.th][0]:''])[1];
+ let h=`<div style="font-family:Arial,Helvetica,sans-serif;line-height:1.35">
+ <div style="border:3px double #7a4b1e;border-radius:12px;padding:8px 14px;text-align:center;background:#fdf6ec;-webkit-print-color-adjust:exact;print-color-adjust:exact">
+  <div style="font:700 1.6em Georgia,'Times New Roman',serif;color:#7a4b1e">🍽️ Aufgaben-Menü</div>
+  <div style="font-size:1.02em;margin-top:2px"><b>${thn}</b></div>
+  <div style="font-size:.9em;margin-top:6px;display:flex;justify-content:center;gap:1.6em;flex-wrap:wrap"><span>Name: <span style="display:inline-block;width:13em;border-bottom:1px solid #000"></span></span><span>Datum: <span style="display:inline-block;width:6em;border-bottom:1px solid #000"></span></span></div></div>`;
+ h+=sec('🥗','Vorspeise','für alle','#2e7d32','#f1f8f1',grid(it,d.V,co(it,d.V)));
+ h+=sec('🍽️','Hauptspeise','wähle <b>2 von 3</b> Gerichten und kreuze sie an','#c0631a','#fff6ee',d.G.map((A,j)=>`<div style="border:1px solid #e0b48c;border-radius:8px;padding:5px 9px 7px;margin-top:${j?6:0}px;background:#fff"><div style="display:flex;align-items:center;gap:.5em;margin-bottom:3px"><span style="display:inline-block;width:1.05em;height:1.05em;border:1.5px solid #000;border-radius:3px;background:#fff"></span><b>${DN[j][0]} Gericht ${j+1}</b></div>${grid(it,A,co(it,A))}</div>`).join(''));
+ if(d.D&&d.D.length)h+=sec('🍰','Dessert','für Genießerinnen und Genießer – freiwillig','#8e3a8e','#faf2fa',grid(it,d.D,co(it,d.D)));
+ if(it.bw!==false)h+=`<div style="margin-top:10px;display:flex;align-items:center;gap:1em;flex-wrap:wrap;font-size:.95em"><b>Wie hat es dir geschmeckt?</b>${['😋 super','🙂 gut','😐 geht so','😖 schwer'].map(x=>`<span style="display:inline-flex;align-items:center;gap:.3em"><span style="display:inline-block;width:1em;height:1em;border:1.4px solid #000;border-radius:50%"></span>${x}</span>`).join('')}</div>`;
+ return h+'</div>';}
+POT.push('amenu');TLT.push('amenu');RQT.push('amenu');TLN.amenu='Aufgaben-Menü (Vorspeise, Hauptspeise 2 aus 3, Dessert)';TLD.amenu={w:714,th:'e1x1',nv:6,ng:4,ds:'th',auf:true};
+const OPT=()=>[['th','sel',thList(),'Thema'],['nv','sel',[['4','4 Aufgaben'],['6','6 Aufgaben'],['8','8 Aufgaben']],'Vorspeise (für alle)'],['ng','sel',[['2','2 Aufgaben'],['4','4 Aufgaben'],['6','6 Aufgaben']],'Aufgaben pro Gericht (Hauptspeise)'],['ds','sel',[['th','Knobelaufgaben zum Thema (★★★)'],['lg','Logik und Zahlenrätsel'],['x','kein Dessert']],'Dessert'],['bw','ck','„Wie hat es dir geschmeckt?“ am Ende'],['auf','ck','Seite automatisch auffüllen']];
+RQP.amenu=OPT();setTimeout(()=>{try{RQP.amenu=OPT();}catch(_){}},3000);
+{const _g=rqGen,_b=rqBlk,_s=rqSol;rqGen=function(it){if(it.type==='amenu'){if(it.bw===undefined)it.bw=true;it._fit=0;it._gr=0;gen(it);return;}return _g(it);};rqBlk=function(it){return it.type==='amenu'?blk(it):_b(it);};rqSol=function(it){return it.type==='amenu'?[]:_s(it);};}
+/* Kachel im Mathe-Fit-Reiter */
+let tr=0;const ins=()=>{const Pn=document.querySelector('#left .catp[data-c="mfit"]');const S=Pn&&Pn.querySelector(':scope > .pal[data-t="mfp"]');if(!Pn||!S){if(++tr<40)setTimeout(ins,400);return;}if(Pn.querySelector('.pal[data-t="amenu"]'))return;
+ S.insertAdjacentHTML('afterend',`<div class="pal" draggable="true" data-t="amenu" style="margin-bottom:10px;background:#fdf6ec"><svg viewBox="0 0 100 40"><text x="6" y="28" font-size="20">🍽️</text><text x="34" y="25" font-size="10">Menü</text></svg><span>${TLN.amenu}</span></div>`);};setTimeout(ins,0);
+window.__AM={gen,blk};
+}catch(e){console.error(e);}})();
 /* ===== Mathe-Fit-Reiter: 5-Minuten-Mathe-Fit an erster Stelle (V818) ===== */
 (function(){let n=0;const go=()=>{try{const P=document.querySelector('#left .catp[data-c="mfit"]');if(P){const H=[...P.children].find(x=>!x.classList.contains('pal')&&/^⏱️\s*Tägliches Mathe-Fit/.test((x.textContent||'').trim()));const T=P.querySelector(':scope > .pal[data-t="mft"]'),S=P.querySelector(':scope > .pal[data-t="mfp"]');
  if(T&&P.firstElementChild!==(H||T)){const L=[H,T,S].filter(Boolean);P.prepend(...L);if(S)S.style.marginBottom=S.style.marginBottom||'10px';}}}catch(e){}if(++n<40)setTimeout(go,400);};setTimeout(go,0);})();
