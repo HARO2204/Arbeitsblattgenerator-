@@ -29056,8 +29056,8 @@ function b1eBlk(it){if(it.md==='dar')return b1dBlk(it);
  const rep=(svg,t)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end">${svg}${lab(t)}</div>`;
  return `<div style="border:2px solid #2b6cb0;border-radius:10px;padding:.5em .8em"><div style="font-weight:700;color:#2b6cb0;margin-bottom:.3em">📌 Merke: Was ist ein Bruch?</div>
  <div style="line-height:1.6">Ein <b>Bruch</b> gibt an, welchen Teil von einem Ganzen man hat. Das Ganze wird dafür in <b>gleich große</b> Teile geteilt.</div>
- <div style="display:flex;align-items:center;gap:1.2em;margin:.4em 0 .3em 1em;flex-wrap:wrap">${FR(3,4,true)}<div style="line-height:1.75"><b>Zähler</b> (oben): so viele Teile nimmt man.<br><b>Bruchstrich</b>: trennt Zähler und Nenner.<br><b>Nenner</b> (unten): in so viele gleich große Teile ist das Ganze geteilt.</div></div>
- <div style="margin:.2em 0"><b>Beispiele:</b> &nbsp; ${FR(1,2)} ein Halb &nbsp; ${FR(1,3)} ein Drittel &nbsp; ${FR(3,4)} drei Viertel &nbsp; ${FR(2,5)} zwei Fünftel &nbsp; ${FR(7,10)} sieben Zehntel</div>
+ <div style="display:flex;align-items:center;gap:1.2em;margin:.4em 0 .3em 1em;flex-wrap:wrap">${FR(3,4,true)}<div style="line-height:1.75"><b>Zähler</b> (oben): so viele gleich große Teile betrachtet man.<br><b>Bruchstrich</b>: trennt Zähler und Nenner.<br><b>Nenner</b> (unten): in so viele gleich große Teile ist das Ganze geteilt.</div></div>
+ <div style="margin:.2em 0"><b>Beispiele:</b> &nbsp; ${FR(1,2)} ein Halb &nbsp; ${FR(1,3)} ein Drittel &nbsp; ${FR(3,4)} drei Viertel &nbsp; ${FR(2,5)} zwei Fünftel</div>
  <div style="margin-top:.35em"><b>Darstellung von</b> ${FR(5,8)} <b>(fünf Achtel):</b></div>
  <div style="display:flex;gap:1.6em;align-items:flex-end;flex-wrap:wrap;margin:.3em 0 .1em 1em">${rep(rect(5,8),'Rechteck')}${rep(strip(5,8),'Streifen')}${rep(circ(5,8),'Kreis')}${rep(dots(5,8),'Menge: 5 von 8')}</div></div>`;}
 function b1dBlk(it){const lab=t=>`<div style="font-size:.85em;color:#444;margin-top:.2em;text-align:center">${t}</div>`;
